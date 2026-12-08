@@ -1,1 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - إنشاء حساب جديد</title>
+</head>
+<body>
 
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div class="glass-box auth-card">
+      <div class="auth-welcome-icon" style="background: linear-gradient(180deg, #34d399 0%, #059669 100%); border-bottom-color: #047857;">
+        <i class="fa-solid fa-user-plus"></i>
+      </div>
+      <div style="font-size: 18px; font-weight: bold; color: #059669; margin: 6px;">
+        إنشاء حساب جديد
+      </div>
+      <div style="font-size: 12px; color: #64748b; margin: 6px;">
+        انضم إلينا وتعرف على أصدقاء جدد في صدفة حلوة
+      </div>
+
+      <!-- الاسم المستعار -->
+      <div class="input-group-table">
+        <div class="input-field-cell">
+          <input type="text" id="regName" class="clean-input" placeholder="الاسم المستعار">
+        </div>
+        <div class="input-icon-cell">
+          <i class="fa-solid fa-user"></i>
+        </div>
+      </div>
+
+      <!-- البريد الإلكتروني -->
+      <div class="input-group-table">
+        <div class="input-field-cell">
+          <input type="email" id="regEmail" class="clean-input" placeholder="البريد الإلكتروني">
+        </div>
+        <div class="input-icon-cell">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+      </div>
+
+      <!-- كلمة المرور -->
+      <div class="input-group-table">
+        <div class="input-field-cell">
+          <input type="password" id="regPass" class="clean-input" placeholder="كلمة المرور (6 أحرف فأكثر)">
+        </div>
+        <div class="input-icon-cell">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+      </div>
+
+      <!-- اختيار صورة شخصية (اختياري) -->
+      <input type="file" id="regAvatarFile" accept="image/*" class="hidden" onchange="showSelectedAvatar()">
+      <button type="button" class="btn-3d btn-soft btn-full" onclick="document.getElementById('regAvatarFile').click()">
+        <i class="fa-solid fa-camera"></i> <span id="avatarBtnLabel">اختيار صورة شخصية (اختياري)</span>
+      </button>
+
+      <button type="button" id="regBtn" class="btn-3d btn-emerald btn-full" onclick="submitRegister()">
+        <i class="fa-solid fa-check"></i> إتمام التسجيل والدخول
+      </button>
+
+      <div class="auth-divider">
+        <span>أو التسجيل السريع بلمسة واحدة</span>
+      </div>
+
+      <!-- زر التسجيل واختيار الإيميل عبر Google -->
+      <button type="button" class="btn-google-3d" onclick="submitGoogleRegister()">
+        <span>التسجيل باستخدام حساب Google</span>
+        <i class="fa-brands fa-google google-icon-badge"></i>
+      </button>
+
+      <div id="regStatus" class="status-banner hidden"></div>
+
+      <div style="margin: 12px 6px 6px 6px; padding: 8px; border-top: 1px solid #e0f2fe; font-size: 13px;">
+        لديك حساب مسبقاً؟
+        <a href="sign-in.html" class="btn-3d btn-soft" style="margin-right: 6px;">
+          <i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول
+        </a>
+      </div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    SodfaLayout.init({ pageType: "auth" });
+
+    function showStatus(text) {
+      const el = document.getElementById("regStatus");
+      el.innerText = text;
+      el.classList.remove("hidden");
+    }
+
+    window.showSelectedAvatar = () => {
+      const file = document.getElementById("regAvatarFile").files[0];
+      if (file) {
+        document.getElementById("avatarBtnLabel").innerText = "تم اختيار: " + file.name;
+      }
+    };
+
+    window.submitRegister = async () => {
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const pass = document.getElementById("regPass").value;
+      const avatarFile = document.getElementById("regAvatarFile").files[0];
+
+      if (!name || !email || pass.length < 6) {
+        return showStatus("يرجى إدخال الاسم المستعار والبريد وكلمة مرور لا تقل عن 6 أحرف");
+      }
+
+      const btn = document.getElementById("regBtn");
+      btn.disabled = true;
+      showStatus("جاري إنشاء حسابك وتجهيز ملفك الشخصي...");
+
+      try {
+        await SodfaLayout.register(name, email, pass, avatarFile);
+      } catch (e) {
+        btn.disabled = false;
+        showStatus("تعذر إنشاء الحساب: " + e.message);
+      }
+    };
+
+    window.submitGoogleRegister = async () => {
+      showStatus("جاري فتح حسابات Google...");
+      try {
+        await SodfaLayout.loginWithGoogle();
+      } catch (e) {
+        showStatus("تعذر إكمال التسجيل عبر Google، تأكد من تفعيله في Firebase");
+      }
+    };
+  </script>
+</body>
+</html>
