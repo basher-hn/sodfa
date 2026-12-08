@@ -1,1 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - الدردشة العامة</title>
+  <style>
+    .chat-stream {
+      height: 380px;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
 
+    .chat-bubble {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #ddd6fe;
+      border-bottom: 2px solid #c4b5fd;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
+
+    .chat-avatar {
+      float: right;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 6px;
+      border: 1px solid #a78bfa;
+    }
+
+    .chat-body {
+      margin-right: 54px;
+      padding: 4px;
+    }
+
+    .chat-user-link {
+      font-weight: bold;
+      font-size: 13px;
+      color: #6d28d9;
+      text-decoration: none;
+    }
+
+    .chat-time {
+      font-size: 11px;
+      color: #64748b;
+      margin-right: 6px;
+    }
+
+    .chat-text {
+      font-size: 14px;
+      color: #1e293b;
+      margin-top: 4px;
+      line-height: 1.6;
+      word-wrap: break-word;
+    }
+
+    .chat-attached-img {
+      display: block;
+      max-width: 220px;
+      max-height: 220px;
+      border-radius: 6px;
+      margin: 6px 0;
+      padding: 2px;
+      background: #ffffff;
+      border: 1px solid #c4b5fd;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="chatPageBox" class="glass-box clearfix hidden">
+      <div class="section-heading clearfix" style="color: #7c3aed;">
+        <span><i class="fa-solid fa-comments"></i> غرفة الدردشة العامة</span>
+        <span style="float: left; font-size: 12px; color: #059669;">
+          <i class="fa-solid fa-circle"></i> اتصال مباشر
+        </span>
+      </div>
+
+      <!-- صندوق عرض الرسائل -->
+      <div id="publicChatStream" class="chat-stream"></div>
+
+      <!-- نموذج إرسال رسالة أو صورة -->
+      <input type="text" id="publicChatInput" class="glass-input" placeholder="اكتب رسالتك هنا للجميع..." onkeypress="if(event.key==='Enter') sendPublicMessage()">
+      <input type="file" id="chatImageInput" accept="image/*" class="hidden" onchange="showChatFileLabel()">
+      <div id="chatFileBanner" class="status-banner hidden"></div>
+
+      <div style="float: right;">
+        <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('chatImageInput').click()">
+          <i class="fa-solid fa-image"></i> إرسال صورة
+        </button>
+      </div>
+      <div style="float: left;">
+        <button type="button" id="sendChatBtn" class="btn-3d btn-violet" onclick="sendPublicMessage()">
+          <i class="fa-solid fa-paper-plane"></i> إرسال
+        </button>
+      </div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, set, push, remove, onValue } = SodfaLayout.dbRefs;
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "chat",
+      onReady: () => {
+        document.getElementById("chatPageBox").classList.remove("hidden");
+        listenToPublicChat();
+      }
+    });
+
+    window.showChatFileLabel = () => {
+      const f = document.getElementById("chatImageInput").files[0];
+      const banner = document.getElementById("chatFileBanner");
+      if (f) {
+        banner.innerText = "الصورة المختارة: " + f.name;
+        banner.classList.remove("hidden");
+      }
+    };
+
+    window.sendPublicMessage = async () => {
+      const input = document.getElementById("publicChatInput");
+      const fileInput = document.getElementById("chatImageInput");
+      const text = input.value.trim();
+      const file = fileInput.files[0];
+
+      if (!text && !file) return;
+
+      const btn = document.getElementById("sendChatBtn");
+      btn.disabled = true;
+
+      try {
+        let imageUrl = "";
+        if (file) {
+          imageUrl = await SodfaLayout.uploadToImgBB(file);
+        }
+
+        const msgRef = push(ref(SodfaLayout.db, "publicChat"));
+        await set(msgRef, {
+          id: msgRef.key,
+          authorUid: SodfaLayout.currentUser.uid,
+          authorName: SodfaLayout.userProfile.name,
+          authorAvatar: SodfaLayout.userProfile.avatar,
+          authorRank: SodfaLayout.userProfile.rank || "عضو",
+          text: text,
+          imageUrl: imageUrl,
+          timestamp: Date.now()
+        });
+
+        input.value = "";
+        fileInput.value = "";
+        document.getElementById("chatFileBanner").classList.add("hidden");
+      } catch (e) {
+        alert("تعذر إرسال الرسالة: " + e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.deleteChatMessage = async (msgId) => {
+      if (!confirm("حذف هذه الرسالة من الدردشة؟")) return;
+      await remove(ref(SodfaLayout.db, "publicChat/" + msgId));
+    };
+
+    function listenToPublicChat() {
+      const myUid = SodfaLayout.currentUser.uid;
+      onValue(ref(SodfaLayout.db, "publicChat"), (snap) => {
+        const stream = document.getElementById("publicChatStream");
+        if (!snap.exists()) {
+          stream.innerHTML = `<div class="status-banner">لا توجد رسائل بعد، ابدأ المحادثة مع الأعضاء الآن!</div>`;
+          return;
+        }
+
+        const messages = [];
+        snap.forEach((child) => messages.push(child.val()));
+        messages.sort((a, b) => a.timestamp - b.timestamp);
+
+        let html = "";
+        for (let i = 0; i < messages.length; i++) {
+          const m = messages[i];
+          const canDel = (m.authorUid === myUid) || SodfaLayout.isAdmin();
+          html += `
+            <div class="chat-bubble clearfix">
+              <a href="profile.html?uid=${m.authorUid}">
+                <img src="${m.authorAvatar}" alt="صورة" class="chat-avatar">
+              </a>
+              <div class="chat-body">
+                <div>
+                  <a href="profile.html?uid=${m.authorUid}" class="chat-user-link">${m.authorName}</a>
+                  <span class="rank-badge">${m.authorRank || "عضو"}</span>
+                  <span class="chat-time"><i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(m.timestamp)}</span>
+                  ${canDel ? `
+                    <button type="button" class="btn-3d btn-danger" style="float:left; padding:3px 7px; font-size:10px;" onclick="deleteChatMessage('${m.id}')">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  ` : ""}
+                </div>
+                ${m.text ? `<div class="chat-text">${m.text}</div>` : ""}
+                ${m.imageUrl ? `<img src="${m.imageUrl}" alt="صورة مرفقة" class="chat-attached-img">` : ""}
+              </div>
+            </div>
+          `;
+        }
+        stream.innerHTML = html;
+        stream.scrollTop = stream.scrollHeight;
+      });
+    }
+  </script>
+</body>
+</html>
