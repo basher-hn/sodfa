@@ -2,8 +2,43 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>صدفة حلوة - إنشاء حساب جديد</title>
+  <style>
+    .gender-choice-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin: 6px 0;
+    }
+
+    .gender-choice-cell {
+      display: table-cell;
+      padding: 4px;
+    }
+
+    .gender-option-card {
+      display: block;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 2px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    .gender-option-card.selected {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-color: #0f172a;
+      border-bottom: 3px solid #020617;
+    }
+  </style>
 </head>
 <body>
 
@@ -11,68 +46,73 @@
     <div id="layout-header"></div>
 
     <div class="glass-box auth-card">
-      <div class="auth-welcome-icon" style="background: linear-gradient(180deg, #34d399 0%, #059669 100%); border-bottom-color: #047857;">
+      <div class="auth-welcome-icon">
         <i class="fa-solid fa-user-plus"></i>
       </div>
-      <div style="font-size: 18px; font-weight: bold; color: #059669; margin: 6px;">
-        إنشاء حساب جديد
+      <div style="font-size: 16px; font-weight: bold; color: #1e3a8a; margin: 6px;">
+        إنشاء حساب جديد في صدفة حلوة
       </div>
-      <div style="font-size: 12px; color: #64748b; margin: 6px;">
-        انضم إلينا وتعرف على أصدقاء جدد في صدفة حلوة
+
+      <!-- معاينة الصورة الافتراضية حسب الجنس -->
+      <div style="margin: 6px; text-align: center;">
+        <img id="registerAvatarPreview" src="male.jpg" alt="صورة" style="width:82px; height:82px; border-radius:6px; object-fit:cover; border:2px solid #1e3a8a; padding:2px; background:#ffffff;">
+        <div style="margin-top: 6px;">
+          <input type="file" id="regAvatarFile" accept="image/*" class="hidden" onchange="previewCustomRegAvatar()">
+          <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('regAvatarFile').click()">
+            <i class="fa-solid fa-camera"></i> اختيار صورة من الأستوديو (اختياري)
+          </button>
+        </div>
       </div>
 
       <div class="input-group-table">
+        <div class="input-icon-cell"><i class="fa-solid fa-user"></i></div>
         <div class="input-field-cell">
           <input type="text" id="regName" class="clean-input" placeholder="الاسم المستعار">
         </div>
-        <div class="input-icon-cell">
-          <i class="fa-solid fa-user"></i>
-        </div>
       </div>
 
       <div class="input-group-table">
+        <div class="input-icon-cell"><i class="fa-solid fa-envelope"></i></div>
         <div class="input-field-cell">
           <input type="email" id="regEmail" class="clean-input" placeholder="البريد الإلكتروني">
         </div>
-        <div class="input-icon-cell">
-          <i class="fa-solid fa-envelope"></i>
-        </div>
       </div>
 
       <div class="input-group-table">
+        <div class="input-icon-cell"><i class="fa-solid fa-lock"></i></div>
         <div class="input-field-cell">
-          <input type="password" id="regPass" class="clean-input" placeholder="كلمة المرور (6 أحرف فأكثر)">
-        </div>
-        <div class="input-icon-cell">
-          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="regPassword" class="clean-input" placeholder="كلمة المرور (6 أحرف أو أكثر)">
         </div>
       </div>
 
-      <input type="file" id="regAvatarFile" accept="image/*" class="hidden" onchange="showSelectedAvatar()">
-      <button type="button" class="btn-3d btn-soft btn-full" onclick="document.getElementById('regAvatarFile').click()">
-        <i class="fa-solid fa-camera"></i> <span id="avatarBtnLabel">اختيار صورة شخصية (اختياري)</span>
-      </button>
+      <!-- اختيار الجنس -->
+      <div class="gender-choice-table">
+        <div class="gender-choice-cell">
+          <div id="genderMaleBtn" class="gender-option-card selected" onclick="selectGender('ذكر')">
+            <i class="fa-solid fa-mars"></i> ذكر
+          </div>
+        </div>
+        <div class="gender-choice-cell">
+          <div id="genderFemaleBtn" class="gender-option-card" onclick="selectGender('أنثى')">
+            <i class="fa-solid fa-venus"></i> أنثى
+          </div>
+        </div>
+      </div>
 
-      <button type="button" id="regBtn" class="btn-3d btn-emerald btn-full" onclick="submitRegister()">
+      <div id="regStatusBanner" class="status-banner hidden"></div>
+
+      <button type="button" id="registerBtn" class="btn-3d btn-full" onclick="handleRegister()">
         <i class="fa-solid fa-check"></i> إتمام التسجيل والدخول
       </button>
 
-      <div class="auth-divider">
-        <span>أو التسجيل السريع بلمسة واحدة</span>
-      </div>
+      <div class="auth-divider"><span>أو التسجيل السريع</span></div>
 
-      <button type="button" class="btn-google-3d" onclick="submitGoogleRegister()">
-        <span>التسجيل باستخدام حساب Google</span>
-        <i class="fa-brands fa-google google-icon-badge"></i>
+      <button type="button" class="btn-google-3d" onclick="handleGoogleRegister()">
+        <i class="fa-brands fa-google google-icon-badge"></i> المتابعة عبر حساب Google
       </button>
 
-      <div id="regStatus" class="status-banner hidden"></div>
-
-      <div style="margin: 12px 6px 6px 6px; padding: 8px; border-top: 1px solid #e0f2fe; font-size: 13px;">
-        لديك حساب مسبقاً؟
-        <a href="sign-in.html" class="btn-3d btn-soft" style="margin-right: 6px;">
-          <i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول
-        </a>
+      <div style="margin-top: 10px; font-size: 12px; color: #64748b;">
+        لديك حساب بالفعل؟ <a href="sign-in.html" style="color: #1e3a8a; font-weight: bold; text-decoration: none;">تسجيل الدخول</a>
       </div>
     </div>
 
@@ -81,49 +121,68 @@
 
   <script type="module" src="layout.js"></script>
   <script type="module">
-    SodfaLayout.init({ pageType: "auth" });
+    let selectedGender = "ذكر";
+    let customAvatarFile = null;
 
-    function showStatus(text) {
-      const el = document.getElementById("regStatus");
-      el.innerText = text;
-      el.classList.remove("hidden");
-    }
+    SodfaLayout.init({
+      pageType: "auth"
+    });
 
-    window.showSelectedAvatar = () => {
+    window.selectGender = (gender) => {
+      selectedGender = gender;
+      document.getElementById("genderMaleBtn").classList.toggle("selected", gender === "ذكر");
+      document.getElementById("genderFemaleBtn").classList.toggle("selected", gender === "أنثى");
+
+      if (!customAvatarFile) {
+        document.getElementById("registerAvatarPreview").src = gender === "أنثى" ? "female.jpg" : "male.jpg";
+      }
+    };
+
+    window.previewCustomRegAvatar = () => {
       const file = document.getElementById("regAvatarFile").files[0];
       if (file) {
-        document.getElementById("avatarBtnLabel").innerText = "تم اختيار: " + file.name;
+        customAvatarFile = file;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById("registerAvatarPreview").src = e.target.result;
+        };
+        reader.readAsDataURL(file);
       }
     };
 
-    window.submitRegister = async () => {
+    window.handleRegister = async () => {
       const name = document.getElementById("regName").value.trim();
       const email = document.getElementById("regEmail").value.trim();
-      const pass = document.getElementById("regPass").value;
-      const avatarFile = document.getElementById("regAvatarFile").files[0];
+      const password = document.getElementById("regPassword").value;
+      const statusEl = document.getElementById("regStatusBanner");
+      const btn = document.getElementById("registerBtn");
 
-      if (!name || !email || pass.length < 6) {
-        return showStatus("يرجى إدخال الاسم المستعار والبريد وكلمة مرور لا تقل عن 6 أحرف");
+      if (!name || !email || password.length < 6) {
+        statusEl.innerText = "يرجى إدخال الاسم والبريد وكلمة مرور لا تقل عن 6 أحرف";
+        statusEl.classList.remove("hidden");
+        return;
       }
 
-      const btn = document.getElementById("regBtn");
       btn.disabled = true;
-      showStatus("جاري إنشاء حسابك وتجهيز ملفك الشخصي...");
+      statusEl.innerText = "جاري إنشاء الحساب وإرسال رسالة الترحيب من الإدارة...";
+      statusEl.classList.remove("hidden");
 
       try {
-        await SodfaLayout.register(name, email, pass, avatarFile);
-      } catch (e) {
+        await SodfaLayout.register(name, email, password, selectedGender, customAvatarFile);
+      } catch (err) {
         btn.disabled = false;
-        showStatus("تعذر إنشاء الحساب: " + e.message);
+        statusEl.innerText = "تعذر إنشاء الحساب: " + err.message;
       }
     };
 
-    window.submitGoogleRegister = async () => {
-      showStatus("جاري فتح قائمة حسابات Google...");
+    window.handleGoogleRegister = async () => {
+      const statusEl = document.getElementById("regStatusBanner");
+      statusEl.innerText = "جاري الاتصال بحساب Google...";
+      statusEl.classList.remove("hidden");
       try {
         await SodfaLayout.loginWithGoogle();
-      } catch (e) {
-        showStatus("تعذر إكمال التسجيل عبر Google، تأكد من تفعيله في Firebase");
+      } catch (err) {
+        statusEl.innerText = "فشل الدخول عبر Google: " + err.message;
       }
     };
   </script>
