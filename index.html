@@ -2,111 +2,328 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>صدفة حلوة - الرئيسية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>صدفة حلوة - الصفحة الرئيسية</title>
   <style>
-    .post-head {
-      padding: 4px;
-      border-bottom: 1px solid rgba(186, 230, 253, 0.65);
-      margin-bottom: 6px;
+    /* أنماط مخصصة للصفحة الرئيسية 3D */
+    .expand-publisher-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #ffffff 0%, var(--color-ice) 100%);
+      border: 1px solid #bae6fd;
+      border-bottom: 3px solid var(--color-ice-glow);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 8px 4px;
+      cursor: pointer;
+      box-shadow: var(--glass-shadow);
+      transition: all 0.2s;
     }
 
-    .post-user-img {
-      float: right;
-      width: 44px;
-      height: 44px;
-      border-radius: 6px;
-      object-fit: cover;
-      margin: 6px;
-      padding: 2px;
-      background: #ffffff;
-      border: 1px solid #7dd3fc;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.15);
+    .expand-publisher-bar:active {
+      transform: translateY(1px);
     }
 
-    .post-meta {
-      float: right;
-      margin: 6px;
-      padding: 4px;
-    }
-
-    .post-name {
+    .publisher-header-text {
       font-weight: bold;
-      font-size: 14px;
-      color: #0f172a;
+      font-size: 13px;
+      color: var(--color-ink-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .publisher-header-text i {
+      font-size: 16px;
+      color: var(--color-ink-navy);
+    }
+
+    .publisher-body-box {
+      background: var(--glass-bg);
+      border-radius: 12px;
+      border: 1px solid #bae6fd;
+      border-bottom: 3px solid var(--color-ice-glow);
+      padding: 10px;
+      margin: 8px 4px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* شريط الأدوات: الألوان، السمايلات، الصور */
+    .tool-icon-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin: 6px 0;
+      padding: 4px 0;
+      border-top: 1px solid var(--color-ice);
+    }
+
+    .tool-btn {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #94a3b8;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      color: var(--color-ink-navy);
+    }
+
+    .tool-btn:active {
+      transform: translateY(1px);
+      border-bottom-width: 1px;
+    }
+
+    /* قائمة الألوان العشرة المطوية */
+    .color-picker-dropdown {
+      position: absolute;
+      bottom: 40px;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #94a3b8;
+      border-radius: 10px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 160px;
+    }
+
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 1px solid rgba(0,0,0,0.15);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      transition: transform 0.1s;
+    }
+
+    .color-dot:active {
+      transform: scale(0.9);
+    }
+
+    /* قائمة السمايلات المطوية */
+    .emoji-picker-dropdown {
+      position: absolute;
+      bottom: 40px;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #94a3b8;
+      border-radius: 10px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 190px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .emoji-item {
+      font-size: 16px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .emoji-item:active {
+      transform: scale(0.85);
+    }
+
+    /* شريط المتواجدون الآن الدائري */
+    .online-shelf {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 8px 4px;
+      scrollbar-width: none;
+    }
+
+    .online-shelf::-webkit-scrollbar {
+      display: none;
+    }
+
+    .online-bubble {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      width: 54px;
+      flex-shrink: 0;
+    }
+
+    .online-avatar-wrapper {
+      position: relative;
+      width: 48px;
+      height: 48px;
+    }
+
+    .online-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid var(--color-ice-glow);
+      background: #ffffff;
+      box-shadow: 0 3px 6px rgba(147, 197, 253, 0.35);
+    }
+
+    .online-green-dot {
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      width: 11px;
+      height: 11px;
+      background: #22c55e;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .online-name-text {
+      font-size: 10px;
+      font-weight: bold;
+      color: var(--color-ink);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* تصميم المنشور 3D */
+    .post-card {
+      background: var(--glass-bg);
+      border-radius: 12px;
+      border: 1px solid #bae6fd;
+      border-bottom: 3px solid var(--color-ice-glow);
+      padding: 10px;
+      margin: 10px 4px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .post-author-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .post-author-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--color-ink-navy);
+    }
+
+    .post-author-name {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--color-ink-navy);
       text-decoration: none;
     }
 
-    .post-date {
-      display: block;
-      font-size: 11px;
-      color: #64748b;
+    .post-time-sub {
+      font-size: 9px;
+      color: var(--color-gray-dark);
+      margin-top: 2px;
     }
 
-    .post-content {
-      padding: 8px;
-      margin: 6px;
-      font-size: 14px;
-      line-height: 1.7;
-      color: #334155;
+    .post-text-body {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--color-ink-light);
+      margin: 6px 0;
+      word-wrap: break-word;
+      white-space: pre-wrap;
     }
 
-    .post-photo {
-      display: block;
-      width: calc(100% - 12px);
-      max-height: 360px;
+    .post-media-img {
+      width: 100%;
+      max-height: 260px;
       object-fit: cover;
-      border-radius: 6px;
-      margin: 6px;
-      padding: 3px;
-      background: #ffffff;
+      border-radius: 8px;
       border: 1px solid #bae6fd;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+      margin: 6px 0;
+      display: block;
     }
 
-    .post-bar {
-      text-align: center;
-      border-top: 1px solid rgba(186, 230, 253, 0.65);
-      padding-top: 4px;
+    .post-actions-bar {
+      display: flex;
+      justify-content: space-around;
+      border-top: 1px solid var(--color-ice);
+      padding-top: 6px;
+      margin-top: 6px;
     }
 
-    .interact-btn {
-      display: inline-block;
-      width: 30%;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      color: #475569;
+    .action-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border: 1px solid #cbd5e1;
       border-bottom: 2px solid #94a3b8;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 2px;
-      font-family: Tahoma, Arial, sans-serif;
-      font-size: 13px;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 11px;
       font-weight: bold;
+      color: var(--color-ink-light);
       cursor: pointer;
     }
 
-    .interact-btn.liked {
+    .action-pill.liked {
       background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
       color: #e11d48;
       border-color: #fda4af;
     }
 
+    /* صندوق التعليقات */
     .comments-box {
-      background: rgba(240, 249, 255, 0.88);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
+      margin-top: 8px;
+      background: rgba(240, 249, 255, 0.65);
+      border-radius: 8px;
+      padding: 6px;
       border: 1px solid #bae6fd;
     }
 
     .comment-item {
-      background: #ffffff;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border: 1px solid #e2e8f0;
-      font-size: 13px;
+      padding: 6px;
+      border-bottom: 1px dashed #bae6fd;
+      margin-bottom: 4px;
+      font-size: 11px;
+    }
+
+    .comment-author {
+      font-weight: bold;
+      color: var(--color-ink-navy);
+      text-decoration: none;
+    }
+
+    .comment-input-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -115,29 +332,89 @@
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
-    <div id="homeMainContent" class="hidden">
-      <!-- صندوق النشر السريع -->
-      <div class="glass-box clearfix">
-        <textarea id="postText" class="glass-textarea" placeholder="شارك خبراً أو صورة جديدة في صدفة حلوة..."></textarea>
-        <input type="file" id="postImageFile" accept="image/*" class="hidden" onchange="showPickedImage()">
-        <div id="pickedImageBanner" class="status-banner hidden"></div>
-        <div style="float: right;">
-          <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('postImageFile').click()">
-            <i class="fa-solid fa-image"></i> إرفاق صورة
+    <div id="homePageContent" class="hidden">
+      <!-- شريط فتح محرر المنشورات -->
+      <div class="expand-publisher-bar" id="togglePublisherBtn">
+        <span class="publisher-header-text">
+          <i class="fa-solid fa-feather-pointed"></i> اضغط لإضافة منشور جديد...
+        </span>
+        <button class="btn-3d" style="margin:0; padding:4px 10px; font-size:11px;">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+
+      <!-- محرر المنشورات (المطوي) -->
+      <div class="publisher-body-box hidden" id="publisherBody">
+        <textarea id="postTextInput" class="glass-textarea" placeholder="ماذا يخطر في بالك يا ترى؟..."></textarea>
+        
+        <!-- معاينة الصورة المرفقة -->
+        <div id="postImagePreviewContainer" class="hidden" style="margin:6px 0; position:relative;">
+          <img id="postImagePreview" src="" alt="preview" style="max-width:100%; max-height:160px; border-radius:8px; border:1px solid #bae6fd;">
+          <button type="button" class="btn-3d btn-danger" style="position:absolute; top:4px; left:4px; padding:3px 7px; font-size:10px;" onclick="cancelPostImage()">
+            <i class="fa-solid fa-xmark"></i>
           </button>
-          <a href="photos.html" class="btn-3d btn-soft">
-            <i class="fa-solid fa-cloud-arrow-up"></i> رفع للألبوم
-          </a>
         </div>
-        <div style="float: left;">
-          <button type="button" class="btn-3d" id="publishPostBtn" onclick="createHomePost()">
-            <i class="fa-solid fa-paper-plane"></i> نشر الآن
+
+        <div class="tool-icon-row">
+          <!-- زر الألوان -->
+          <div class="tool-btn" id="colorPickerBtn" title="لون النص">
+            <i class="fa-solid fa-palette"></i>
+            <div class="color-picker-dropdown hidden" id="colorDropdown">
+              <div class="color-dot" style="background:#0f172a;" onclick="selectPostColor('#0f172a')"></div>
+              <div class="color-dot" style="background:#1d4ed8;" onclick="selectPostColor('#1d4ed8')"></div>
+              <div class="color-dot" style="background:#0d9488;" onclick="selectPostColor('#0d9488')"></div>
+              <div class="color-dot" style="background:#059669;" onclick="selectPostColor('#059669')"></div>
+              <div class="color-dot" style="background:#e11d48;" onclick="selectPostColor('#e11d48')"></div>
+              <div class="color-dot" style="background:#7c3aed;" onclick="selectPostColor('#7c3aed')"></div>
+              <div class="color-dot" style="background:#d97706;" onclick="selectPostColor('#d97706')"></div>
+              <div class="color-dot" style="background:#ea580c;" onclick="selectPostColor('#ea580c')"></div>
+              <div class="color-dot" style="background:#0284c7;" onclick="selectPostColor('#0284c7')"></div>
+              <div class="color-dot" style="background:#9333ea;" onclick="selectPostColor('#9333ea')"></div>
+            </div>
+          </div>
+
+          <!-- زر السمايلات -->
+          <div class="tool-btn" id="emojiPickerBtn" title="سمايلات">
+            <i class="fa-regular fa-face-smile"></i>
+            <div class="emoji-picker-dropdown hidden" id="emojiDropdown">
+              <span class="emoji-item" onclick="insertEmoji('😊')">😊</span>
+              <span class="emoji-item" onclick="insertEmoji('❤️')">❤️</span>
+              <span class="emoji-item" onclick="insertEmoji('🌹')">🌹</span>
+              <span class="emoji-item" onclick="insertEmoji('🌸')">🌸</span>
+              <span class="emoji-item" onclick="insertEmoji('👍')">👍</span>
+              <span class="emoji-item" onclick="insertEmoji('🔥')">🔥</span>
+              <span class="emoji-item" onclick="insertEmoji('😂')">😂</span>
+              <span class="emoji-item" onclick="insertEmoji('😍')">😍</span>
+              <span class="emoji-item" onclick="insertEmoji('✨')">✨</span>
+              <span class="emoji-item" onclick="insertEmoji('🕊️')">🕊️</span>
+              <span class="emoji-item" onclick="insertEmoji('☕')">☕</span>
+              <span class="emoji-item" onclick="insertEmoji('🎉')">🎉</span>
+            </div>
+          </div>
+
+          <!-- زر إرفاق صورة -->
+          <input type="file" id="postImageFile" accept="image/*" class="hidden" onchange="previewPostImage()">
+          <button type="button" class="tool-btn" onclick="document.getElementById('postImageFile').click()" title="إرفاق صورة">
+            <i class="fa-solid fa-camera"></i>
+          </button>
+
+          <!-- زر النشر -->
+          <button type="button" class="btn-3d btn-emerald" id="submitPostBtn" onclick="submitNewPost()" style="margin:0 0 0 auto; padding:6px 14px;">
+            <i class="fa-solid fa-paper-plane"></i> نشر المنشور
           </button>
         </div>
       </div>
 
-      <!-- قائمة المنشورات مرتبة من الأحدث للأقدم -->
-      <div id="homePostsContainer"></div>
+      <!-- قسم المتواجدون الآن (3D Shelf) -->
+      <div class="glass-box">
+        <div class="section-heading">
+          <i class="fa-solid fa-circle-dot" style="color:#22c55e;"></i> المتواجدون الآن
+        </div>
+        <div class="online-shelf" id="onlineCarousel"></div>
+      </div>
+
+      <!-- خلاصة المنشورات (Feed) -->
+      <div id="postsFeedContainer"></div>
     </div>
 
     <div id="layout-footer"></div>
@@ -145,74 +422,228 @@
 
   <script type="module" src="layout.js"></script>
   <script type="module">
-    const { ref, set, get, push, remove, onValue } = SodfaLayout.dbRefs;
-    let postsListCache = [];
+    const { ref, set, push, get, remove, onValue } = SodfaLayout.dbRefs;
+
+    let selectedColor = "#0f172a";
+    let chosenImageFile = null;
 
     SodfaLayout.init({
       pageType: "app",
       activePage: "home",
       onReady: () => {
-        document.getElementById("homeMainContent").classList.remove("hidden");
-        listenToHomePosts();
+        document.getElementById("homePageContent").classList.remove("hidden");
+        initPublisherToggle();
+        listenToOnlineNow();
+        listenToPostsFeed();
       }
     });
 
-    window.showPickedImage = () => {
+    function initPublisherToggle() {
+      const bar = document.getElementById("togglePublisherBtn");
+      const body = document.getElementById("publisherBody");
+      
+      bar.onclick = () => {
+        body.classList.toggle("hidden");
+      };
+
+      // إغلاق النوافذ المنبثقة عند الضغط خارجها
+      const colorBtn = document.getElementById("colorPickerBtn");
+      const colorDrop = document.getElementById("colorDropdown");
+      const emojiBtn = document.getElementById("emojiPickerBtn");
+      const emojiDrop = document.getElementById("emojiDropdown");
+
+      colorBtn.onclick = (e) => {
+        e.stopPropagation();
+        colorDrop.classList.toggle("hidden");
+        emojiDrop.classList.add("hidden");
+      };
+
+      emojiBtn.onclick = (e) => {
+        e.stopPropagation();
+        emojiDrop.classList.toggle("hidden");
+        colorDrop.classList.add("hidden");
+      };
+
+      document.addEventListener("click", () => {
+        colorDrop.classList.add("hidden");
+        emojiDrop.classList.add("hidden");
+      });
+    }
+
+    window.selectPostColor = (colorCode) => {
+      selectedColor = colorCode;
+      const area = document.getElementById("postTextInput");
+      area.style.color = colorCode;
+      document.getElementById("colorDropdown").classList.add("hidden");
+    };
+
+    window.insertEmoji = (emoji) => {
+      const area = document.getElementById("postTextInput");
+      area.value += emoji;
+      document.getElementById("emojiDropdown").classList.add("hidden");
+    };
+
+    window.previewPostImage = () => {
       const file = document.getElementById("postImageFile").files[0];
-      const banner = document.getElementById("pickedImageBanner");
       if (file) {
-        banner.innerText = "الصورة المختارة: " + file.name;
-        banner.classList.remove("hidden");
+        chosenImageFile = file;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById("postImagePreview").src = e.target.result;
+          document.getElementById("postImagePreviewContainer").classList.remove("hidden");
+        };
+        reader.readAsDataURL(file);
       }
     };
 
-    window.createHomePost = async () => {
-      const text = document.getElementById("postText").value.trim();
-      const fileInput = document.getElementById("postImageFile");
-      const file = fileInput.files[0];
-      if (!text && !file) return;
+    window.cancelPostImage = () => {
+      chosenImageFile = null;
+      document.getElementById("postImageFile").value = "";
+      document.getElementById("postImagePreviewContainer").classList.add("hidden");
+    };
 
-      const btn = document.getElementById("publishPostBtn");
+    window.submitNewPost = async () => {
+      const area = document.getElementById("postTextInput");
+      const text = area.value.trim();
+
+      if (!text && !chosenImageFile) {
+        alert("يرجى كتابة نص أو إرفاق صورة للنشر");
+        return;
+      }
+
+      const btn = document.getElementById("submitPostBtn");
       btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري النشر...`;
 
       try {
         let imageUrl = "";
-        if (file) {
-          imageUrl = await SodfaLayout.uploadToImgBB(file);
-          const galRef = push(ref(SodfaLayout.db, "gallery"));
-          await set(galRef, {
-            id: galRef.key,
-            title: text ? text.substring(0, 40) : "صورة منشورة",
-            imageUrl: imageUrl,
-            authorUid: SodfaLayout.currentUser.uid,
-            authorName: SodfaLayout.userProfile.name,
-            authorAvatar: SodfaLayout.userProfile.avatar,
-            timestamp: Date.now()
-          });
+        if (chosenImageFile) {
+          imageUrl = await SodfaLayout.uploadToImgBB(chosenImageFile);
         }
 
         const postRef = push(ref(SodfaLayout.db, "posts"));
         await set(postRef, {
           id: postRef.key,
           text: text,
+          textColor: selectedColor,
           imageUrl: imageUrl,
           authorUid: SodfaLayout.currentUser.uid,
           authorName: SodfaLayout.userProfile.name,
           authorAvatar: SodfaLayout.userProfile.avatar,
+          authorRank: SodfaLayout.userProfile.rank || "عضو",
           timestamp: Date.now()
         });
 
-        document.getElementById("postText").value = "";
-        fileInput.value = "";
-        document.getElementById("pickedImageBanner").classList.add("hidden");
+        area.value = "";
+        selectedColor = "#0f172a";
+        area.style.color = "#0f172a";
+        cancelPostImage();
+        document.getElementById("publisherBody").classList.add("hidden");
       } catch (e) {
-        alert("تعذر نشر المشاركة: " + e.message);
+        alert("تعذر النشر: " + e.message);
       } finally {
         btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> نشر المنشور`;
       }
     };
 
-    window.togglePostLike = async (postId, authorUid) => {
+    function listenToOnlineNow() {
+      onValue(ref(SodfaLayout.db, "online"), (snap) => {
+        const shelf = document.getElementById("onlineCarousel");
+        if (!snap.exists()) {
+          shelf.innerHTML = `<div style="font-size:11px; color:var(--color-gray-dark); padding:6px;">لا يوجد أعضاء متصلون حالياً</div>`;
+          return;
+        }
+
+        let html = "";
+        snap.forEach((child) => {
+          const u = child.val();
+          html += `
+            <a href="profile.html?uid=${u.uid}" class="online-bubble">
+              <div class="online-avatar-wrapper">
+                <img src="${u.avatar}" class="online-avatar-img" alt="avatar">
+                <div class="online-green-dot"></div>
+              </div>
+              <span class="online-name-text">${u.name}</span>
+            </a>
+          `;
+        });
+        shelf.innerHTML = html;
+      });
+    }
+
+    function listenToPostsFeed() {
+      const myUid = SodfaLayout.currentUser.uid;
+      onValue(ref(SodfaLayout.db, "posts"), (snap) => {
+        const container = document.getElementById("postsFeedContainer");
+        if (!snap.exists()) {
+          container.innerHTML = `<div class="status-banner">لا توجد منشورات حالياً، كن أول من ينشر!</div>`;
+          return;
+        }
+
+        const posts = [];
+        snap.forEach((child) => posts.push(child.val()));
+        posts.sort((a, b) => b.timestamp - a.timestamp);
+
+        let html = "";
+        for (let i = 0; i < posts.length; i++) {
+          const p = posts[i];
+          const likes = p.likes || {};
+          const likesCount = Object.keys(likes).length;
+          const isLiked = !!likes[myUid];
+          const commentsCount = p.comments ? Object.keys(p.comments).length : 0;
+          const canDelete = (p.authorUid === myUid) || SodfaLayout.isAdmin();
+
+          html += `
+            <div class="post-card">
+              <div class="post-header">
+                <div class="post-author-box">
+                  <a href="profile.html?uid=${p.authorUid}">
+                    <img src="${p.authorAvatar}" class="post-author-img" alt="avatar">
+                  </a>
+                  <div>
+                    <a href="profile.html?uid=${p.authorUid}" class="post-author-name">${p.authorName}</a>
+                    <span class="rank-badge">${p.authorRank || "عضو"}</span>
+                    <div class="post-time-sub"><i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(p.timestamp)}</div>
+                  </div>
+                </div>
+                ${canDelete ? `
+                  <button type="button" class="btn-3d btn-danger" style="padding:4px 8px; font-size:10px; margin:0;" onclick="deletePost('${p.id}')">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                ` : ""}
+              </div>
+
+              ${p.text ? `<div class="post-text-body" style="color:${p.textColor || '#0f172a'};">${p.text}</div>` : ""}
+              ${p.imageUrl ? `<img src="${p.imageUrl}" class="post-media-img" alt="media">` : ""}
+
+              <div class="post-actions-bar">
+                <button type="button" class="action-pill ${isLiked ? 'liked' : ''}" onclick="toggleLike('${p.id}', '${p.authorUid}')">
+                  <i class="fa-solid fa-heart"></i> إعجاب (${likesCount})
+                </button>
+                <button type="button" class="action-pill" onclick="toggleCommentsSection('${p.id}')">
+                  <i class="fa-solid fa-comment"></i> التعليقات (${commentsCount})
+                </button>
+              </div>
+
+              <!-- صندوق التعليقات المطوي -->
+              <div class="comments-box hidden" id="commentsBox_${p.id}">
+                <div id="commentsList_${p.id}"></div>
+                <div class="comment-input-row">
+                  <input type="text" id="commentInput_${p.id}" class="glass-input" placeholder="اكتب تعليقك هنا..." style="padding:6px; font-size:11px;">
+                  <button type="button" class="btn-3d" style="margin:0; padding:4px 10px; font-size:11px;" onclick="addComment('${p.id}', '${p.authorUid}')">
+                    <i class="fa-solid fa-paper-plane"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        container.innerHTML = html;
+      });
+    }
+
+    window.toggleLike = async (postId, authorUid) => {
       const uid = SodfaLayout.currentUser.uid;
       const likeRef = ref(SodfaLayout.db, `posts/${postId}/likes/${uid}`);
       const snap = await get(likeRef);
@@ -223,19 +654,65 @@
         await SodfaLayout.sendNotification(
           authorUid,
           "like",
-          `قام ${SodfaLayout.userProfile.name} بالإعجاب في منشورك`,
+          `أعجب ${SodfaLayout.userProfile.name} بمنشورك`,
           "index.html"
         );
       }
     };
 
-    window.submitPostComment = async (postId, authorUid) => {
-      const input = document.getElementById("commentBox-" + postId);
+    window.deletePost = async (postId) => {
+      if (confirm("هل أنت متأكد من حذف هذا المنشور؟")) {
+        await remove(ref(SodfaLayout.db, `posts/${postId}`));
+      }
+    };
+
+    window.toggleCommentsSection = (postId) => {
+      const box = document.getElementById(`commentsBox_${postId}`);
+      box.classList.toggle("hidden");
+      if (!box.classList.contains("hidden")) {
+        loadComments(postId);
+      }
+    };
+
+    function loadComments(postId) {
+      onValue(ref(SodfaLayout.db, `posts/${postId}/comments`), (snap) => {
+        const listDiv = document.getElementById(`commentsList_${postId}`);
+        if (!snap.exists()) {
+          listDiv.innerHTML = `<div style="font-size:10px; color:var(--color-gray-dark); padding:4px;">لا توجد تعليقات بعد</div>`;
+          return;
+        }
+
+        let html = "";
+        snap.forEach((child) => {
+          const c = child.val();
+          const canDel = (c.authorUid === SodfaLayout.currentUser.uid) || SodfaLayout.isAdmin();
+          html += `
+            <div class="comment-item clearfix">
+              <div>
+                <a href="profile.html?uid=${c.authorUid}" class="comment-author">${c.authorName}</a>:
+                <span>${c.text}</span>
+              </div>
+              <div style="font-size:8px; color:var(--color-gray-dark); margin-top:2px;">
+                ${SodfaLayout.formatTime(c.timestamp)}
+                ${canDel ? `
+                  <span style="color:#ef4444; cursor:pointer; margin-right:8px;" onclick="deleteComment('${postId}', '${c.id}')">حذف</span>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        });
+        listDiv.innerHTML = html;
+      });
+    }
+
+    window.addComment = async (postId, postAuthorUid) => {
+      const input = document.getElementById(`commentInput_${postId}`);
       const text = input.value.trim();
       if (!text) return;
 
       const commentRef = push(ref(SodfaLayout.db, `posts/${postId}/comments`));
       await set(commentRef, {
+        id: commentRef.key,
         authorUid: SodfaLayout.currentUser.uid,
         authorName: SodfaLayout.userProfile.name,
         text: text,
@@ -244,109 +721,18 @@
 
       input.value = "";
       await SodfaLayout.sendNotification(
-        authorUid,
+        postAuthorUid,
         "comment",
-        `قام ${SodfaLayout.userProfile.name} بالتعليق على منشورك`,
+        `علق ${SodfaLayout.userProfile.name} على منشورك: "${text.substring(0, 20)}..."`,
         "index.html"
       );
     };
 
-    window.shareHomePost = async (postId) => {
-      const p = postsListCache.find((item) => item.id === postId);
-      if (!p) return;
-      const postRef = push(ref(SodfaLayout.db, "posts"));
-      await set(postRef, {
-        id: postRef.key,
-        text: `مشاركة من (${p.authorName}): ${p.text || ""}`,
-        imageUrl: p.imageUrl || "",
-        authorUid: SodfaLayout.currentUser.uid,
-        authorName: SodfaLayout.userProfile.name,
-        authorAvatar: SodfaLayout.userProfile.avatar,
-        timestamp: Date.now()
-      });
+    window.deleteComment = async (postId, commentId) => {
+      if (confirm("هل تريد حذف هذا التعليق؟")) {
+        await remove(ref(SodfaLayout.db, `posts/${postId}/comments/${commentId}`));
+      }
     };
-
-    window.deleteHomePost = async (postId) => {
-      if (!confirm("هل أنت متأكد من حذف هذا المنشور؟")) return;
-      await remove(ref(SodfaLayout.db, "posts/" + postId));
-    };
-
-    function listenToHomePosts() {
-      const myUid = SodfaLayout.currentUser.uid;
-      onValue(ref(SodfaLayout.db, "posts"), (snap) => {
-        const list = [];
-        snap.forEach((child) => list.push(child.val()));
-        list.sort((a, b) => b.timestamp - a.timestamp);
-        postsListCache = list;
-
-        const container = document.getElementById("homePostsContainer");
-        if (list.length === 0) {
-          container.innerHTML = `<div class="status-banner">لا توجد منشورات بعد، شارك أول منشور الآن!</div>`;
-          return;
-        }
-
-        let html = "";
-        for (let i = 0; i < list.length; i++) {
-          const p = list[i];
-          const likes = p.likes || {};
-          const likesCount = Object.keys(likes).length;
-          const isLiked = !!likes[myUid];
-
-          const commentsArr = Object.values(p.comments || {}).sort((a, b) => a.timestamp - b.timestamp);
-          let commentsHtml = "";
-          for (let j = 0; j < commentsArr.length; j++) {
-            const c = commentsArr[j];
-            commentsHtml += `
-              <div class="comment-item">
-                <a href="profile.html?uid=${c.authorUid}" style="font-weight:bold; color:#0284c7; text-decoration:none;">${c.authorName}:</a>
-                <span>${c.text}</span>
-              </div>
-            `;
-          }
-
-          const canDelete = (p.authorUid === myUid) || SodfaLayout.isAdmin();
-          const delBtn = canDelete
-            ? `<button type="button" class="btn-3d btn-danger" style="float:left; padding:4px 8px; font-size:11px;" onclick="deleteHomePost('${p.id}')"><i class="fa-solid fa-trash"></i></button>`
-            : "";
-
-          html += `
-            <div class="glass-box">
-              <div class="post-head clearfix">
-                <a href="profile.html?uid=${p.authorUid}">
-                  <img src="${p.authorAvatar}" alt="صورة الناشر" class="post-user-img">
-                </a>
-                <div class="post-meta">
-                  <a href="profile.html?uid=${p.authorUid}" class="post-name">${p.authorName}</a>
-                  <span class="post-date"><i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(p.timestamp)}</span>
-                </div>
-                ${delBtn}
-              </div>
-              ${p.text ? `<div class="post-content">${p.text}</div>` : ""}
-              ${p.imageUrl ? `<a href="upload-photo.html"><img src="${p.imageUrl}" alt="صورة المنشور" class="post-photo"></a>` : ""}
-              <div class="post-bar">
-                <button type="button" class="interact-btn ${isLiked ? "liked" : ""}" onclick="togglePostLike('${p.id}', '${p.authorUid}')">
-                  <i class="fa-solid fa-heart"></i> إعجاب (${likesCount})
-                </button>
-                <button type="button" class="interact-btn" onclick="document.getElementById('cwrap-${p.id}').classList.toggle('hidden')">
-                  <i class="fa-regular fa-comment"></i> تعليق (${commentsArr.length})
-                </button>
-                <button type="button" class="interact-btn" onclick="shareHomePost('${p.id}')">
-                  <i class="fa-solid fa-share"></i> مشاركة
-                </button>
-              </div>
-              <div id="cwrap-${p.id}" class="comments-box hidden">
-                ${commentsHtml}
-                <input type="text" id="commentBox-${p.id}" class="glass-input" placeholder="اكتب تعليقك...">
-                <button type="button" class="btn-3d" onclick="submitPostComment('${p.id}', '${p.authorUid}')">
-                  <i class="fa-solid fa-paper-plane"></i> إرسال التعليق
-                </button>
-              </div>
-            </div>
-          `;
-        }
-        container.innerHTML = html;
-      });
-    }
   </script>
 </body>
 </html>
