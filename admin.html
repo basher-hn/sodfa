@@ -2,8 +2,8 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>صدفة حلوة - لوحة الإدارة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>صدفة حلوة - لوحة الإدارة الخاصة</title>
   <style>
     .admin-stat-table {
       display: table;
@@ -22,7 +22,7 @@
       border: 1px solid #bae6fd;
       border-bottom: 3px solid #1e3a8a;
       border-radius: 6px;
-      padding: 8px;
+      padding: 8px 4px;
       margin: 6px 2px;
     }
 
@@ -41,7 +41,7 @@
       display: block;
       width: calc(100% - 6px);
       margin: 6px 3px;
-      padding: 8px 4px;
+      padding: 8px 2px;
       border-radius: 6px;
       font-family: Tahoma, Arial, sans-serif;
       font-size: 11px;
@@ -96,25 +96,25 @@
           <div class="admin-stat-cell">
             <div class="admin-stat-box">
               <div style="font-size: 16px; font-weight: bold; color: #1e3a8a;" id="statUsers">0</div>
-              <div style="font-size: 11px; color: #64748b;">الأعضاء</div>
+              <div style="font-size: 10px; color: #64748b;">الأعضاء</div>
             </div>
           </div>
           <div class="admin-stat-cell">
             <div class="admin-stat-box">
               <div style="font-size: 16px; font-weight: bold; color: #1e3a8a;" id="statPosts">0</div>
-              <div style="font-size: 11px; color: #64748b;">المنشورات</div>
+              <div style="font-size: 10px; color: #64748b;">المنشورات</div>
             </div>
           </div>
           <div class="admin-stat-cell">
             <div class="admin-stat-box">
               <div style="font-size: 16px; font-weight: bold; color: #1e3a8a;" id="statTopics">0</div>
-              <div style="font-size: 11px; color: #64748b;">المواضيع</div>
+              <div style="font-size: 10px; color: #64748b;">المواضيع</div>
             </div>
           </div>
           <div class="admin-stat-cell">
             <div class="admin-stat-box">
               <div style="font-size: 16px; font-weight: bold; color: #1e3a8a;" id="statPhotos">0</div>
-              <div style="font-size: 11px; color: #64748b;">الصور</div>
+              <div style="font-size: 10px; color: #64748b;">الصور</div>
             </div>
           </div>
         </div>
@@ -158,22 +158,18 @@
           </div>
         </div>
 
-        <!-- 1. قسم إدارة الأعضاء -->
         <div id="adminTabUsers">
           <div id="adminUsersList"></div>
         </div>
 
-        <!-- 2. قسم إدارة وحذف المنشورات -->
         <div id="adminTabPosts" class="hidden">
           <div id="adminPostsList"></div>
         </div>
 
-        <!-- 3. قسم إدارة وحذف مواضيع المنتدى -->
         <div id="adminTabTopics" class="hidden">
           <div id="adminTopicsList"></div>
         </div>
 
-        <!-- 4. قسم إدارة وحذف الصور -->
         <div id="adminTabPhotos" class="hidden">
           <div id="adminPhotosList"></div>
         </div>
@@ -215,7 +211,6 @@
     };
 
     function loadAllAdminControls() {
-      // 1. الأعضاء
       onValue(ref(SodfaLayout.db, "users"), (snap) => {
         cachedUsers = [];
         snap.forEach((child) => cachedUsers.push(child.val()));
@@ -256,7 +251,6 @@
         document.getElementById("adminUsersList").innerHTML = html;
       });
 
-      // 2. المنشورات
       onValue(ref(SodfaLayout.db, "posts"), (snap) => {
         const list = [];
         snap.forEach((child) => list.push(child.val()));
@@ -268,7 +262,7 @@
           const p = list[i];
           html += `
             <div class="admin-item-card clearfix">
-              <div style="float:right; width:75%;">
+              <div style="float:right; width:74%;">
                 <strong style="font-size:12px; color:#1e3a8a;">${p.authorName}</strong>
                 <span style="font-size:10px; color:#64748b;"> (${SodfaLayout.formatTime(p.timestamp)})</span>
                 <div style="font-size:12px; color:#1e293b; margin-top:4px;">${(p.text || "منشور مصور").substring(0, 80)}</div>
@@ -284,7 +278,6 @@
         document.getElementById("adminPostsList").innerHTML = html || `<div class="status-banner">لا توجد منشورات</div>`;
       });
 
-      // 3. مواضيع المنتدى
       onValue(ref(SodfaLayout.db, "topics"), (snap) => {
         const list = [];
         snap.forEach((child) => list.push(child.val()));
@@ -311,7 +304,6 @@
         document.getElementById("adminTopicsList").innerHTML = html || `<div class="status-banner">لا توجد مواضيع</div>`;
       });
 
-      // 4. الصور
       onValue(ref(SodfaLayout.db, "gallery"), (snap) => {
         const list = [];
         snap.forEach((child) => list.push(child.val()));
@@ -323,7 +315,7 @@
           const g = list[i];
           html += `
             <div class="admin-item-card clearfix">
-              <img src="${g.imageUrl}" alt="صورة" style="float:right; width:52px; height:52px; border-radius:6px; object-fit:cover; margin-left:8px; border:1px solid #bae6fd;">
+              <img src="${g.imageUrl}" alt="صورة" style="float:right; width:50px; height:50px; border-radius:6px; object-fit:cover; margin-left:8px; border:1px solid #bae6fd;">
               <div style="float:right;">
                 <strong style="font-size:12px; color:#0f172a;">${g.title || "صورة"}</strong>
                 <div style="font-size:10px; color:#64748b; margin-top:3px;">بواسطة: ${g.authorName}</div>
@@ -350,7 +342,7 @@
     };
 
     window.adminDeleteUser = async (uid, name) => {
-      if (!confirm(`هل أنت متأكد من حذف العضو (${name}) نهائياً من قاعدة البيانات؟`)) return;
+      if (!confirm(`هل أنت متأكد من حذف العضو (${name}) نهائياً؟`)) return;
       await remove(ref(SodfaLayout.db, "users/" + uid));
       await remove(ref(SodfaLayout.db, "online/" + uid));
     };
