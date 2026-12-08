@@ -1,56 +1,345 @@
 <!DOCTYPE html>
 <html lang="ar">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>صدفة حلوة - صور المشترك</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ألبوم الصور • صدفة حلوة</title>
   <style>
-    .user-photo-tile {
-      display: inline-block;
-      width: 155px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid #bae6fd;
-      border-bottom: 3px solid #38bdf8;
+    .clear { clear: both; }
+
+    /* الحاوية الزجاجية 3D */
+    .up3d-glass-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.98) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
+      border-top: 1.5px solid #ffffff;
+      border-left: 1.5px solid #ffffff;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.12), -3px -3px 8px #ffffff;
+      text-align: right;
+    }
+
+    /* الشريط الحبري الزجاجي اللامع */
+    .up3d-gloss-header {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      border-bottom: 2px solid #020617;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.28);
+    }
+
+    .up3d-upload-link {
+      float: left;
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      color: #1e3a8a !important;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #7dd3fc;
+      text-decoration: none;
+    }
+
+    /* بطاقة صاحب الألبوم والإحصائيات */
+    .up3d-owner-strip {
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 8px;
+      margin-top: 6px;
+    }
+
+    .up3d-owner-avatar {
+      float: right;
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 2px solid #1e3a8a;
+      margin-left: 8px;
+    }
+
+    .up3d-stats-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
       text-align: center;
+      margin-top: 6px;
+    }
+
+    .up3d-stat-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .up3d-stat-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #7dd3fc;
+      border-radius: 6px;
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    /* البحث والفرز */
+    .up3d-search-input {
+      width: 100%;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      font-size: 13px;
+      font-weight: bold;
+      font-family: Tahoma, Arial, sans-serif;
+      color: #0f172a;
+      text-align: right;
+      outline: none;
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.28);
+    }
+
+    .up3d-tabs-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+    }
+
+    .up3d-tab-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .up3d-tab-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      padding: 8px 4px;
+      border-radius: 6px;
+      text-align: center;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      cursor: pointer;
+    }
+
+    .up3d-tab-btn.active {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-color: #0f172a;
+      border-bottom: 2px solid #020617;
+    }
+
+    /* شبكة الصور المتناسقة (2 جوه 2) */
+    .up3d-grid-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    .up3d-grid-row {
+      display: table-row;
+    }
+
+    .up3d-grid-cell {
+      display: table-cell;
+      width: 50%;
       vertical-align: top;
     }
 
-    .user-photo-tile img {
-      width: 100%;
-      height: 120px;
+    .up3d-photo-card {
+      margin: 6px;
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.98) 100%);
+      border-top: 1.5px solid #ffffff;
+      border-left: 1.5px solid #ffffff;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 3px solid #7dd3fc;
       border-radius: 6px;
-      object-fit: cover;
-      border: 1px solid #e0f2fe;
+      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.11), -3px -3px 8px #ffffff;
+      text-align: right;
     }
 
-    .photo-tile-title {
+    .up3d-photo-frame {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 150px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #bae6fd;
+      background: #f1f5f9;
+      text-decoration: none;
+    }
+
+    .up3d-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* أيقونة تفاصيل الصورة بالزاوية العلوية اليمنى */
+    .up3d-corner-info {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.88);
+      color: #ffffff;
+      border: 1px solid #7dd3fc;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 11px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .up3d-corner-info i {
+      color: #7dd3fc;
+    }
+
+    /* شارة الإعجابات بالزاوية السفلية اليسرى */
+    .up3d-corner-likes {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      color: #1e3a8a;
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    .up3d-photo-title {
       font-size: 12px;
       font-weight: bold;
-      color: #1e293b;
-      margin: 6px 0;
-      overflow: hidden;
+      color: #0f172a;
+      margin: 6px 0 2px 0;
       white-space: nowrap;
+      overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .up3d-photo-date {
+      font-size: 10px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .up3d-card-btns-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+    }
+
+    .up3d-card-btn-cell {
+      display: table-cell;
+      padding: 1px;
+    }
+
+    .up3d-mini-btn {
+      display: block;
+      width: 100%;
+      padding: 7px 3px;
+      border-radius: 6px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border: 1px solid #0f172a;
+      border-bottom: 2px solid #020617;
+    }
+
+    .up3d-mini-btn.soft {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      color: #1e3a8a;
+      border: 1px solid #bae6fd;
+      border-bottom: 2px solid #7dd3fc;
     }
   </style>
 </head>
 <body>
-
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
-    <div id="userPhotosWrapper" class="glass-box clearfix hidden">
-      <div class="section-heading clearfix">
-        <span id="userPhotosTitle"><i class="fa-solid fa-images"></i> صور المشترك</span>
-        <a href="photos.html" class="btn-3d" style="float: left; padding: 4px 10px; font-size: 12px;">
-          <i class="fa-solid fa-cloud-arrow-up"></i> رفع صورة جديدة
-        </a>
+    <div id="userPhotosWrapper" class="hidden">
+      <!-- بطاقة رأس الألبوم والإحصائيات -->
+      <div class="up3d-glass-panel">
+        <div class="up3d-gloss-header">
+          <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
+          <span id="userPhotosTitle">ألبوم صوري</span>
+          <a href="photos.html" class="up3d-upload-link">
+            <i class="fa-solid fa-cloud-arrow-up"></i> رفع صورة
+          </a>
+          <div class="clear"></div>
+        </div>
+
+        <div class="up3d-owner-strip">
+          <div>
+            <a id="albumOwnerProfileLink" href="profile.html">
+              <img id="albumOwnerAvatar" src="male.jpg" class="up3d-owner-avatar" alt="صورة" />
+            </a>
+            <div style="overflow:hidden; padding-top:2px;">
+              <a id="albumOwnerNameLink" href="profile.html" style="font-size:14px; font-weight:bold; color:#1e3a8a; text-decoration:none;">المشترك</a>
+              <span class="rank-badge" id="albumOwnerRank">عضو</span>
+              <div style="font-size:11px; color:#64748b; margin-top:3px;">
+                <i class="fa-solid fa-images" style="color:#1e3a8a;"></i> معرض الصور الشخصي
+              </div>
+            </div>
+            <div class="clear"></div>
+          </div>
+
+          <div class="up3d-stats-table">
+            <div class="up3d-stat-cell">
+              <div class="up3d-stat-pill">
+                <i class="fa-solid fa-image" style="color:#1e3a8a;"></i> الصور: <span id="albumPhotosTotal">0</span>
+              </div>
+            </div>
+            <div class="up3d-stat-cell">
+              <div class="up3d-stat-pill">
+                <i class="fa-solid fa-heart" style="color:#1e3a8a;"></i> الإعجابات: <span id="albumLikesTotal">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <input type="text" id="albumSearchInput" class="up3d-search-input" placeholder="ابحث في عناوين صور الألبوم..." onkeyup="renderAlbumGrid()" />
+
+        <div class="up3d-tabs-table">
+          <div class="up3d-tab-cell">
+            <button type="button" id="aTabNewest" class="up3d-tab-btn active" onclick="setAlbumSort('newest')">الأحدث أولاً</button>
+          </div>
+          <div class="up3d-tab-cell">
+            <button type="button" id="aTabLikes" class="up3d-tab-btn" onclick="setAlbumSort('likes')">الأكثر إعجاباً</button>
+          </div>
+        </div>
       </div>
 
-      <div id="userPhotosGrid" style="text-align: center;"></div>
+      <!-- شبكة الصور 2 جوه 2 -->
+      <div id="userPhotosGrid">
+        <div class="up3d-glass-panel" style="text-align:center; color:#64748b; font-weight:bold;">جاري تحميل صور الألبوم...</div>
+      </div>
     </div>
 
     <div id="layout-footer"></div>
@@ -58,9 +347,12 @@
 
   <script type="module" src="layout.js"></script>
   <script type="module">
-    const { ref, get, remove, onValue } = SodfaLayout.dbRefs;
+    const { ref, set, get, remove, onValue } = SodfaLayout.dbRefs;
     const params = new URLSearchParams(window.location.search);
     let targetUid = params.get("uid");
+
+    let albumPhotosCache = [];
+    let albumSortMode = "newest";
 
     SodfaLayout.init({
       pageType: "app",
@@ -71,70 +363,160 @@
 
         document.getElementById("userPhotosWrapper").classList.remove("hidden");
 
+        const uSnap = await get(ref(SodfaLayout.db, "users/" + targetUid));
+        const uData = uSnap.exists() ? uSnap.val() : { name: "المشترك", avatar: "male.jpg", rank: "عضو" };
+        const displayRank = targetUid === SodfaLayout.ADMIN_UID ? "مدير الموقع" : (uData.rank || "عضو");
+
+        document.getElementById("albumOwnerAvatar").src = uData.avatar || (uData.gender === "أنثى" ? "female.jpg" : "male.jpg");
+        document.getElementById("albumOwnerNameLink").innerText = uData.name || "المشترك";
+        document.getElementById("albumOwnerNameLink").href = `profile.html?uid=${targetUid}`;
+        document.getElementById("albumOwnerProfileLink").href = `profile.html?uid=${targetUid}`;
+        document.getElementById("albumOwnerRank").innerText = displayRank;
+
         if (targetUid === myUid) {
-          document.getElementById("userPhotosTitle").innerHTML = `<i class="fa-solid fa-images"></i> ألبوم صوري`;
+          document.getElementById("userPhotosTitle").innerText = "ألبوم صوري";
         } else {
-          const uSnap = await get(ref(SodfaLayout.db, "users/" + targetUid));
-          const uName = uSnap.exists() ? uSnap.val().name : "المشترك";
-          document.getElementById("userPhotosTitle").innerHTML = `<i class="fa-solid fa-images"></i> صور ${uName}`;
+          document.getElementById("userPhotosTitle").innerText = `ألبوم صور ${uData.name || "المشترك"}`;
         }
 
         listenToUserAlbum();
       }
     });
 
+    window.setAlbumSort = (mode) => {
+      albumSortMode = mode;
+      document.getElementById("aTabNewest").className = "up3d-tab-btn" + (mode === "newest" ? " active" : "");
+      document.getElementById("aTabLikes").className = "up3d-tab-btn" + (mode === "likes" ? " active" : "");
+      renderAlbumGrid();
+    };
+
     window.deleteAlbumPhoto = async (photoId) => {
-      if (!confirm("هل تريد حذف هذه الصورة من الألبوم؟")) return;
+      if (!confirm("هل أنت متأكد من حذف هذه الصورة من الألبوم؟")) return;
       await remove(ref(SodfaLayout.db, "gallery/" + photoId));
     };
 
+    window.toggleAlbumPhotoLike = async (photoId, authorUid) => {
+      const uid = SodfaLayout.currentUser.uid;
+      const likeRef = ref(SodfaLayout.db, `gallery/${photoId}/likes/${uid}`);
+      const snap = await get(likeRef);
+      if (snap.exists()) {
+        await remove(likeRef);
+      } else {
+        await set(likeRef, true);
+        if (authorUid && authorUid !== uid) {
+          await SodfaLayout.sendNotification(
+            authorUid,
+            "like",
+            `أعجب ${SodfaLayout.userProfile.name} بصورتك في الألبوم`,
+            `upload-photo.html?id=${photoId}`
+          );
+        }
+      }
+    };
+
     function listenToUserAlbum() {
-      const myUid = SodfaLayout.currentUser.uid;
       onValue(ref(SodfaLayout.db, "gallery"), (snap) => {
-        const grid = document.getElementById("userPhotosGrid");
-        const list = [];
+        albumPhotosCache = [];
+        let totalLikes = 0;
 
         if (snap.exists()) {
           snap.forEach((child) => {
             const p = child.val();
-            if (p.authorUid === targetUid) list.push(p);
+            if (p && p.authorUid === targetUid) {
+              const lCount = p.likes ? Object.keys(p.likes).length : 0;
+              totalLikes += lCount;
+              albumPhotosCache.push({ id: child.key, ...p, likesCount: lCount });
+            }
           });
         }
 
-        list.sort((a, b) => b.timestamp - a.timestamp);
-
-        if (list.length === 0) {
-          grid.innerHTML = `<div class="status-banner">لا توجد صور منشورة في هذا الألبوم حتى الآن</div>`;
-          return;
-        }
-
-        let html = "";
-        for (let i = 0; i < list.length; i++) {
-          const item = list[i];
-          const canDel = (item.authorUid === myUid) || SodfaLayout.isAdmin();
-
-          html += `
-            <div class="user-photo-tile">
-              <a href="upload-photo.html?id=${item.id}">
-                <img src="${item.imageUrl}" alt="صورة">
-              </a>
-              <div class="photo-tile-title">${item.title || "صورة"}</div>
-              <div>
-                <a href="upload-photo.html?id=${item.id}" class="btn-3d btn-soft" style="padding: 4px 8px; font-size: 11px;">
-                  <i class="fa-solid fa-download"></i> معاينة وتنزيل
-                </a>
-                ${canDel ? `
-                  <button type="button" class="btn-3d btn-danger" style="padding: 4px 8px; font-size: 11px;" onclick="deleteAlbumPhoto('${item.id}')">
-                    <i class="fa-solid fa-trash"></i>
-                  </button>
-                ` : ""}
-              </div>
-            </div>
-          `;
-        }
-        grid.innerHTML = html;
+        document.getElementById("albumPhotosTotal").innerText = albumPhotosCache.length;
+        document.getElementById("albumLikesTotal").innerText = totalLikes;
+        renderAlbumGrid();
       });
     }
+
+    function buildAlbumCardHtml(item, myUid, isAdminUser) {
+      const canDel = (item.authorUid === myUid) || isAdminUser;
+      const likesObj = item.likes || {};
+      const isLiked = !!likesObj[myUid];
+
+      return `
+        <div class="up3d-photo-card">
+          <a href="upload-photo.html?id=${item.id}" class="up3d-photo-frame">
+            <span class="up3d-corner-info" title="تفاصيل وتنزيل الصورة">
+              <i class="fa-solid fa-circle-info"></i>
+            </span>
+            <span class="up3d-corner-likes">
+              <i class="fa-solid fa-heart"></i> ${item.likesCount}
+            </span>
+            <img src="${item.imageUrl}" alt="${item.title || 'صورة'}" />
+          </a>
+
+          <div class="up3d-photo-title">${item.title || "صورة"}</div>
+          <div class="up3d-photo-date">
+            <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(item.timestamp)}
+          </div>
+
+          <div class="up3d-card-btns-table">
+            <div class="up3d-card-btn-cell" style="width: 66%;">
+              <a href="upload-photo.html?id=${item.id}" class="up3d-mini-btn">
+                <i class="fa-solid fa-download"></i> التفاصيل والتنزيل
+              </a>
+            </div>
+            <div class="up3d-card-btn-cell" style="width: 34%;">
+              ${canDel ? `
+                <button type="button" class="up3d-mini-btn soft" onclick="deleteAlbumPhoto('${item.id}')" title="حذف الصورة">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              ` : `
+                <button type="button" class="up3d-mini-btn ${isLiked ? '' : 'soft'}" onclick="toggleAlbumPhotoLike('${item.id}', '${item.authorUid}')" title="إعجاب">
+                  <i class="fa-solid fa-heart"></i>
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.renderAlbumGrid = () => {
+      const grid = document.getElementById("userPhotosGrid");
+      const myUid = SodfaLayout.currentUser.uid;
+      const isAdminUser = SodfaLayout.isAdmin();
+      const query = (document.getElementById("albumSearchInput").value || "").trim().toLowerCase();
+
+      const sorted = [...albumPhotosCache];
+      if (albumSortMode === "likes") {
+        sorted.sort((a, b) => b.likesCount - a.likesCount);
+      } else {
+        sorted.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      }
+
+      const filtered = query
+        ? sorted.filter((p) => (p.title || "").toLowerCase().includes(query))
+        : sorted;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="up3d-glass-panel" style="text-align:center; color:#64748b; font-weight:bold;">لا توجد صور في هذا الألبوم حتى الآن</div>`;
+        return;
+      }
+
+      let html = `<div class="up3d-grid-table">`;
+      for (let i = 0; i < filtered.length; i += 2) {
+        const first = filtered[i];
+        const second = filtered[i + 1];
+
+        html += `
+          <div class="up3d-grid-row">
+            <div class="up3d-grid-cell">${buildAlbumCardHtml(first, myUid, isAdminUser)}</div>
+            <div class="up3d-grid-cell">${second ? buildAlbumCardHtml(second, myUid, isAdminUser) : ""}</div>
+          </div>
+        `;
+      }
+      html += `</div>`;
+      grid.innerHTML = html;
+    };
   </script>
 </body>
 </html>
