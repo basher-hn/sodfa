@@ -1,1 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - تسجيل الدخول</title>
+</head>
+<body>
 
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div class="glass-box auth-card">
+      <div class="auth-welcome-icon">
+        <i class="fa-solid fa-right-to-bracket"></i>
+      </div>
+      <div style="font-size: 18px; font-weight: bold; color: #0284c7; margin: 6px;">
+        تسجيل الدخول
+      </div>
+      <div style="font-size: 12px; color: #64748b; margin: 6px;">
+        أهلاً بعودتك إلى مجتمع صدفة حلوة
+      </div>
+
+      <!-- البريد الإلكتروني -->
+      <div class="input-group-table">
+        <div class="input-field-cell">
+          <input type="email" id="loginEmail" class="clean-input" placeholder="البريد الإلكتروني">
+        </div>
+        <div class="input-icon-cell">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+      </div>
+
+      <!-- كلمة المرور -->
+      <div class="input-group-table">
+        <div class="input-field-cell">
+          <input type="password" id="loginPass" class="clean-input" placeholder="كلمة المرور">
+        </div>
+        <div class="input-icon-cell">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+      </div>
+
+      <button type="button" id="loginBtn" class="btn-3d btn-full" onclick="submitLogin()">
+        <i class="fa-solid fa-key"></i> دخول لحسابي
+      </button>
+
+      <div class="auth-divider">
+        <span>أو الدخول السريع من الجوال</span>
+      </div>
+
+      <!-- زر الدخول واختيار الإيميل عبر Google -->
+      <button type="button" class="btn-google-3d" onclick="submitGoogleLogin()">
+        <span>الدخول باستخدام حساب Google</span>
+        <i class="fa-brands fa-google google-icon-badge"></i>
+      </button>
+
+      <div id="loginStatus" class="status-banner hidden"></div>
+
+      <div style="margin: 12px 6px 6px 6px; padding: 8px; border-top: 1px solid #e0f2fe; font-size: 13px;">
+        ليس لديك حساب بعد؟
+        <a href="sign-up.html" class="btn-3d btn-soft" style="margin-right: 6px;">
+          <i class="fa-solid fa-user-plus"></i> إنشاء حساب جديد
+        </a>
+      </div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    SodfaLayout.init({ pageType: "auth" });
+
+    function showStatus(text) {
+      const el = document.getElementById("loginStatus");
+      el.innerText = text;
+      el.classList.remove("hidden");
+    }
+
+    window.submitLogin = async () => {
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      if (!email || !pass) {
+        return showStatus("يرجى إدخال البريد الإلكتروني وكلمة المرور");
+      }
+
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      showStatus("جاري تسجيل الدخول...");
+
+      try {
+        await SodfaLayout.login(email, pass);
+      } catch (e) {
+        btn.disabled = false;
+        showStatus("البريد الإلكتروني أو كلمة المرور غير صحيحة");
+      }
+    };
+
+    window.submitGoogleLogin = async () => {
+      showStatus("جاري فتح حسابات Google...");
+      try {
+        await SodfaLayout.loginWithGoogle();
+      } catch (e) {
+        showStatus("تعذر إكمال الدخول عبر Google، تأكد من تفعيله في Firebase");
+      }
+    };
+  </script>
+</body>
+</html>
