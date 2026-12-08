@@ -1,1 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - الإشعارات</title>
+  <style>
+    .notif-card-link {
+      display: block;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid #bae6fd;
+      border-bottom: 2px solid #7dd3fc;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      color: #1e293b;
+    }
 
+    .notif-card-unread {
+      background: #f0f9ff;
+      border-right: 4px solid #0284c7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="notifPageBox" class="glass-box clearfix hidden">
+      <div class="section-heading clearfix">
+        <span><i class="fa-solid fa-bell"></i> الإشعارات والتنبيهات</span>
+        <button type="button" class="btn-3d btn-danger" style="float: left; padding: 4px 10px; font-size: 12px;" onclick="clearAllNotifs()">
+          <i class="fa-solid fa-trash"></i> مسح الكل
+        </button>
+      </div>
+
+      <div id="allNotificationsList"></div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, update, remove, onValue } = SodfaLayout.dbRefs;
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "notifications",
+      onReady: () => {
+        document.getElementById("notifPageBox").classList.remove("hidden");
+        loadAllNotifications();
+      }
+    });
+
+    window.clearAllNotifs = async () => {
+      if (!confirm("هل تريد مسح جميع الإشعارات؟")) return;
+      await remove(ref(SodfaLayout.db, "notifications/" + SodfaLayout.currentUser.uid));
+    };
+
+    function loadAllNotifications() {
+      const uid = SodfaLayout.currentUser.uid;
+      const notifRef = ref(SodfaLayout.db, "notifications/" + uid);
+
+      onValue(notifRef, (snap) => {
+        const container = document.getElementById("allNotificationsList");
+        if (!snap.exists()) {
+          container.innerHTML = `<div class="status-banner">لا توجد إشعارات في حسابك حالياً</div>`;
+          return;
+        }
+
+        const items = [];
+        snap.forEach((child) => {
+          const val = child.val();
+          items.push(val);
+          if (!val.read) {
+            update(ref(SodfaLayout.db, `notifications/${uid}/${child.key}`), { read: true });
+          }
+        });
+
+        items.sort((a, b) => b.timestamp - a.timestamp);
+
+        let html = "";
+        for (let i = 0; i < items.length; i++) {
+          const n = items[i];
+          html += `
+            <a href="${n.linkUrl || "index.html"}" class="notif-card-link ${!n.read ? "notif-card-unread" : ""}">
+              <i class="fa-solid ${n.icon || "fa-bell"}" style="color: ${n.color || "#0284c7"}; margin-left: 6px;"></i>
+              <span style="font-size: 14px;">${n.text}</span>
+              <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
+                <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(n.timestamp)}
+              </div>
+            </a>
+          `;
+        }
+        container.innerHTML = html;
+      });
+    }
+  </script>
+</body>
+</html>
