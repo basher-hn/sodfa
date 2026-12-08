@@ -1,1 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - جميع المشتركين</title>
+  <style>
+    .member-card {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid #99f6e4;
+      border-bottom: 3px solid #14b8a6;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
 
+    .member-pic {
+      float: right;
+      width: 50px;
+      height: 50px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 6px;
+      border: 1px solid #14b8a6;
+    }
+
+    .member-meta {
+      float: right;
+      margin: 6px;
+      padding: 4px;
+    }
+
+    .member-btns {
+      float: left;
+      margin: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="membersPageBox" class="glass-box clearfix hidden">
+      <div class="section-heading clearfix" style="color: #0d9488;">
+        <span><i class="fa-solid fa-users"></i> جميع المشتركين المسجلين (<span id="totalMembersCount">0</span>)</span>
+        <a href="online.html" class="btn-3d btn-soft" style="float: left; padding: 4px 10px; font-size: 12px;">
+          <i class="fa-solid fa-circle-dot"></i> المتواجدون الآن
+        </a>
+      </div>
+
+      <!-- مربع البحث السريع عن مشترك -->
+      <div class="input-group-table">
+        <div class="input-field-cell">
+          <input type="text" id="memberSearchInput" class="clean-input" placeholder="ابحث عن مشترك بالاسم أو المدينة..." oninput="renderMembersList()">
+        </div>
+        <div class="input-icon-cell">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+      </div>
+
+      <div id="membersContainer"></div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, set, update, onValue } = SodfaLayout.dbRefs;
+    let allUsersCache = [];
+    let myFriendsMap = {};
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "members",
+      onReady: () => {
+        document.getElementById("membersPageBox").classList.remove("hidden");
+        initMembersListeners();
+      }
+    });
+
+    function initMembersListeners() {
+      const myUid = SodfaLayout.currentUser.uid;
+
+      onValue(ref(SodfaLayout.db, `friends/${myUid}`), (fSnap) => {
+        myFriendsMap = fSnap.val() || {};
+        renderMembersList();
+      });
+
+      onValue(ref(SodfaLayout.db, "users"), (uSnap) => {
+        allUsersCache = [];
+        uSnap.forEach((child) => allUsersCache.push(child.val()));
+        allUsersCache.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        document.getElementById("totalMembersCount").innerText = allUsersCache.length;
+        renderMembersList();
+      });
+    }
+
+    window.renderMembersList = () => {
+      const query = document.getElementById("memberSearchInput").value.trim().toLowerCase();
+      const myUid = SodfaLayout.currentUser.uid;
+      const container = document.getElementById("membersContainer");
+
+      const filtered = allUsersCache.filter((u) => {
+        const nameMatch = (u.name || "").toLowerCase().includes(query);
+        const cityMatch = (u.city || "").toLowerCase().includes(query);
+        return nameMatch || cityMatch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="status-banner">لا توجد نتائج مطابقة لبحثك</div>`;
+        return;
+      }
+
+      let html = "";
+      for (let i = 0; i < filtered.length; i++) {
+        const u = filtered[i];
+        let actionHtml = "";
+
+        if (u.uid === myUid) {
+          actionHtml = `<a href="profile.html" class="btn-3d btn-soft"><i class="fa-solid fa-user"></i> ملفي</a>`;
+        } else {
+          const rel = myFriendsMap[u.uid];
+          if (!rel) {
+            actionHtml = `
+              <button type="button" class="btn-3d" onclick="sendReq('${u.uid}', '${u.name}', '${u.avatar}')">
+                <i class="fa-solid fa-user-plus"></i> إضافة صديق
+              </button>
+            `;
+          } else if (rel.status === "pending_sent") {
+            actionHtml = `<span class="status-banner" style="padding:5px 8px;">تم إرسال الطلب</span>`;
+          } else if (rel.status === "pending_received") {
+            actionHtml = `
+              <button type="button" class="btn-3d btn-emerald" onclick="acceptReq('${u.uid}')">
+                <i class="fa-solid fa-check"></i> قبول الصداقة
+              </button>
+            `;
+          } else if (rel.status === "accepted") {
+            actionHtml = `
+              <a href="messages.html?uid=${u.uid}" class="btn-3d btn-soft">
+                <i class="fa-solid fa-envelope"></i> مراسلة
+              </a>
+            `;
+          }
+        }
+
+        html += `
+          <div class="member-card clearfix">
+            <a href="profile.html?uid=${u.uid}">
+              <img src="${u.avatar}" alt="صورة" class="member-pic">
+            </a>
+            <div class="member-meta">
+              <a href="profile.html?uid=${u.uid}" style="font-weight:bold; font-size:15px; color:#0f172a; text-decoration:none;">
+                ${u.name}
+              </a>
+              <span class="rank-badge">${u.rank || "عضو"}</span>
+              <div style="font-size:12px; color:#64748b; margin-top:4px;">
+                <i class="fa-solid fa-location-dot"></i> ${u.city || "العراق"}
+              </div>
+            </div>
+            <div class="member-btns">
+              ${actionHtml}
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    };
+
+    window.sendReq = async (targetUid, targetName, targetAvatar) => {
+      const myUid = SodfaLayout.currentUser.uid;
+      await set(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), {
+        uid: targetUid,
+        name: targetName,
+        avatar: targetAvatar,
+        status: "pending_sent"
+      });
+      await set(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`), {
+        uid: myUid,
+        name: SodfaLayout.userProfile.name,
+        avatar: SodfaLayout.userProfile.avatar,
+        status: "pending_received"
+      });
+      await SodfaLayout.sendNotification(
+        targetUid,
+        "friend",
+        `أرسل لك ${SodfaLayout.userProfile.name} طلب صداقة`,
+        "user-friends.html"
+      );
+    };
+
+    window.acceptReq = async (targetUid) => {
+      const myUid = SodfaLayout.currentUser.uid;
+      await update(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), { status: "accepted" });
+      await update(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`), { status: "accepted" });
+      await SodfaLayout.sendNotification(
+        targetUid,
+        "friend",
+        `وافق ${SodfaLayout.userProfile.name} على طلب صداقتك`,
+        "user-friends.html"
+      );
+    };
+  </script>
+</body>
+</html>
