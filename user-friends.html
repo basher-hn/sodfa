@@ -1,1 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - أصدقاء المشترك</title>
+  <style>
+    .friend-row {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid #fecdd3;
+      border-bottom: 3px solid #fb7185;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
 
+    .friend-row-avatar {
+      float: right;
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 6px;
+      border: 1px solid #f43f5e;
+    }
+
+    .friend-row-info {
+      float: right;
+      margin: 6px;
+      padding: 4px;
+    }
+
+    .friend-row-actions {
+      float: left;
+      margin: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="userFriendsWrapper" class="hidden">
+      <!-- قسم طلبات الصداقة الواردة (يظهر في صفحة أصدقائك فقط) -->
+      <div id="incomingRequestsBox" class="glass-box hidden">
+        <div class="section-heading" style="color: #059669;">
+          <i class="fa-solid fa-user-clock"></i> طلبات الصداقة الواردة
+        </div>
+        <div id="incomingRequestsList"></div>
+      </div>
+
+      <!-- قائمة الأصدقاء المقبولين -->
+      <div class="glass-box clearfix">
+        <div class="section-heading clearfix" style="color: #e11d48;">
+          <span id="friendsPageTitle"><i class="fa-solid fa-user-group"></i> أصدقاء المشترك</span>
+          <a href="members.html" class="btn-3d btn-soft" style="float: left; padding: 4px 10px; font-size: 12px;">
+            <i class="fa-solid fa-user-plus"></i> البحث عن أصدقاء
+          </a>
+        </div>
+        <div id="acceptedFriendsList"></div>
+      </div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, get, update, remove, onValue } = SodfaLayout.dbRefs;
+    const params = new URLSearchParams(window.location.search);
+    let targetUid = params.get("uid");
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "friends",
+      onReady: async () => {
+        const myUid = SodfaLayout.currentUser.uid;
+        if (!targetUid) targetUid = myUid;
+
+        document.getElementById("userFriendsWrapper").classList.remove("hidden");
+
+        if (targetUid === myUid) {
+          document.getElementById("friendsPageTitle").innerHTML = `<i class="fa-solid fa-user-group"></i> أصدقائي`;
+        } else {
+          const uSnap = await get(ref(SodfaLayout.db, "users/" + targetUid));
+          const uName = uSnap.exists() ? uSnap.val().name : "المشترك";
+          document.getElementById("friendsPageTitle").innerHTML = `<i class="fa-solid fa-user-group"></i> أصدقاء ${uName}`;
+        }
+
+        listenToUserFriends();
+      }
+    });
+
+    function listenToUserFriends() {
+      const myUid = SodfaLayout.currentUser.uid;
+      const isMe = (targetUid === myUid);
+
+      onValue(ref(SodfaLayout.db, `friends/${targetUid}`), (snap) => {
+        const reqBox = document.getElementById("incomingRequestsBox");
+        const reqList = document.getElementById("incomingRequestsList");
+        const accList = document.getElementById("acceptedFriendsList");
+
+        const incoming = [];
+        const accepted = [];
+
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const f = child.val();
+            if (f.status === "pending_received") incoming.push(f);
+            if (f.status === "accepted") accepted.push(f);
+          });
+        }
+
+        if (isMe && incoming.length > 0) {
+          reqBox.classList.remove("hidden");
+          let rHtml = "";
+          for (let i = 0; i < incoming.length; i++) {
+            const r = incoming[i];
+            rHtml += `
+              <div class="friend-row clearfix">
+                <a href="profile.html?uid=${r.uid}">
+                  <img src="${r.avatar}" alt="صورة" class="friend-row-avatar">
+                </a>
+                <div class="friend-row-info">
+                  <a href="profile.html?uid=${r.uid}" style="font-weight:bold; font-size:15px; color:#0f172a; text-decoration:none;">
+                    ${r.name}
+                  </a>
+                  <div style="font-size:12px; color:#059669;">يرغب بإضافتك كصديق</div>
+                </div>
+                <div class="friend-row-actions">
+                  <button type="button" class="btn-3d btn-emerald" onclick="acceptFriendFromList('${r.uid}')">
+                    <i class="fa-solid fa-check"></i> قبول
+                  </button>
+                  <button type="button" class="btn-3d btn-danger" onclick="removeFriendRelation('${r.uid}')">
+                    <i class="fa-solid fa-xmark"></i> رفض
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+          reqList.innerHTML = rHtml;
+        } else {
+          reqBox.classList.add("hidden");
+        }
+
+        if (accepted.length === 0) {
+          accList.innerHTML = `<div class="status-banner">لا يوجد أصدقاء مضافون في هذه القائمة حالياً</div>`;
+          return;
+        }
+
+        let aHtml = "";
+        for (let j = 0; j < accepted.length; j++) {
+          const f = accepted[j];
+          aHtml += `
+            <div class="friend-row clearfix">
+              <a href="profile.html?uid=${f.uid}">
+                <img src="${f.avatar}" alt="صورة" class="friend-row-avatar">
+              </a>
+              <div class="friend-row-info">
+                <a href="profile.html?uid=${f.uid}" style="font-weight:bold; font-size:15px; color:#0f172a; text-decoration:none;">
+                  ${f.name}
+                </a>
+                <div style="font-size:12px; color:#64748b;">صديق في صدفة حلوة</div>
+              </div>
+              <div class="friend-row-actions">
+                ${isMe ? `
+                  <a href="messages.html?uid=${f.uid}" class="btn-3d">
+                    <i class="fa-solid fa-envelope"></i> مراسلة
+                  </a>
+                  <button type="button" class="btn-3d btn-danger" onclick="removeFriendRelation('${f.uid}')">
+                    <i class="fa-solid fa-user-minus"></i>
+                  </button>
+                ` : `
+                  <a href="profile.html?uid=${f.uid}" class="btn-3d btn-soft">
+                    <i class="fa-solid fa-user"></i> الملف
+                  </a>
+                `}
+              </div>
+            </div>
+          `;
+        }
+        accList.innerHTML = aHtml;
+      });
+    }
+
+    window.acceptFriendFromList = async (uid) => {
+      const myUid = SodfaLayout.currentUser.uid;
+      await update(ref(SodfaLayout.db, `friends/${myUid}/${uid}`), { status: "accepted" });
+      await update(ref(SodfaLayout.db, `friends/${uid}/${myUid}`), { status: "accepted" });
+      await SodfaLayout.sendNotification(
+        uid,
+        "friend",
+        `وافق ${SodfaLayout.userProfile.name} على طلب صداقتك`,
+        "user-friends.html"
+      );
+    };
+
+    window.removeFriendRelation = async (uid) => {
+      if (!confirm("هل تريد إزالة هذا الصديق؟")) return;
+      const myUid = SodfaLayout.currentUser.uid;
+      await remove(ref(SodfaLayout.db, `friends/${myUid}/${uid}`));
+      await remove(ref(SodfaLayout.db, `friends/${uid}/${myUid}`));
+    };
+  </script>
+</body>
+</html>
