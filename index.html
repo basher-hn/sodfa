@@ -1,1 +1,892 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة</title>
+  <style>
+    .post-textarea {
+      display: block;
+      width: calc(100% - 12px);
+      min-height: 75px;
+      margin: 6px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #bae6fd;
+      background: rgba(255, 255, 255, 0.90);
+      color: #1e293b;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      text-align: right;
+      resize: vertical;
+      box-shadow: inset 0 2px 5px rgba(2, 132, 199, 0.08);
+      outline: none;
+    }
 
+    .post-head {
+      padding: 4px;
+      border-bottom: 1px solid rgba(186, 230, 253, 0.65);
+      margin-bottom: 6px;
+    }
+
+    .post-user-img {
+      float: right;
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 6px;
+      padding: 2px;
+      background: #ffffff;
+      border: 1px solid #7dd3fc;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.15);
+    }
+
+    .post-meta {
+      float: right;
+      margin: 6px;
+      padding: 4px;
+    }
+
+    .post-name {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .post-date {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .post-content {
+      padding: 8px;
+      margin: 6px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #334155;
+    }
+
+    .post-photo {
+      display: block;
+      width: calc(100% - 12px);
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin: 6px;
+      padding: 3px;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .post-bar {
+      text-align: center;
+      border-top: 1px solid rgba(186, 230, 253, 0.65);
+      padding-top: 4px;
+    }
+
+    .interact-btn {
+      display: inline-block;
+      width: 30%;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 2px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .interact-btn.liked {
+      background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
+      color: #e11d48;
+      border-color: #fda4af;
+    }
+
+    .comments-box {
+      background: rgba(240, 249, 255, 0.85);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border: 1px solid #bae6fd;
+    }
+
+    .comment-item {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
+    }
+
+    /* الدردشة العامة والخاصة */
+    .chat-box {
+      height: 320px;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
+
+    .chat-msg {
+      background: #ffffff;
+      border: 1px solid #e0f2fe;
+      border-bottom: 2px solid #bae6fd;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      font-size: 13px;
+    }
+
+    .chat-msg-author {
+      font-weight: bold;
+      color: #0284c7;
+      margin-left: 6px;
+    }
+
+    /* بطاقة عضو (المتواجدين / الأصدقاء) */
+    .member-row {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #bae6fd;
+      border-bottom: 2px solid #7dd3fc;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
+
+    .member-avatar {
+      float: right;
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 6px;
+      border: 1px solid #38bdf8;
+    }
+
+    .member-info {
+      float: right;
+      margin: 6px;
+      padding: 4px;
+    }
+
+    .member-actions {
+      float: left;
+      margin: 6px;
+    }
+
+    .profile-big-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 6px;
+      padding: 4px;
+      background: #ffffff;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+    }
+
+    .gallery-thumb {
+      width: 85px;
+      height: 85px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 6px;
+      padding: 2px;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+    }
+
+    .status-banner {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <!-- الهيدر وشريط التنقل من layout.js -->
+    <div id="layout-header"></div>
+
+    <!-- واجهة تسجيل الدخول وإنشاء الحساب (تظهر للزوار فقط) -->
+    <div id="authContainer" class="glass-box">
+      <div class="section-heading">
+        <i class="fa-solid fa-right-to-bracket"></i> مرحباً بك في صدفة حلوة - سجل الدخول للمشاركة
+      </div>
+      <input type="text" id="regName" class="glass-input" placeholder="الاسم المستعار (مطلوب للحساب الجديد فقط)">
+      <input type="email" id="authEmail" class="glass-input" placeholder="البريد الإلكتروني">
+      <input type="password" id="authPass" class="glass-input" placeholder="كلمة المرور (6 أحرف فأكثر)">
+      <div style="text-align: center;">
+        <button type="button" class="btn-3d" onclick="handleLogin()">
+          <i class="fa-solid fa-key"></i> تسجيل الدخول
+        </button>
+        <button type="button" class="btn-3d btn-emerald" onclick="handleRegister()">
+          <i class="fa-solid fa-user-plus"></i> إنشاء حساب جديد
+        </button>
+      </div>
+      <div id="authMessage" class="status-banner hidden"></div>
+    </div>
+
+    <!-- المحتوى الرئيسي للمشتركين -->
+    <div id="mainAppContainer" class="hidden">
+
+      <!-- 1. قسم الرئيسية -->
+      <div id="section-home" class="app-section">
+        <div class="glass-box clearfix">
+          <textarea id="postText" class="post-textarea" placeholder="اكتب خبراً أو مشاركة جديدة في صدفة حلوة..."></textarea>
+          <input type="file" id="postImageFile" accept="image/*" class="hidden" onchange="previewSelectedFileName()">
+          <div id="selectedFileLabel" class="status-banner hidden"></div>
+          <div style="float: right;">
+            <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('postImageFile').click()">
+              <i class="fa-solid fa-image"></i> إرفاق صورة
+            </button>
+          </div>
+          <div style="float: left;">
+            <button type="button" class="btn-3d" id="publishBtn" onclick="publishPost('home')">
+              <i class="fa-solid fa-paper-plane"></i> نشر الآن
+            </button>
+          </div>
+        </div>
+
+        <div id="homePostsList"></div>
+      </div>
+
+      <!-- 2. قسم المتواجدين -->
+      <div id="section-online" class="app-section hidden">
+        <div class="glass-box">
+          <div class="section-heading" style="color: #059669;">
+            <i class="fa-solid fa-circle-dot"></i> الأعضاء المتواجدون الآن
+          </div>
+          <div id="onlineUsersList"></div>
+        </div>
+      </div>
+
+      <!-- 3. قسم الدردشة العامة -->
+      <div id="section-chat" class="app-section hidden">
+        <div class="glass-box clearfix">
+          <div class="section-heading" style="color: #7c3aed;">
+            <i class="fa-solid fa-comments"></i> الدردشة العامة المباشرة
+          </div>
+          <div id="publicChatMessages" class="chat-box"></div>
+          <input type="text" id="publicChatInput" class="glass-input" placeholder="اكتب رسالتك في الدردشة العامة...">
+          <div style="float: left;">
+            <button type="button" class="btn-3d" onclick="sendPublicChat()">
+              <i class="fa-solid fa-paper-plane"></i> إرسال
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. قسم المنتديات (الأخبار والمواضيع المصورة) -->
+      <div id="section-forums" class="app-section hidden">
+        <div class="glass-box clearfix">
+          <div class="section-heading" style="color: #d97706;">
+            <i class="fa-solid fa-newspaper"></i> منتدى الأخبار والمواضيع
+          </div>
+          <input type="text" id="forumTitle" class="glass-input" placeholder="عنوان الخبر أو الموضوع...">
+          <textarea id="forumText" class="post-textarea" placeholder="تفاصيل الخبر..."></textarea>
+          <input type="file" id="forumImageFile" accept="image/*" class="glass-input">
+          <div style="float: left;">
+            <button type="button" class="btn-3d" onclick="publishPost('forum')">
+              <i class="fa-solid fa-plus"></i> نشر في المنتدى
+            </button>
+          </div>
+        </div>
+        <div id="forumPostsList"></div>
+      </div>
+
+      <!-- 5. قسم الأصدقاء -->
+      <div id="section-friends" class="app-section hidden">
+        <div class="glass-box">
+          <div class="section-heading" style="color: #e11d48;">
+            <i class="fa-solid fa-user-group"></i> الأصدقاء وطلبات الصداقة
+          </div>
+          <div id="friendRequestsBox"></div>
+          <div id="allUsersForFriends"></div>
+        </div>
+      </div>
+
+      <!-- 6. قسم الرسائل الخاصة (للأصدقاء فقط) -->
+      <div id="section-messages" class="app-section hidden">
+        <div class="glass-box clearfix">
+          <div class="section-heading">
+            <i class="fa-solid fa-envelope"></i> المراسلة الخاصة (للأصدقاء المقبولين فقط)
+          </div>
+          <div id="privateFriendsSelector"></div>
+          <div id="privateChatArea" class="hidden">
+            <div id="privateChatHeader" class="status-banner"></div>
+            <div id="privateChatMessages" class="chat-box"></div>
+            <input type="text" id="privateChatInput" class="glass-input" placeholder="اكتب رسالة خاصة لصديقك...">
+            <div style="float: left;">
+              <button type="button" class="btn-3d" onclick="sendPrivateMessage()">
+                <i class="fa-solid fa-paper-plane"></i> إرسال خاص
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. قسم ملف المستخدم (البروفايل - حد أقصى 5 منشورات من الأحدث للأقدم) -->
+      <div id="section-profile" class="app-section hidden">
+        <div class="glass-box" style="text-align: center;">
+          <img id="profileAvatarImg" src="" alt="صورة البروفايل" class="profile-big-avatar">
+          <div id="profileDisplayName" style="font-size: 18px; font-weight: bold; color: #0284c7; margin: 6px;"></div>
+          <div id="profileDisplayEmail" style="font-size: 12px; color: #64748b; margin: 6px;"></div>
+
+          <input type="file" id="avatarUploadInput" accept="image/*" class="hidden" onchange="updateMyAvatar()">
+          <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('avatarUploadInput').click()">
+            <i class="fa-solid fa-camera"></i> تغيير صورة البروفايل
+          </button>
+          <button type="button" class="btn-3d btn-danger" onclick="SodfaLayout.logout()">
+            <i class="fa-solid fa-right-from-bracket"></i> تسجيل خروج
+          </button>
+          <div id="profileStatusMsg" class="status-banner hidden"></div>
+        </div>
+
+        <!-- صور المستخدم -->
+        <div class="glass-box">
+          <div class="section-heading"><i class="fa-solid fa-images"></i> صوري المنشورة</div>
+          <div id="profilePhotosGallery" style="text-align: center;"></div>
+        </div>
+
+        <!-- أصدقاء المستخدم -->
+        <div class="glass-box">
+          <div class="section-heading"><i class="fa-solid fa-user-check"></i> أصدقائي</div>
+          <div id="profileFriendsList"></div>
+        </div>
+
+        <!-- منشورات المستخدم (حد أقصى 5 منشورات والأحدث أولاً) -->
+        <div class="glass-box">
+          <div class="section-heading"><i class="fa-solid fa-clock-rotate-left"></i> آخر 5 منشورات لي</div>
+          <div id="profileLatestPosts"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- الفوتر من layout.js -->
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, set, get, push, update, remove, onValue } = SodfaLayout.dbRefs;
+    let activePrivateFriend = null;
+    let allPostsCache = [];
+    let myFriendsCache = {};
+
+    // تشغيل القالب المركزي
+    SodfaLayout.init((isLoggedIn, profile) => {
+      const authBox = document.getElementById("authContainer");
+      const appBox = document.getElementById("mainAppContainer");
+
+      if (isLoggedIn && profile) {
+        authBox.classList.add("hidden");
+        appBox.classList.remove("hidden");
+
+        document.getElementById("profileAvatarImg").src = profile.avatar;
+        document.getElementById("profileDisplayName").innerText = profile.name;
+        document.getElementById("profileDisplayEmail").innerText = profile.email;
+
+        initAllListeners();
+      } else {
+        authBox.classList.remove("hidden");
+        appBox.classList.add("hidden");
+      }
+    });
+
+    // دوال الدخول والتسجيل
+    window.handleLogin = async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      const msg = document.getElementById("authMessage");
+      try {
+        await SodfaLayout.login(email, pass);
+      } catch (e) {
+        msg.innerText = "تأكد من صحة البريد الإلكتروني وكلمة المرور";
+        msg.classList.remove("hidden");
+      }
+    };
+
+    window.handleRegister = async () => {
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      const msg = document.getElementById("authMessage");
+      if (!name || !email || pass.length < 6) {
+        msg.innerText = "يرجى إدخال الاسم المستعار والبريد وكلمة مرور من 6 أحرف على الأقل";
+        msg.classList.remove("hidden");
+        return;
+      }
+      try {
+        await SodfaLayout.register(name, email, pass);
+      } catch (e) {
+        msg.innerText = "حدث خطأ أثناء إنشاء الحساب: " + e.message;
+        msg.classList.remove("hidden");
+      }
+    };
+
+    window.previewSelectedFileName = () => {
+      const file = document.getElementById("postImageFile").files[0];
+      const lbl = document.getElementById("selectedFileLabel");
+      if (file) {
+        lbl.innerText = "تم اختيار الصورة: " + file.name;
+        lbl.classList.remove("hidden");
+      }
+    };
+
+    // نشر منشور في الرئيسية أو المنتدى مع رفع الصورة عبر ImgBB
+    window.publishPost = async (category) => {
+      if (!SodfaLayout.currentUser) return;
+      const isForum = category === "forum";
+      const title = isForum ? document.getElementById("forumTitle").value.trim() : "";
+      const text = isForum
+        ? document.getElementById("forumText").value.trim()
+        : document.getElementById("postText").value.trim();
+      const fileInput = isForum
+        ? document.getElementById("forumImageFile")
+        : document.getElementById("postImageFile");
+      const file = fileInput.files[0];
+
+      if (!text && !file) return;
+
+      const btn = document.getElementById("publishBtn");
+      if (btn) btn.disabled = true;
+
+      try {
+        let imageUrl = "";
+        if (file) {
+          imageUrl = await SodfaLayout.uploadToImgBB(file);
+        }
+
+        const newPostRef = push(ref(SodfaLayout.db, "posts"));
+        await set(newPostRef, {
+          id: newPostRef.key,
+          category: category,
+          title: title,
+          text: text,
+          imageUrl: imageUrl,
+          authorUid: SodfaLayout.currentUser.uid,
+          authorName: SodfaLayout.userProfile.name,
+          authorAvatar: SodfaLayout.userProfile.avatar,
+          timestamp: Date.now(),
+          sharesCount: 0
+        });
+
+        if (isForum) {
+          document.getElementById("forumTitle").value = "";
+          document.getElementById("forumText").value = "";
+          fileInput.value = "";
+        } else {
+          document.getElementById("postText").value = "";
+          fileInput.value = "";
+          document.getElementById("selectedFileLabel").classList.add("hidden");
+        }
+      } catch (err) {
+        alert("حدث خطأ أثناء النشر: " + err.message);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    };
+
+    // الإعجاب بمنشور وإرسال إشعار لصاحبه
+    window.toggleLike = async (postId, authorUid) => {
+      const uid = SodfaLayout.currentUser.uid;
+      const likeRef = ref(SodfaLayout.db, `posts/${postId}/likes/${uid}`);
+      const snap = await get(likeRef);
+      if (snap.exists()) {
+        await remove(likeRef);
+      } else {
+        await set(likeRef, true);
+        await SodfaLayout.sendNotification(
+          authorUid,
+          "like",
+          `قام ${SodfaLayout.userProfile.name} بالإعجاب في منشورك`
+        );
+      }
+    };
+
+    // إضافة تعليق على منشور وإرسال إشعار لصاحبه
+    window.addComment = async (postId, authorUid) => {
+      const input = document.getElementById("commentInput-" + postId);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const commentRef = push(ref(SodfaLayout.db, `posts/${postId}/comments`));
+      await set(commentRef, {
+        authorUid: SodfaLayout.currentUser.uid,
+        authorName: SodfaLayout.userProfile.name,
+        text: text,
+        timestamp: Date.now()
+      });
+
+      input.value = "";
+      await SodfaLayout.sendNotification(
+        authorUid,
+        "comment",
+        `قام ${SodfaLayout.userProfile.name} بالتعليق على منشورك`
+      );
+    };
+
+    // مشاركة منشور
+    window.sharePost = async (postId) => {
+      const post = allPostsCache.find((p) => p.id === postId);
+      if (!post) return;
+      const newPostRef = push(ref(SodfaLayout.db, "posts"));
+      await set(newPostRef, {
+        id: newPostRef.key,
+        category: "home",
+        title: post.title || "",
+        text: `مشاركة من (${post.authorName}): ${post.text}`,
+        imageUrl: post.imageUrl || "",
+        authorUid: SodfaLayout.currentUser.uid,
+        authorName: SodfaLayout.userProfile.name,
+        authorAvatar: SodfaLayout.userProfile.avatar,
+        timestamp: Date.now(),
+        sharesCount: 0
+      });
+    };
+
+    // بناء بطاقة منشور واحد
+    function buildPostCard(post) {
+      const uid = SodfaLayout.currentUser.uid;
+      const likesObj = post.likes || {};
+      const likesCount = Object.keys(likesObj).length;
+      const isLiked = !!likesObj[uid];
+
+      const commentsObj = post.comments || {};
+      const commentsArr = Object.values(commentsObj).sort((a, b) => a.timestamp - b.timestamp);
+
+      let commentsHtml = "";
+      for (let i = 0; i < commentsArr.length; i++) {
+        const c = commentsArr[i];
+        commentsHtml += `
+          <div class="comment-item">
+            <strong style="color: #0284c7;">${c.authorName}:</strong> ${c.text}
+          </div>
+        `;
+      }
+
+      const timeStr = new Date(post.timestamp).toLocaleString("ar-IQ", {
+        hour: "2-digit",
+        minute: "2-digit",
+        day: "numeric",
+        month: "short"
+      });
+
+      return `
+        <div class="glass-box">
+          <div class="post-head clearfix">
+            <img src="${post.authorAvatar}" alt="صورة الناشر" class="post-user-img">
+            <div class="post-meta">
+              <span class="post-name">${post.authorName}</span>
+              <span class="post-date"><i class="fa-regular fa-clock"></i> ${timeStr}</span>
+            </div>
+          </div>
+          ${post.title ? `<div style="font-weight:bold; color:#d97706; padding:4px 8px;">${post.title}</div>` : ""}
+          ${post.text ? `<div class="post-content">${post.text}</div>` : ""}
+          ${post.imageUrl ? `<img src="${post.imageUrl}" alt="صورة المنشور" class="post-photo">` : ""}
+          <div class="post-bar">
+            <button type="button" class="interact-btn ${isLiked ? "liked" : ""}" onclick="toggleLike('${post.id}', '${post.authorUid}')">
+              <i class="fa-solid fa-heart"></i> إعجاب (${likesCount})
+            </button>
+            <button type="button" class="interact-btn" onclick="document.getElementById('comments-${post.id}').classList.toggle('hidden')">
+              <i class="fa-regular fa-comment"></i> تعليق (${commentsArr.length})
+            </button>
+            <button type="button" class="interact-btn" onclick="sharePost('${post.id}')">
+              <i class="fa-solid fa-share"></i> مشاركة
+            </button>
+          </div>
+          <div id="comments-${post.id}" class="comments-box hidden">
+            ${commentsHtml}
+            <input type="text" id="commentInput-${post.id}" class="glass-input" placeholder="اكتب تعليقك هنا...">
+            <button type="button" class="btn-3d" onclick="addComment('${post.id}', '${post.authorUid}')">
+              <i class="fa-solid fa-paper-plane"></i> تعليق
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // تحديث صورة البروفايل عبر ImgBB
+    window.updateMyAvatar = async () => {
+      const file = document.getElementById("avatarUploadInput").files[0];
+      if (!file) return;
+      const statusEl = document.getElementById("profileStatusMsg");
+      statusEl.innerText = "جاري رفع الصورة وتحديث البروفايل...";
+      statusEl.classList.remove("hidden");
+
+      try {
+        const url = await SodfaLayout.uploadToImgBB(file);
+        const uid = SodfaLayout.currentUser.uid;
+        await update(ref(SodfaLayout.db, "users/" + uid), { avatar: url });
+        await update(ref(SodfaLayout.db, "online/" + uid), { avatar: url });
+
+        SodfaLayout.userProfile.avatar = url;
+        document.getElementById("profileAvatarImg").src = url;
+        SodfaLayout.renderHeader();
+        statusEl.innerText = "تم تحديث صورة البروفايل بنجاح";
+      } catch (e) {
+        statusEl.innerText = "حدث خطأ أثناء رفع الصورة";
+      }
+    };
+
+    // إرسال رسالة في الدردشة العامة
+    window.sendPublicChat = async () => {
+      const input = document.getElementById("publicChatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const msgRef = push(ref(SodfaLayout.db, "publicChat"));
+      await set(msgRef, {
+        authorUid: SodfaLayout.currentUser.uid,
+        authorName: SodfaLayout.userProfile.name,
+        text: text,
+        timestamp: Date.now()
+      });
+      input.value = "";
+    };
+
+    // نظام الأصدقاء
+    window.sendFriendRequest = async (targetUid, targetName, targetAvatar) => {
+      const myUid = SodfaLayout.currentUser.uid;
+      await set(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), {
+        uid: targetUid,
+        name: targetName,
+        avatar: targetAvatar,
+        status: "pending_sent"
+      });
+      await set(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`), {
+        uid: myUid,
+        name: SodfaLayout.userProfile.name,
+        avatar: SodfaLayout.userProfile.avatar,
+        status: "pending_received"
+      });
+    };
+
+    window.acceptFriend = async (targetUid) => {
+      const myUid = SodfaLayout.currentUser.uid;
+      await update(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), { status: "accepted" });
+      await update(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`), { status: "accepted" });
+    };
+
+    // فتح محادثة خاصة مع صديق مقبول فقط
+    window.openPrivateChat = (friendUid, friendName) => {
+      if (!myFriendsCache[friendUid] || myFriendsCache[friendUid].status !== "accepted") {
+        alert("لا يمكنك مراسلة هذا العضو إلا بعد أن يصبح صديقك.");
+        return;
+      }
+      activePrivateFriend = { uid: friendUid, name: friendName };
+      SodfaLayout.switchSection("messages");
+
+      document.getElementById("privateChatArea").classList.remove("hidden");
+      document.getElementById("privateChatHeader").innerText = "محادثة خاصة مع الصديق: " + friendName;
+
+      const roomId = [SodfaLayout.currentUser.uid, friendUid].sort().join("_");
+      onValue(ref(SodfaLayout.db, "privateMessages/" + roomId), (snap) => {
+        const box = document.getElementById("privateChatMessages");
+        let html = "";
+        snap.forEach((child) => {
+          const m = child.val();
+          html += `<div class="chat-msg"><span class="chat-msg-author">${m.senderName}:</span> ${m.text}</div>`;
+        });
+        box.innerHTML = html || `<div class="status-banner">ابدأ المحادثة مع صديقك الآن</div>`;
+        box.scrollTop = box.scrollHeight;
+      });
+    };
+
+    window.sendPrivateMessage = async () => {
+      if (!activePrivateFriend) return;
+      if (!myFriendsCache[activePrivateFriend.uid] || myFriendsCache[activePrivateFriend.uid].status !== "accepted") {
+        alert("المراسلة متاحة للأصدقاء فقط.");
+        return;
+      }
+      const input = document.getElementById("privateChatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const roomId = [SodfaLayout.currentUser.uid, activePrivateFriend.uid].sort().join("_");
+      const msgRef = push(ref(SodfaLayout.db, "privateMessages/" + roomId));
+      await set(msgRef, {
+        senderUid: SodfaLayout.currentUser.uid,
+        senderName: SodfaLayout.userProfile.name,
+        text: text,
+        timestamp: Date.now()
+      });
+      input.value = "";
+    };
+
+    // تفعيل جميع المستمعين المباشرين من Firebase
+    function initAllListeners() {
+      const myUid = SodfaLayout.currentUser.uid;
+
+      // 1. الاستماع للمنشورات (الرئيسية + المنتدى + آخر 5 منشورات في البروفايل)
+      onValue(ref(SodfaLayout.db, "posts"), (snap) => {
+        const list = [];
+        snap.forEach((child) => {
+          list.push(child.val());
+        });
+        // الأحدث دائماً هو الأول والأقدم ينزل تحت
+        list.sort((a, b) => b.timestamp - a.timestamp);
+        allPostsCache = list;
+
+        let homeHtml = "";
+        let forumHtml = "";
+        const myPosts = [];
+        const myPhotos = [];
+
+        for (let i = 0; i < list.length; i++) {
+          const p = list[i];
+          if (p.category === "forum") {
+            forumHtml += buildPostCard(p);
+          } else {
+            homeHtml += buildPostCard(p);
+          }
+
+          if (p.authorUid === myUid) {
+            myPosts.push(p);
+            if (p.imageUrl) myPhotos.push(p.imageUrl);
+          }
+        }
+
+        document.getElementById("homePostsList").innerHTML = homeHtml || `<div class="status-banner">لا توجد منشورات بعد، كن أول من ينشر!</div>`;
+        document.getElementById("forumPostsList").innerHTML = forumHtml || `<div class="status-banner">لا توجد أخبار في المنتدى حالياً</div>`;
+
+        // صور المستخدم في البروفايل
+        let photosHtml = "";
+        for (let j = 0; j < myPhotos.length; j++) {
+          photosHtml += `<img src="${myPhotos[j]}" alt="صورة" class="gallery-thumb">`;
+        }
+        document.getElementById("profilePhotosGallery").innerHTML = photosHtml || `<div class="status-banner">لم تقم بنشر صور بعد</div>`;
+
+        // إظهار 5 منشورات كحد أقصى في صفحة المستخدم الشخصية (الأحدث أولاً)
+        const latestFive = myPosts.slice(0, 5);
+        let profilePostsHtml = "";
+        for (let k = 0; k < latestFive.length; k++) {
+          profilePostsHtml += buildPostCard(latestFive[k]);
+        }
+        document.getElementById("profileLatestPosts").innerHTML = profilePostsHtml || `<div class="status-banner">لا توجد منشورات في ملفك الشخصي</div>`;
+      });
+
+      // 2. الاستماع للمتواجدين حالياً
+      onValue(ref(SodfaLayout.db, "online"), (snap) => {
+        const container = document.getElementById("onlineUsersList");
+        let html = "";
+        snap.forEach((child) => {
+          const u = child.val();
+          html += `
+            <div class="member-row clearfix">
+              <img src="${u.avatar}" alt="صورة" class="member-avatar">
+              <div class="member-info">
+                <strong style="color: #059669;"><i class="fa-solid fa-circle" style="font-size:10px;"></i> ${u.name}</strong>
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+      });
+
+      // 3. الاستماع للدردشة العامة
+      onValue(ref(SodfaLayout.db, "publicChat"), (snap) => {
+        const box = document.getElementById("publicChatMessages");
+        let html = "";
+        snap.forEach((child) => {
+          const m = child.val();
+          html += `<div class="chat-msg"><span class="chat-msg-author">${m.authorName}:</span> ${m.text}</div>`;
+        });
+        box.innerHTML = html || `<div class="status-banner">ابدأ الدردشة العامة مع الأعضاء الآن</div>`;
+        box.scrollTop = box.scrollHeight;
+      });
+
+      // 4. الاستماع للأصدقاء والأعضاء
+      onValue(ref(SodfaLayout.db, `friends/${myUid}`), (friendSnap) => {
+        myFriendsCache = friendSnap.val() || {};
+
+        let reqHtml = "";
+        let acceptedHtml = "";
+        let selectorHtml = "";
+
+        Object.values(myFriendsCache).forEach((f) => {
+          if (f.status === "pending_received") {
+            reqHtml += `
+              <div class="member-row clearfix">
+                <img src="${f.avatar}" alt="صورة" class="member-avatar">
+                <div class="member-info"><strong>${f.name}</strong> (طلب صداقة)</div>
+                <div class="member-actions">
+                  <button type="button" class="btn-3d btn-emerald" onclick="acceptFriend('${f.uid}')">
+                    <i class="fa-solid fa-check"></i> قبول
+                  </button>
+                </div>
+              </div>
+            `;
+          } else if (f.status === "accepted") {
+            acceptedHtml += `
+              <div class="member-row clearfix">
+                <img src="${f.avatar}" alt="صورة" class="member-avatar">
+                <div class="member-info"><strong>${f.name}</strong></div>
+                <div class="member-actions">
+                  <button type="button" class="btn-3d" onclick="openPrivateChat('${f.uid}', '${f.name}')">
+                    <i class="fa-solid fa-envelope"></i> مراسلة
+                  </button>
+                </div>
+              </div>
+            `;
+            selectorHtml += `
+              <button type="button" class="btn-3d btn-soft" onclick="openPrivateChat('${f.uid}', '${f.name}')">
+                <i class="fa-solid fa-user"></i> ${f.name}
+              </button>
+            `;
+          }
+        });
+
+        document.getElementById("friendRequestsBox").innerHTML = reqHtml;
+        document.getElementById("profileFriendsList").innerHTML = acceptedHtml || `<div class="status-banner">لا يوجد أصدقاء مضافون بعد</div>`;
+        document.getElementById("privateFriendsSelector").innerHTML = selectorHtml || `<div class="status-banner">أضف أصدقاء أولاً لتتمكن من مراسلتهم بشكل خاص</div>`;
+
+        // جلب جميع الأعضاء لإرسال طلبات صداقة
+        get(ref(SodfaLayout.db, "users")).then((usersSnap) => {
+          let usersHtml = "";
+          usersSnap.forEach((child) => {
+            const u = child.val();
+            if (u.uid === myUid) return;
+            const rel = myFriendsCache[u.uid];
+            let actionBtn = "";
+            if (!rel) {
+              actionBtn = `<button type="button" class="btn-3d" onclick="sendFriendRequest('${u.uid}', '${u.name}', '${u.avatar}')"><i class="fa-solid fa-user-plus"></i> إضافة صديق</button>`;
+            } else if (rel.status === "pending_sent") {
+              actionBtn = `<span class="status-banner">تم إرسال الطلب</span>`;
+            } else if (rel.status === "accepted") {
+              actionBtn = `<button type="button" class="btn-3d btn-soft" onclick="openPrivateChat('${u.uid}', '${u.name}')"><i class="fa-solid fa-envelope"></i> مراسلة</button>`;
+            }
+            usersHtml += `
+              <div class="member-row clearfix">
+                <img src="${u.avatar}" alt="صورة" class="member-avatar">
+                <div class="member-info"><strong>${u.name}</strong></div>
+                <div class="member-actions">${actionBtn}</div>
+              </div>
+            `;
+          });
+          document.getElementById("allUsersForFriends").innerHTML = usersHtml;
+        });
+      });
+    }
+  </script>
+</body>
+</html>
