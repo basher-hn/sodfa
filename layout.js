@@ -1,5 +1,5 @@
 /* layout.js - المحرك المركزي لموقع صدفة حلوة */
-/* تصميم 3D زجاجي لامع للجوال - الألوان: الثلجي، الرمادي، الأبيض، الحبري */
+/* تصميم 3D زجاجي مجسم للهواتف الذكية - ألوان: ثلجي، رمادي، أبيض، حبري */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -51,9 +51,10 @@ const SodfaLayout = {
   isRegistering: false,
   onReadyCallback: null,
 
+  // قائمة الصفحات للروابط السريعة والقائمة الجانبية
   navItems: [
     { key: "home", label: "الرئيسية", icon: "fa-house", url: "index.html" },
-    { key: "online", label: "المتواجدين", icon: "fa-circle-dot", url: "online.html" },
+    { key: "online", label: "المتواجدون", icon: "fa-circle-dot", url: "online.html" },
     { key: "members", label: "المسجلين", icon: "fa-users", url: "members.html" },
     { key: "chat", label: "الدردشة", icon: "fa-comments", url: "chat.html" },
     { key: "forums", label: "المنتديات", icon: "fa-newspaper", url: "forum.html" },
@@ -74,6 +75,20 @@ const SodfaLayout = {
       const style = document.createElement("style");
       style.id = "sodfa-core-style";
       style.textContent = `
+        :root {
+          --color-ice: #e0f2fe;
+          --color-ice-glow: #93c5fd;
+          --color-gray-silver: #cbd5e1;
+          --color-gray-dark: #64748b;
+          --color-white: #ffffff;
+          --color-ink: #0f172a;
+          --color-ink-light: #1e293b;
+          --color-ink-navy: #1e3a8a;
+          --glass-bg: rgba(255, 255, 255, 0.94);
+          --glass-border: 1px solid rgba(255, 255, 255, 0.9);
+          --glass-shadow: 0 8px 24px rgba(15, 32, 67, 0.12);
+        }
+
         * {
           box-sizing: border-box;
           -webkit-tap-highlight-color: transparent;
@@ -81,12 +96,13 @@ const SodfaLayout = {
 
         body {
           margin: 0;
-          padding: 8px 8px 72px 8px;
+          padding: 6px 6px 74px 6px;
           font-family: Tahoma, Arial, sans-serif;
-          background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 50%, #bae6fd 100%);
+          background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 50%, #e0f2fe 100%);
           background-attachment: fixed;
-          color: #0f172a;
+          color: var(--color-ink);
           text-align: right;
+          direction: rtl;
         }
 
         .site-wrapper {
@@ -104,45 +120,45 @@ const SodfaLayout = {
           display: none !important;
         }
 
-        /* الكلاس الزجاجي 3D اللامع */
+        /* التصميم الزجاجي المجسم 3D */
         .glass-box {
-          background: rgba(255, 255, 255, 0.88);
+          background: var(--glass-bg);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
-          border-radius: 6px;
-          padding: 8px;
-          margin: 6px;
-          border-top: 2px solid #ffffff;
-          border-left: 1px solid rgba(255, 255, 255, 0.92);
-          border-right: 1px solid #cbd5e1;
-          border-bottom: 3px solid #94a3b8;
-          box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
+          border-radius: 12px;
+          padding: 10px;
+          margin: 8px 4px;
+          border-top: 2px solid rgba(255, 255, 255, 0.95);
+          border-left: 1px solid rgba(255, 255, 255, 0.85);
+          border-right: 1px solid rgba(203, 213, 225, 0.7);
+          border-bottom: 3px solid rgba(15, 23, 42, 0.28);
+          box-shadow: var(--glass-shadow), inset 0 1px 0 #ffffff;
         }
 
-        /* الهيدر 3D المخصص للجوال */
+        /* الهيدر 3D المحمول */
         .mobile-header-3d {
-          background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.92) 100%);
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.9) 100%);
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
-          border-radius: 6px;
+          border-radius: 12px;
           padding: 8px;
-          margin: 6px;
+          margin: 4px 4px 8px 4px;
           border-top: 2px solid #ffffff;
-          border-left: 1px solid #ffffff;
+          border-left: 1px solid rgba(255, 255, 255, 0.9);
           border-right: 1px solid #bae6fd;
-          border-bottom: 3px solid #7dd3fc;
-          box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14), inset 0 1px 0 #ffffff;
+          border-bottom: 3px solid var(--color-ice-glow);
+          box-shadow: 0 8px 20px rgba(2, 132, 199, 0.14), inset 0 1px 0 #ffffff;
         }
 
         .mobile-brand-row {
           text-align: center;
-          padding: 8px;
-          margin: 6px;
-          background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
-          border-radius: 6px;
-          border-top: 1px solid rgba(255, 255, 255, 0.45);
-          border-bottom: 3px solid #020617;
-          box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(224, 242, 254, 0.3);
+          padding: 6px;
+          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
+          border-radius: 10px;
+          border-top: 1px solid rgba(255, 255, 255, 0.35);
+          border-bottom: 3px solid #021a44;
+          box-shadow: 0 4px 10px rgba(15, 23, 42, 0.3);
+          margin-bottom: 8px;
         }
 
         .mobile-brand-title {
@@ -150,97 +166,86 @@ const SodfaLayout = {
           font-weight: bold;
           color: #ffffff;
           text-decoration: none;
-          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+          letter-spacing: 0.5px;
         }
 
         .mobile-brand-title i {
-          color: #7dd3fc;
-          margin-left: 5px;
+          color: var(--color-ice-glow);
+          margin-left: 4px;
         }
 
-        .mobile-user-table {
-          display: table;
-          width: 100%;
-          table-layout: fixed;
-        }
-
-        .mobile-user-right {
-          display: table-cell;
-          width: 44%;
-          text-align: right;
-          vertical-align: middle;
-        }
-
-        .mobile-user-left {
-          display: table-cell;
-          width: 56%;
-          text-align: left;
-          vertical-align: middle;
-          white-space: nowrap;
+        .mobile-user-bar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 2px 4px;
         }
 
         .mobile-user-pill {
-          display: inline-block;
+          display: flex;
+          align-items: center;
           background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
           border: 1px solid #bae6fd;
-          border-bottom: 3px solid #7dd3fc;
-          border-radius: 6px;
-          padding: 8px;
-          margin: 6px 2px;
+          border-bottom: 3px solid var(--color-ice-glow);
+          border-radius: 10px;
+          padding: 4px 8px;
           text-decoration: none;
-          color: #0f172a;
-          box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
-          max-width: 100%;
+          color: var(--color-ink);
+          box-shadow: 0 3px 6px rgba(2, 132, 199, 0.1);
         }
 
         .mobile-user-avatar {
-          width: 26px;
-          height: 26px;
-          border-radius: 6px;
-          vertical-align: middle;
+          width: 32px;
+          height: 32px;
+          border-radius: 8px;
           object-fit: cover;
-          border: 1px solid #1e3a8a;
+          border: 1px solid var(--color-ink-navy);
+          margin-left: 6px;
         }
 
         .mobile-user-info {
-          display: inline-block;
-          vertical-align: middle;
-          margin-right: 4px;
-          text-align: right;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
         }
 
         .mobile-user-name {
-          display: block;
           font-size: 11px;
           font-weight: bold;
-          color: #1e3a8a;
-          max-width: 68px;
+          color: var(--color-ink-navy);
+          max-width: 90px;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
         }
 
         .mobile-user-rank {
-          display: block;
-          font-size: 9px;
-          color: #64748b;
+          font-size: 8px;
+          color: var(--color-gray-dark);
+        }
+
+        .mobile-header-actions {
+          display: flex;
+          gap: 5px;
         }
 
         .mob-icon-btn {
-          display: inline-block;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           position: relative;
-          background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-          color: #1e3a8a;
+          width: 34px;
+          height: 34px;
+          background: linear-gradient(180deg, #ffffff 0%, var(--color-ice) 100%);
+          color: var(--color-ink-navy);
           border: 1px solid #bae6fd;
-          border-bottom: 3px solid #7dd3fc;
-          border-radius: 6px;
-          padding: 8px 7px;
-          margin: 6px 1px;
+          border-bottom: 3px solid var(--color-ice-glow);
+          border-radius: 8px;
           cursor: pointer;
           text-decoration: none;
-          box-shadow: 0 3px 6px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
-          font-size: 12px;
-          vertical-align: middle;
+          box-shadow: 0 3px 6px rgba(15, 23, 42, 0.08);
+          font-size: 14px;
         }
 
         .mob-icon-btn:active {
@@ -252,7 +257,7 @@ const SodfaLayout = {
           position: absolute;
           top: -4px;
           left: -4px;
-          background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+          background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
           color: #ffffff;
           font-size: 9px;
           font-weight: bold;
@@ -263,11 +268,11 @@ const SodfaLayout = {
 
         /* شريط التمرير الأفقي العلوي */
         .mob-nav-strip {
-          white-space: nowrap;
+          display: flex;
+          gap: 6px;
           overflow-x: auto;
-          padding: 4px 2px;
-          margin-top: 4px;
-          border-top: 1px solid #cbd5e1;
+          padding: 6px 2px;
+          margin-top: 6px;
           scrollbar-width: none;
         }
         .mob-nav-strip::-webkit-scrollbar {
@@ -275,119 +280,154 @@ const SodfaLayout = {
         }
 
         .mob-nav-pill {
-          display: inline-block;
-          background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-          color: #1e293b;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          flex-shrink: 0;
+          background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+          color: var(--color-ink-light);
           border: 1px solid #cbd5e1;
           border-bottom: 3px solid #94a3b8;
-          border-radius: 6px;
-          padding: 8px 10px;
-          margin: 6px 2px;
+          border-radius: 8px;
+          padding: 6px 10px;
           font-size: 11px;
           font-weight: bold;
           text-decoration: none;
-          box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+          box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
 
         .mob-nav-pill.active {
-          background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
           color: #ffffff;
-          border-color: #0f172a;
-          border-bottom: 3px solid #020617;
-          box-shadow: 0 3px 8px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(224, 242, 254, 0.35);
+          border-color: var(--color-ink);
+          border-bottom: 3px solid #000000;
+          box-shadow: 0 3px 8px rgba(15, 23, 42, 0.25);
         }
 
-        /* القائمة الجانبية 3D (Drawer) */
+        /* القائمة الجانبية 3D المتنقلة (Drawer) */
         .drawer-overlay {
           position: fixed;
           top: 0;
           left: 0;
           width: 100%;
           height: 100%;
-          background: rgba(15, 23, 42, 0.62);
+          background: rgba(15, 23, 42, 0.55);
           backdrop-filter: blur(4px);
           z-index: 1000;
-          display: none;
+          opacity: 0;
+          visibility: hidden;
+          transition: all 0.3s ease;
         }
 
         .drawer-overlay.open {
-          display: block;
+          opacity: 1;
+          visibility: visible;
         }
 
         .drawer-sidebar {
           position: fixed;
           top: 0;
-          right: 0;
-          width: 265px;
+          right: -280px;
+          width: 270px;
           height: 100%;
-          background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-          box-shadow: -6px 0 24px rgba(15, 23, 42, 0.32);
+          background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+          box-shadow: -6px 0 26px rgba(15, 23, 42, 0.25);
           z-index: 1001;
-          padding: 8px;
-          border-left: 2px solid #7dd3fc;
-          overflow-y: auto;
+          transition: right 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+          padding: 14px;
+          border-left: 2px solid var(--color-ice-glow);
+          display: flex;
+          flex-direction: column;
+        }
+
+        .drawer-overlay.open .drawer-sidebar {
+          right: 0;
         }
 
         .drawer-header {
-          padding: 8px;
-          margin: 6px;
-          border-bottom: 1px solid #cbd5e1;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding-bottom: 12px;
+          border-bottom: 1px solid var(--color-gray-silver);
+          margin-bottom: 12px;
+        }
+
+        .drawer-user-info {
+          display: flex;
+          align-items: center;
+          gap: 8px;
         }
 
         .drawer-avatar {
-          float: right;
-          width: 42px;
-          height: 42px;
-          border-radius: 6px;
+          width: 44px;
+          height: 44px;
+          border-radius: 8px;
           object-fit: cover;
-          border: 2px solid #1e3a8a;
-          margin-left: 8px;
+          border: 2px solid var(--color-ink-navy);
         }
 
         .drawer-close {
-          float: left;
-          border-radius: 6px;
-          padding: 8px 10px;
-          background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-          color: #0f172a;
-          border: 1px solid #cbd5e1;
-          border-bottom: 3px solid #94a3b8;
+          width: 32px;
+          height: 32px;
+          border-radius: 8px;
+          background: linear-gradient(180deg, #ffffff 0%, #fee2e2 100%);
+          color: #ef4444;
+          border: 1px solid #fca5a5;
+          border-bottom: 3px solid #ef4444;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           cursor: pointer;
         }
 
+        .drawer-menu-list {
+          flex: 1;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+
         .drawer-item {
-          display: block;
-          padding: 8px 10px;
-          margin: 6px;
-          border-radius: 6px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 10px 12px;
+          border-radius: 8px;
           text-decoration: none;
-          color: #0f172a;
+          color: var(--color-ink);
           font-size: 13px;
           font-weight: bold;
           background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-          border: 1px solid #cbd5e1;
-          border-bottom: 3px solid #94a3b8;
-          box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+          border: 1px solid var(--color-gray-silver);
+          border-bottom: 3px solid #cbd5e1;
+          transition: all 0.2s;
+        }
+
+        .drawer-item:active {
+          transform: translateY(1px);
+          border-bottom-width: 1px;
         }
 
         .drawer-item.active {
-          background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
           color: #ffffff;
-          border-color: #0f172a;
-          border-bottom: 3px solid #020617;
+          border-color: var(--color-ink);
+          border-bottom: 3px solid #021a44;
         }
 
         .drawer-item i {
-          width: 20px;
+          width: 18px;
           text-align: center;
-          margin-left: 6px;
+          font-size: 14px;
         }
 
         .drawer-item.admin-only {
-          background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
-          color: #0f172a;
-          border-color: #38bdf8;
-          border-bottom: 3px solid #1e3a8a;
+          background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+          color: #92400e;
+          border-color: #fcd34d;
+          border-bottom: 3px solid #b45309;
         }
 
         /* شريط التنقل السفلي الثابت للجوال */
@@ -396,62 +436,61 @@ const SodfaLayout = {
           bottom: 0;
           left: 0;
           right: 0;
-          background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.95) 100%);
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.92) 100%);
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
           border-top: 2px solid #ffffff;
-          box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.14);
-          display: table;
-          width: 100%;
-          table-layout: fixed;
-          padding: 4px 0;
+          border-bottom: 1px solid #bae6fd;
+          box-shadow: 0 -4px 16px rgba(15, 32, 67, 0.12);
+          display: flex;
+          justify-content: space-around;
+          padding: 6px 0;
           z-index: 999;
         }
 
         .bottom-tab-item {
-          display: table-cell;
-          text-align: center;
-          vertical-align: middle;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 2px;
           text-decoration: none;
-          color: #64748b;
+          color: var(--color-gray-dark);
           font-size: 10px;
           font-weight: bold;
-          padding: 4px 2px;
+          flex: 1;
         }
 
         .bottom-tab-item i {
-          display: block;
-          font-size: 15px;
-          padding: 4px 8px;
-          margin: 0 auto 2px auto;
-          width: 36px;
-          border-radius: 6px;
+          font-size: 16px;
+          padding: 4px 10px;
+          border-radius: 8px;
+          transition: all 0.2s;
         }
 
         .bottom-tab-item.active {
-          color: #1e3a8a;
+          color: var(--color-ink-navy);
         }
 
         .bottom-tab-item.active i {
-          background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
-          color: #ffffff;
-          box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+          background: linear-gradient(180deg, var(--color-ice) 0%, var(--color-ice-glow) 100%);
+          color: var(--color-ink-navy);
+          box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(2, 132, 199, 0.2);
         }
 
-        /* حقول الإدخال المشتركة */
+        /* حقول الإدخال والأزرار 3D المشتركة */
         .glass-input, .glass-textarea {
           display: block;
-          width: calc(100% - 12px);
-          margin: 6px;
-          padding: 8px;
-          border-radius: 6px;
+          width: 100%;
+          padding: 9px 11px;
+          margin: 6px 0;
+          border-radius: 8px;
           border: 1px solid #cbd5e1;
-          background: rgba(255, 255, 255, 0.96);
-          color: #0f172a;
+          background: rgba(255, 255, 255, 0.95);
+          color: var(--color-ink);
           font-family: Tahoma, Arial, sans-serif;
           font-size: 13px;
           text-align: right;
-          box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.06);
+          box-shadow: inset 0 2px 4px rgba(2, 132, 199, 0.05);
           outline: none;
         }
 
@@ -462,23 +501,23 @@ const SodfaLayout = {
 
         .input-group-table {
           display: table;
-          width: calc(100% - 12px);
-          margin: 6px;
-          background: rgba(255, 255, 255, 0.96);
+          width: 100%;
+          margin: 6px 0;
+          background: rgba(255, 255, 255, 0.95);
           border: 1px solid #cbd5e1;
           border-bottom: 2px solid #94a3b8;
-          border-radius: 6px;
-          box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.06);
+          border-radius: 8px;
+          box-shadow: inset 0 2px 4px rgba(2, 132, 199, 0.05);
         }
 
         .input-icon-cell {
           display: table-cell;
-          width: 40px;
+          width: 38px;
           text-align: center;
           vertical-align: middle;
-          color: #1e3a8a;
+          color: var(--color-ink-navy);
           font-size: 14px;
-          border-left: 1px solid #e0f2fe;
+          border-left: 1px solid var(--color-ice);
         }
 
         .input-field-cell {
@@ -490,31 +529,30 @@ const SodfaLayout = {
           width: 100%;
           border: none;
           background: transparent;
-          padding: 8px;
+          padding: 9px 10px;
           font-family: Tahoma, Arial, sans-serif;
           font-size: 13px;
-          color: #0f172a;
+          color: var(--color-ink);
           text-align: right;
           outline: none;
         }
 
-        /* الأزرار 3D المشتركة */
         .btn-3d {
           display: inline-block;
-          background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
           color: #ffffff;
           border: none;
-          border-radius: 6px;
+          border-radius: 8px;
           padding: 8px 14px;
-          margin: 6px 4px;
+          margin: 4px;
           font-family: Tahoma, Arial, sans-serif;
           font-size: 12px;
           font-weight: bold;
           cursor: pointer;
           text-decoration: none;
           border-top: 1px solid rgba(255, 255, 255, 0.35);
-          border-bottom: 3px solid #020617;
-          box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
+          border-bottom: 3px solid #000000;
+          box-shadow: 0 4px 8px rgba(15, 23, 42, 0.2);
           text-align: center;
         }
 
@@ -525,52 +563,48 @@ const SodfaLayout = {
 
         .btn-full {
           display: block;
-          width: calc(100% - 12px);
-          margin: 6px;
+          width: 100%;
+          margin: 6px 0;
           padding: 10px 8px;
           font-size: 13px;
         }
 
         .btn-soft {
-          background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-          color: #1e3a8a;
+          background: linear-gradient(180deg, #ffffff 0%, var(--color-ice) 100%);
+          color: var(--color-ink-navy);
           border: 1px solid #bae6fd;
-          border-bottom: 3px solid #7dd3fc;
-          box-shadow: 0 3px 6px rgba(15, 23, 42, 0.08);
+          border-bottom: 3px solid var(--color-ice-glow);
+          box-shadow: 0 3px 6px rgba(15, 23, 42, 0.06);
         }
 
         .btn-emerald {
-          background: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 100%);
-          color: #ffffff;
-          border-bottom: 3px solid #0f172a;
+          background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+          border-bottom: 3px solid #047857;
         }
 
         .btn-amber {
-          background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
-          color: #ffffff;
-          border-bottom: 3px solid #020617;
+          background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+          border-bottom: 3px solid #b45309;
         }
 
         .btn-violet {
-          background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
-          color: #ffffff;
-          border-bottom: 3px solid #020617;
+          background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+          border-bottom: 3px solid #5b21b6;
         }
 
         .btn-danger {
-          background: linear-gradient(180deg, #475569 0%, #0f172a 100%);
-          color: #ffffff;
-          border-bottom: 3px solid #020617;
+          background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+          border-bottom: 3px solid #be123c;
         }
 
         .btn-google-3d {
           display: block;
-          width: calc(100% - 12px);
-          margin: 6px;
+          width: 100%;
+          margin: 6px 0;
           padding: 10px 8px;
-          border-radius: 6px;
-          background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-          color: #0f172a;
+          border-radius: 8px;
+          background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+          color: var(--color-ink);
           font-family: Tahoma, Arial, sans-serif;
           font-size: 13px;
           font-weight: bold;
@@ -582,7 +616,7 @@ const SodfaLayout = {
         }
 
         .google-icon-badge {
-          color: #1e3a8a;
+          color: #ea4335;
           font-size: 15px;
           margin-left: 6px;
           vertical-align: middle;
@@ -590,8 +624,8 @@ const SodfaLayout = {
 
         .auth-card {
           max-width: 440px;
-          margin: 12px auto;
-          padding: 8px;
+          margin: 14px auto;
+          padding: 12px;
           text-align: center;
         }
 
@@ -600,50 +634,50 @@ const SodfaLayout = {
           width: 52px;
           height: 52px;
           line-height: 52px;
-          border-radius: 6px;
+          border-radius: 10px;
           margin: 6px;
           font-size: 22px;
           color: #ffffff;
-          background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
           border-top: 1px solid rgba(255, 255, 255, 0.4);
-          border-bottom: 3px solid #020617;
+          border-bottom: 3px solid #021a44;
           box-shadow: 0 6px 14px rgba(15, 23, 42, 0.25);
         }
 
         .auth-divider {
-          margin: 12px 6px;
+          margin: 12px 0;
           padding: 4px;
           font-size: 11px;
-          color: #64748b;
-          border-bottom: 1px solid #cbd5e1;
+          color: var(--color-gray-dark);
+          border-bottom: 1px solid var(--color-gray-silver);
           line-height: 0.1em;
         }
 
         .auth-divider span {
-          background: #f1f5f9;
+          background: #f8fafc;
           padding: 0 10px;
           border-radius: 6px;
         }
 
         .rank-badge {
           display: inline-block;
-          background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
-          color: #1e3a8a;
-          border: 1px solid #7dd3fc;
+          background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+          color: #92400e;
+          border: 1px solid #fcd34d;
           border-radius: 6px;
-          padding: 3px 7px;
-          margin: 2px 3px;
+          padding: 2px 6px;
+          margin: 1px 3px;
           font-size: 10px;
           font-weight: bold;
         }
 
         .status-banner {
-          background: #e0f2fe;
-          color: #1e3a8a;
-          border: 1px solid #7dd3fc;
-          border-radius: 6px;
+          background: var(--color-ice);
+          color: var(--color-ink-navy);
+          border: 1px solid var(--color-ice-glow);
+          border-radius: 8px;
           padding: 8px;
-          margin: 6px;
+          margin: 6px 4px;
           font-size: 12px;
           text-align: center;
           font-weight: bold;
@@ -652,16 +686,19 @@ const SodfaLayout = {
         .section-heading {
           font-size: 14px;
           font-weight: bold;
-          color: #1e3a8a;
-          padding: 8px;
-          margin: 6px;
-          border-bottom: 1px solid #cbd5e1;
+          color: var(--color-ink-navy);
+          padding: 6px 2px;
+          margin: 4px;
+          border-bottom: 1px solid var(--color-ice-glow);
+          display: flex;
+          align-items: center;
+          gap: 6px;
         }
 
         .footer-box {
           text-align: center;
           font-size: 11px;
-          color: #64748b;
+          color: var(--color-gray-dark);
         }
       `;
       document.head.appendChild(style);
@@ -682,6 +719,7 @@ const SodfaLayout = {
     });
   },
 
+  // دالة المزامنة الشاملة للاسم والصورة في جميع أرجاء الموقع
   syncUserEverywhere: async function (uid, newName, newAvatar, extraUserFields) {
     const updates = {};
 
@@ -827,24 +865,24 @@ const SodfaLayout = {
 
     headerTarget.innerHTML = `
       <div class="mobile-header-3d">
+        <!-- شريط الشعار -->
         <div class="mobile-brand-row">
           <a href="index.html" class="mobile-brand-title">
             <i class="fa-solid fa-feather-pointed"></i> صدفة حلوة
           </a>
         </div>
 
-        <div class="mobile-user-table">
-          <div class="mobile-user-right">
-            <a href="profile.html" class="mobile-user-pill">
-              <img src="${userAvatar}" class="mobile-user-avatar" alt="صورة">
-              <div class="mobile-user-info">
-                <span class="mobile-user-name">${userName}</span>
-                <span class="mobile-user-rank"><i class="fa-solid fa-award" style="color:#1e3a8a;"></i> ${userRank}</span>
-              </div>
-            </a>
-          </div>
+        <!-- شريط المشترك والأيقونات -->
+        <div class="mobile-user-bar">
+          <a href="profile.html" class="mobile-user-pill">
+            <img src="${userAvatar}" class="mobile-user-avatar" alt="avatar">
+            <div class="mobile-user-info">
+              <span class="mobile-user-name">${userName}</span>
+              <span class="mobile-user-rank"><i class="fa-solid fa-award" style="color:#d97706;"></i> ${userRank}</span>
+            </div>
+          </a>
 
-          <div class="mobile-user-left">
+          <div class="mobile-header-actions">
             <a href="notifications.html" class="mob-icon-btn" title="الإشعارات">
               <i class="fa-solid fa-bell"></i>
               <span class="mob-notif-badge" id="notifCountBadge">0</span>
@@ -852,44 +890,42 @@ const SodfaLayout = {
             <a href="messages.html" class="mob-icon-btn" title="الرسائل">
               <i class="fa-solid fa-envelope"></i>
             </a>
-            ${this.isAdmin() ? `
-              <a href="admin.html" class="mob-icon-btn" title="لوحة الإدارة">
-                <i class="fa-solid fa-shield-halved"></i>
-              </a>
-            ` : ""}
             <button type="button" class="mob-icon-btn" id="drawerToggleBtn" title="القائمة">
               <i class="fa-solid fa-bars"></i>
             </button>
           </div>
         </div>
 
+        <!-- شريط التمرير السريع -->
         <div class="mob-nav-strip">
           ${navStripHtml}
         </div>
       </div>
 
-      <!-- القائمة الجانبية الشاملة -->
+      <!-- القائمة الجانبية (Drawer) -->
       <div class="drawer-overlay" id="sideDrawerOverlay">
         <div class="drawer-sidebar">
-          <div class="drawer-header clearfix">
-            <img src="${userAvatar}" class="drawer-avatar" alt="صورة">
-            <div style="float:right; padding-top:4px;">
-              <strong style="font-size:13px; color:#1e3a8a;">${userName}</strong>
-              <div style="font-size:10px; color:#64748b;">${userRank}</div>
+          <div class="drawer-header">
+            <div class="drawer-user-info">
+              <img src="${userAvatar}" class="drawer-avatar" alt="avatar">
+              <div>
+                <strong style="font-size:13px; color:var(--color-ink-navy);">${userName}</strong>
+                <div style="font-size:10px; color:var(--color-gray-dark);">${userRank}</div>
+              </div>
             </div>
             <button type="button" class="drawer-close" id="drawerCloseBtn">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
 
-          <div>
+          <div class="drawer-menu-list">
             ${this.isAdmin() ? `
               <a href="admin.html" class="drawer-item admin-only ${this.activePage === 'admin' ? 'active' : ''}">
                 <i class="fa-solid fa-shield-halved"></i> لوحة الإدارة الخاصة
               </a>
             ` : ''}
             <a href="index.html" class="drawer-item ${this.activePage === 'home' ? 'active' : ''}">
-              <i class="fa-solid fa-house"></i> الصفحة الرئيسية
+              <i class="fa-solid fa-house"></i> الرئيسية
             </a>
             <a href="profile.html" class="drawer-item ${this.activePage === 'profile' ? 'active' : ''}">
               <i class="fa-solid fa-user"></i> الملف الشخصي
@@ -904,13 +940,13 @@ const SodfaLayout = {
               <i class="fa-solid fa-users"></i> جميع المسجلين
             </a>
             <a href="chat.html" class="drawer-item ${this.activePage === 'chat' ? 'active' : ''}">
-              <i class="fa-solid fa-comments"></i> الدردشة العامة
+              <i class="fa-solid fa-comments"></i> غرفة الدردشة العامة
             </a>
             <a href="messages.html" class="drawer-item ${this.activePage === 'messages' ? 'active' : ''}">
               <i class="fa-solid fa-envelope"></i> الرسائل الخاصة
             </a>
-            <a href="forum.html" class="drawer-item ${this.activePage === 'forums' ? 'active' : ''}">
-              <i class="fa-solid fa-newspaper"></i> المنتديات
+            <a href="forum.html" class="drawer-item ${this.activePage === 'forums' || this.activePage === 'forum' ? 'active' : ''}">
+              <i class="fa-solid fa-newspaper"></i> منتدى صدفة حلوة
             </a>
             <a href="user-friends.html" class="drawer-item ${this.activePage === 'friends' ? 'active' : ''}">
               <i class="fa-solid fa-user-group"></i> أصدقائي
@@ -918,23 +954,26 @@ const SodfaLayout = {
             <a href="user-photos.html" class="drawer-item">
               <i class="fa-solid fa-images"></i> ألبوم صوري
             </a>
+            <a href="upload-photo.html" class="drawer-item ${this.activePage === 'photos' ? 'active' : ''}">
+              <i class="fa-solid fa-cloud-arrow-up"></i> معرض وتنزيل الصور
+            </a>
             <a href="photos.html" class="drawer-item">
               <i class="fa-solid fa-camera"></i> رفع صورة جديدة
-            </a>
-            <a href="upload-photo.html" class="drawer-item ${this.activePage === 'photos' ? 'active' : ''}">
-              <i class="fa-solid fa-download"></i> معرض وتنزيل الصور
             </a>
             <a href="notifications.html" class="drawer-item ${this.activePage === 'notifications' ? 'active' : ''}">
               <i class="fa-solid fa-bell"></i> الإشعارات
             </a>
-            <button type="button" class="drawer-item" style="width:calc(100% - 12px); text-align:right; cursor:pointer;" id="drawerLogoutBtn">
-              <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج
-            </button>
+            <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--color-gray-silver);">
+              <button type="button" class="drawer-item" style="width:100%; text-align:right;" id="drawerLogoutBtn">
+                <i class="fa-solid fa-right-from-bracket" style="color:#ef4444;"></i> تسجيل الخروج
+              </button>
+            </div>
           </div>
         </div>
       </div>
     `;
 
+    // تفعيل أحداث القائمة الجانبية
     const overlay = document.getElementById("sideDrawerOverlay");
     const toggleBtn = document.getElementById("drawerToggleBtn");
     const closeBtn = document.getElementById("drawerCloseBtn");
@@ -1026,13 +1065,13 @@ const SodfaLayout = {
     let color = "#1e3a8a";
     if (type === "like") {
       icon = "fa-heart";
-      color = "#1e3a8a";
+      color = "#e11d48";
     } else if (type === "comment" || type === "reply") {
       icon = "fa-comment";
       color = "#1e3a8a";
     } else if (type === "friend") {
       icon = "fa-user-plus";
-      color = "#0f172a";
+      color = "#059669";
     }
 
     const notifRef = push(ref(db, "notifications/" + targetUid));
