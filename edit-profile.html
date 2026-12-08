@@ -1,1 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - تعديل الملف الشخصي</title>
+</head>
+<body>
 
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="editProfileBox" class="glass-box clearfix hidden">
+      <div class="section-heading">
+        <i class="fa-solid fa-user-pen"></i> تعديل بيانات الملف الشخصي
+      </div>
+
+      <div style="text-align: center; margin: 6px;">
+        <img id="editAvatarPreview" src="" alt="الصورة الشخصية" style="width:96px; height:96px; border-radius:6px; object-fit:cover; border:2px solid #38bdf8; padding:3px; background:#ffffff;">
+        <div style="margin-top: 6px;">
+          <input type="file" id="newAvatarInput" accept="image/*" class="hidden" onchange="previewAvatarChoice()">
+          <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('newAvatarInput').click()">
+            <i class="fa-solid fa-camera"></i> اختيار صورة شخصية جديدة
+          </button>
+        </div>
+      </div>
+
+      <div style="padding: 4px 8px; font-size: 12px; font-weight: bold; color: #0369a1;">الاسم المستعار:</div>
+      <input type="text" id="editNameInput" class="glass-input" placeholder="اكتب اسمك المستعار">
+
+      <div style="padding: 4px 8px; font-size: 12px; font-weight: bold; color: #0369a1;">المدينة / البلد:</div>
+      <input type="text" id="editCityInput" class="glass-input" placeholder="مثال: بغداد، البصرة، كربلاء...">
+
+      <div style="padding: 4px 8px; font-size: 12px; font-weight: bold; color: #0369a1;">النبذة الشخصية:</div>
+      <textarea id="editBioInput" class="glass-textarea" placeholder="اكتب عبارة تعريفية قصيرة عن نفسك..."></textarea>
+
+      <div id="editProfileStatus" class="status-banner hidden"></div>
+
+      <div style="text-align: center; margin-top: 8px;">
+        <button type="button" id="saveProfileBtn" class="btn-3d btn-emerald" onclick="saveProfileChanges()">
+          <i class="fa-solid fa-check"></i> حفظ التعديلات
+        </button>
+        <a href="profile.html" class="btn-3d btn-soft">
+          <i class="fa-solid fa-arrow-right"></i> العودة للبروفايل
+        </a>
+      </div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, update } = SodfaLayout.dbRefs;
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "profile",
+      onReady: (profile) => {
+        document.getElementById("editProfileBox").classList.remove("hidden");
+        document.getElementById("editAvatarPreview").src = profile.avatar;
+        document.getElementById("editNameInput").value = profile.name || "";
+        document.getElementById("editCityInput").value = profile.city || "العراق";
+        document.getElementById("editBioInput").value = profile.bio || "";
+      }
+    });
+
+    window.previewAvatarChoice = () => {
+      const file = document.getElementById("newAvatarInput").files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById("editAvatarPreview").src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    };
+
+    window.saveProfileChanges = async () => {
+      const name = document.getElementById("editNameInput").value.trim();
+      const city = document.getElementById("editCityInput").value.trim();
+      const bio = document.getElementById("editBioInput").value.trim();
+      const avatarFile = document.getElementById("newAvatarInput").files[0];
+
+      if (!name) {
+        alert("الاسم المستعار مطلوب");
+        return;
+      }
+
+      const btn = document.getElementById("saveProfileBtn");
+      const statusEl = document.getElementById("editProfileStatus");
+      btn.disabled = true;
+      statusEl.innerText = "جاري حفظ البيانات وتحديث الملف الشخصي...";
+      statusEl.classList.remove("hidden");
+
+      try {
+        const uid = SodfaLayout.currentUser.uid;
+        let avatarUrl = SodfaLayout.userProfile.avatar;
+
+        if (avatarFile) {
+          avatarUrl = await SodfaLayout.uploadToImgBB(avatarFile);
+        }
+
+        const updates = {
+          name: name,
+          city: city || "العراق",
+          bio: bio,
+          avatar: avatarUrl
+        };
+
+        await update(ref(SodfaLayout.db, "users/" + uid), updates);
+        await update(ref(SodfaLayout.db, "online/" + uid), {
+          name: name,
+          avatar: avatarUrl
+        });
+
+        window.location.replace("profile.html");
+      } catch (e) {
+        btn.disabled = false;
+        statusEl.innerText = "حدث خطأ أثناء الحفظ: " + e.message;
+      }
+    };
+  </script>
+</body>
+</html>
