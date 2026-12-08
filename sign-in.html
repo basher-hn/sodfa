@@ -21,7 +21,6 @@
         أهلاً بعودتك إلى مجتمع صدفة حلوة
       </div>
 
-      <!-- البريد الإلكتروني -->
       <div class="input-group-table">
         <div class="input-field-cell">
           <input type="email" id="loginEmail" class="clean-input" placeholder="البريد الإلكتروني">
@@ -31,7 +30,6 @@
         </div>
       </div>
 
-      <!-- كلمة المرور -->
       <div class="input-group-table">
         <div class="input-field-cell">
           <input type="password" id="loginPass" class="clean-input" placeholder="كلمة المرور">
@@ -49,7 +47,6 @@
         <span>أو الدخول السريع من الجوال</span>
       </div>
 
-      <!-- زر الدخول واختيار الإيميل عبر Google -->
       <button type="button" class="btn-google-3d" onclick="submitGoogleLogin()">
         <span>الدخول باستخدام حساب Google</span>
         <i class="fa-brands fa-google google-icon-badge"></i>
@@ -98,7 +95,7 @@
     };
 
     window.submitGoogleLogin = async () => {
-      showStatus("جاري فتح حسابات Google...");
+      showStatus("جاري فتح قائمة حسابات Google...");
       try {
         await SodfaLayout.loginWithGoogle();
       } catch (e) {
