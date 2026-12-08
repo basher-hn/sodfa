@@ -1,1 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - الملف الشخصي</title>
+  <style>
+    .profile-hero {
+      text-align: center;
+      padding: 8px;
+      margin: 6px;
+    }
 
+    .profile-main-avatar {
+      width: 105px;
+      height: 105px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 6px;
+      padding: 4px;
+      background: #ffffff;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.22);
+    }
+
+    .profile-name-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #0284c7;
+      margin: 6px;
+    }
+
+    .profile-bio-box {
+      background: rgba(240, 249, 255, 0.85);
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px auto;
+      max-width: 520px;
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .mini-thumb {
+      display: inline-block;
+      width: 82px;
+      height: 82px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 6px 4px;
+      padding: 2px;
+      background: #ffffff;
+      border: 1px solid #7dd3fc;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.14);
+    }
+
+    .friend-mini-card {
+      display: inline-block;
+      width: 96px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #bae6fd;
+      border-bottom: 2px solid #7dd3fc;
+      border-radius: 6px;
+      padding: 8px 4px;
+      margin: 6px 4px;
+      text-align: center;
+      text-decoration: none;
+      color: #0f172a;
+      vertical-align: top;
+    }
+
+    .friend-mini-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid #38bdf8;
+    }
+
+    .friend-mini-name {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 4px;
+      color: #0369a1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .post-head {
+      padding: 4px;
+      border-bottom: 1px solid rgba(186, 230, 253, 0.65);
+      margin-bottom: 6px;
+    }
+
+    .post-user-img {
+      float: right;
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 6px;
+      padding: 2px;
+      background: #ffffff;
+      border: 1px solid #7dd3fc;
+    }
+
+    .post-meta {
+      float: right;
+      margin: 6px;
+      padding: 4px;
+    }
+
+    .post-content {
+      padding: 8px;
+      margin: 6px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #334155;
+    }
+
+    .post-photo {
+      display: block;
+      width: calc(100% - 12px);
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin: 6px;
+      padding: 3px;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+    }
+
+    .post-bar {
+      text-align: center;
+      border-top: 1px solid rgba(186, 230, 253, 0.65);
+      padding-top: 4px;
+    }
+
+    .interact-btn {
+      display: inline-block;
+      width: 46%;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 2px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .interact-btn.liked {
+      background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
+      color: #e11d48;
+      border-color: #fda4af;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="profileWrapper" class="hidden">
+      <!-- بطاقة معلومات المشترك -->
+      <div class="glass-box profile-hero">
+        <img id="pAvatar" src="" alt="صورة المشترك" class="profile-main-avatar">
+        <div class="profile-name-title" id="pName"></div>
+        <div>
+          <span class="rank-badge" id="pRank"></span>
+          <span style="font-size: 12px; color: #64748b; margin: 4px;">
+            <i class="fa-solid fa-location-dot"></i> <span id="pCity">العراق</span>
+          </span>
+        </div>
+
+        <div class="profile-bio-box" id="pBio"></div>
+
+        <!-- أزرار التحكم (تتغير تلقائياً حسب صاحب الملف) -->
+        <div id="profileActionButtons" style="margin-top: 8px;"></div>
+      </div>
+
+      <!-- قسم صور المشترك -->
+      <div class="glass-box clearfix">
+        <div class="section-heading clearfix">
+          <span><i class="fa-solid fa-images"></i> صور المشترك</span>
+          <a id="allPhotosLink" href="user-photos.html" class="btn-3d btn-soft" style="float: left; padding: 4px 10px; font-size: 12px;">
+            <i class="fa-solid fa-eye"></i> عرض كل الصور
+          </a>
+        </div>
+        <div id="profilePhotosPreview" style="text-align: center;"></div>
+      </div>
+
+      <!-- قسم أصدقاء المشترك -->
+      <div class="glass-box clearfix">
+        <div class="section-heading clearfix">
+          <span><i class="fa-solid fa-user-group"></i> أصدقاء المشترك</span>
+          <a id="allFriendsLink" href="user-friends.html" class="btn-3d btn-soft" style="float: left; padding: 4px 10px; font-size: 12px;">
+            <i class="fa-solid fa-users"></i> عرض كل الأصدقاء
+          </a>
+        </div>
+        <div id="profileFriendsPreview" style="text-align: center;"></div>
+      </div>
+
+      <!-- قسم منشورات المشترك (حد أقصى 5 منشورات والأحدث أولاً) -->
+      <div class="glass-box">
+        <div class="section-heading">
+          <i class="fa-solid fa-clock-rotate-left"></i> أحدث المنشورات (بحد أقصى 5 منشورات)
+        </div>
+        <div id="profileFivePostsContainer"></div>
+      </div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, get, set, update, remove, onValue } = SodfaLayout.dbRefs;
+    const params = new URLSearchParams(window.location.search);
+    let targetUid = params.get("uid");
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "profile",
+      onReady: async () => {
+        if (!targetUid) {
+          targetUid = SodfaLayout.currentUser.uid;
+        }
+        document.getElementById("profileWrapper").classList.remove("hidden");
+        document.getElementById("allPhotosLink").href = `user-photos.html?uid=${targetUid}`;
+        document.getElementById("allFriendsLink").href = `user-friends.html?uid=${targetUid}`;
+
+        await loadTargetUserProfile();
+        listenTargetFriends();
+        listenTargetPhotosAndPosts();
+      }
+    });
+
+    async function loadTargetUserProfile() {
+      const snap = await get(ref(SodfaLayout.db, "users/" + targetUid));
+      if (!snap.exists()) {
+        document.getElementById("profileWrapper").innerHTML = `<div class="status-banner">هذا الملف الشخصي غير موجود.</div>`;
+        return;
+      }
+
+      const u = snap.val();
+      document.getElementById("pAvatar").src = u.avatar;
+      document.getElementById("pName").innerText = u.name;
+      document.getElementById("pRank").innerHTML = `<i class="fa-solid fa-award"></i> ${u.rank || "عضو"}`;
+      document.getElementById("pCity").innerText = u.city || "العراق";
+      document.getElementById("pBio").innerText = u.bio || "مرحباً بكم في ملفي الشخصي على موقع صدفة حلوة";
+
+      renderRelationshipButtons(u);
+    }
+
+    function renderRelationshipButtons(targetUser) {
+      const myUid = SodfaLayout.currentUser.uid;
+      const box = document.getElementById("profileActionButtons");
+
+      if (targetUid === myUid) {
+        box.innerHTML = `
+          <a href="edit-profile.html" class="btn-3d">
+            <i class="fa-solid fa-user-pen"></i> تعديل الملف الشخصي
+          </a>
+          <a href="photos.html" class="btn-3d btn-soft">
+            <i class="fa-solid fa-camera"></i> رفع صورة جديدة
+          </a>
+          <button type="button" class="btn-3d btn-danger" onclick="SodfaLayout.logout()">
+            <i class="fa-solid fa-right-from-bracket"></i> تسجيل خروج
+          </button>
+        `;
+        return;
+      }
+
+      onValue(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), (snap) => {
+        if (!snap.exists()) {
+          box.innerHTML = `
+            <button type="button" class="btn-3d" onclick="sendProfileFriendReq('${targetUser.uid}', '${targetUser.name}', '${targetUser.avatar}')">
+              <i class="fa-solid fa-user-plus"></i> إضافة صديق
+            </button>
+          `;
+        } else {
+          const rel = snap.val();
+          if (rel.status === "pending_sent") {
+            box.innerHTML = `<span class="status-banner">تم إرسال طلب الصداقة وبانتظار الموافقة</span>`;
+          } else if (rel.status === "pending_received") {
+            box.innerHTML = `
+              <button type="button" class="btn-3d btn-emerald" onclick="acceptProfileFriendReq('${targetUser.uid}')">
+                <i class="fa-solid fa-check"></i> قبول طلب الصداقة
+              </button>
+            `;
+          } else if (rel.status === "accepted") {
+            box.innerHTML = `
+              <a href="messages.html?uid=${targetUser.uid}" class="btn-3d">
+                <i class="fa-solid fa-envelope"></i> مراسلة خاصة
+              </a>
+              <span class="rank-badge" style="padding: 8px 12px;">
+                <i class="fa-solid fa-user-check"></i> أصدقاء
+              </span>
+            `;
+          }
+        }
+      });
+    }
+
+    window.sendProfileFriendReq = async (uid, name, avatar) => {
+      const myUid = SodfaLayout.currentUser.uid;
+      await set(ref(SodfaLayout.db, `friends/${myUid}/${uid}`), {
+        uid, name, avatar, status: "pending_sent"
+      });
+      await set(ref(SodfaLayout.db, `friends/${uid}/${myUid}`), {
+        uid: myUid,
+        name: SodfaLayout.userProfile.name,
+        avatar: SodfaLayout.userProfile.avatar,
+        status: "pending_received"
+      });
+      await SodfaLayout.sendNotification(
+        uid,
+        "friend",
+        `أرسل لك ${SodfaLayout.userProfile.name} طلب صداقة`,
+        "user-friends.html"
+      );
+    };
+
+    window.acceptProfileFriendReq = async (uid) => {
+      const myUid = SodfaLayout.currentUser.uid;
+      await update(ref(SodfaLayout.db, `friends/${myUid}/${uid}`), { status: "accepted" });
+      await update(ref(SodfaLayout.db, `friends/${uid}/${myUid}`), { status: "accepted" });
+      await SodfaLayout.sendNotification(
+        uid,
+        "friend",
+        `وافق ${SodfaLayout.userProfile.name} على طلب صداقتك`,
+        "user-friends.html"
+      );
+    };
+
+    function listenTargetFriends() {
+      onValue(ref(SodfaLayout.db, `friends/${targetUid}`), (snap) => {
+        const container = document.getElementById("profileFriendsPreview");
+        const accepted = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const f = child.val();
+            if (f.status === "accepted") accepted.push(f);
+          });
+        }
+
+        if (accepted.length === 0) {
+          container.innerHTML = `<div class="status-banner">لا يوجد أصدقاء لعرضهم حالياً</div>`;
+          return;
+        }
+
+        const previewList = accepted.slice(0, 6);
+        let html = "";
+        for (let i = 0; i < previewList.length; i++) {
+          const f = previewList[i];
+          html += `
+            <a href="profile.html?uid=${f.uid}" class="friend-mini-card">
+              <img src="${f.avatar}" alt="صورة" class="friend-mini-img">
+              <span class="friend-mini-name">${f.name}</span>
+            </a>
+          `;
+        }
+        container.innerHTML = html;
+      });
+    }
+
+    window.toggleProfilePostLike = async (postId, authorUid) => {
+      const uid = SodfaLayout.currentUser.uid;
+      const likeRef = ref(SodfaLayout.db, `posts/${postId}/likes/${uid}`);
+      const snap = await get(likeRef);
+      if (snap.exists()) {
+        await remove(likeRef);
+      } else {
+        await set(likeRef, true);
+        await SodfaLayout.sendNotification(
+          authorUid,
+          "like",
+          `قام ${SodfaLayout.userProfile.name} بالإعجاب في منشورك`,
+          `profile.html?uid=${authorUid}`
+        );
+      }
+    };
+
+    function listenTargetPhotosAndPosts() {
+      const myUid = SodfaLayout.currentUser.uid;
+
+      // جلب الصور من الألبوم ومنشورات العضو
+      onValue(ref(SodfaLayout.db, "gallery"), (galSnap) => {
+        const userPhotos = [];
+        if (galSnap.exists()) {
+          galSnap.forEach((child) => {
+            const item = child.val();
+            if (item.authorUid === targetUid) userPhotos.push(item);
+          });
+        }
+        userPhotos.sort((a, b) => b.timestamp - a.timestamp);
+
+        const photosBox = document.getElementById("profilePhotosPreview");
+        if (userPhotos.length === 0) {
+          photosBox.innerHTML = `<div class="status-banner">لا توجد صور منشورة في هذا الملف بعد</div>`;
+        } else {
+          const slicePhotos = userPhotos.slice(0, 6);
+          let pHtml = "";
+          for (let i = 0; i < slicePhotos.length; i++) {
+            pHtml += `
+              <a href="upload-photo.html?id=${slicePhotos[i].id}">
+                <img src="${slicePhotos[i].imageUrl}" alt="صورة" class="mini-thumb">
+              </a>
+            `;
+          }
+          photosBox.innerHTML = pHtml;
+        }
+      });
+
+      // جلب منشورات المشترك بحد أقصى 5 منشورات (الأحدث دائماً بالأعلى)
+      onValue(ref(SodfaLayout.db, "posts"), (postSnap) => {
+        const userPosts = [];
+        if (postSnap.exists()) {
+          postSnap.forEach((child) => {
+            const p = child.val();
+            if (p.authorUid === targetUid) userPosts.push(p);
+          });
+        }
+
+        // ترتيب من الأحدث إلى الأقدم
+        userPosts.sort((a, b) => b.timestamp - a.timestamp);
+
+        // تحديد الحد الأقصى بـ 5 منشورات فقط
+        const topFivePosts = userPosts.slice(0, 5);
+        const postsContainer = document.getElementById("profileFivePostsContainer");
+
+        if (topFivePosts.length === 0) {
+          postsContainer.innerHTML = `<div class="status-banner">لا توجد منشورات في هذا الملف الشخصي</div>`;
+          return;
+        }
+
+        let html = "";
+        for (let i = 0; i < topFivePosts.length; i++) {
+          const p = topFivePosts[i];
+          const likes = p.likes || {};
+          const likesCount = Object.keys(likes).length;
+          const isLiked = !!likes[myUid];
+          const commentsCount = p.comments ? Object.keys(p.comments).length : 0;
+
+          html += `
+            <div class="glass-box">
+              <div class="post-head clearfix">
+                <img src="${p.authorAvatar}" alt="صورة" class="post-user-img">
+                <div class="post-meta">
+                  <strong style="font-size:14px; color:#0f172a;">${p.authorName}</strong>
+                  <div style="font-size:11px; color:#64748b;">
+                    <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(p.timestamp)}
+                  </div>
+                </div>
+              </div>
+              ${p.text ? `<div class="post-content">${p.text}</div>` : ""}
+              ${p.imageUrl ? `<img src="${p.imageUrl}" alt="صورة المنشور" class="post-photo">` : ""}
+              <div class="post-bar">
+                <button type="button" class="interact-btn ${isLiked ? "liked" : ""}" onclick="toggleProfilePostLike('${p.id}', '${p.authorUid}')">
+                  <i class="fa-solid fa-heart"></i> إعجاب (${likesCount})
+                </button>
+                <a href="index.html" class="interact-btn" style="text-decoration:none;">
+                  <i class="fa-regular fa-comment"></i> التعليقات (${commentsCount})
+                </a>
+              </div>
+            </div>
+          `;
+        }
+        postsContainer.innerHTML = html;
+      });
+    }
+  </script>
+</body>
+</html>
