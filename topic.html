@@ -1,1 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - عرض الموضوع</title>
+  <style>
+    .author-header {
+      background: rgba(255, 251, 235, 0.9);
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
 
+    .author-pic {
+      float: right;
+      width: 54px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 6px;
+      padding: 2px;
+      background: #ffffff;
+      border: 1px solid #f59e0b;
+    }
+
+    .author-details {
+      float: right;
+      margin: 6px;
+      padding: 4px;
+    }
+
+    .topic-full-body {
+      padding: 10px;
+      margin: 6px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      white-space: pre-line;
+    }
+
+    .topic-full-img {
+      display: block;
+      width: calc(100% - 12px);
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin: 6px;
+      padding: 3px;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+    }
+
+    .quote-box {
+      background: #f0f9ff;
+      border-right: 4px solid #0284c7;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .reply-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #bae6fd;
+      border-bottom: 2px solid #7dd3fc;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="topicPageWrapper" class="hidden">
+      <div style="margin: 6px;">
+        <a href="forum.html" class="btn-3d btn-soft">
+          <i class="fa-solid fa-arrow-right"></i> العودة إلى المنتديات
+        </a>
+      </div>
+
+      <!-- بطاقة الموضوع الكاملة -->
+      <div id="topicDetailContainer"></div>
+
+      <!-- قائمة الردود -->
+      <div class="glass-box">
+        <div class="section-heading">
+          <i class="fa-solid fa-comments"></i> الردود والمشاركات
+        </div>
+        <div id="topicRepliesContainer"></div>
+      </div>
+
+      <!-- صندوق إضافة رد أو اقتباس -->
+      <div class="glass-box clearfix" id="replyFormBox">
+        <div class="section-heading">
+          <i class="fa-solid fa-reply"></i> إضافة رد على الموضوع
+        </div>
+        <div id="activeQuotePreview" class="quote-box hidden"></div>
+        <textarea id="replyTextInput" class="glass-textarea" placeholder="اكتب ردك هنا..."></textarea>
+        <div style="float: right;">
+          <button type="button" id="clearQuoteBtn" class="btn-3d btn-soft hidden" onclick="clearQuote()">
+            <i class="fa-solid fa-xmark"></i> إلغاء الاقتباس
+          </button>
+        </div>
+        <div style="float: left;">
+          <button type="button" class="btn-3d" onclick="submitTopicReply()">
+            <i class="fa-solid fa-paper-plane"></i> إرسال الرد
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, set, get, push, update, remove, onValue } = SodfaLayout.dbRefs;
+    const params = new URLSearchParams(window.location.search);
+    const topicId = params.get("id");
+    let currentTopicData = null;
+    let currentQuote = null;
+    let viewCounted = false;
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "forums",
+      onReady: () => {
+        if (!topicId) {
+          window.location.replace("forum.html");
+          return;
+        }
+        document.getElementById("topicPageWrapper").classList.remove("hidden");
+        loadAndListenTopic();
+      }
+    });
+
+    function loadAndListenTopic() {
+      const myUid = SodfaLayout.currentUser.uid;
+      const topicRef = ref(SodfaLayout.db, "topics/" + topicId);
+
+      onValue(topicRef, async (snap) => {
+        if (!snap.exists()) {
+          document.getElementById("topicDetailContainer").innerHTML = `<div class="status-banner">هذا الموضوع غير موجود أو تم حذفه.</div>`;
+          return;
+        }
+
+        const t = snap.val();
+        currentTopicData = t;
+
+        // زيادة المشاهدات مرة واحدة عند فتح الصفحة
+        if (!viewCounted) {
+          viewCounted = true;
+          await update(topicRef, { views: (t.views || 0) + 1 });
+        }
+
+        const likesObj = t.likes || {};
+        const likesCount = Object.keys(likesObj).length;
+        const isLiked = !!likesObj[myUid];
+        const canManage = (t.authorUid === myUid) || SodfaLayout.isAdmin();
+
+        document.getElementById("topicDetailContainer").innerHTML = `
+          <div class="glass-box">
+            <div class="author-header clearfix">
+              <a href="profile.html?uid=${t.authorUid}">
+                <img src="${t.authorAvatar}" alt="صورة الكاتب" class="author-pic">
+              </a>
+              <div class="author-details">
+                <a href="profile.html?uid=${t.authorUid}" style="font-size:15px; font-weight:bold; color:#0284c7; text-decoration:none;">
+                  ${t.authorName}
+                </a>
+                <span class="rank-badge"><i class="fa-solid fa-award"></i> ${t.authorRank || "عضو"}</span>
+                <div style="font-size:11px; color:#64748b; margin-top:4px;">
+                  <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(t.timestamp)}
+                  | <i class="fa-solid fa-eye"></i> المشاهدات: ${t.views || 1}
+                </div>
+              </div>
+              ${canManage ? `
+                <div style="float:left;">
+                  <a href="edit-topic.html?id=${t.id}" class="btn-3d btn-soft">
+                    <i class="fa-solid fa-pen"></i> تعديل
+                  </a>
+                  <button type="button" class="btn-3d btn-danger" onclick="deleteCurrentTopic()">
+                    <i class="fa-solid fa-trash"></i> حذف
+                  </button>
+                </div>
+              ` : ""}
+            </div>
+
+            <div style="font-size:18px; font-weight:bold; color:#b45309; padding:8px; margin:6px;">
+              ${t.title}
+            </div>
+
+            <div class="topic-full-body">${t.content}</div>
+            ${t.imageUrl ? `<img src="${t.imageUrl}" alt="صورة الموضوع" class="topic-full-img">` : ""}
+
+            <div style="text-align:center; border-top:1px solid #fde68a; padding-top:6px; margin-top:6px;">
+              <button type="button" class="btn-3d ${isLiked ? "btn-danger" : "btn-soft"}" onclick="toggleTopicLike()">
+                <i class="fa-solid fa-heart"></i> إعجاب (${likesCount})
+              </button>
+              <button type="button" class="btn-3d btn-soft" onclick="quoteText('${escapeQuotes(t.authorName)}', '${escapeQuotes(t.content.substring(0, 140))}')">
+                <i class="fa-solid fa-quote-right"></i> اقتباس
+              </button>
+              <button type="button" class="btn-3d btn-soft" onclick="shareTopicToHome()">
+                <i class="fa-solid fa-share"></i> مشاركة
+              </button>
+            </div>
+          </div>
+        `;
+
+        // عرض الردود
+        const repliesContainer = document.getElementById("topicRepliesContainer");
+        const repliesArr = Object.values(t.replies || {}).sort((a, b) => a.timestamp - b.timestamp);
+
+        if (repliesArr.length === 0) {
+          repliesContainer.innerHTML = `<div class="status-banner">لا توجد ردود بعد، كن أول من يرد على هذا الموضوع!</div>`;
+        } else {
+          let rHtml = "";
+          for (let i = 0; i < repliesArr.length; i++) {
+            const r = repliesArr[i];
+            const canDelReply = (r.authorUid === myUid) || SodfaLayout.isAdmin();
+            rHtml += `
+              <div class="reply-card clearfix">
+                <div class="clearfix" style="border-bottom:1px solid #e0f2fe; padding-bottom:4px; margin-bottom:6px;">
+                  <img src="${r.authorAvatar}" alt="صورة" style="float:right; width:34px; height:34px; border-radius:6px; margin-left:6px; object-fit:cover;">
+                  <div style="float:right;">
+                    <a href="profile.html?uid=${r.authorUid}" style="font-weight:bold; color:#0284c7; text-decoration:none; font-size:13px;">${r.authorName}</a>
+                    <span class="rank-badge">${r.authorRank || "عضو"}</span>
+                    <div style="font-size:11px; color:#64748b;">${SodfaLayout.formatTime(r.timestamp)}</div>
+                  </div>
+                  <div style="float:left;">
+                    <button type="button" class="btn-3d btn-soft" style="padding:4px 8px; font-size:11px;" onclick="quoteText('${escapeQuotes(r.authorName)}', '${escapeQuotes(r.text.substring(0, 120))}')">
+                      <i class="fa-solid fa-quote-right"></i> اقتباس
+                    </button>
+                    ${canDelReply ? `
+                      <button type="button" class="btn-3d btn-danger" style="padding:4px 8px; font-size:11px;" onclick="deleteTopicReply('${r.id}')">
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    ` : ""}
+                  </div>
+                </div>
+                ${r.quoteText ? `
+                  <div class="quote-box">
+                    <strong><i class="fa-solid fa-quote-right"></i> اقتباس من ${r.quoteAuthor}:</strong>
+                    <div>${r.quoteText}</div>
+                  </div>
+                ` : ""}
+                <div style="font-size:14px; color:#334155; padding:4px; white-space:pre-line;">${r.text}</div>
+              </div>
+            `;
+          }
+          repliesContainer.innerHTML = rHtml;
+        }
+      });
+    }
+
+    function escapeQuotes(str) {
+      return (str || "").replace(/'/g, "\\'").replace(/\n/g, " ");
+    }
+
+    window.quoteText = (author, snippet) => {
+      currentQuote = { author, text: snippet };
+      const preview = document.getElementById("activeQuotePreview");
+      preview.innerHTML = `<strong><i class="fa-solid fa-quote-right"></i> اقتباس من (${author}):</strong> ${snippet}`;
+      preview.classList.remove("hidden");
+      document.getElementById("clearQuoteBtn").classList.remove("hidden");
+      document.getElementById("replyTextInput").focus();
+    };
+
+    window.clearQuote = () => {
+      currentQuote = null;
+      document.getElementById("activeQuotePreview").classList.add("hidden");
+      document.getElementById("clearQuoteBtn").classList.add("hidden");
+    };
+
+    window.toggleTopicLike = async () => {
+      if (!currentTopicData) return;
+      const uid = SodfaLayout.currentUser.uid;
+      const likeRef = ref(SodfaLayout.db, `topics/${topicId}/likes/${uid}`);
+      const snap = await get(likeRef);
+      if (snap.exists()) {
+        await remove(likeRef);
+      } else {
+        await set(likeRef, true);
+        await SodfaLayout.sendNotification(
+          currentTopicData.authorUid,
+          "like",
+          `قام ${SodfaLayout.userProfile.name} بالإعجاب في موضوعك: ${currentTopicData.title}`,
+          `topic.html?id=${topicId}`
+        );
+      }
+    };
+
+    window.shareTopicToHome = async () => {
+      if (!currentTopicData) return;
+      const postRef = push(ref(SodfaLayout.db, "posts"));
+      await set(postRef, {
+        id: postRef.key,
+        text: `مشاركة موضوع من المنتدى (${currentTopicData.title}): ${currentTopicData.content.substring(0, 150)}...`,
+        imageUrl: currentTopicData.imageUrl || "",
+        authorUid: SodfaLayout.currentUser.uid,
+        authorName: SodfaLayout.userProfile.name,
+        authorAvatar: SodfaLayout.userProfile.avatar,
+        timestamp: Date.now()
+      });
+      alert("تمت مشاركة الموضوع في الصفحة الرئيسية بنجاح!");
+    };
+
+    window.submitTopicReply = async () => {
+      const text = document.getElementById("replyTextInput").value.trim();
+      if (!text || !currentTopicData) return;
+
+      const replyRef = push(ref(SodfaLayout.db, `topics/${topicId}/replies`));
+      await set(replyRef, {
+        id: replyRef.key,
+        authorUid: SodfaLayout.currentUser.uid,
+        authorName: SodfaLayout.userProfile.name,
+        authorAvatar: SodfaLayout.userProfile.avatar,
+        authorRank: SodfaLayout.userProfile.rank || "عضو",
+        text: text,
+        quoteAuthor: currentQuote ? currentQuote.author : "",
+        quoteText: currentQuote ? currentQuote.text : "",
+        timestamp: Date.now()
+      });
+
+      document.getElementById("replyTextInput").value = "";
+      clearQuote();
+
+      await SodfaLayout.sendNotification(
+        currentTopicData.authorUid,
+        "reply",
+        `قام ${SodfaLayout.userProfile.name} بالرد على موضوعك: ${currentTopicData.title}`,
+        `topic.html?id=${topicId}`
+      );
+    };
+
+    window.deleteTopicReply = async (replyId) => {
+      if (!confirm("حذف هذا الرد؟")) return;
+      await remove(ref(SodfaLayout.db, `topics/${topicId}/replies/${replyId}`));
+    };
+
+    window.deleteCurrentTopic = async () => {
+      if (!confirm("هل أنت متأكد من حذف هذا الموضوع بالكامل؟")) return;
+      await remove(ref(SodfaLayout.db, "topics/" + topicId));
+      window.location.replace("forum.html");
+    };
+  </script>
+</body>
+</html>
