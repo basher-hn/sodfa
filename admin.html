@@ -14,21 +14,56 @@
 
     .admin-stat-cell {
       display: table-cell;
-      padding: 6px;
+      padding: 4px;
     }
 
     .admin-stat-box {
-      background: rgba(255, 255, 255, 0.92);
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
       border: 1px solid #bae6fd;
-      border-bottom: 3px solid #0284c7;
+      border-bottom: 3px solid #1e3a8a;
       border-radius: 6px;
       padding: 8px;
-      margin: 4px;
+      margin: 6px 2px;
     }
 
-    .admin-row {
-      background: rgba(255, 255, 255, 0.90);
+    .admin-tabs-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+    }
+
+    .admin-tab-cell {
+      display: table-cell;
+    }
+
+    .admin-tab-btn {
+      display: block;
+      width: calc(100% - 6px);
+      margin: 6px 3px;
+      padding: 8px 4px;
+      border-radius: 6px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
       border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #94a3b8;
+    }
+
+    .admin-tab-btn.active {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-color: #0f172a;
+      border-bottom: 3px solid #020617;
+    }
+
+    .admin-item-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #94a3b8;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
@@ -39,8 +74,10 @@
       margin: 4px;
       border-radius: 6px;
       border: 1px solid #bae6fd;
+      background: #ffffff;
+      color: #0f172a;
       font-family: Tahoma, Arial, sans-serif;
-      font-size: 12px;
+      font-size: 11px;
     }
   </style>
 </head>
@@ -50,52 +87,96 @@
     <div id="layout-header"></div>
 
     <div id="adminPanelWrapper" class="hidden">
-      <!-- إحصائيات الموقع السريعة -->
+      <!-- إحصائيات الموقع -->
       <div class="glass-box">
-        <div class="section-heading" style="color: #d97706;">
-          <i class="fa-solid fa-shield-halved"></i> لوحة إدارة موقع صدفة حلوة
+        <div class="section-heading">
+          <i class="fa-solid fa-shield-halved"></i> لوحة الإدارة والسيطرة الكاملة
         </div>
         <div class="admin-stat-table">
           <div class="admin-stat-cell">
             <div class="admin-stat-box">
-              <div style="font-size: 18px; font-weight: bold; color: #0284c7;" id="statUsers">0</div>
-              <div style="font-size: 12px; color: #64748b;">المشتركين</div>
+              <div style="font-size: 16px; font-weight: bold; color: #1e3a8a;" id="statUsers">0</div>
+              <div style="font-size: 11px; color: #64748b;">الأعضاء</div>
             </div>
           </div>
           <div class="admin-stat-cell">
             <div class="admin-stat-box">
-              <div style="font-size: 18px; font-weight: bold; color: #059669;" id="statPosts">0</div>
-              <div style="font-size: 12px; color: #64748b;">المنشورات</div>
+              <div style="font-size: 16px; font-weight: bold; color: #1e3a8a;" id="statPosts">0</div>
+              <div style="font-size: 11px; color: #64748b;">المنشورات</div>
             </div>
           </div>
           <div class="admin-stat-cell">
             <div class="admin-stat-box">
-              <div style="font-size: 18px; font-weight: bold; color: #d97706;" id="statTopics">0</div>
-              <div style="font-size: 12px; color: #64748b;">المواضيع</div>
+              <div style="font-size: 16px; font-weight: bold; color: #1e3a8a;" id="statTopics">0</div>
+              <div style="font-size: 11px; color: #64748b;">المواضيع</div>
+            </div>
+          </div>
+          <div class="admin-stat-cell">
+            <div class="admin-stat-box">
+              <div style="font-size: 16px; font-weight: bold; color: #1e3a8a;" id="statPhotos">0</div>
+              <div style="font-size: 11px; color: #64748b;">الصور</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- إرسال تنبيه إداري لجميع المشتركين -->
+      <!-- إرسال إشعار عام -->
       <div class="glass-box clearfix">
         <div class="section-heading">
-          <i class="fa-solid fa-bullhorn"></i> إرسال تنبيه عام لجميع المشتركين
+          <i class="fa-solid fa-bullhorn"></i> إرسال تنبيه إداري لجميع الأعضاء
         </div>
-        <input type="text" id="broadcastText" class="glass-input" placeholder="اكتب نص الإشعار الإداري ليصل للجميع...">
+        <input type="text" id="broadcastText" class="glass-input" placeholder="اكتب نص الإشعار العام ليصل للجميع...">
         <div style="float: left;">
-          <button type="button" class="btn-3d btn-amber" onclick="sendBroadcastNotification()">
+          <button type="button" class="btn-3d" onclick="sendBroadcastNotification()">
             <i class="fa-solid fa-paper-plane"></i> إرسال للجميع
           </button>
         </div>
       </div>
 
-      <!-- إدارة الأعضاء والرتب والحظر -->
+      <!-- تبويبات التحكم الكامل -->
       <div class="glass-box">
-        <div class="section-heading">
-          <i class="fa-solid fa-users-gear"></i> إدارة الأعضاء والرتب والحظر
+        <div class="admin-tabs-table">
+          <div class="admin-tab-cell">
+            <button type="button" class="admin-tab-btn active" id="tabBtnUsers" onclick="switchAdminTab('users')">
+              <i class="fa-solid fa-users"></i> الأعضاء
+            </button>
+          </div>
+          <div class="admin-tab-cell">
+            <button type="button" class="admin-tab-btn" id="tabBtnPosts" onclick="switchAdminTab('posts')">
+              <i class="fa-solid fa-newspaper"></i> المنشورات
+            </button>
+          </div>
+          <div class="admin-tab-cell">
+            <button type="button" class="admin-tab-btn" id="tabBtnTopics" onclick="switchAdminTab('topics')">
+              <i class="fa-solid fa-comments"></i> المنتدى
+            </button>
+          </div>
+          <div class="admin-tab-cell">
+            <button type="button" class="admin-tab-btn" id="tabBtnPhotos" onclick="switchAdminTab('photos')">
+              <i class="fa-solid fa-images"></i> الصور
+            </button>
+          </div>
         </div>
-        <div id="adminUsersList"></div>
+
+        <!-- 1. قسم إدارة الأعضاء -->
+        <div id="adminTabUsers">
+          <div id="adminUsersList"></div>
+        </div>
+
+        <!-- 2. قسم إدارة وحذف المنشورات -->
+        <div id="adminTabPosts" class="hidden">
+          <div id="adminPostsList"></div>
+        </div>
+
+        <!-- 3. قسم إدارة وحذف مواضيع المنتدى -->
+        <div id="adminTabTopics" class="hidden">
+          <div id="adminTopicsList"></div>
+        </div>
+
+        <!-- 4. قسم إدارة وحذف الصور -->
+        <div id="adminTabPhotos" class="hidden">
+          <div id="adminPhotosList"></div>
+        </div>
       </div>
     </div>
 
@@ -104,7 +185,7 @@
 
   <script type="module" src="layout.js"></script>
   <script type="module">
-    const { ref, get, push, set, update, onValue } = SodfaLayout.dbRefs;
+    const { ref, push, set, update, remove, onValue } = SodfaLayout.dbRefs;
     let cachedUsers = [];
 
     SodfaLayout.init({
@@ -112,16 +193,29 @@
       activePage: "admin",
       onReady: () => {
         if (!SodfaLayout.isAdmin()) {
-          alert("هذه الصفحة مخصصة لإدارة الموقع فقط.");
+          alert("هذه الصفحة محصورة بمدير الموقع فقط.");
           window.location.replace("index.html");
           return;
         }
         document.getElementById("adminPanelWrapper").classList.remove("hidden");
-        loadAdminData();
+        loadAllAdminControls();
       }
     });
 
-    function loadAdminData() {
+    window.switchAdminTab = (tabName) => {
+      document.getElementById("tabBtnUsers").classList.toggle("active", tabName === "users");
+      document.getElementById("tabBtnPosts").classList.toggle("active", tabName === "posts");
+      document.getElementById("tabBtnTopics").classList.toggle("active", tabName === "topics");
+      document.getElementById("tabBtnPhotos").classList.toggle("active", tabName === "photos");
+
+      document.getElementById("adminTabUsers").classList.toggle("hidden", tabName !== "users");
+      document.getElementById("adminTabPosts").classList.toggle("hidden", tabName !== "posts");
+      document.getElementById("adminTabTopics").classList.toggle("hidden", tabName !== "topics");
+      document.getElementById("adminTabPhotos").classList.toggle("hidden", tabName !== "photos");
+    };
+
+    function loadAllAdminControls() {
+      // 1. الأعضاء
       onValue(ref(SodfaLayout.db, "users"), (snap) => {
         cachedUsers = [];
         snap.forEach((child) => cachedUsers.push(child.val()));
@@ -130,51 +224,150 @@
         let html = "";
         for (let i = 0; i < cachedUsers.length; i++) {
           const u = cachedUsers[i];
+          const isMe = u.uid === SodfaLayout.ADMIN_UID;
           const isBanned = !!u.banned;
+
           html += `
-            <div class="admin-row clearfix">
-              <div style="float: right; margin: 4px;">
-                <img src="${u.avatar}" alt="صورة" style="width:40px; height:40px; border-radius:6px; vertical-align:middle; object-fit:cover;">
-                <strong style="margin-right:6px;">${u.name}</strong>
-                <span style="font-size:11px; color:#64748b;">(${u.email})</span>
+            <div class="admin-item-card clearfix">
+              <div style="margin-bottom: 6px;">
+                <img src="${u.avatar}" alt="صورة" style="width:36px; height:36px; border-radius:6px; vertical-align:middle; object-fit:cover; border:1px solid #1e3a8a;">
+                <a href="profile.html?uid=${u.uid}" style="font-weight:bold; font-size:13px; color:#1e3a8a; text-decoration:none; margin-right:6px;">${u.name}</a>
+                <span class="rank-badge">${isMe ? "مدير الموقع" : (u.rank || "عضو")}</span>
+                <div style="font-size:10px; color:#64748b; margin-top:3px;">${u.email || ""}</div>
               </div>
-              <div style="float: left; margin: 4px;">
-                <select class="rank-select" onchange="changeUserRank('${u.uid}', this.value)">
-                  <option value="عضو جديد" ${u.rank === "عضو جديد" ? "selected" : ""}>عضو جديد</option>
-                  <option value="عضو مميز" ${u.rank === "عضو مميز" ? "selected" : ""}>عضو مميز</option>
-                  <option value="مشرف" ${u.rank === "مشرف" ? "selected" : ""}>مشرف</option>
-                  <option value="مدير الموقع" ${u.rank === "مدير الموقع" ? "selected" : ""}>مدير الموقع</option>
-                </select>
-                <button type="button" class="btn-3d ${isBanned ? "btn-emerald" : "btn-danger"}" style="padding:5px 10px; font-size:11px;" onclick="toggleBanUser('${u.uid}', ${!isBanned})">
-                  <i class="fa-solid ${isBanned ? "fa-unlock" : "fa-ban"}"></i> ${isBanned ? "فك الحظر" : "حظر"}
-                </button>
-              </div>
+              ${!isMe ? `
+                <div>
+                  <select class="rank-select" onchange="adminChangeRank('${u.uid}', this.value)">
+                    <option value="عضو جديد" ${u.rank === "عضو جديد" ? "selected" : ""}>عضو جديد</option>
+                    <option value="عضو مميز" ${u.rank === "عضو مميز" ? "selected" : ""}>عضو مميز</option>
+                    <option value="مشرف" ${u.rank === "مشرف" ? "selected" : ""}>مشرف</option>
+                  </select>
+                  <button type="button" class="btn-3d ${isBanned ? "btn-soft" : ""}" style="padding:5px 9px; font-size:11px;" onclick="adminToggleBan('${u.uid}', ${!isBanned})">
+                    <i class="fa-solid ${isBanned ? "fa-unlock" : "fa-ban"}"></i> ${isBanned ? "فك الحظر" : "حظر"}
+                  </button>
+                  <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px;" onclick="adminDeleteUser('${u.uid}', '${u.name}')">
+                    <i class="fa-solid fa-trash"></i> حذف العضو
+                  </button>
+                </div>
+              ` : `<div style="font-size:11px; color:#1e3a8a; font-weight:bold;">حساب الأدمن الرئيسي</div>`}
             </div>
           `;
         }
         document.getElementById("adminUsersList").innerHTML = html;
       });
 
+      // 2. المنشورات
       onValue(ref(SodfaLayout.db, "posts"), (snap) => {
-        document.getElementById("statPosts").innerText = snap.exists() ? Object.keys(snap.val()).length : 0;
+        const list = [];
+        snap.forEach((child) => list.push(child.val()));
+        list.sort((a, b) => b.timestamp - a.timestamp);
+        document.getElementById("statPosts").innerText = list.length;
+
+        let html = "";
+        for (let i = 0; i < list.length; i++) {
+          const p = list[i];
+          html += `
+            <div class="admin-item-card clearfix">
+              <div style="float:right; width:75%;">
+                <strong style="font-size:12px; color:#1e3a8a;">${p.authorName}</strong>
+                <span style="font-size:10px; color:#64748b;"> (${SodfaLayout.formatTime(p.timestamp)})</span>
+                <div style="font-size:12px; color:#1e293b; margin-top:4px;">${(p.text || "منشور مصور").substring(0, 80)}</div>
+              </div>
+              <div style="float:left;">
+                <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px;" onclick="adminDeletePost('${p.id}')">
+                  <i class="fa-solid fa-trash"></i> حذف
+                </button>
+              </div>
+            </div>
+          `;
+        }
+        document.getElementById("adminPostsList").innerHTML = html || `<div class="status-banner">لا توجد منشورات</div>`;
       });
 
+      // 3. مواضيع المنتدى
       onValue(ref(SodfaLayout.db, "topics"), (snap) => {
-        document.getElementById("statTopics").innerText = snap.exists() ? Object.keys(snap.val()).length : 0;
+        const list = [];
+        snap.forEach((child) => list.push(child.val()));
+        list.sort((a, b) => b.timestamp - a.timestamp);
+        document.getElementById("statTopics").innerText = list.length;
+
+        let html = "";
+        for (let i = 0; i < list.length; i++) {
+          const t = list[i];
+          html += `
+            <div class="admin-item-card clearfix">
+              <div style="float:right; width:72%;">
+                <a href="topic.html?id=${t.id}" style="font-weight:bold; font-size:12px; color:#1e3a8a; text-decoration:none;">${t.title}</a>
+                <div style="font-size:10px; color:#64748b; margin-top:3px;">الكاتب: ${t.authorName}</div>
+              </div>
+              <div style="float:left;">
+                <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px;" onclick="adminDeleteTopic('${t.id}')">
+                  <i class="fa-solid fa-trash"></i> حذف
+                </button>
+              </div>
+            </div>
+          `;
+        }
+        document.getElementById("adminTopicsList").innerHTML = html || `<div class="status-banner">لا توجد مواضيع</div>`;
+      });
+
+      // 4. الصور
+      onValue(ref(SodfaLayout.db, "gallery"), (snap) => {
+        const list = [];
+        snap.forEach((child) => list.push(child.val()));
+        list.sort((a, b) => b.timestamp - a.timestamp);
+        document.getElementById("statPhotos").innerText = list.length;
+
+        let html = "";
+        for (let i = 0; i < list.length; i++) {
+          const g = list[i];
+          html += `
+            <div class="admin-item-card clearfix">
+              <img src="${g.imageUrl}" alt="صورة" style="float:right; width:52px; height:52px; border-radius:6px; object-fit:cover; margin-left:8px; border:1px solid #bae6fd;">
+              <div style="float:right;">
+                <strong style="font-size:12px; color:#0f172a;">${g.title || "صورة"}</strong>
+                <div style="font-size:10px; color:#64748b; margin-top:3px;">بواسطة: ${g.authorName}</div>
+              </div>
+              <div style="float:left;">
+                <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px;" onclick="adminDeletePhoto('${g.id}')">
+                  <i class="fa-solid fa-trash"></i> حذف
+                </button>
+              </div>
+            </div>
+          `;
+        }
+        document.getElementById("adminPhotosList").innerHTML = html || `<div class="status-banner">لا توجد صور</div>`;
       });
     }
 
-    window.changeUserRank = async (uid, newRank) => {
+    window.adminChangeRank = async (uid, newRank) => {
       await update(ref(SodfaLayout.db, "users/" + uid), { rank: newRank });
-      alert("تم تحديث رتبة العضو إلى: " + newRank);
+      alert("تم تحديث الرتبة بنجاح");
     };
 
-    window.toggleBanUser = async (uid, banState) => {
-      if (uid === SodfaLayout.currentUser.uid) {
-        alert("لا يمكنك حظر حسابك الشخصي!");
-        return;
-      }
+    window.adminToggleBan = async (uid, banState) => {
       await update(ref(SodfaLayout.db, "users/" + uid), { banned: banState });
+    };
+
+    window.adminDeleteUser = async (uid, name) => {
+      if (!confirm(`هل أنت متأكد من حذف العضو (${name}) نهائياً من قاعدة البيانات؟`)) return;
+      await remove(ref(SodfaLayout.db, "users/" + uid));
+      await remove(ref(SodfaLayout.db, "online/" + uid));
+    };
+
+    window.adminDeletePost = async (postId) => {
+      if (!confirm("حذف هذا المنشور نهائياً؟")) return;
+      await remove(ref(SodfaLayout.db, "posts/" + postId));
+    };
+
+    window.adminDeleteTopic = async (topicId) => {
+      if (!confirm("حذف هذا الموضوع نهائياً؟")) return;
+      await remove(ref(SodfaLayout.db, "topics/" + topicId));
+    };
+
+    window.adminDeletePhoto = async (photoId) => {
+      if (!confirm("حذف هذه الصورة نهائياً؟")) return;
+      await remove(ref(SodfaLayout.db, "gallery/" + photoId));
     };
 
     window.sendBroadcastNotification = async () => {
@@ -187,8 +380,8 @@
         await set(notifRef, {
           id: notifRef.key,
           icon: "fa-bullhorn",
-          color: "#d97706",
-          text: "إشعار إداري: " + text,
+          color: "#1e3a8a",
+          text: "تنبيه من الإدارة: " + text,
           linkUrl: "index.html",
           read: false,
           timestamp: Date.now()
@@ -196,7 +389,7 @@
       }
 
       document.getElementById("broadcastText").value = "";
-      alert("تم إرسال التنبيه العام لجميع المشتركين بنجاح!");
+      alert("تم إرسال التنبيه الإداري لجميع الأعضاء بنجاح!");
     };
   </script>
 </body>
