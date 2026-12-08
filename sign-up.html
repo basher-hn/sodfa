@@ -21,7 +21,6 @@
         انضم إلينا وتعرف على أصدقاء جدد في صدفة حلوة
       </div>
 
-      <!-- الاسم المستعار -->
       <div class="input-group-table">
         <div class="input-field-cell">
           <input type="text" id="regName" class="clean-input" placeholder="الاسم المستعار">
@@ -31,7 +30,6 @@
         </div>
       </div>
 
-      <!-- البريد الإلكتروني -->
       <div class="input-group-table">
         <div class="input-field-cell">
           <input type="email" id="regEmail" class="clean-input" placeholder="البريد الإلكتروني">
@@ -41,7 +39,6 @@
         </div>
       </div>
 
-      <!-- كلمة المرور -->
       <div class="input-group-table">
         <div class="input-field-cell">
           <input type="password" id="regPass" class="clean-input" placeholder="كلمة المرور (6 أحرف فأكثر)">
@@ -51,7 +48,6 @@
         </div>
       </div>
 
-      <!-- اختيار صورة شخصية (اختياري) -->
       <input type="file" id="regAvatarFile" accept="image/*" class="hidden" onchange="showSelectedAvatar()">
       <button type="button" class="btn-3d btn-soft btn-full" onclick="document.getElementById('regAvatarFile').click()">
         <i class="fa-solid fa-camera"></i> <span id="avatarBtnLabel">اختيار صورة شخصية (اختياري)</span>
@@ -65,7 +61,6 @@
         <span>أو التسجيل السريع بلمسة واحدة</span>
       </div>
 
-      <!-- زر التسجيل واختيار الإيميل عبر Google -->
       <button type="button" class="btn-google-3d" onclick="submitGoogleRegister()">
         <span>التسجيل باستخدام حساب Google</span>
         <i class="fa-brands fa-google google-icon-badge"></i>
@@ -124,7 +119,7 @@
     };
 
     window.submitGoogleRegister = async () => {
-      showStatus("جاري فتح حسابات Google...");
+      showStatus("جاري فتح قائمة حسابات Google...");
       try {
         await SodfaLayout.loginWithGoogle();
       } catch (e) {
