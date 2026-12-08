@@ -2,60 +2,85 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>صدفة حلوة - الرسائل الخاصة</title>
   <style>
-    .friend-chip {
-      display: inline-block;
-      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
-      border: 1px solid #bae6fd;
-      border-bottom: 2px solid #7dd3fc;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 4px;
-      cursor: pointer;
-      text-decoration: none;
-      color: #0f172a;
-    }
-
-    .friend-chip.selected {
-      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border-color: #0284c7;
-    }
-
-    .friend-chip-img {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      vertical-align: middle;
-      object-fit: cover;
-      margin-left: 4px;
-    }
-
-    .pm-stream {
-      height: 340px;
-      overflow-y: auto;
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid #bae6fd;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-    }
-
-    .pm-msg {
+    .thread-card {
       background: #ffffff;
-      border: 1px solid #e0f2fe;
-      border-bottom: 2px solid #bae6fd;
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #93c5fd;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      font-size: 13px;
+      cursor: pointer;
     }
 
-    .pm-msg.mine {
-      background: #f0f9ff;
-      border-right: 4px solid #0284c7;
+    .thread-card.unread {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      border-color: #1e3a8a;
+    }
+
+    .thread-avatar {
+      float: right;
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin-left: 8px;
+      border: 1px solid #1e3a8a;
+    }
+
+    .unread-pill {
+      float: left;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .chat-messages-area {
+      background: rgba(241, 245, 249, 0.85);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .msg-bubble-mine {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 24px 6px 6px;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+    }
+
+    .msg-bubble-theirs {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      color: #0f172a;
+      border: 1px solid #bae6fd;
+      border-bottom: 2px solid #93c5fd;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 6px 6px 24px;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .msg-meta-time {
+      display: block;
+      font-size: 9px;
+      opacity: 0.75;
+      margin-top: 4px;
     }
   </style>
 </head>
@@ -64,25 +89,40 @@
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
-    <div id="messagesPageBox" class="glass-box clearfix hidden">
-      <div class="section-heading">
-        <i class="fa-solid fa-envelope"></i> المراسلة الخاصة (للأصدقاء فقط)
+    <div id="messagesContainer" class="hidden">
+      <!-- قائمة المحادثات -->
+      <div id="threadsListView" class="glass-box">
+        <div class="section-heading">
+          <i class="fa-solid fa-envelope"></i> صندوق الرسائل الخاصة
+        </div>
+
+        <div style="margin: 6px;">
+          <select id="startChatMemberSelect" class="glass-input" onchange="openSelectedMemberChat()">
+            <option value="">+ بدء محادثة جديدة مع عضو...</option>
+          </select>
+        </div>
+
+        <div id="threadsListContent"></div>
       </div>
 
-      <!-- شريط اختيار الصديق -->
-      <div id="acceptedFriendsBar" style="text-align: center;"></div>
+      <!-- نافذة المحادثة النشطة -->
+      <div id="activeChatView" class="glass-box clearfix hidden">
+        <div class="section-heading clearfix" style="display: block;">
+          <img id="chatPartnerAvatar" src="male.jpg" alt="صورة" style="float:right; width:34px; height:34px; border-radius:6px; object-fit:cover; margin-left:8px; border:1px solid #1e3a8a;">
+          <div style="float:right; padding-top:4px;">
+            <a id="chatPartnerLink" href="profile.html" style="font-size:13px; font-weight:bold; color:#1e3a8a; text-decoration:none;">المشترك</a>
+            <span id="chatPartnerRank" class="rank-badge">عضو</span>
+          </div>
+          <button type="button" class="btn-3d btn-soft" style="float:left; margin:0; padding:6px 10px;" onclick="backToThreadsList()">
+            <i class="fa-solid fa-arrow-left"></i> رجوع
+          </button>
+        </div>
 
-      <div id="privateBlockedWarning" class="status-banner hidden" style="background: #ffe4e6; color: #be123c; border-color: #fda4af;">
-        <i class="fa-solid fa-lock"></i> لا يمكنك مراسلة هذا العضو إلا بعد أن يصبح صديقك.
-      </div>
+        <div class="chat-messages-area" id="chatMessagesBox"></div>
 
-      <!-- نافذة المحادثة الخاصة -->
-      <div id="pmRoomContainer" class="hidden">
-        <div id="pmActiveFriendHeader" class="status-banner"></div>
-        <div id="pmStreamBox" class="pm-stream"></div>
-        <input type="text" id="pmInputBox" class="glass-input" placeholder="اكتب رسالتك الخاصة لصديقك..." onkeypress="if(event.key==='Enter') sendPrivateMsg()">
-        <div style="float: left;">
-          <button type="button" class="btn-3d" onclick="sendPrivateMsg()">
+        <div class="clearfix" style="margin: 6px;">
+          <textarea id="privateMsgInput" class="glass-textarea" placeholder="اكتب رسالتك الخاصة هنا..." style="min-height: 60px;"></textarea>
+          <button type="button" class="btn-3d" style="float:left;" onclick="sendPrivateMessage()">
             <i class="fa-solid fa-paper-plane"></i> إرسال الرسالة
           </button>
         </div>
@@ -94,137 +134,212 @@
 
   <script type="module" src="layout.js"></script>
   <script type="module">
-    const { ref, set, push, onValue } = SodfaLayout.dbRefs;
-    const params = new URLSearchParams(window.location.search);
-    const requestedFriendUid = params.get("uid");
+    const { ref, set, push, get, update, onValue } = SodfaLayout.dbRefs;
 
-    let acceptedFriendsMap = {};
-    let currentFriend = null;
+    let allUsersMap = {};
+    let currentPartnerUid = null;
 
     SodfaLayout.init({
       pageType: "app",
       activePage: "messages",
-      onReady: () => {
-        document.getElementById("messagesPageBox").classList.remove("hidden");
-        loadAcceptedFriends();
+      onReady: async () => {
+        document.getElementById("messagesContainer").classList.remove("hidden");
+        await loadUsersDirectory();
+
+        const params = new URLSearchParams(window.location.search);
+        const targetUid = params.get("uid");
+        if (targetUid && targetUid !== SodfaLayout.currentUser.uid) {
+          openChatWithUser(targetUid);
+        } else {
+          listenToAllThreads();
+        }
       }
     });
 
-    function loadAcceptedFriends() {
+    async function loadUsersDirectory() {
+      const snap = await get(ref(SodfaLayout.db, "users"));
+      const selectEl = document.getElementById("startChatMemberSelect");
       const myUid = SodfaLayout.currentUser.uid;
-      onValue(ref(SodfaLayout.db, `friends/${myUid}`), (snap) => {
-        const bar = document.getElementById("acceptedFriendsBar");
-        acceptedFriendsMap = {};
-        let html = "";
+      let opts = `<option value="">+ بدء محادثة جديدة مع عضو...</option>`;
 
-        if (snap.exists()) {
-          snap.forEach((child) => {
-            const f = child.val();
-            if (f.status === "accepted") {
-              acceptedFriendsMap[f.uid] = f;
-              const activeCls = (currentFriend && currentFriend.uid === f.uid) ? "selected" : "";
-              html += `
-                <button type="button" class="friend-chip ${activeCls}" onclick="selectFriendToChat('${f.uid}')">
-                  <img src="${f.avatar}" alt="صورة" class="friend-chip-img">
-                  <span style="font-weight:bold; font-size:13px;">${f.name}</span>
-                </button>
-              `;
-            }
-          });
-        }
-
-        if (!html) {
-          bar.innerHTML = `
-            <div class="status-banner">
-              لا يوجد لديك أصدقاء مقبولون حالياً. يمكنك إضافة أصدقاء من صفحة
-              <a href="members.html" style="color:#0284c7; font-weight:bold;">جميع المسجلين</a>.
-            </div>
-          `;
-        } else {
-          bar.innerHTML = html;
-        }
-
-        if (requestedFriendUid && !currentFriend) {
-          if (acceptedFriendsMap[requestedFriendUid]) {
-            selectFriendToChat(requestedFriendUid);
-          } else {
-            document.getElementById("privateBlockedWarning").classList.remove("hidden");
+      if (snap.exists()) {
+        snap.forEach((child) => {
+          const u = child.val();
+          allUsersMap[u.uid] = u;
+          if (u.uid !== myUid) {
+            opts += `<option value="${u.uid}">${u.name} (${u.rank || "عضو"})</option>`;
           }
-        }
-      });
+        });
+      }
+      selectEl.innerHTML = opts;
     }
 
-    window.selectFriendToChat = (friendUid) => {
-      const friendObj = acceptedFriendsMap[friendUid];
-      if (!friendObj) {
-        document.getElementById("privateBlockedWarning").classList.remove("hidden");
-        document.getElementById("pmRoomContainer").classList.add("hidden");
-        return;
+    window.openSelectedMemberChat = () => {
+      const uid = document.getElementById("startChatMemberSelect").value;
+      if (uid) {
+        openChatWithUser(uid);
       }
+    };
 
-      document.getElementById("privateBlockedWarning").classList.add("hidden");
-      currentFriend = friendObj;
-
-      const chips = document.querySelectorAll("#acceptedFriendsBar .friend-chip");
-      for (let i = 0; i < chips.length; i++) chips[i].classList.remove("selected");
-
-      document.getElementById("pmRoomContainer").classList.remove("hidden");
-      document.getElementById("pmActiveFriendHeader").innerHTML = `
-        <i class="fa-solid fa-user-check"></i> محادثة خاصة مع صديقك: <strong>${friendObj.name}</strong>
-      `;
-
-      const roomId = [SodfaLayout.currentUser.uid, friendUid].sort().join("_");
-      onValue(ref(SodfaLayout.db, "privateMessages/" + roomId), (snap) => {
-        const stream = document.getElementById("pmStreamBox");
+    function listenToAllThreads() {
+      const myUid = SodfaLayout.currentUser.uid;
+      onValue(ref(SodfaLayout.db, "privateMessages"), (snap) => {
+        const listEl = document.getElementById("threadsListContent");
         if (!snap.exists()) {
-          stream.innerHTML = `<div class="status-banner">لا توجد رسائل سابقة، ابدأ المحادثة الآن!</div>`;
+          listEl.innerHTML = `<div class="status-banner">لا توجد رسائل خاصة بعد</div>`;
+          return;
+        }
+
+        const threads = [];
+        snap.forEach((roomChild) => {
+          const roomId = roomChild.key || "";
+          const parts = roomId.split("_");
+          if (parts.includes(myUid)) {
+            const partnerUid = parts[0] === myUid ? parts[1] : parts[0];
+            let lastMsg = null;
+            let unreadCount = 0;
+
+            roomChild.forEach((mChild) => {
+              const m = mChild.val();
+              if (!lastMsg || m.timestamp > lastMsg.timestamp) {
+                lastMsg = m;
+              }
+              if (m.senderUid !== myUid && !m.read) {
+                unreadCount++;
+              }
+            });
+
+            if (lastMsg) {
+              threads.push({
+                partnerUid,
+                lastMsg,
+                unreadCount
+              });
+            }
+          }
+        });
+
+        threads.sort((a, b) => b.lastMsg.timestamp - a.lastMsg.timestamp);
+
+        if (threads.length === 0) {
+          listEl.innerHTML = `<div class="status-banner">صندوق الرسائل فارغ حالياً</div>`;
           return;
         }
 
         let html = "";
-        snap.forEach((child) => {
-          const m = child.val();
-          const isMine = m.senderUid === SodfaLayout.currentUser.uid;
+        for (let i = 0; i < threads.length; i++) {
+          const t = threads[i];
+          const pInfo = allUsersMap[t.partnerUid] || {};
+          const pName = pInfo.name || t.lastMsg.senderName || "مشترك";
+          const pAvatar = pInfo.avatar || t.lastMsg.senderAvatar || "male.jpg";
+          const pRank = t.partnerUid === SodfaLayout.ADMIN_UID ? "مدير الموقع" : (pInfo.rank || "عضو");
+
           html += `
-            <div class="pm-msg ${isMine ? "mine" : ""}">
-              <div style="margin-bottom:4px;">
-                <strong style="color:#0284c7;">${m.senderName}</strong>
-                <span style="font-size:11px; color:#64748b; margin-right:6px;">${SodfaLayout.formatTime(m.timestamp)}</span>
+            <div class="thread-card clearfix ${t.unreadCount > 0 ? "unread" : ""}" onclick="openChatWithUser('${t.partnerUid}')">
+              <img src="${pAvatar}" class="thread-avatar" alt="صورة">
+              <div style="float:right; width:68%;">
+                <strong style="font-size:13px; color:#1e3a8a;">${pName}</strong>
+                <span class="rank-badge">${pRank}</span>
+                <div style="font-size:11px; color:#64748b; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  ${t.lastMsg.text}
+                </div>
               </div>
-              <div style="color:#1e293b;">${m.text}</div>
+              ${t.unreadCount > 0 ? `<span class="unread-pill">${t.unreadCount}</span>` : ""}
             </div>
           `;
+        }
+        listEl.innerHTML = html;
+      });
+    }
+
+    window.openChatWithUser = (partnerUid) => {
+      currentPartnerUid = partnerUid;
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, partnerUid].sort().join("_");
+
+      const pInfo = allUsersMap[partnerUid] || { name: "مشترك", avatar: "male.jpg", rank: "عضو" };
+      document.getElementById("chatPartnerAvatar").src = pInfo.avatar || "male.jpg";
+      document.getElementById("chatPartnerLink").innerText = pInfo.name || "مشترك";
+      document.getElementById("chatPartnerLink").href = "profile.html?uid=" + partnerUid;
+      document.getElementById("chatPartnerRank").innerText = partnerUid === SodfaLayout.ADMIN_UID ? "مدير الموقع" : (pInfo.rank || "عضو");
+
+      document.getElementById("threadsListView").classList.add("hidden");
+      document.getElementById("activeChatView").classList.remove("hidden");
+
+      onValue(ref(SodfaLayout.db, "privateMessages/" + roomId), async (snap) => {
+        if (currentPartnerUid !== partnerUid) return;
+        const box = document.getElementById("chatMessagesBox");
+        if (!snap.exists()) {
+          box.innerHTML = `<div class="status-banner">ابدأ المحادثة الآن...</div>`;
+          return;
+        }
+
+        const msgs = [];
+        const readUpdates = {};
+        snap.forEach((child) => {
+          const m = child.val();
+          msgs.push(m);
+          if (m.senderUid !== myUid && !m.read) {
+            readUpdates[`privateMessages/${roomId}/${child.key}/read`] = true;
+          }
         });
-        stream.innerHTML = html;
-        stream.scrollTop = stream.scrollHeight;
+
+        if (Object.keys(readUpdates).length > 0) {
+          await update(ref(SodfaLayout.db), readUpdates);
+        }
+
+        msgs.sort((a, b) => a.timestamp - b.timestamp);
+
+        let html = "";
+        for (let i = 0; i < msgs.length; i++) {
+          const m = msgs[i];
+          const isMine = m.senderUid === myUid;
+          html += `
+            <div class="${isMine ? "msg-bubble-mine" : "msg-bubble-theirs"}">
+              <div>${m.text}</div>
+              <span class="msg-meta-time">${SodfaLayout.formatTime(m.timestamp)}</span>
+            </div>
+          `;
+        }
+        box.innerHTML = html;
+        box.scrollTop = box.scrollHeight;
       });
     };
 
-    window.sendPrivateMsg = async () => {
-      if (!currentFriend || !acceptedFriendsMap[currentFriend.uid]) {
-        alert("المراسلة الخاصة متاحة للأصدقاء المقبولين فقط.");
-        return;
-      }
+    window.backToThreadsList = () => {
+      currentPartnerUid = null;
+      document.getElementById("activeChatView").classList.add("hidden");
+      document.getElementById("threadsListView").classList.remove("hidden");
+      listenToAllThreads();
+    };
 
-      const input = document.getElementById("pmInputBox");
+    window.sendPrivateMessage = async () => {
+      if (!currentPartnerUid) return;
+      const input = document.getElementById("privateMsgInput");
       const text = input.value.trim();
       if (!text) return;
 
-      const roomId = [SodfaLayout.currentUser.uid, currentFriend.uid].sort().join("_");
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, currentPartnerUid].sort().join("_");
       const msgRef = push(ref(SodfaLayout.db, "privateMessages/" + roomId));
+
       await set(msgRef, {
-        senderUid: SodfaLayout.currentUser.uid,
+        id: msgRef.key,
+        senderUid: myUid,
         senderName: SodfaLayout.userProfile.name,
+        senderAvatar: SodfaLayout.userProfile.avatar,
+        receiverUid: currentPartnerUid,
         text: text,
+        read: false,
         timestamp: Date.now()
       });
 
       input.value = "";
       await SodfaLayout.sendNotification(
-        currentFriend.uid,
-        "comment",
-        `أرسل لك صديقك ${SodfaLayout.userProfile.name} رسالة خاصة`,
-        `messages.html?uid=${SodfaLayout.currentUser.uid}`
+        currentPartnerUid,
+        "message",
+        `أرسل لك ${SodfaLayout.userProfile.name} رسالة خاصة`,
+        "messages.html?uid=" + myUid
       );
     };
   </script>
