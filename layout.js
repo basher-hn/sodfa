@@ -1,28 +1,62 @@
-/* layout.js - القالب المركزي وروح موقع صدفة حلوة */
+/* layout.js - القالب المركزي وربط Firebase و ImgBB لموقع صدفة حلوة */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getDatabase,
+  ref,
+  set,
+  get,
+  push,
+  update,
+  remove,
+  onValue,
+  onDisconnect
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+// إعدادات مشروع Firebase الخاصة بك
+const firebaseConfig = {
+  apiKey: "AIzaSyCNo4LWXNNKewmpa8QA1ExPJQFMSWpFT3Y",
+  authDomain: "chat-app-5eaee.firebaseapp.com",
+  databaseURL: "https://chat-app-5eaee-default-rtdb.firebaseio.com",
+  projectId: "chat-app-5eaee",
+  storageBucket: "chat-app-5eaee.appspot.com",
+  messagingSenderId: "166176049283",
+  appId: "1:166176049283:android:f9c1974d8d40f239db73b6"
+};
+
+// مفتاح رفع الصور ImgBB الخاص بك
+const IMGBB_API_KEY = "667663e1005fafc2386b8866e7849219";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
 
 const SodfaLayout = {
-  // بيانات المستخدم الافتراضية (ستُربط تلقائياً مع Firebase في المرحلة القادمة)
-  currentUser: {
-    name: "بشير",
-    avatar: "https://via.placeholder.com/80/38bdf8/ffffff?text=B"
-  },
+  auth,
+  db,
+  dbRefs: { ref, set, get, push, update, remove, onValue },
+  currentUser: null,
+  userProfile: null,
+  activeSection: "home",
+  onReadyCallback: null,
 
-  // قائمة الإشعارات التجريبية
-  notifications: [
-    { id: 1, icon: "fa-heart", color: "#e11d48", text: "قام أحمد بالإعجاب في منشورك", time: "منذ دقيقتين" },
-    { id: 2, icon: "fa-comment", color: "#0284c7", text: "قامت رسل بالتعليق على منشورك", time: "منذ 10 دقائق" }
-  ],
-
-  // تعريف أقسام شريط التنقل وألوانها الخاصة
+  // أقسام شريط التنقل بالأيقونات وألوانها الخاصة عند الضغط
   navItems: [
-    { key: "home", label: "الرئيسية", icon: "fa-house", colorClass: "nav-sky", url: "index.html" },
-    { key: "online", label: "المتواجدين", icon: "fa-circle-dot", colorClass: "nav-emerald", url: "#online" },
-    { key: "chat", label: "الدردشة العامة", icon: "fa-comments", colorClass: "nav-violet", url: "#chat" },
-    { key: "forums", label: "المنتديات", icon: "fa-newspaper", colorClass: "nav-amber", url: "#forums" },
-    { key: "friends", label: "الأصدقاء", icon: "fa-user-group", colorClass: "nav-rose", url: "#friends" }
+    { key: "home", label: "الرئيسية", icon: "fa-house", colorClass: "nav-sky" },
+    { key: "online", label: "المتواجدين", icon: "fa-circle-dot", colorClass: "nav-emerald" },
+    { key: "chat", label: "الدردشة العامة", icon: "fa-comments", colorClass: "nav-violet" },
+    { key: "forums", label: "المنتديات", icon: "fa-newspaper", colorClass: "nav-amber" },
+    { key: "friends", label: "الأصدقاء", icon: "fa-user-group", colorClass: "nav-rose" }
   ],
 
-  // حقن مكتبة Font Awesome والتنسيقات الزجاجية ثلاثية الأبعاد
+  // حقن مكتبة Font Awesome والتنسيقات الزجاجية ثلاثية الأبعاد المشرقة
   injectStyles: function () {
     if (!document.getElementById("fa-library")) {
       const fa = document.createElement("link");
@@ -51,7 +85,7 @@ const SodfaLayout = {
         }
 
         .site-wrapper {
-          max-width: 740px;
+          max-width: 750px;
           margin: 0 auto;
         }
 
@@ -61,9 +95,13 @@ const SodfaLayout = {
           clear: both;
         }
 
-        /* الكلاس الزجاجي ثلاثي الأبعاد اللامع */
+        .hidden {
+          display: none !important;
+        }
+
+        /* الكلاس الزجاجي اللامع ثلاثي الأبعاد */
         .glass-box {
-          background: rgba(255, 255, 255, 0.78);
+          background: rgba(255, 255, 255, 0.80);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
           border-radius: 6px;
@@ -76,7 +114,7 @@ const SodfaLayout = {
           box-shadow: 0 6px 18px rgba(14, 165, 233, 0.12), inset 0 1px 0 #ffffff;
         }
 
-        /* جدول الهيدر العلوي (يسار: إشعارات | وسط: اسم الموقع | يمين: المشترك) */
+        /* جدول الهيدر العلوي */
         .header-table {
           display: table;
           width: 100%;
@@ -85,34 +123,35 @@ const SodfaLayout = {
 
         .header-cell-left {
           display: table-cell;
-          width: 32%;
+          width: 33%;
           text-align: left;
           vertical-align: middle;
         }
 
         .header-cell-center {
           display: table-cell;
-          width: 36%;
+          width: 34%;
           text-align: center;
           vertical-align: middle;
         }
 
         .header-cell-right {
           display: table-cell;
-          width: 32%;
+          width: 33%;
           text-align: right;
           vertical-align: middle;
         }
 
         .brand-title {
           display: inline-block;
-          font-size: 19px;
+          font-size: 18px;
           font-weight: bold;
           color: #0284c7;
           padding: 8px;
           margin: 6px;
           text-shadow: 0 1px 0 #ffffff, 0 2px 6px rgba(2, 132, 199, 0.2);
           text-decoration: none;
+          cursor: pointer;
         }
 
         .user-pill {
@@ -125,6 +164,7 @@ const SodfaLayout = {
           margin: 6px;
           text-decoration: none;
           color: #0f172a;
+          cursor: pointer;
           box-shadow: 0 3px 8px rgba(2, 132, 199, 0.12), inset 0 1px 0 #ffffff;
         }
 
@@ -181,7 +221,7 @@ const SodfaLayout = {
         /* قائمة الإشعارات المنسدلة */
         .notif-dropdown {
           display: none;
-          background: rgba(255, 255, 255, 0.94);
+          background: rgba(255, 255, 255, 0.95);
           border: 1px solid #bae6fd;
           border-bottom: 3px solid #7dd3fc;
           border-radius: 6px;
@@ -226,7 +266,6 @@ const SodfaLayout = {
           cursor: pointer;
           text-decoration: none;
           box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
-          transition: all 0.2s ease;
         }
 
         .nav-icon-btn .nav-text {
@@ -239,7 +278,7 @@ const SodfaLayout = {
           display: inline-block;
         }
 
-        /* الألوان الخاصة بكل قسم عند الضغط والتفعيل */
+        /* الألوان الخاصة بكل قسم عند الضغط */
         .nav-icon-btn.active.nav-sky {
           background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff;
@@ -280,7 +319,23 @@ const SodfaLayout = {
           box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
         }
 
-        /* أزرار ثلاثية الأبعاد عامة للموقع */
+        /* حقول الإدخال والأزرار ثلاثية الأبعاد */
+        .glass-input {
+          display: block;
+          width: calc(100% - 12px);
+          margin: 6px;
+          padding: 8px;
+          border-radius: 6px;
+          border: 1px solid #bae6fd;
+          background: rgba(255, 255, 255, 0.90);
+          color: #1e293b;
+          font-family: Tahoma, Arial, sans-serif;
+          font-size: 14px;
+          text-align: right;
+          box-shadow: inset 0 2px 5px rgba(2, 132, 199, 0.08);
+          outline: none;
+        }
+
         .btn-3d {
           display: inline-block;
           background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
@@ -310,6 +365,27 @@ const SodfaLayout = {
           box-shadow: 0 3px 6px rgba(2, 132, 199, 0.12);
         }
 
+        .btn-emerald {
+          background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+          border-bottom: 3px solid #047857;
+          box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+        }
+
+        .btn-danger {
+          background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+          border-bottom: 3px solid #be123c;
+          box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
+        }
+
+        .section-heading {
+          font-size: 16px;
+          font-weight: bold;
+          color: #0369a1;
+          padding: 8px;
+          margin: 6px;
+          border-bottom: 1px solid #bae6fd;
+        }
+
         .footer-box {
           text-align: center;
           font-size: 12px;
@@ -321,71 +397,65 @@ const SodfaLayout = {
   },
 
   // بناء الهيدر العلوي وشريط التنقل
-  renderHeader: function (activeKey) {
+  renderHeader: function () {
     const headerTarget = document.getElementById("layout-header");
     if (!headerTarget) return;
+
+    const userName = this.userProfile ? this.userProfile.name : "زائر";
+    const userAvatar = (this.userProfile && this.userProfile.avatar)
+      ? this.userProfile.avatar
+      : "https://via.placeholder.com/80/38bdf8/ffffff?text=U";
 
     let navHtml = "";
     for (let i = 0; i < this.navItems.length; i++) {
       const item = this.navItems[i];
-      const isActive = item.key === activeKey ? "active " + item.colorClass : "";
+      const isActive = item.key === this.activeSection ? "active " + item.colorClass : "";
       navHtml += `
-        <button type="button" class="nav-icon-btn ${isActive}" data-key="${item.key}" data-color="${item.colorClass}" onclick="SodfaLayout.activateNav('${item.key}', '${item.url}')">
+        <button type="button" class="nav-icon-btn ${isActive}" data-key="${item.key}" data-color="${item.colorClass}" onclick="SodfaLayout.switchSection('${item.key}')">
           <i class="fa-solid ${item.icon}"></i>
           <span class="nav-text">${item.label}</span>
         </button>
       `;
     }
 
-    let notifListHtml = "";
-    for (let j = 0; j < this.notifications.length; j++) {
-      const n = this.notifications[j];
-      notifListHtml += `
-        <div class="notif-item">
-          <i class="fa-solid ${n.icon}" style="color: ${n.color}; margin-left: 5px;"></i>
-          <span>${n.text}</span>
-          <span class="notif-time"><i class="fa-regular fa-clock"></i> ${n.time}</span>
-        </div>
-      `;
-    }
-
     headerTarget.innerHTML = `
       <div class="glass-box">
         <div class="header-table">
-          <!-- اليسار: الإشعارات والرسائل -->
+          <!-- اليسار: الإشعارات والرسائل الخاصة -->
           <div class="header-cell-left">
             <button type="button" class="header-icon-btn" onclick="SodfaLayout.toggleNotifs()" title="التنبيهات">
               <i class="fa-solid fa-bell"></i>
-              <span class="notif-badge">${this.notifications.length}</span>
+              <span class="notif-badge" id="notifCountBadge">0</span>
             </button>
-            <a href="#messages" class="header-icon-btn" title="الرسائل الخاصة">
+            <button type="button" class="header-icon-btn" onclick="SodfaLayout.switchSection('messages')" title="الرسائل الخاصة">
               <i class="fa-solid fa-envelope"></i>
-              <span class="notif-badge">1</span>
-            </a>
+            </button>
           </div>
 
           <!-- الوسط: اسم الموقع -->
           <div class="header-cell-center">
-            <a href="index.html" class="brand-title">
+            <span class="brand-title" onclick="SodfaLayout.switchSection('home')">
               <i class="fa-solid fa-feather-pointed"></i> صدفة حلوة
-            </a>
+            </span>
           </div>
 
           <!-- اليمين: صورة واسم المشترك -->
           <div class="header-cell-right">
-            <a href="#profile" class="user-pill" title="ملفي الشخصي">
-              <span class="user-pill-name">${this.currentUser.name}</span>
-              <img src="${this.currentUser.avatar}" alt="صورة المشترك" class="user-pill-avatar">
-            </a>
+            <span class="user-pill" onclick="SodfaLayout.switchSection('profile')" title="ملفي الشخصي">
+              <span class="user-pill-name">${userName}</span>
+              <img src="${userAvatar}" alt="صورة المشترك" class="user-pill-avatar">
+            </span>
           </div>
         </div>
 
-        <!-- قائمة الإشعارات المنسدلة -->
+        <!-- قائمة الإشعارات المنسدلة الحية من Firebase -->
         <div id="notifDropdown" class="notif-dropdown">
           <div style="font-weight: bold; font-size: 13px; color: #0284c7; padding: 4px 8px;">
-            <i class="fa-solid fa-bell"></i> التنبيهات الأخيرة
+            <i class="fa-solid fa-bell"></i> التنبيهات المباشرة
           </div>
-          ${notifListHtml}
+          <div id="notifListContainer">
+            <div class="notif-item">لا توجد تنبيهات جديدة حالياً</div>
+          </div>
         </div>
       </div>
 
@@ -394,6 +464,10 @@ const SodfaLayout = {
         ${navHtml}
       </div>
     `;
+
+    if (this.currentUser) {
+      this.listenToNotifications();
+    }
   },
 
   // بناء الفوتر السفلي
@@ -408,15 +482,16 @@ const SodfaLayout = {
     `;
   },
 
-  // إظهار وإخفاء قائمة الإشعارات
   toggleNotifs: function () {
     const box = document.getElementById("notifDropdown");
     if (!box) return;
     box.style.display = box.style.display === "block" ? "none" : "block";
   },
 
-  // تفعيل أيقونة القسم وإظهار اسمها ولونها الخاص عند الضغط
-  activateNav: function (key, url) {
+  // التبديل بين أقسام الموقع وتغيير لون الأيقونة النشطة
+  switchSection: function (sectionKey) {
+    this.activeSection = sectionKey;
+
     const buttons = document.querySelectorAll("#mainNavStrip .nav-icon-btn");
     for (let i = 0; i < buttons.length; i++) {
       const btn = buttons[i];
@@ -424,22 +499,166 @@ const SodfaLayout = {
       const btnColor = btn.getAttribute("data-color");
       btn.classList.remove("active", "nav-sky", "nav-emerald", "nav-violet", "nav-amber", "nav-rose");
 
-      if (btnKey === key) {
+      if (btnKey === sectionKey) {
         btn.classList.add("active", btnColor);
       }
     }
 
-    // إذا كان الرابط صفحة مستقلة أخرى غير الحالية ينتقل إليها
-    if (url && !url.startsWith("#") && !window.location.pathname.endsWith(url)) {
-      window.location.href = url;
+    const sections = document.querySelectorAll(".app-section");
+    for (let j = 0; j < sections.length; j++) {
+      sections[j].classList.add("hidden");
+    }
+
+    const target = document.getElementById("section-" + sectionKey);
+    if (target) {
+      target.classList.remove("hidden");
+    }
+
+    if (window.onSectionChanged) {
+      window.onSectionChanged(sectionKey);
     }
   },
 
-  // تشغيل القالب بالكامل
-  init: function (options) {
-    const activeKey = (options && options.activePage) ? options.activePage : "home";
+  // دالة رفع أي صورة إلى ImgBB وإرجاع رابطها المباشر
+  uploadToImgBB: async function (file) {
+    const formData = new FormData();
+    formData.append("image", file);
+
+    const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+      method: "POST",
+      body: formData
+    });
+    const data = await response.json();
+    if (data && data.success) {
+      return data.data.url;
+    }
+    throw new Error("فشل رفع الصورة إلى ImgBB");
+  },
+
+  // إرسال تنبيه تلقائي لصاحب المنشور في Firebase
+  sendNotification: async function (targetUid, type, text) {
+    if (!targetUid || !this.currentUser || targetUid === this.currentUser.uid) return;
+    const icon = type === "like" ? "fa-heart" : "fa-comment";
+    const color = type === "like" ? "#e11d48" : "#0284c7";
+    const notifRef = push(ref(db, "notifications/" + targetUid));
+    await set(notifRef, {
+      icon,
+      color,
+      text,
+      timestamp: Date.now()
+    });
+  },
+
+  // الاستماع للتنبيهات الفورية للمشترك الحالي
+  listenToNotifications: function () {
+    if (!this.currentUser) return;
+    const notifRef = ref(db, "notifications/" + this.currentUser.uid);
+    onValue(notifRef, (snapshot) => {
+      const listEl = document.getElementById("notifListContainer");
+      const badgeEl = document.getElementById("notifCountBadge");
+      if (!listEl || !badgeEl) return;
+
+      if (!snapshot.exists()) {
+        badgeEl.innerText = "0";
+        listEl.innerHTML = `<div class="notif-item">لا توجد تنبيهات جديدة حالياً</div>`;
+        return;
+      }
+
+      const items = [];
+      snapshot.forEach((child) => {
+        items.push(child.val());
+      });
+      items.sort((a, b) => b.timestamp - a.timestamp);
+
+      badgeEl.innerText = items.length;
+      let html = "";
+      for (let i = 0; i < items.length; i++) {
+        const n = items[i];
+        const dateStr = new Date(n.timestamp).toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" });
+        html += `
+          <div class="notif-item">
+            <i class="fa-solid ${n.icon}" style="color: ${n.color}; margin-left: 5px;"></i>
+            <span>${n.text}</span>
+            <span class="notif-time"><i class="fa-regular fa-clock"></i> ${dateStr}</span>
+          </div>
+        `;
+      }
+      listEl.innerHTML = html;
+    });
+  },
+
+  // تسجيل حساب جديد
+  register: async function (name, email, password) {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    const defaultAvatar = "https://via.placeholder.com/100/38bdf8/ffffff?text=" + encodeURIComponent(name.charAt(0));
+    const profileData = {
+      uid: cred.user.uid,
+      name: name,
+      email: email,
+      avatar: defaultAvatar,
+      createdAt: Date.now()
+    };
+    await set(ref(db, "users/" + cred.user.uid), profileData);
+    return profileData;
+  },
+
+  // تسجيل الدخول
+  login: async function (email, password) {
+    return await signInWithEmailAndPassword(auth, email, password);
+  },
+
+  // تسجيل الخروج
+  logout: async function () {
+    if (this.currentUser) {
+      await remove(ref(db, "online/" + this.currentUser.uid));
+    }
+    await signOut(auth);
+  },
+
+  // تشغيل النظام ومراقبة حالة المشترك
+  init: function (onReady) {
+    this.onReadyCallback = onReady;
     this.injectStyles();
-    this.renderHeader(activeKey);
+    this.renderHeader();
     this.renderFooter();
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        this.currentUser = user;
+        const snap = await get(ref(db, "users/" + user.uid));
+        if (snap.exists()) {
+          this.userProfile = snap.val();
+        } else {
+          this.userProfile = {
+            uid: user.uid,
+            name: user.email.split("@")[0],
+            email: user.email,
+            avatar: "https://via.placeholder.com/100/38bdf8/ffffff?text=U"
+          };
+          await set(ref(db, "users/" + user.uid), this.userProfile);
+        }
+
+        // تسجيل التواجد المباشر في قسم المتواجدين
+        const onlineRef = ref(db, "online/" + user.uid);
+        await set(onlineRef, {
+          uid: user.uid,
+          name: this.userProfile.name,
+          avatar: this.userProfile.avatar,
+          lastSeen: Date.now()
+        });
+        onDisconnect(onlineRef).remove();
+
+        this.renderHeader();
+        if (this.onReadyCallback) this.onReadyCallback(true, this.userProfile);
+      } else {
+        this.currentUser = null;
+        this.userProfile = null;
+        this.renderHeader();
+        if (this.onReadyCallback) this.onReadyCallback(false, null);
+      }
+    });
   }
 };
+
+window.SodfaLayout = SodfaLayout;
+export default SodfaLayout;
