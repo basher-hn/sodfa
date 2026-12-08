@@ -5,99 +5,150 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>صدفة حلوة - الصفحة الرئيسية</title>
   <style>
+    /* أنماط مخصصة للصفحة الرئيسية 3D */
     .expand-publisher-bar {
-      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #ffffff 0%, var(--color-ice) 100%);
       border: 1px solid #bae6fd;
-      border-bottom: 3px solid #7dd3fc;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
+      border-bottom: 3px solid var(--color-ice-glow);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 8px 4px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+      box-shadow: var(--glass-shadow);
+      transition: all 0.2s;
+    }
+
+    .expand-publisher-bar:active {
+      transform: translateY(1px);
     }
 
     .publisher-header-text {
-      float: right;
       font-weight: bold;
       font-size: 13px;
-      color: #1e3a8a;
-      padding: 6px 4px;
+      color: var(--color-ink-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
+    .publisher-header-text i {
+      font-size: 16px;
+      color: var(--color-ink-navy);
+    }
+
+    .publisher-body-box {
+      background: var(--glass-bg);
+      border-radius: 12px;
+      border: 1px solid #bae6fd;
+      border-bottom: 3px solid var(--color-ice-glow);
+      padding: 10px;
+      margin: 8px 4px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* شريط الأدوات: الألوان، السمايلات، الصور */
     .tool-icon-row {
-      margin: 6px;
-      padding-top: 6px;
-      border-top: 1px solid #cbd5e1;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin: 6px 0;
+      padding: 4px 0;
+      border-top: 1px solid var(--color-ice);
     }
 
     .tool-btn {
-      display: inline-block;
       position: relative;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border: 1px solid #cbd5e1;
       border-bottom: 3px solid #94a3b8;
-      border-radius: 6px;
-      padding: 8px 10px;
-      margin: 6px 2px;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      font-size: 14px;
-      color: #1e3a8a;
-      vertical-align: middle;
+      font-size: 15px;
+      color: var(--color-ink-navy);
     }
 
+    .tool-btn:active {
+      transform: translateY(1px);
+      border-bottom-width: 1px;
+    }
+
+    /* قائمة الألوان العشرة المطوية */
     .color-picker-dropdown {
       position: absolute;
-      bottom: 42px;
+      bottom: 40px;
       right: 0;
       background: #ffffff;
       border: 1px solid #cbd5e1;
       border-bottom: 3px solid #94a3b8;
-      border-radius: 6px;
+      border-radius: 10px;
       padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
       z-index: 100;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
-      width: 175px;
-      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 160px;
     }
 
     .color-dot {
-      display: inline-block;
       width: 22px;
       height: 22px;
-      border-radius: 6px;
-      margin: 3px;
+      border-radius: 50%;
       cursor: pointer;
-      border: 1px solid #cbd5e1;
+      border: 1px solid rgba(0,0,0,0.15);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      transition: transform 0.1s;
     }
 
+    .color-dot:active {
+      transform: scale(0.9);
+    }
+
+    /* قائمة السمايلات المطوية */
     .emoji-picker-dropdown {
       position: absolute;
-      bottom: 42px;
+      bottom: 40px;
       right: 0;
       background: #ffffff;
       border: 1px solid #cbd5e1;
       border-bottom: 3px solid #94a3b8;
-      border-radius: 6px;
-      padding: 8px;
+      border-radius: 10px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
       z-index: 100;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
-      width: 205px;
-      max-height: 130px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 190px;
+      max-height: 120px;
       overflow-y: auto;
-      text-align: center;
     }
 
     .emoji-item {
-      display: inline-block;
-      font-size: 17px;
-      padding: 3px;
+      font-size: 16px;
+      text-align: center;
       cursor: pointer;
+      user-select: none;
     }
 
+    .emoji-item:active {
+      transform: scale(0.85);
+    }
+
+    /* شريط المتواجدون الآن الدائري */
     .online-shelf {
-      white-space: nowrap;
+      display: flex;
+      gap: 10px;
       overflow-x: auto;
-      padding: 6px 2px;
+      padding: 8px 4px;
       scrollbar-width: none;
     }
 
@@ -106,166 +157,173 @@
     }
 
     .online-bubble {
-      display: inline-block;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-decoration: none;
-      width: 58px;
-      margin: 6px 3px;
-      text-align: center;
-      vertical-align: top;
+      width: 54px;
+      flex-shrink: 0;
     }
 
     .online-avatar-wrapper {
       position: relative;
       width: 48px;
       height: 48px;
-      margin: 0 auto;
     }
 
     .online-avatar-img {
-      width: 48px;
-      height: 48px;
-      border-radius: 6px;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
       object-fit: cover;
-      border: 2px solid #7dd3fc;
+      border: 2px solid var(--color-ice-glow);
       background: #ffffff;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 3px 6px rgba(147, 197, 253, 0.35);
     }
 
     .online-green-dot {
       position: absolute;
-      top: -3px;
-      left: -3px;
+      top: -2px;
+      left: -2px;
       width: 11px;
       height: 11px;
-      background: #1e3a8a;
+      background: #22c55e;
       border: 2px solid #ffffff;
-      border-radius: 6px;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     }
 
     .online-name-text {
-      display: block;
       font-size: 10px;
       font-weight: bold;
-      color: #0f172a;
+      color: var(--color-ink);
       margin-top: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      width: 100%;
+      text-align: center;
     }
 
+    /* تصميم المنشور 3D */
     .post-card {
-      background: rgba(255, 255, 255, 0.90);
-      border-radius: 6px;
-      border-top: 2px solid #ffffff;
-      border-left: 1px solid #ffffff;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 3px solid #94a3b8;
-      padding: 8px;
-      margin: 6px;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10), inset 0 1px 0 #ffffff;
+      background: var(--glass-bg);
+      border-radius: 12px;
+      border: 1px solid #bae6fd;
+      border-bottom: 3px solid var(--color-ice-glow);
+      padding: 10px;
+      margin: 10px 4px;
+      box-shadow: var(--glass-shadow);
     }
 
     .post-header {
-      border-bottom: 1px solid #e0f2fe;
-      padding-bottom: 6px;
-      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .post-author-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .post-author-img {
-      float: right;
       width: 40px;
       height: 40px;
-      border-radius: 6px;
+      border-radius: 8px;
       object-fit: cover;
-      margin-left: 8px;
-      border: 1px solid #1e3a8a;
+      border: 1px solid var(--color-ink-navy);
     }
 
     .post-author-name {
       font-size: 13px;
       font-weight: bold;
-      color: #1e3a8a;
+      color: var(--color-ink-navy);
       text-decoration: none;
     }
 
     .post-time-sub {
-      font-size: 10px;
-      color: #64748b;
+      font-size: 9px;
+      color: var(--color-gray-dark);
       margin-top: 2px;
     }
 
     .post-text-body {
       font-size: 13px;
-      line-height: 1.65;
-      color: #0f172a;
-      margin: 6px;
-      padding: 4px;
+      line-height: 1.6;
+      color: var(--color-ink-light);
+      margin: 6px 0;
       word-wrap: break-word;
       white-space: pre-wrap;
     }
 
     .post-media-img {
-      display: block;
-      width: calc(100% - 12px);
-      max-height: 280px;
+      width: 100%;
+      max-height: 260px;
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid #bae6fd;
-      margin: 6px;
-      padding: 2px;
-      background: #ffffff;
+      margin: 6px 0;
+      display: block;
     }
 
     .post-actions-bar {
-      text-align: center;
-      border-top: 1px solid #e0f2fe;
-      padding-top: 4px;
+      display: flex;
+      justify-content: space-around;
+      border-top: 1px solid var(--color-ice);
+      padding-top: 6px;
       margin-top: 6px;
     }
 
     .action-pill {
-      display: inline-block;
-      width: 30%;
+      display: flex;
+      align-items: center;
+      gap: 5px;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border: 1px solid #cbd5e1;
-      border-bottom: 3px solid #94a3b8;
-      border-radius: 6px;
-      padding: 8px 4px;
-      margin: 6px 2px;
-      font-family: Tahoma, Arial, sans-serif;
+      border-bottom: 2px solid #94a3b8;
+      border-radius: 8px;
+      padding: 6px 10px;
       font-size: 11px;
       font-weight: bold;
-      color: #1e293b;
+      color: var(--color-ink-light);
       cursor: pointer;
     }
 
     .action-pill.liked {
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
-      color: #ffffff;
-      border-color: #0f172a;
+      background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
+      color: #e11d48;
+      border-color: #fda4af;
     }
 
+    /* صندوق التعليقات */
     .comments-box {
-      margin: 6px;
-      background: rgba(224, 242, 254, 0.55);
-      border-radius: 6px;
-      padding: 8px;
+      margin-top: 8px;
+      background: rgba(240, 249, 255, 0.65);
+      border-radius: 8px;
+      padding: 6px;
       border: 1px solid #bae6fd;
     }
 
     .comment-item {
-      background: #ffffff;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border: 1px solid #cbd5e1;
-      font-size: 12px;
+      padding: 6px;
+      border-bottom: 1px dashed #bae6fd;
+      margin-bottom: 4px;
+      font-size: 11px;
     }
 
     .comment-author {
       font-weight: bold;
-      color: #1e3a8a;
+      color: var(--color-ink-navy);
       text-decoration: none;
+    }
+
+    .comment-input-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -276,88 +334,86 @@
 
     <div id="homePageContent" class="hidden">
       <!-- شريط فتح محرر المنشورات -->
-      <div class="expand-publisher-bar clearfix" id="togglePublisherBtn">
+      <div class="expand-publisher-bar" id="togglePublisherBtn">
         <span class="publisher-header-text">
           <i class="fa-solid fa-feather-pointed"></i> اضغط لإضافة منشور جديد...
         </span>
-        <button type="button" class="btn-3d" style="float:left; margin:0; padding:6px 10px; font-size:11px;">
+        <button type="button" class="btn-3d" style="margin:0; padding:4px 10px; font-size:11px;">
           <i class="fa-solid fa-plus"></i>
         </button>
       </div>
 
       <!-- محرر المنشورات (المطوي) -->
-      <div class="glass-box clearfix hidden" id="publisherBody">
-        <textarea id="postTextInput" class="glass-textarea" placeholder="ماذا يخطر في بالك؟..."></textarea>
+      <div class="publisher-body-box hidden" id="publisherBody">
+        <textarea id="postTextInput" class="glass-textarea" placeholder="ماذا يخطر في بالك يا ترى؟..."></textarea>
 
-        <div id="postImagePreviewContainer" class="hidden" style="margin:6px; position:relative; text-align:center;">
-          <img id="postImagePreview" src="" alt="معاينة" style="max-width:100%; max-height:180px; border-radius:6px; border:1px solid #bae6fd;">
-          <button type="button" class="btn-3d btn-danger" style="position:absolute; top:4px; left:4px; padding:4px 8px; font-size:10px;" onclick="cancelPostImage()">
+        <!-- معاينة الصورة المرفقة -->
+        <div id="postImagePreviewContainer" class="hidden" style="margin:6px 0; position:relative;">
+          <img id="postImagePreview" src="" alt="preview" style="max-width:100%; max-height:160px; border-radius:8px; border:1px solid #bae6fd;">
+          <button type="button" class="btn-3d btn-danger" style="position:absolute; top:4px; left:4px; padding:3px 7px; font-size:10px;" onclick="cancelPostImage()">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
 
-        <div class="tool-icon-row clearfix">
-          <div style="float:right;">
-            <!-- زر الألوان الـ 10 -->
-            <div class="tool-btn" id="colorPickerBtn" title="لون النص">
-              <i class="fa-solid fa-palette"></i>
-              <div class="color-picker-dropdown hidden" id="colorDropdown">
-                <span class="color-dot" style="background:#0f172a;" onclick="selectPostColor('#0f172a')"></span>
-                <span class="color-dot" style="background:#1e3a8a;" onclick="selectPostColor('#1e3a8a')"></span>
-                <span class="color-dot" style="background:#0284c7;" onclick="selectPostColor('#0284c7')"></span>
-                <span class="color-dot" style="background:#0d9488;" onclick="selectPostColor('#0d9488')"></span>
-                <span class="color-dot" style="background:#059669;" onclick="selectPostColor('#059669')"></span>
-                <span class="color-dot" style="background:#e11d48;" onclick="selectPostColor('#e11d48')"></span>
-                <span class="color-dot" style="background:#7c3aed;" onclick="selectPostColor('#7c3aed')"></span>
-                <span class="color-dot" style="background:#d97706;" onclick="selectPostColor('#d97706')"></span>
-                <span class="color-dot" style="background:#475569;" onclick="selectPostColor('#475569')"></span>
-                <span class="color-dot" style="background:#9333ea;" onclick="selectPostColor('#9333ea')"></span>
-              </div>
+        <div class="tool-icon-row">
+          <!-- زر الألوان -->
+          <div class="tool-btn" id="colorPickerBtn" title="لون النص">
+            <i class="fa-solid fa-palette"></i>
+            <div class="color-picker-dropdown hidden" id="colorDropdown">
+              <div class="color-dot" style="background:#0f172a;" onclick="selectPostColor('#0f172a')"></div>
+              <div class="color-dot" style="background:#1d4ed8;" onclick="selectPostColor('#1d4ed8')"></div>
+              <div class="color-dot" style="background:#0d9488;" onclick="selectPostColor('#0d9488')"></div>
+              <div class="color-dot" style="background:#059669;" onclick="selectPostColor('#059669')"></div>
+              <div class="color-dot" style="background:#e11d48;" onclick="selectPostColor('#e11d48')"></div>
+              <div class="color-dot" style="background:#7c3aed;" onclick="selectPostColor('#7c3aed')"></div>
+              <div class="color-dot" style="background:#d97706;" onclick="selectPostColor('#d97706')"></div>
+              <div class="color-dot" style="background:#ea580c;" onclick="selectPostColor('#ea580c')"></div>
+              <div class="color-dot" style="background:#0284c7;" onclick="selectPostColor('#0284c7')"></div>
+              <div class="color-dot" style="background:#9333ea;" onclick="selectPostColor('#9333ea')"></div>
             </div>
-
-            <!-- زر السمايلات -->
-            <div class="tool-btn" id="emojiPickerBtn" title="سمايلات">
-              <i class="fa-regular fa-face-smile"></i>
-              <div class="emoji-picker-dropdown hidden" id="emojiDropdown">
-                <span class="emoji-item" onclick="insertEmoji('😊')">😊</span>
-                <span class="emoji-item" onclick="insertEmoji('❤️')">❤️</span>
-                <span class="emoji-item" onclick="insertEmoji('🌹')">🌹</span>
-                <span class="emoji-item" onclick="insertEmoji('🌸')">🌸</span>
-                <span class="emoji-item" onclick="insertEmoji('👍')">👍</span>
-                <span class="emoji-item" onclick="insertEmoji('🔥')">🔥</span>
-                <span class="emoji-item" onclick="insertEmoji('😂')">😂</span>
-                <span class="emoji-item" onclick="insertEmoji('😍')">😍</span>
-                <span class="emoji-item" onclick="insertEmoji('✨')">✨</span>
-                <span class="emoji-item" onclick="insertEmoji('🕊️')">🕊️</span>
-                <span class="emoji-item" onclick="insertEmoji('☕')">☕</span>
-                <span class="emoji-item" onclick="insertEmoji('🎉')">🎉</span>
-              </div>
-            </div>
-
-            <!-- زر إرفاق صورة -->
-            <input type="file" id="postImageFile" accept="image/*" class="hidden" onchange="previewPostImage()">
-            <button type="button" class="tool-btn" onclick="document.getElementById('postImageFile').click()" title="إرفاق صورة">
-              <i class="fa-solid fa-camera"></i>
-            </button>
           </div>
 
-          <div style="float:left;">
-            <button type="button" class="btn-3d" id="submitPostBtn" onclick="submitNewPost()">
-              <i class="fa-solid fa-paper-plane"></i> نشر المنشور
-            </button>
+          <!-- زر السمايلات -->
+          <div class="tool-btn" id="emojiPickerBtn" title="سمايلات">
+            <i class="fa-regular fa-face-smile"></i>
+            <div class="emoji-picker-dropdown hidden" id="emojiDropdown">
+              <span class="emoji-item" onclick="insertEmoji('😊')">😊</span>
+              <span class="emoji-item" onclick="insertEmoji('❤️')">❤️</span>
+              <span class="emoji-item" onclick="insertEmoji('🌹')">🌹</span>
+              <span class="emoji-item" onclick="insertEmoji('🌸')">🌸</span>
+              <span class="emoji-item" onclick="insertEmoji('👍')">👍</span>
+              <span class="emoji-item" onclick="insertEmoji('🔥')">🔥</span>
+              <span class="emoji-item" onclick="insertEmoji('😂')">😂</span>
+              <span class="emoji-item" onclick="insertEmoji('😍')">😍</span>
+              <span class="emoji-item" onclick="insertEmoji('✨')">✨</span>
+              <span class="emoji-item" onclick="insertEmoji('🕊️')">🕊️</span>
+              <span class="emoji-item" onclick="insertEmoji('☕')">☕</span>
+              <span class="emoji-item" onclick="insertEmoji('🎉')">🎉</span>
+            </div>
           </div>
+
+          <!-- زر إرفاق صورة -->
+          <input type="file" id="postImageFile" accept="image/*" class="hidden" onchange="previewPostImage()">
+          <button type="button" class="tool-btn" onclick="document.getElementById('postImageFile').click()" title="إرفاق صورة">
+            <i class="fa-solid fa-camera"></i>
+          </button>
+
+          <!-- زر النشر -->
+          <button type="button" class="btn-3d btn-emerald" id="submitPostBtn" onclick="submitNewPost()" style="margin:0 0 0 auto; padding:6px 14px;">
+            <i class="fa-solid fa-paper-plane"></i> نشر المنشور
+          </button>
         </div>
       </div>
 
-      <!-- قسم المتواجدون الآن -->
+      <!-- قسم المتواجدون الآن (3D Shelf) -->
       <div class="glass-box">
         <div class="section-heading">
-          <i class="fa-solid fa-circle-dot" style="color:#1e3a8a;"></i> المتواجدون الآن
+          <i class="fa-solid fa-circle-dot" style="color:#22c55e;"></i> المتواجدون الآن
         </div>
         <div class="online-shelf" id="onlineCarousel"></div>
       </div>
 
-      <!-- قائمة المنشورات -->
+      <!-- خلاصة المنشورات (Feed) -->
       <div id="postsFeedContainer"></div>
     </div>
 
@@ -505,7 +561,7 @@
       onValue(ref(SodfaLayout.db, "online"), (snap) => {
         const shelf = document.getElementById("onlineCarousel");
         if (!snap.exists()) {
-          shelf.innerHTML = `<div style="font-size:11px; color:#64748b; padding:6px;">لا يوجد أعضاء متصلون حالياً</div>`;
+          shelf.innerHTML = `<div style="font-size:11px; color:var(--color-gray-dark); padding:6px;">لا يوجد أعضاء متصلون حالياً</div>`;
           return;
         }
 
@@ -515,7 +571,7 @@
           html += `
             <a href="profile.html?uid=${u.uid}" class="online-bubble">
               <div class="online-avatar-wrapper">
-                <img src="${u.avatar}" class="online-avatar-img" alt="صورة">
+                <img src="${u.avatar}" class="online-avatar-img" alt="avatar">
                 <div class="online-green-dot"></div>
               </div>
               <span class="online-name-text">${u.name}</span>
@@ -551,24 +607,26 @@
 
           html += `
             <div class="post-card">
-              <div class="post-header clearfix">
-                <a href="profile.html?uid=${p.authorUid}">
-                  <img src="${p.authorAvatar}" class="post-author-img" alt="صورة">
-                </a>
-                <div style="float:right;">
-                  <a href="profile.html?uid=${p.authorUid}" class="post-author-name">${p.authorName}</a>
-                  <span class="rank-badge">${p.authorRank || "عضو"}</span>
-                  <div class="post-time-sub"><i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(p.timestamp)}</div>
+              <div class="post-header">
+                <div class="post-author-box">
+                  <a href="profile.html?uid=${p.authorUid}">
+                    <img src="${p.authorAvatar}" class="post-author-img" alt="avatar">
+                  </a>
+                  <div>
+                    <a href="profile.html?uid=${p.authorUid}" class="post-author-name">${p.authorName}</a>
+                    <span class="rank-badge">${p.authorRank || "عضو"}</span>
+                    <div class="post-time-sub"><i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(p.timestamp)}</div>
+                  </div>
                 </div>
                 ${canDelete ? `
-                  <button type="button" class="btn-3d btn-danger" style="float:left; padding:4px 8px; font-size:10px; margin:0;" onclick="deletePost('${p.id}')">
+                  <button type="button" class="btn-3d btn-danger" style="padding:4px 8px; font-size:10px; margin:0;" onclick="deletePost('${p.id}')">
                     <i class="fa-solid fa-trash"></i>
                   </button>
                 ` : ""}
               </div>
 
               ${p.text ? `<div class="post-text-body" style="color:${p.textColor || '#0f172a'};">${p.text}</div>` : ""}
-              ${p.imageUrl ? `<a href="upload-photo.html"><img src="${p.imageUrl}" class="post-media-img" alt="صورة"></a>` : ""}
+              ${p.imageUrl ? `<a href="upload-photo.html"><img src="${p.imageUrl}" class="post-media-img" alt="media"></a>` : ""}
 
               <div class="post-actions-bar">
                 <button type="button" class="action-pill ${isLiked ? 'liked' : ''}" onclick="toggleLike('${p.id}', '${p.authorUid}')">
@@ -582,12 +640,13 @@
                 </button>
               </div>
 
+              <!-- صندوق التعليقات المطوي -->
               <div class="comments-box hidden" id="commentsBox_${p.id}">
                 <div id="commentsList_${p.id}"></div>
-                <div style="margin-top:6px;" class="clearfix">
-                  <input type="text" id="commentInput_${p.id}" class="glass-input" placeholder="اكتب تعليقك هنا...">
-                  <button type="button" class="btn-3d" style="float:left;" onclick="addComment('${p.id}', '${p.authorUid}')">
-                    <i class="fa-solid fa-paper-plane"></i> تعليق
+                <div class="comment-input-row">
+                  <input type="text" id="commentInput_${p.id}" class="glass-input" placeholder="اكتب تعليقك هنا..." style="padding:6px; font-size:11px; margin:0;">
+                  <button type="button" class="btn-3d" style="margin:0; padding:4px 10px; font-size:11px;" onclick="addComment('${p.id}', '${p.authorUid}')">
+                    <i class="fa-solid fa-paper-plane"></i>
                   </button>
                 </div>
               </div>
@@ -650,7 +709,7 @@
       onValue(ref(SodfaLayout.db, `posts/${postId}/comments`), (snap) => {
         const listDiv = document.getElementById(`commentsList_${postId}`);
         if (!snap.exists()) {
-          listDiv.innerHTML = `<div style="font-size:11px; color:#64748b; padding:4px;">لا توجد تعليقات بعد</div>`;
+          listDiv.innerHTML = `<div style="font-size:10px; color:var(--color-gray-dark); padding:4px;">لا توجد تعليقات بعد</div>`;
           return;
         }
 
@@ -664,10 +723,10 @@
                 <a href="profile.html?uid=${c.authorUid}" class="comment-author">${c.authorName}</a>:
                 <span>${c.text}</span>
               </div>
-              <div style="font-size:10px; color:#64748b; margin-top:4px;">
+              <div style="font-size:8px; color:var(--color-gray-dark); margin-top:2px;">
                 ${SodfaLayout.formatTime(c.timestamp)}
                 ${canDel ? `
-                  <span style="color:#1e3a8a; font-weight:bold; cursor:pointer; margin-right:8px;" onclick="deleteComment('${postId}', '${c.id}')">حذف</span>
+                  <span style="color:#ef4444; cursor:pointer; margin-right:8px;" onclick="deleteComment('${postId}', '${c.id}')">حذف</span>
                 ` : ""}
               </div>
             </div>
