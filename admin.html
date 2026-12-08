@@ -5,77 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>صدفة حلوة - لوحة الإدارة الخاصة</title>
   <style>
-    .admin-stat-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 6px 0;
       text-align: center;
     }
 
-    .admin-stat-cell {
-      display: table-cell;
-      padding: 4px;
-    }
-
-    .admin-stat-box {
-      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+    .admin-stat-card {
+      background: linear-gradient(180deg, #ffffff 0%, var(--color-ice) 100%);
       border: 1px solid #bae6fd;
-      border-bottom: 3px solid #1e3a8a;
-      border-radius: 6px;
+      border-bottom: 3px solid var(--color-ink-navy);
+      border-radius: 10px;
       padding: 8px 4px;
-      margin: 6px 2px;
+      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.08);
     }
 
-    .admin-tabs-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      text-align: center;
+    .admin-stat-num {
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--color-ink-navy);
     }
 
-    .admin-tab-cell {
-      display: table-cell;
+    .admin-stat-lbl {
+      font-size: 10px;
+      color: var(--color-gray-dark);
+      margin-top: 2px;
+    }
+
+    .admin-tabs-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
     }
 
     .admin-tab-btn {
-      display: block;
-      width: calc(100% - 6px);
-      margin: 6px 3px;
       padding: 8px 2px;
-      border-radius: 6px;
+      border-radius: 8px;
       font-family: Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: bold;
       cursor: pointer;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: var(--color-ink);
+      border: 1px solid var(--color-gray-silver);
       border-bottom: 3px solid #94a3b8;
     }
 
     .admin-tab-btn.active {
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
       color: #ffffff;
-      border-color: #0f172a;
+      border-color: var(--color-ink);
       border-bottom: 3px solid #020617;
     }
 
     .admin-item-card {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #cbd5e1;
-      border-bottom: 3px solid #94a3b8;
-      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--color-gray-silver);
+      border-bottom: 3px solid var(--color-ice-glow);
+      border-radius: 10px;
       padding: 8px;
-      margin: 6px;
+      margin: 6px 0;
     }
 
     .rank-select {
-      padding: 6px;
-      margin: 4px;
-      border-radius: 6px;
+      padding: 5px 8px;
+      border-radius: 8px;
       border: 1px solid #bae6fd;
       background: #ffffff;
-      color: #0f172a;
+      color: var(--color-ink);
       font-family: Tahoma, Arial, sans-serif;
       font-size: 11px;
     }
@@ -92,41 +92,33 @@
         <div class="section-heading">
           <i class="fa-solid fa-shield-halved"></i> لوحة الإدارة والسيطرة الكاملة
         </div>
-        <div class="admin-stat-table">
-          <div class="admin-stat-cell">
-            <div class="admin-stat-box">
-              <div style="font-size: 16px; font-weight: bold; color: #1e3a8a;" id="statUsers">0</div>
-              <div style="font-size: 10px; color: #64748b;">الأعضاء</div>
-            </div>
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card">
+            <div class="admin-stat-num" id="statUsers">0</div>
+            <div class="admin-stat-lbl">الأعضاء</div>
           </div>
-          <div class="admin-stat-cell">
-            <div class="admin-stat-box">
-              <div style="font-size: 16px; font-weight: bold; color: #1e3a8a;" id="statPosts">0</div>
-              <div style="font-size: 10px; color: #64748b;">المنشورات</div>
-            </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-num" id="statPosts">0</div>
+            <div class="admin-stat-lbl">المنشورات</div>
           </div>
-          <div class="admin-stat-cell">
-            <div class="admin-stat-box">
-              <div style="font-size: 16px; font-weight: bold; color: #1e3a8a;" id="statTopics">0</div>
-              <div style="font-size: 10px; color: #64748b;">المواضيع</div>
-            </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-num" id="statTopics">0</div>
+            <div class="admin-stat-lbl">المواضيع</div>
           </div>
-          <div class="admin-stat-cell">
-            <div class="admin-stat-box">
-              <div style="font-size: 16px; font-weight: bold; color: #1e3a8a;" id="statPhotos">0</div>
-              <div style="font-size: 10px; color: #64748b;">الصور</div>
-            </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-num" id="statPhotos">0</div>
+            <div class="admin-stat-lbl">الصور</div>
           </div>
         </div>
       </div>
 
-      <!-- إرسال إشعار عام -->
+      <!-- إرسال إشعار إداري عام -->
       <div class="glass-box clearfix">
         <div class="section-heading">
           <i class="fa-solid fa-bullhorn"></i> إرسال تنبيه إداري لجميع الأعضاء
         </div>
         <input type="text" id="broadcastText" class="glass-input" placeholder="اكتب نص الإشعار العام ليصل للجميع...">
-        <div style="float: left;">
+        <div style="text-align: left;">
           <button type="button" class="btn-3d" onclick="sendBroadcastNotification()">
             <i class="fa-solid fa-paper-plane"></i> إرسال للجميع
           </button>
@@ -135,27 +127,19 @@
 
       <!-- تبويبات التحكم الكامل -->
       <div class="glass-box">
-        <div class="admin-tabs-table">
-          <div class="admin-tab-cell">
-            <button type="button" class="admin-tab-btn active" id="tabBtnUsers" onclick="switchAdminTab('users')">
-              <i class="fa-solid fa-users"></i> الأعضاء
-            </button>
-          </div>
-          <div class="admin-tab-cell">
-            <button type="button" class="admin-tab-btn" id="tabBtnPosts" onclick="switchAdminTab('posts')">
-              <i class="fa-solid fa-newspaper"></i> المنشورات
-            </button>
-          </div>
-          <div class="admin-tab-cell">
-            <button type="button" class="admin-tab-btn" id="tabBtnTopics" onclick="switchAdminTab('topics')">
-              <i class="fa-solid fa-comments"></i> المنتدى
-            </button>
-          </div>
-          <div class="admin-tab-cell">
-            <button type="button" class="admin-tab-btn" id="tabBtnPhotos" onclick="switchAdminTab('photos')">
-              <i class="fa-solid fa-images"></i> الصور
-            </button>
-          </div>
+        <div class="admin-tabs-row">
+          <button type="button" class="admin-tab-btn active" id="tabBtnUsers" onclick="switchAdminTab('users')">
+            <i class="fa-solid fa-users"></i> الأعضاء
+          </button>
+          <button type="button" class="admin-tab-btn" id="tabBtnPosts" onclick="switchAdminTab('posts')">
+            <i class="fa-solid fa-newspaper"></i> المنشورات
+          </button>
+          <button type="button" class="admin-tab-btn" id="tabBtnTopics" onclick="switchAdminTab('topics')">
+            <i class="fa-solid fa-comments"></i> المنتدى
+          </button>
+          <button type="button" class="admin-tab-btn" id="tabBtnPhotos" onclick="switchAdminTab('photos')">
+            <i class="fa-solid fa-images"></i> الصور
+          </button>
         </div>
 
         <div id="adminTabUsers">
@@ -211,6 +195,7 @@
     };
 
     function loadAllAdminControls() {
+      // 1. إدارة الأعضاء
       onValue(ref(SodfaLayout.db, "users"), (snap) => {
         cachedUsers = [];
         snap.forEach((child) => cachedUsers.push(child.val()));
@@ -223,34 +208,37 @@
           const isBanned = !!u.banned;
 
           html += `
-            <div class="admin-item-card clearfix">
-              <div style="margin-bottom: 6px;">
-                <img src="${u.avatar}" alt="صورة" style="width:36px; height:36px; border-radius:6px; vertical-align:middle; object-fit:cover; border:1px solid #1e3a8a;">
-                <a href="profile.html?uid=${u.uid}" style="font-weight:bold; font-size:13px; color:#1e3a8a; text-decoration:none; margin-right:6px;">${u.name}</a>
-                <span class="rank-badge">${isMe ? "مدير الموقع" : (u.rank || "عضو")}</span>
-                <div style="font-size:10px; color:#64748b; margin-top:3px;">${u.email || ""}</div>
+            <div class="admin-item-card">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <img src="${u.avatar}" alt="avatar" style="width:38px; height:38px; border-radius:8px; object-fit:cover; border:1px solid var(--color-ink-navy);">
+                <div>
+                  <a href="profile.html?uid=${u.uid}" style="font-weight:bold; font-size:13px; color:var(--color-ink-navy); text-decoration:none;">${u.name}</a>
+                  <span class="rank-badge">${isMe ? "مدير الموقع" : (u.rank || "عضو")}</span>
+                  <div style="font-size:10px; color:var(--color-gray-dark);">${u.email || ""}</div>
+                </div>
               </div>
               ${!isMe ? `
-                <div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:4px;">
                   <select class="rank-select" onchange="adminChangeRank('${u.uid}', this.value)">
                     <option value="عضو جديد" ${u.rank === "عضو جديد" ? "selected" : ""}>عضو جديد</option>
                     <option value="عضو مميز" ${u.rank === "عضو مميز" ? "selected" : ""}>عضو مميز</option>
                     <option value="مشرف" ${u.rank === "مشرف" ? "selected" : ""}>مشرف</option>
                   </select>
-                  <button type="button" class="btn-3d ${isBanned ? "btn-soft" : ""}" style="padding:5px 9px; font-size:11px;" onclick="adminToggleBan('${u.uid}', ${!isBanned})">
+                  <button type="button" class="btn-3d ${isBanned ? "btn-emerald" : "btn-soft"}" style="padding:5px 9px; font-size:11px; margin:0;" onclick="adminToggleBan('${u.uid}', ${!isBanned})">
                     <i class="fa-solid ${isBanned ? "fa-unlock" : "fa-ban"}"></i> ${isBanned ? "فك الحظر" : "حظر"}
                   </button>
-                  <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px;" onclick="adminDeleteUser('${u.uid}', '${u.name}')">
-                    <i class="fa-solid fa-trash"></i> حذف العضو
+                  <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px; margin:0;" onclick="adminDeleteUser('${u.uid}', '${u.name}')">
+                    <i class="fa-solid fa-trash"></i> حذف
                   </button>
                 </div>
-              ` : `<div style="font-size:11px; color:#1e3a8a; font-weight:bold;">حساب الأدمن الرئيسي</div>`}
+              ` : `<div style="font-size:11px; color:var(--color-ink-navy); font-weight:bold;">حساب الأدمن الرئيسي</div>`}
             </div>
           `;
         }
         document.getElementById("adminUsersList").innerHTML = html;
       });
 
+      // 2. إدارة المنشورات
       onValue(ref(SodfaLayout.db, "posts"), (snap) => {
         const list = [];
         snap.forEach((child) => list.push(child.val()));
@@ -261,23 +249,22 @@
         for (let i = 0; i < list.length; i++) {
           const p = list[i];
           html += `
-            <div class="admin-item-card clearfix">
-              <div style="float:right; width:74%;">
-                <strong style="font-size:12px; color:#1e3a8a;">${p.authorName}</strong>
-                <span style="font-size:10px; color:#64748b;"> (${SodfaLayout.formatTime(p.timestamp)})</span>
-                <div style="font-size:12px; color:#1e293b; margin-top:4px;">${(p.text || "منشور مصور").substring(0, 80)}</div>
+            <div class="admin-item-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <strong style="font-size:12px; color:var(--color-ink-navy);">${p.authorName}</strong>
+                <span style="font-size:10px; color:var(--color-gray-dark);"> (${SodfaLayout.formatTime(p.timestamp)})</span>
+                <div style="font-size:12px; color:var(--color-ink-light); margin-top:4px;">${(p.text || "منشور مصور").substring(0, 75)}</div>
               </div>
-              <div style="float:left;">
-                <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px;" onclick="adminDeletePost('${p.id}')">
-                  <i class="fa-solid fa-trash"></i> حذف
-                </button>
-              </div>
+              <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px; margin:0; flex-shrink:0;" onclick="adminDeletePost('${p.id}')">
+                <i class="fa-solid fa-trash"></i> حذف
+              </button>
             </div>
           `;
         }
         document.getElementById("adminPostsList").innerHTML = html || `<div class="status-banner">لا توجد منشورات</div>`;
       });
 
+      // 3. إدارة مواضيع المنتدى
       onValue(ref(SodfaLayout.db, "topics"), (snap) => {
         const list = [];
         snap.forEach((child) => list.push(child.val()));
@@ -288,22 +275,21 @@
         for (let i = 0; i < list.length; i++) {
           const t = list[i];
           html += `
-            <div class="admin-item-card clearfix">
-              <div style="float:right; width:72%;">
-                <a href="topic.html?id=${t.id}" style="font-weight:bold; font-size:12px; color:#1e3a8a; text-decoration:none;">${t.title}</a>
-                <div style="font-size:10px; color:#64748b; margin-top:3px;">الكاتب: ${t.authorName}</div>
+            <div class="admin-item-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <a href="topic.html?id=${t.id}" style="font-weight:bold; font-size:12px; color:var(--color-ink-navy); text-decoration:none;">${t.title}</a>
+                <div style="font-size:10px; color:var(--color-gray-dark); margin-top:3px;">الكاتب: ${t.authorName}</div>
               </div>
-              <div style="float:left;">
-                <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px;" onclick="adminDeleteTopic('${t.id}')">
-                  <i class="fa-solid fa-trash"></i> حذف
-                </button>
-              </div>
+              <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px; margin:0; flex-shrink:0;" onclick="adminDeleteTopic('${t.id}')">
+                <i class="fa-solid fa-trash"></i> حذف
+              </button>
             </div>
           `;
         }
         document.getElementById("adminTopicsList").innerHTML = html || `<div class="status-banner">لا توجد مواضيع</div>`;
       });
 
+      // 4. إدارة الصور
       onValue(ref(SodfaLayout.db, "gallery"), (snap) => {
         const list = [];
         snap.forEach((child) => list.push(child.val()));
@@ -314,17 +300,17 @@
         for (let i = 0; i < list.length; i++) {
           const g = list[i];
           html += `
-            <div class="admin-item-card clearfix">
-              <img src="${g.imageUrl}" alt="صورة" style="float:right; width:50px; height:50px; border-radius:6px; object-fit:cover; margin-left:8px; border:1px solid #bae6fd;">
-              <div style="float:right;">
-                <strong style="font-size:12px; color:#0f172a;">${g.title || "صورة"}</strong>
-                <div style="font-size:10px; color:#64748b; margin-top:3px;">بواسطة: ${g.authorName}</div>
+            <div class="admin-item-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <img src="${g.imageUrl}" alt="صورة" style="width:48px; height:48px; border-radius:8px; object-fit:cover; border:1px solid #bae6fd;">
+                <div>
+                  <strong style="font-size:12px; color:var(--color-ink);">${g.title || "صورة"}</strong>
+                  <div style="font-size:10px; color:var(--color-gray-dark); margin-top:2px;">بواسطة: ${g.authorName}</div>
+                </div>
               </div>
-              <div style="float:left;">
-                <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px;" onclick="adminDeletePhoto('${g.id}')">
-                  <i class="fa-solid fa-trash"></i> حذف
-                </button>
-              </div>
+              <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px; margin:0; flex-shrink:0;" onclick="adminDeletePhoto('${g.id}')">
+                <i class="fa-solid fa-trash"></i> حذف
+              </button>
             </div>
           `;
         }
