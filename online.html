@@ -1,1 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - المتواجدون الآن</title>
+  <style>
+    .online-card {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid #a7f3d0;
+      border-bottom: 3px solid #10b981;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
 
+    .online-avatar {
+      float: right;
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin: 6px;
+      border: 2px solid #10b981;
+    }
+
+    .online-info {
+      float: right;
+      margin: 6px;
+      padding: 4px;
+    }
+
+    .online-actions {
+      float: left;
+      margin: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="onlinePageBox" class="glass-box clearfix hidden">
+      <div class="section-heading clearfix" style="color: #059669;">
+        <span><i class="fa-solid fa-circle-dot"></i> المتواجدون بالموقع الآن (<span id="onlineCounter">0</span>)</span>
+        <a href="members.html" class="btn-3d btn-soft" style="float: left; padding: 4px 10px; font-size: 12px;">
+          <i class="fa-solid fa-users"></i> جميع المسجلين
+        </a>
+      </div>
+
+      <div id="onlineListContainer"></div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, onValue } = SodfaLayout.dbRefs;
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "online",
+      onReady: () => {
+        document.getElementById("onlinePageBox").classList.remove("hidden");
+        listenToOnlineUsers();
+      }
+    });
+
+    function listenToOnlineUsers() {
+      onValue(ref(SodfaLayout.db, "online"), (snap) => {
+        const container = document.getElementById("onlineListContainer");
+        const counter = document.getElementById("onlineCounter");
+
+        if (!snap.exists()) {
+          counter.innerText = "0";
+          container.innerHTML = `<div class="status-banner">لا يوجد أعضاء متصلون حالياً</div>`;
+          return;
+        }
+
+        const users = [];
+        snap.forEach((child) => users.push(child.val()));
+        counter.innerText = users.length;
+
+        let html = "";
+        for (let i = 0; i < users.length; i++) {
+          const u = users[i];
+          html += `
+            <div class="online-card clearfix">
+              <a href="profile.html?uid=${u.uid}">
+                <img src="${u.avatar}" alt="صورة" class="online-avatar">
+              </a>
+              <div class="online-info">
+                <a href="profile.html?uid=${u.uid}" style="font-weight:bold; font-size:15px; color:#059669; text-decoration:none;">
+                  <i class="fa-solid fa-circle" style="font-size:10px;"></i> ${u.name}
+                </a>
+                <span class="rank-badge">${u.rank || "عضو"}</span>
+                <div style="font-size:11px; color:#64748b; margin-top:4px;">متواجد الآن في صدفة حلوة</div>
+              </div>
+              <div class="online-actions">
+                <a href="profile.html?uid=${u.uid}" class="btn-3d btn-emerald">
+                  <i class="fa-solid fa-user"></i> الملف الشخصي
+                </a>
+              </div>
+            </div>
+          `;
+        }
+        container.innerHTML = html;
+      });
+    }
+  </script>
+</body>
+</html>
