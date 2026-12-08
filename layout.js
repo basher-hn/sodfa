@@ -102,8 +102,8 @@ const SodfaLayout = {
       if (raw) {
         const parsed = JSON.parse(raw);
         Object.keys(parsed).forEach((k) => {
-          const nk = this.normalizeHex(k);
-          const nv = this.normalizeHex(parsed[k]);
+          const nk = SodfaLayout.normalizeHex(k);
+          const nv = SodfaLayout.normalizeHex(parsed[k]);
           if (DEFAULT_SEVEN_COLORS.includes(nk) && /^#[0-9A-F]{6}$/.test(nv)) {
             map[nk] = nv;
           }
@@ -124,7 +124,7 @@ const SodfaLayout = {
   },
 
   applyColorReplacementsToPage: function () {
-    const colorMap = this.loadColorMap();
+    const colorMap = SodfaLayout.loadColorMap();
     const cC1 = colorMap["#C1E0C8"] || "#C1E0C8";
     const cDE = colorMap["#DEE9DF"] || "#DEE9DF";
     const cE3 = colorMap["#E3EBFA"] || "#E3EBFA";
@@ -972,13 +972,13 @@ const SodfaLayout = {
       document.head.appendChild(style);
     }
 
-    this.applyColorReplacementsToPage();
+    SodfaLayout.applyColorReplacementsToPage();
   },
 
   renderSevenColorStudioHtml: function () {
-    const colorMap = this.loadColorMap();
-    const activeOld = this.normalizeHex(this.selectedOldColor);
-    const activeNew = this.normalizeHex(colorMap[activeOld] || this.selectedNewColor);
+    const colorMap = SodfaLayout.loadColorMap();
+    const activeOld = SodfaLayout.normalizeHex(SodfaLayout.selectedOldColor);
+    const activeNew = SodfaLayout.normalizeHex(colorMap[activeOld] || SodfaLayout.selectedNewColor);
 
     let oldCardsHtml = "";
     for (let i = 0; i < DEFAULT_SEVEN_COLORS.length; i++) {
@@ -1038,48 +1038,48 @@ const SodfaLayout = {
   refreshColorStudioUi: function () {
     const studioHost = document.getElementById("sevenColorStudioHost");
     if (studioHost) {
-      studioHost.innerHTML = this.renderSevenColorStudioHtml();
+      studioHost.innerHTML = SodfaLayout.renderSevenColorStudioHtml();
     }
   },
 
   chooseOldColor: function (hex) {
-    const normalized = this.normalizeHex(hex);
-    this.selectedOldColor = normalized;
-    const map = this.loadColorMap();
-    this.selectedNewColor = map[normalized] || normalized;
-    this.refreshColorStudioUi();
+    const normalized = SodfaLayout.normalizeHex(hex);
+    SodfaLayout.selectedOldColor = normalized;
+    const map = SodfaLayout.loadColorMap();
+    SodfaLayout.selectedNewColor = map[normalized] || normalized;
+    SodfaLayout.refreshColorStudioUi();
   },
 
   pickReplacementColor: function (hex) {
-    this.selectedNewColor = this.normalizeHex(hex);
+    SodfaLayout.selectedNewColor = SodfaLayout.normalizeHex(hex);
     const input = document.getElementById("customReplacementHexInput");
-    if (input) input.value = this.selectedNewColor;
-    this.refreshColorStudioUi();
+    if (input) input.value = SodfaLayout.selectedNewColor;
+    SodfaLayout.refreshColorStudioUi();
   },
 
   applySingleColorChange: function () {
     const input = document.getElementById("customReplacementHexInput");
-    const chosenHex = this.normalizeHex(input ? input.value : this.selectedNewColor);
+    const chosenHex = SodfaLayout.normalizeHex(input ? input.value : SodfaLayout.selectedNewColor);
     if (!/^#[0-9A-F]{6}$/.test(chosenHex)) {
       alert("يرجى إدخال كود لون صحيح بصيغة #RRGGBB");
       return;
     }
 
-    const oldHex = this.normalizeHex(this.selectedOldColor);
-    const map = this.loadColorMap();
+    const oldHex = SodfaLayout.normalizeHex(SodfaLayout.selectedOldColor);
+    const map = SodfaLayout.loadColorMap();
     map[oldHex] = chosenHex;
-    this.selectedNewColor = chosenHex;
-    this.saveColorMap(map);
-    this.applyColorReplacementsToPage();
-    this.refreshColorStudioUi();
+    SodfaLayout.selectedNewColor = chosenHex;
+    SodfaLayout.saveColorMap(map);
+    SodfaLayout.applyColorReplacementsToPage();
+    SodfaLayout.refreshColorStudioUi();
   },
 
   resetSevenColors: function () {
     localStorage.removeItem(PALETTE_STORAGE_KEY);
-    this.selectedOldColor = DEFAULT_SEVEN_COLORS[0];
-    this.selectedNewColor = DEFAULT_SEVEN_COLORS[0];
-    this.applyColorReplacementsToPage();
-    this.refreshColorStudioUi();
+    SodfaLayout.selectedOldColor = DEFAULT_SEVEN_COLORS[0];
+    SodfaLayout.selectedNewColor = DEFAULT_SEVEN_COLORS[0];
+    SodfaLayout.applyColorReplacementsToPage();
+    SodfaLayout.refreshColorStudioUi();
   },
 
   isAdmin: function () {
@@ -1096,7 +1096,6 @@ const SodfaLayout = {
     });
   },
 
-  // إرسال رسالة ترحيبية تلقائية في صندوق الرسائل من Manager عند تسجيل أي عضو جديد
   sendWelcomeMessageFromAdmin: async function (newUserUid, newUserName) {
     if (!newUserUid || newUserUid === ADMIN_UID) return;
     try {
@@ -1134,7 +1133,6 @@ const SodfaLayout = {
     }
   },
 
-  // دالة المزامنة الشاملة للاسم والصورة في جميع أرجاء الموقع
   syncUserEverywhere: async function (uid, newName, newAvatar, extraUserFields) {
     const updates = {};
 
@@ -1262,7 +1260,7 @@ const SodfaLayout = {
           </div>
         </div>
       `;
-      this.applyColorReplacementsToPage();
+      SodfaLayout.applyColorReplacementsToPage();
       return;
     }
 
@@ -1285,14 +1283,12 @@ const SodfaLayout = {
 
     headerTarget.innerHTML = `
       <div class="mobile-header-3d">
-        <!-- شريط الشعار -->
         <div class="mobile-brand-row">
           <a href="index.html" class="mobile-brand-title">
             <i class="fa-solid fa-feather-pointed"></i> صدفة حلوة
           </a>
         </div>
 
-        <!-- شريط المشترك والأيقونات -->
         <div class="mobile-user-bar">
           <a href="profile.html" class="mobile-user-pill">
             <img src="${userAvatar}" class="mobile-user-avatar" alt="avatar">
@@ -1317,7 +1313,6 @@ const SodfaLayout = {
           </div>
         </div>
 
-        <!-- شريط التمرير السريع -->
         <div class="mob-nav-strip">
           ${navStripHtml}
         </div>
@@ -1390,7 +1385,7 @@ const SodfaLayout = {
               <i class="fa-solid fa-palette" style="color:var(--color-ink-navy);"></i> تغيير ألوان الموقع (7 ألوان)
             </button>
             <div id="sevenColorStudioHost" class="hidden">
-              ${this.renderSevenColorStudioHtml()}
+              ${SodfaLayout.renderSevenColorStudioHtml()}
             </div>
 
             <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--color-gray-silver);">
@@ -1424,7 +1419,7 @@ const SodfaLayout = {
     if (studioToggleBtn && studioHost) {
       studioToggleBtn.onclick = () => {
         studioHost.classList.toggle("hidden");
-        this.refreshColorStudioUi();
+        SodfaLayout.refreshColorStudioUi();
       };
     }
     if (logoutBtn) {
@@ -1438,7 +1433,7 @@ const SodfaLayout = {
       this.listenToUnreadMessages();
     }
 
-    this.applyColorReplacementsToPage();
+    SodfaLayout.applyColorReplacementsToPage();
   },
 
   renderFooter: function () {
@@ -1450,7 +1445,7 @@ const SodfaLayout = {
         جميع الحقوق محفوظة لموقع صدفة حلوة <i class="fa-regular fa-copyright"></i> 2026
       </div>
     `;
-    this.applyColorReplacementsToPage();
+    SodfaLayout.applyColorReplacementsToPage();
   },
 
   renderBottomBar: function () {
@@ -1483,7 +1478,7 @@ const SodfaLayout = {
 
     bottomBar.innerHTML = html;
     document.body.appendChild(bottomBar);
-    this.applyColorReplacementsToPage();
+    SodfaLayout.applyColorReplacementsToPage();
   },
 
   uploadToImgBB: async function (file) {
