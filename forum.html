@@ -1,1 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - المنتديات</title>
+  <style>
+    .topic-card {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid #fde68a;
+      border-bottom: 3px solid #f59e0b;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
 
+    .topic-title-link {
+      display: block;
+      font-size: 16px;
+      font-weight: bold;
+      color: #b45309;
+      text-decoration: none;
+      padding: 4px;
+      margin: 4px 0;
+    }
+
+    .topic-meta-bar {
+      font-size: 12px;
+      color: #475569;
+      padding: 6px;
+      margin: 4px 0;
+      background: #fffbeb;
+      border-radius: 6px;
+      border: 1px solid #fef3c7;
+    }
+
+    .stat-pill {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 3px 8px;
+      margin: 2px 3px;
+      font-size: 11px;
+      color: #78350f;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="forumPageContent" class="hidden">
+      <!-- صندوق إضافة موضوع جديد للمنتدى -->
+      <div class="glass-box clearfix">
+        <div class="section-heading" style="color: #d97706;">
+          <i class="fa-solid fa-pen-to-square"></i> إضافة موضوع أو خبر جديد في المنتديات
+        </div>
+        <input type="text" id="newTopicTitle" class="glass-input" placeholder="عنوان الموضوع...">
+        <textarea id="newTopicContent" class="glass-textarea" placeholder="اكتب نص الموضوع بالتفصيل..."></textarea>
+        <input type="file" id="newTopicImage" accept="image/*" class="hidden" onchange="showTopicFileLabel()">
+        <div id="topicFileLabel" class="status-banner hidden"></div>
+
+        <div style="float: right;">
+          <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('newTopicImage').click()">
+            <i class="fa-solid fa-image"></i> إرفاق صورة للموضوع
+          </button>
+        </div>
+        <div style="float: left;">
+          <button type="button" class="btn-3d btn-amber" id="addTopicBtn" onclick="createForumTopic()">
+            <i class="fa-solid fa-plus"></i> نشر الموضوع
+          </button>
+        </div>
+      </div>
+
+      <!-- قائمة مواضيع المنتديات -->
+      <div class="glass-box">
+        <div class="section-heading" style="color: #d97706;">
+          <i class="fa-solid fa-newspaper"></i> مواضيع المنتديات
+        </div>
+        <div id="topicsListContainer"></div>
+      </div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, set, push, remove, onValue } = SodfaLayout.dbRefs;
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "forums",
+      onReady: () => {
+        document.getElementById("forumPageContent").classList.remove("hidden");
+        listenToTopics();
+      }
+    });
+
+    window.showTopicFileLabel = () => {
+      const f = document.getElementById("newTopicImage").files[0];
+      const el = document.getElementById("topicFileLabel");
+      if (f) {
+        el.innerText = "الصورة المرفقة: " + f.name;
+        el.classList.remove("hidden");
+      }
+    };
+
+    window.createForumTopic = async () => {
+      const title = document.getElementById("newTopicTitle").value.trim();
+      const content = document.getElementById("newTopicContent").value.trim();
+      const fileInput = document.getElementById("newTopicImage");
+      const file = fileInput.files[0];
+
+      if (!title || !content) {
+        alert("يرجى كتابة عنوان الموضوع ونصه");
+        return;
+      }
+
+      const btn = document.getElementById("addTopicBtn");
+      btn.disabled = true;
+
+      try {
+        let imageUrl = "";
+        if (file) {
+          imageUrl = await SodfaLayout.uploadToImgBB(file);
+        }
+
+        const topicRef = push(ref(SodfaLayout.db, "topics"));
+        await set(topicRef, {
+          id: topicRef.key,
+          title: title,
+          content: content,
+          imageUrl: imageUrl,
+          authorUid: SodfaLayout.currentUser.uid,
+          authorName: SodfaLayout.userProfile.name,
+          authorAvatar: SodfaLayout.userProfile.avatar,
+          authorRank: SodfaLayout.userProfile.rank || "عضو",
+          views: 0,
+          timestamp: Date.now()
+        });
+
+        document.getElementById("newTopicTitle").value = "";
+        document.getElementById("newTopicContent").value = "";
+        fileInput.value = "";
+        document.getElementById("topicFileLabel").classList.add("hidden");
+      } catch (e) {
+        alert("خطأ أثناء نشر الموضوع: " + e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.deleteForumTopic = async (topicId) => {
+      if (!confirm("هل أنت متأكد من حذف هذا الموضوع نهائياً؟")) return;
+      await remove(ref(SodfaLayout.db, "topics/" + topicId));
+    };
+
+    function listenToTopics() {
+      const myUid = SodfaLayout.currentUser.uid;
+      onValue(ref(SodfaLayout.db, "topics"), (snap) => {
+        const container = document.getElementById("topicsListContainer");
+        const list = [];
+        snap.forEach((child) => list.push(child.val()));
+        list.sort((a, b) => b.timestamp - a.timestamp);
+
+        if (list.length === 0) {
+          container.innerHTML = `<div class="status-banner">لا توجد مواضيع في المنتدى حالياً، كن أول من يطرح موضوعاً!</div>`;
+          return;
+        }
+
+        let html = "";
+        for (let i = 0; i < list.length; i++) {
+          const t = list[i];
+          const repliesCount = t.replies ? Object.keys(t.replies).length : 0;
+          const viewsCount = t.views || 0;
+          const canDelete = (t.authorUid === myUid) || SodfaLayout.isAdmin();
+
+          html += `
+            <div class="topic-card clearfix">
+              <a href="topic.html?id=${t.id}" class="topic-title-link">
+                <i class="fa-solid fa-file-lines" style="color:#d97706;"></i> ${t.title}
+              </a>
+
+              <div class="topic-meta-bar">
+                <span class="stat-pill">
+                  <i class="fa-solid fa-user"></i> الكاتب:
+                  <a href="profile.html?uid=${t.authorUid}" style="color:#0284c7; font-weight:bold; text-decoration:none;">${t.authorName}</a>
+                </span>
+                <span class="stat-pill">
+                  <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(t.timestamp)}
+                </span>
+                <span class="stat-pill">
+                  <i class="fa-solid fa-eye"></i> المشاهدات: ${viewsCount}
+                </span>
+                <span class="stat-pill">
+                  <i class="fa-solid fa-comments"></i> الردود: ${repliesCount}
+                </span>
+              </div>
+
+              <div style="text-align: left; margin-top: 6px;">
+                <a href="topic.html?id=${t.id}" class="btn-3d btn-amber">
+                  <i class="fa-solid fa-eye"></i> معاينة الموضوع
+                </a>
+                ${canDelete ? `
+                  <button type="button" class="btn-3d btn-danger" onclick="deleteForumTopic('${t.id}')">
+                    <i class="fa-solid fa-trash"></i> حذف
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }
+        container.innerHTML = html;
+      });
+    }
+  </script>
+</body>
+</html>
