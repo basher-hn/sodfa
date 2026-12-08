@@ -1,10 +1,12 @@
-/* layout.js - القالب المركزي وربط Firebase و ImgBB لموقع صدفة حلوة */
+/* layout.js - المحرك المركزي وربط Firebase و ImgBB لموقع صدفة حلوة */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
   onAuthStateChanged,
   signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -20,7 +22,6 @@ import {
   onDisconnect
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-// إعدادات مشروع Firebase الخاصة بك
 const firebaseConfig = {
   apiKey: "AIzaSyCNo4LWXNNKewmpa8QA1ExPJQFMSWpFT3Y",
   authDomain: "chat-app-5eaee.firebaseapp.com",
@@ -31,7 +32,6 @@ const firebaseConfig = {
   appId: "1:166176049283:android:f9c1974d8d40f239db73b6"
 };
 
-// مفتاح رفع الصور ImgBB الخاص بك
 const IMGBB_API_KEY = "667663e1005fafc2386b8866e7849219";
 
 const app = initializeApp(firebaseConfig);
@@ -45,9 +45,9 @@ const SodfaLayout = {
   currentUser: null,
   userProfile: null,
   activeSection: "home",
+  isRegistering: false,
   onReadyCallback: null,
 
-  // أقسام شريط التنقل بالأيقونات وألوانها الخاصة عند الضغط
   navItems: [
     { key: "home", label: "الرئيسية", icon: "fa-house", colorClass: "nav-sky" },
     { key: "online", label: "المتواجدين", icon: "fa-circle-dot", colorClass: "nav-emerald" },
@@ -56,7 +56,6 @@ const SodfaLayout = {
     { key: "friends", label: "الأصدقاء", icon: "fa-user-group", colorClass: "nav-rose" }
   ],
 
-  // حقن مكتبة Font Awesome والتنسيقات الزجاجية ثلاثية الأبعاد المشرقة
   injectStyles: function () {
     if (!document.getElementById("fa-library")) {
       const fa = document.createElement("link");
@@ -101,7 +100,7 @@ const SodfaLayout = {
 
         /* الكلاس الزجاجي اللامع ثلاثي الأبعاد */
         .glass-box {
-          background: rgba(255, 255, 255, 0.80);
+          background: rgba(255, 255, 255, 0.82);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
           border-radius: 6px;
@@ -221,7 +220,7 @@ const SodfaLayout = {
         /* قائمة الإشعارات المنسدلة */
         .notif-dropdown {
           display: none;
-          background: rgba(255, 255, 255, 0.95);
+          background: rgba(255, 255, 255, 0.96);
           border: 1px solid #bae6fd;
           border-bottom: 3px solid #7dd3fc;
           border-radius: 6px;
@@ -278,7 +277,6 @@ const SodfaLayout = {
           display: inline-block;
         }
 
-        /* الألوان الخاصة بكل قسم عند الضغط */
         .nav-icon-btn.active.nav-sky {
           background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff;
@@ -327,12 +325,50 @@ const SodfaLayout = {
           padding: 8px;
           border-radius: 6px;
           border: 1px solid #bae6fd;
-          background: rgba(255, 255, 255, 0.90);
+          background: rgba(255, 255, 255, 0.92);
           color: #1e293b;
           font-family: Tahoma, Arial, sans-serif;
           font-size: 14px;
           text-align: right;
           box-shadow: inset 0 2px 5px rgba(2, 132, 199, 0.08);
+          outline: none;
+        }
+
+        .input-group-table {
+          display: table;
+          width: calc(100% - 12px);
+          margin: 6px;
+          background: rgba(255, 255, 255, 0.94);
+          border: 1px solid #bae6fd;
+          border-bottom: 2px solid #cbd5e1;
+          border-radius: 6px;
+          box-shadow: inset 0 2px 4px rgba(2, 132, 199, 0.06);
+        }
+
+        .input-icon-cell {
+          display: table-cell;
+          width: 40px;
+          text-align: center;
+          vertical-align: middle;
+          color: #0284c7;
+          font-size: 14px;
+          border-left: 1px solid #e0f2fe;
+        }
+
+        .input-field-cell {
+          display: table-cell;
+          vertical-align: middle;
+        }
+
+        .clean-input {
+          width: 100%;
+          border: none;
+          background: transparent;
+          padding: 8px;
+          font-family: Tahoma, Arial, sans-serif;
+          font-size: 14px;
+          color: #1e293b;
+          text-align: right;
           outline: none;
         }
 
@@ -344,9 +380,11 @@ const SodfaLayout = {
           border-radius: 6px;
           padding: 8px 16px;
           margin: 6px;
+          font-family: Tahoma, Arial, sans-serif;
           font-size: 13px;
           font-weight: bold;
           cursor: pointer;
+          text-decoration: none;
           border-top: 1px solid rgba(255, 255, 255, 0.75);
           border-bottom: 3px solid #0369a1;
           box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
@@ -355,6 +393,15 @@ const SodfaLayout = {
         .btn-3d:active {
           transform: translateY(2px);
           border-bottom-width: 1px;
+        }
+
+        .btn-full {
+          display: block;
+          width: calc(100% - 12px);
+          margin: 6px;
+          padding: 10px 8px;
+          font-size: 14px;
+          text-align: center;
         }
 
         .btn-soft {
@@ -377,6 +424,84 @@ const SodfaLayout = {
           box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
         }
 
+        .btn-google-3d {
+          display: block;
+          width: calc(100% - 12px);
+          margin: 6px;
+          padding: 10px 8px;
+          border-radius: 6px;
+          background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+          color: #1e293b;
+          font-family: Tahoma, Arial, sans-serif;
+          font-size: 14px;
+          font-weight: bold;
+          cursor: pointer;
+          border: 1px solid #cbd5e1;
+          border-top: 2px solid #ffffff;
+          border-bottom: 3px solid #94a3b8;
+          box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10);
+        }
+
+        .btn-google-3d:active {
+          transform: translateY(2px);
+          border-bottom-width: 1px;
+        }
+
+        .google-icon-badge {
+          color: #ea4335;
+          font-size: 16px;
+          margin-left: 6px;
+          vertical-align: middle;
+        }
+
+        .auth-card {
+          max-width: 440px;
+          margin: 14px auto;
+          padding: 8px;
+          text-align: center;
+        }
+
+        .auth-welcome-icon {
+          display: inline-block;
+          width: 54px;
+          height: 54px;
+          line-height: 54px;
+          border-radius: 6px;
+          margin: 6px;
+          font-size: 22px;
+          color: #ffffff;
+          background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+          border-top: 1px solid rgba(255, 255, 255, 0.8);
+          border-bottom: 3px solid #0369a1;
+          box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+        }
+
+        .auth-divider {
+          margin: 12px 6px;
+          padding: 4px;
+          font-size: 12px;
+          color: #64748b;
+          border-bottom: 1px solid #cbd5e1;
+          line-height: 0.1em;
+        }
+
+        .auth-divider span {
+          background: #f4faff;
+          padding: 0 10px;
+          border-radius: 6px;
+        }
+
+        .status-banner {
+          background: #e0f2fe;
+          color: #0369a1;
+          border: 1px solid #7dd3fc;
+          border-radius: 6px;
+          padding: 8px;
+          margin: 6px;
+          font-size: 13px;
+          text-align: center;
+        }
+
         .section-heading {
           font-size: 16px;
           font-weight: bold;
@@ -396,12 +521,22 @@ const SodfaLayout = {
     }
   },
 
-  // بناء الهيدر العلوي وشريط التنقل
-  renderHeader: function () {
+  renderHeader: function (pageType) {
     const headerTarget = document.getElementById("layout-header");
     if (!headerTarget) return;
 
-    const userName = this.userProfile ? this.userProfile.name : "زائر";
+    if (pageType === "auth") {
+      headerTarget.innerHTML = `
+        <div class="glass-box" style="text-align: center;">
+          <a href="index.html" class="brand-title">
+            <i class="fa-solid fa-feather-pointed"></i> صدفة حلوة
+          </a>
+        </div>
+      `;
+      return;
+    }
+
+    const userName = this.userProfile ? this.userProfile.name : "مشترك";
     const userAvatar = (this.userProfile && this.userProfile.avatar)
       ? this.userProfile.avatar
       : "https://via.placeholder.com/80/38bdf8/ffffff?text=U";
@@ -448,7 +583,7 @@ const SodfaLayout = {
           </div>
         </div>
 
-        <!-- قائمة الإشعارات المنسدلة الحية من Firebase -->
+        <!-- قائمة الإشعارات المنسدلة -->
         <div id="notifDropdown" class="notif-dropdown">
           <div style="font-weight: bold; font-size: 13px; color: #0284c7; padding: 4px 8px;">
             <i class="fa-solid fa-bell"></i> التنبيهات المباشرة
@@ -470,7 +605,6 @@ const SodfaLayout = {
     }
   },
 
-  // بناء الفوتر السفلي
   renderFooter: function () {
     const footerTarget = document.getElementById("layout-footer");
     if (!footerTarget) return;
@@ -488,7 +622,6 @@ const SodfaLayout = {
     box.style.display = box.style.display === "block" ? "none" : "block";
   },
 
-  // التبديل بين أقسام الموقع وتغيير لون الأيقونة النشطة
   switchSection: function (sectionKey) {
     this.activeSection = sectionKey;
 
@@ -513,13 +646,8 @@ const SodfaLayout = {
     if (target) {
       target.classList.remove("hidden");
     }
-
-    if (window.onSectionChanged) {
-      window.onSectionChanged(sectionKey);
-    }
   },
 
-  // دالة رفع أي صورة إلى ImgBB وإرجاع رابطها المباشر
   uploadToImgBB: async function (file) {
     const formData = new FormData();
     formData.append("image", file);
@@ -532,10 +660,9 @@ const SodfaLayout = {
     if (data && data.success) {
       return data.data.url;
     }
-    throw new Error("فشل رفع الصورة إلى ImgBB");
+    throw new Error("فشل رفع الصورة");
   },
 
-  // إرسال تنبيه تلقائي لصاحب المنشور في Firebase
   sendNotification: async function (targetUid, type, text) {
     if (!targetUid || !this.currentUser || targetUid === this.currentUser.uid) return;
     const icon = type === "like" ? "fa-heart" : "fa-comment";
@@ -549,7 +676,6 @@ const SodfaLayout = {
     });
   },
 
-  // الاستماع للتنبيهات الفورية للمشترك الحالي
   listenToNotifications: function () {
     if (!this.currentUser) return;
     const notifRef = ref(db, "notifications/" + this.currentUser.uid);
@@ -587,43 +713,90 @@ const SodfaLayout = {
     });
   },
 
-  // تسجيل حساب جديد
-  register: async function (name, email, password) {
-    const cred = await createUserWithEmailAndPassword(auth, email, password);
-    const defaultAvatar = "https://via.placeholder.com/100/38bdf8/ffffff?text=" + encodeURIComponent(name.charAt(0));
-    const profileData = {
-      uid: cred.user.uid,
-      name: name,
-      email: email,
-      avatar: defaultAvatar,
-      createdAt: Date.now()
-    };
-    await set(ref(db, "users/" + cred.user.uid), profileData);
-    return profileData;
+  register: async function (name, email, password, avatarFile) {
+    this.isRegistering = true;
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      let avatarUrl = "https://via.placeholder.com/100/38bdf8/ffffff?text=" + encodeURIComponent(name.charAt(0));
+      if (avatarFile) {
+        avatarUrl = await this.uploadToImgBB(avatarFile);
+      }
+      const profileData = {
+        uid: cred.user.uid,
+        name: name,
+        email: email,
+        avatar: avatarUrl,
+        createdAt: Date.now()
+      };
+      await set(ref(db, "users/" + cred.user.uid), profileData);
+      this.isRegistering = false;
+      window.location.replace("index.html");
+    } catch (err) {
+      this.isRegistering = false;
+      throw err;
+    }
   },
 
-  // تسجيل الدخول
   login: async function (email, password) {
-    return await signInWithEmailAndPassword(auth, email, password);
+    await signInWithEmailAndPassword(auth, email, password);
+    window.location.replace("index.html");
   },
 
-  // تسجيل الخروج
+  loginWithGoogle: async function () {
+    this.isRegistering = true;
+    try {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      const cred = await signInWithPopup(auth, provider);
+      const user = cred.user;
+
+      const userRef = ref(db, "users/" + user.uid);
+      const snap = await get(userRef);
+
+      if (!snap.exists()) {
+        const fallbackAvatar = "https://via.placeholder.com/100/38bdf8/ffffff?text=" + encodeURIComponent((user.displayName || "U").charAt(0));
+        const profileData = {
+          uid: user.uid,
+          name: user.displayName || user.email.split("@")[0],
+          email: user.email,
+          avatar: user.photoURL || fallbackAvatar,
+          createdAt: Date.now()
+        };
+        await set(userRef, profileData);
+      }
+      this.isRegistering = false;
+      window.location.replace("index.html");
+    } catch (err) {
+      this.isRegistering = false;
+      throw err;
+    }
+  },
+
   logout: async function () {
     if (this.currentUser) {
       await remove(ref(db, "online/" + this.currentUser.uid));
     }
     await signOut(auth);
+    window.location.replace("sign-in.html");
   },
 
-  // تشغيل النظام ومراقبة حالة المشترك
-  init: function (onReady) {
-    this.onReadyCallback = onReady;
+  init: function (options) {
+    const pageType = (options && options.pageType) ? options.pageType : "app";
+    this.onReadyCallback = (options && options.onReady) ? options.onReady : null;
+
     this.injectStyles();
-    this.renderHeader();
+    this.renderHeader(pageType);
     this.renderFooter();
 
     onAuthStateChanged(auth, async (user) => {
+      if (this.isRegistering) return;
+
       if (user) {
+        if (pageType === "auth") {
+          window.location.replace("index.html");
+          return;
+        }
+
         this.currentUser = user;
         const snap = await get(ref(db, "users/" + user.uid));
         if (snap.exists()) {
@@ -631,14 +804,13 @@ const SodfaLayout = {
         } else {
           this.userProfile = {
             uid: user.uid,
-            name: user.email.split("@")[0],
+            name: user.displayName || user.email.split("@")[0],
             email: user.email,
-            avatar: "https://via.placeholder.com/100/38bdf8/ffffff?text=U"
+            avatar: user.photoURL || "https://via.placeholder.com/100/38bdf8/ffffff?text=U"
           };
           await set(ref(db, "users/" + user.uid), this.userProfile);
         }
 
-        // تسجيل التواجد المباشر في قسم المتواجدين
         const onlineRef = ref(db, "online/" + user.uid);
         await set(onlineRef, {
           uid: user.uid,
@@ -648,13 +820,12 @@ const SodfaLayout = {
         });
         onDisconnect(onlineRef).remove();
 
-        this.renderHeader();
-        if (this.onReadyCallback) this.onReadyCallback(true, this.userProfile);
+        this.renderHeader("app");
+        if (this.onReadyCallback) this.onReadyCallback(this.userProfile);
       } else {
-        this.currentUser = null;
-        this.userProfile = null;
-        this.renderHeader();
-        if (this.onReadyCallback) this.onReadyCallback(false, null);
+        if (pageType === "app") {
+          window.location.replace("sign-in.html");
+        }
       }
     });
   }
