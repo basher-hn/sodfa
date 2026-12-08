@@ -1,5 +1,5 @@
 /* layout.js - المحرك المركزي لموقع صدفة حلوة */
-/* تصميم 3D زجاجي مجسم للهواتف الذكية - ألوان: ثلجي، رمادي، أبيض، حبري */
+/* تصميم 3D زجاجي مجسم للهواتف الذكية - تحكم مباشر بالألوان السبعة */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -35,6 +35,24 @@ const firebaseConfig = {
 
 const IMGBB_API_KEY = "667663e1005fafc2386b8866e7849219";
 const ADMIN_UID = "GdIb2SnM1MN8uihnSjh7r6Pf8sx1";
+const PALETTE_STORAGE_KEY = "sodfa_seven_colors_map_v1";
+
+const DEFAULT_SEVEN_COLORS = [
+  "#09A8EC",
+  "#8A8EA9",
+  "#C1E0C8",
+  "#DEE9DF",
+  "#E3EBFA",
+  "#909CF9",
+  "#71ADB7"
+];
+
+const EXTRA_NEW_COLORS = [
+  "#09A8EC", "#0284C7", "#1E3A8A", "#0F172A", "#0D9488", "#14B8A6",
+  "#059669", "#10B981", "#71ADB7", "#8A8EA9", "#909CF9", "#7C3AED",
+  "#9333EA", "#E11D48", "#EC4899", "#D97706", "#F59E0B", "#EA580C",
+  "#C1E0C8", "#DEE9DF", "#E3EBFA", "#F1F5F9", "#64748B", "#334155"
+];
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -50,6 +68,8 @@ const SodfaLayout = {
   activePage: "home",
   isRegistering: false,
   onReadyCallback: null,
+  selectedOldColor: DEFAULT_SEVEN_COLORS[0],
+  selectedNewColor: "#1E3A8A",
 
   navItems: [
     { key: "home", label: "الرئيسية", icon: "fa-house", url: "index.html" },
@@ -60,6 +80,105 @@ const SodfaLayout = {
     { key: "friends", label: "الأصدقاء", icon: "fa-user-group", url: "user-friends.html" },
     { key: "photos", label: "الصور", icon: "fa-images", url: "upload-photo.html" }
   ],
+
+  normalizeHex: function (hex) {
+    if (!hex) return "";
+    let clean = String(hex).trim();
+    if (!clean.startsWith("#")) clean = "#" + clean;
+    if (/^#[0-9A-Fa-f]{3}$/.test(clean)) {
+      clean = "#" + clean[1] + clean[1] + clean[2] + clean[2] + clean[3] + clean[3];
+    }
+    return clean.toUpperCase();
+  },
+
+  loadColorMap: function () {
+    const map = {};
+    DEFAULT_SEVEN_COLORS.forEach((c) => {
+      map[c.toUpperCase()] = c.toUpperCase();
+    });
+
+    try {
+      const raw = localStorage.getItem(PALETTE_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        Object.keys(parsed).forEach((k) => {
+          const nk = this.normalizeHex(k);
+          const nv = this.normalizeHex(parsed[k]);
+          if (DEFAULT_SEVEN_COLORS.includes(nk) && /^#[0-9A-F]{6}$/.test(nv)) {
+            map[nk] = nv;
+          }
+        });
+      }
+    } catch (e) {
+      console.error("Color map load error:", e);
+    }
+    return map;
+  },
+
+  saveColorMap: function (map) {
+    try {
+      localStorage.setItem(PALETTE_STORAGE_KEY, JSON.stringify(map));
+    } catch (e) {
+      console.error("Color map save error:", e);
+    }
+  },
+
+  applyColorReplacementsToPage: function () {
+    const colorMap = this.loadColorMap();
+    const pairs = Object.keys(colorMap).filter((oldHex) => colorMap[oldHex] !== oldHex);
+
+    let dynStyle = document.getElementById("sodfa-dynamic-color-override");
+    if (!dynStyle) {
+      dynStyle = document.createElement("style");
+      dynStyle.id = "sodfa-dynamic-color-override";
+      document.head.appendChild(dynStyle);
+    }
+
+    if (!pairs.length) {
+      dynStyle.textContent = "";
+      return;
+    }
+
+    let cssRules = "";
+    pairs.forEach((oldHex) => {
+      const newHex = colorMap[oldHex];
+      const escaped = oldHex.replace("#", "\\#");
+      cssRules += `
+        [style*="${oldHex}" i], [style*="${escaped}" i] {
+          border-color: ${newHex} !important;
+        }
+      `;
+    });
+
+    // استبدال ألوان CSS المضمنة في الوسوم والأنماط بشكل مباشر وآمن
+    const styleTags = Array.from(document.querySelectorAll("style")).filter((el) => el.id !== "sodfa-dynamic-color-override");
+    styleTags.forEach((st) => {
+      if (!st.dataset.originalCss) {
+        st.dataset.originalCss = st.textContent;
+      }
+      let updated = st.dataset.originalCss;
+      pairs.forEach((oldHex) => {
+        const re = new RegExp(oldHex.replace("#", "#"), "gi");
+        updated = updated.replace(re, colorMap[oldHex]);
+      });
+      st.textContent = updated;
+    });
+
+    const inlineStyledEls = document.querySelectorAll("[style]");
+    inlineStyledEls.forEach((el) => {
+      if (!el.dataset.originalInlineStyle) {
+        el.dataset.originalInlineStyle = el.getAttribute("style");
+      }
+      let nextInline = el.dataset.originalInlineStyle;
+      pairs.forEach((oldHex) => {
+        const re = new RegExp(oldHex.replace("#", "#"), "gi");
+        nextInline = nextInline.replace(re, colorMap[oldHex]);
+      });
+      el.setAttribute("style", nextInline);
+    });
+
+    dynStyle.textContent = cssRules;
+  },
 
   injectStyles: function () {
     if (!document.getElementById("fa-library")) {
@@ -101,7 +220,6 @@ const SodfaLayout = {
           background-attachment: fixed;
           color: var(--color-ink);
           text-align: right;
-          direction: rtl;
         }
 
         .site-wrapper {
@@ -124,9 +242,9 @@ const SodfaLayout = {
           background: var(--glass-bg);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
-          border-radius: 12px;
-          padding: 10px;
-          margin: 8px 4px;
+          border-radius: 6px;
+          padding: 8px;
+          margin: 6px;
           border-top: 2px solid rgba(255, 255, 255, 0.95);
           border-left: 1px solid rgba(255, 255, 255, 0.85);
           border-right: 1px solid rgba(203, 213, 225, 0.7);
@@ -139,9 +257,9 @@ const SodfaLayout = {
           background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.9) 100%);
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
-          border-radius: 12px;
+          border-radius: 6px;
           padding: 8px;
-          margin: 4px 4px 8px 4px;
+          margin: 6px;
           border-top: 2px solid #ffffff;
           border-left: 1px solid rgba(255, 255, 255, 0.9);
           border-right: 1px solid #bae6fd;
@@ -151,13 +269,13 @@ const SodfaLayout = {
 
         .mobile-brand-row {
           text-align: center;
-          padding: 6px;
+          padding: 8px;
           background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
-          border-radius: 10px;
+          border-radius: 6px;
           border-top: 1px solid rgba(255, 255, 255, 0.35);
           border-bottom: 3px solid #021a44;
           box-shadow: 0 4px 10px rgba(15, 23, 42, 0.3);
-          margin-bottom: 8px;
+          margin-bottom: 6px;
         }
 
         .mobile-brand-title {
@@ -175,41 +293,41 @@ const SodfaLayout = {
         }
 
         .mobile-user-bar {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 2px 4px;
+          display: table;
+          width: 100%;
+          padding: 2px;
         }
 
         .mobile-user-pill {
-          display: flex;
-          align-items: center;
+          display: inline-block;
           background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
           border: 1px solid #bae6fd;
           border-bottom: 3px solid var(--color-ice-glow);
-          border-radius: 10px;
-          padding: 4px 8px;
+          border-radius: 6px;
+          padding: 6px 8px;
           text-decoration: none;
           color: var(--color-ink);
           box-shadow: 0 3px 6px rgba(2, 132, 199, 0.1);
+          vertical-align: middle;
         }
 
         .mobile-user-avatar {
+          float: right;
           width: 32px;
           height: 32px;
-          border-radius: 8px;
+          border-radius: 6px;
           object-fit: cover;
           border: 1px solid var(--color-ink-navy);
           margin-left: 6px;
         }
 
         .mobile-user-info {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
+          float: right;
+          text-align: right;
         }
 
         .mobile-user-name {
+          display: block;
           font-size: 11px;
           font-weight: bold;
           color: var(--color-ink-navy);
@@ -220,31 +338,34 @@ const SodfaLayout = {
         }
 
         .mobile-user-rank {
+          display: block;
           font-size: 8px;
           color: var(--color-gray-dark);
         }
 
         .mobile-header-actions {
-          display: flex;
-          gap: 5px;
+          float: left;
+          padding-top: 2px;
         }
 
         .mob-icon-btn {
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          display: inline-block;
           position: relative;
           width: 34px;
           height: 34px;
+          line-height: 32px;
+          text-align: center;
+          margin: 0 2px;
           background: linear-gradient(180deg, #ffffff 0%, var(--color-ice) 100%);
           color: var(--color-ink-navy);
           border: 1px solid #bae6fd;
           border-bottom: 3px solid var(--color-ice-glow);
-          border-radius: 8px;
+          border-radius: 6px;
           cursor: pointer;
           text-decoration: none;
           box-shadow: 0 3px 6px rgba(15, 23, 42, 0.08);
           font-size: 14px;
+          vertical-align: middle;
         }
 
         .mob-icon-btn:active {
@@ -261,14 +382,14 @@ const SodfaLayout = {
           font-size: 9px;
           font-weight: bold;
           padding: 1px 4px;
+          line-height: normal;
           border-radius: 6px;
           border: 1px solid #ffffff;
         }
 
         /* شريط التمرير الأفقي العلوي */
         .mob-nav-strip {
-          display: flex;
-          gap: 6px;
+          white-space: nowrap;
           overflow-x: auto;
           padding: 6px 2px;
           margin-top: 6px;
@@ -279,16 +400,14 @@ const SodfaLayout = {
         }
 
         .mob-nav-pill {
-          display: flex;
-          align-items: center;
-          gap: 4px;
-          flex-shrink: 0;
+          display: inline-block;
           background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
           color: var(--color-ink-light);
           border: 1px solid #cbd5e1;
           border-bottom: 3px solid #94a3b8;
-          border-radius: 8px;
+          border-radius: 6px;
           padding: 6px 10px;
+          margin: 0 2px;
           font-size: 11px;
           font-weight: bold;
           text-decoration: none;
@@ -326,17 +445,16 @@ const SodfaLayout = {
         .drawer-sidebar {
           position: fixed;
           top: 0;
-          right: -280px;
-          width: 270px;
+          right: -290px;
+          width: 280px;
           height: 100%;
           background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
           box-shadow: -6px 0 26px rgba(15, 23, 42, 0.25);
           z-index: 1001;
           transition: right 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
-          padding: 14px;
+          padding: 8px;
           border-left: 2px solid var(--color-ice-glow);
-          display: flex;
-          flex-direction: column;
+          overflow-y: auto;
         }
 
         .drawer-overlay.open .drawer-sidebar {
@@ -344,69 +462,49 @@ const SodfaLayout = {
         }
 
         .drawer-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding-bottom: 12px;
+          padding-bottom: 8px;
           border-bottom: 1px solid var(--color-gray-silver);
-          margin-bottom: 12px;
-        }
-
-        .drawer-user-info {
-          display: flex;
-          align-items: center;
-          gap: 8px;
+          margin-bottom: 8px;
         }
 
         .drawer-avatar {
+          float: right;
           width: 44px;
           height: 44px;
-          border-radius: 8px;
+          border-radius: 6px;
           object-fit: cover;
           border: 2px solid var(--color-ink-navy);
+          margin-left: 8px;
         }
 
         .drawer-close {
+          float: left;
           width: 32px;
           height: 32px;
-          border-radius: 8px;
+          border-radius: 6px;
           background: linear-gradient(180deg, #ffffff 0%, #fee2e2 100%);
           color: #ef4444;
           border: 1px solid #fca5a5;
           border-bottom: 3px solid #ef4444;
-          display: flex;
-          align-items: center;
-          justify-content: center;
           cursor: pointer;
         }
 
-        .drawer-menu-list {
-          flex: 1;
-          overflow-y: auto;
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-        }
-
         .drawer-item {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          padding: 10px 12px;
-          border-radius: 8px;
+          display: block;
+          width: 100%;
+          padding: 8px 10px;
+          margin: 6px 0;
+          border-radius: 6px;
           text-decoration: none;
           color: var(--color-ink);
-          font-size: 13px;
+          font-family: Tahoma, Arial, sans-serif;
+          font-size: 12.5px;
           font-weight: bold;
           background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
           border: 1px solid var(--color-gray-silver);
           border-bottom: 3px solid #cbd5e1;
-          transition: all 0.2s;
-        }
-
-        .drawer-item:active {
-          transform: translateY(1px);
-          border-bottom-width: 1px;
+          text-align: right;
+          cursor: pointer;
         }
 
         .drawer-item.active {
@@ -419,7 +517,8 @@ const SodfaLayout = {
         .drawer-item i {
           width: 18px;
           text-align: center;
-          font-size: 14px;
+          font-size: 13px;
+          margin-left: 6px;
         }
 
         .drawer-item.admin-only {
@@ -427,6 +526,72 @@ const SodfaLayout = {
           color: #92400e;
           border-color: #fcd34d;
           border-bottom: 3px solid #b45309;
+        }
+
+        /* لوحة التحكم بالألوان السبعة داخل القائمة الجانبية */
+        .color-studio-box {
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          border-bottom: 3px solid var(--color-ink-navy);
+          border-radius: 6px;
+          padding: 8px;
+          margin: 6px 0;
+        }
+
+        .color-studio-title {
+          font-size: 12px;
+          font-weight: bold;
+          color: var(--color-ink-navy);
+          margin-bottom: 6px;
+        }
+
+        .old-color-chip {
+          display: inline-block;
+          width: calc(33.33% - 6px);
+          margin: 3px;
+          padding: 6px 4px;
+          border-radius: 6px;
+          border: 1px solid #cbd5e1;
+          background: #f8fafc;
+          text-align: center;
+          cursor: pointer;
+          vertical-align: top;
+        }
+
+        .old-color-chip.selected-old {
+          border: 2px solid var(--color-ink-navy);
+          background: var(--color-ice);
+        }
+
+        .old-color-swatch {
+          display: block;
+          width: 100%;
+          height: 20px;
+          border-radius: 6px;
+          border: 1px solid rgba(15, 23, 42, 0.25);
+          margin-bottom: 3px;
+        }
+
+        .old-color-hex {
+          display: block;
+          font-size: 9px;
+          font-weight: bold;
+          color: var(--color-ink);
+        }
+
+        .new-color-dot-btn {
+          display: inline-block;
+          width: 24px;
+          height: 24px;
+          border-radius: 6px;
+          margin: 2px;
+          border: 1px solid rgba(15, 23, 42, 0.25);
+          cursor: pointer;
+        }
+
+        .new-color-dot-btn.picked-new {
+          border: 2px solid var(--color-ink);
+          box-shadow: 0 0 0 2px var(--color-ice-glow);
         }
 
         /* شريط التنقل السفلي الثابت للجوال */
@@ -441,29 +606,29 @@ const SodfaLayout = {
           border-top: 2px solid #ffffff;
           border-bottom: 1px solid #bae6fd;
           box-shadow: 0 -4px 16px rgba(15, 32, 67, 0.12);
-          display: flex;
-          justify-content: space-around;
           padding: 6px 0;
           z-index: 999;
+          text-align: center;
         }
 
         .bottom-tab-item {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 2px;
+          display: inline-block;
           text-decoration: none;
           color: var(--color-gray-dark);
           font-size: 10px;
           font-weight: bold;
-          flex: 1;
+          width: 19%;
+          text-align: center;
+          vertical-align: middle;
         }
 
         .bottom-tab-item i {
-          font-size: 16px;
-          padding: 4px 10px;
-          border-radius: 8px;
-          transition: all 0.2s;
+          display: block;
+          width: 34px;
+          margin: 0 auto 2px auto;
+          font-size: 15px;
+          padding: 4px;
+          border-radius: 6px;
         }
 
         .bottom-tab-item.active {
@@ -480,9 +645,9 @@ const SodfaLayout = {
         .glass-input, .glass-textarea {
           display: block;
           width: 100%;
-          padding: 9px 11px;
+          padding: 8px;
           margin: 6px 0;
-          border-radius: 8px;
+          border-radius: 6px;
           border: 1px solid #cbd5e1;
           background: rgba(255, 255, 255, 0.95);
           color: var(--color-ink);
@@ -505,7 +670,7 @@ const SodfaLayout = {
           background: rgba(255, 255, 255, 0.95);
           border: 1px solid #cbd5e1;
           border-bottom: 2px solid #94a3b8;
-          border-radius: 8px;
+          border-radius: 6px;
           box-shadow: inset 0 2px 4px rgba(2, 132, 199, 0.05);
         }
 
@@ -528,7 +693,7 @@ const SodfaLayout = {
           width: 100%;
           border: none;
           background: transparent;
-          padding: 9px 10px;
+          padding: 8px;
           font-family: Tahoma, Arial, sans-serif;
           font-size: 13px;
           color: var(--color-ink);
@@ -541,9 +706,9 @@ const SodfaLayout = {
           background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
           color: #ffffff;
           border: none;
-          border-radius: 8px;
-          padding: 8px 14px;
-          margin: 4px;
+          border-radius: 6px;
+          padding: 8px;
+          margin: 6px;
           font-family: Tahoma, Arial, sans-serif;
           font-size: 12px;
           font-weight: bold;
@@ -562,9 +727,9 @@ const SodfaLayout = {
 
         .btn-full {
           display: block;
-          width: 100%;
-          margin: 6px 0;
-          padding: 10px 8px;
+          width: calc(100% - 12px);
+          margin: 6px;
+          padding: 8px;
           font-size: 13px;
         }
 
@@ -598,10 +763,10 @@ const SodfaLayout = {
 
         .btn-google-3d {
           display: block;
-          width: 100%;
-          margin: 6px 0;
-          padding: 10px 8px;
-          border-radius: 8px;
+          width: calc(100% - 12px);
+          margin: 6px;
+          padding: 8px;
+          border-radius: 6px;
           background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
           color: var(--color-ink);
           font-family: Tahoma, Arial, sans-serif;
@@ -623,8 +788,8 @@ const SodfaLayout = {
 
         .auth-card {
           max-width: 440px;
-          margin: 14px auto;
-          padding: 12px;
+          margin: 6px auto;
+          padding: 8px;
           text-align: center;
         }
 
@@ -633,7 +798,7 @@ const SodfaLayout = {
           width: 52px;
           height: 52px;
           line-height: 52px;
-          border-radius: 10px;
+          border-radius: 6px;
           margin: 6px;
           font-size: 22px;
           color: #ffffff;
@@ -674,9 +839,9 @@ const SodfaLayout = {
           background: var(--color-ice);
           color: var(--color-ink-navy);
           border: 1px solid var(--color-ice-glow);
-          border-radius: 8px;
+          border-radius: 6px;
           padding: 8px;
-          margin: 6px 4px;
+          margin: 6px;
           font-size: 12px;
           text-align: center;
           font-weight: bold;
@@ -686,12 +851,9 @@ const SodfaLayout = {
           font-size: 14px;
           font-weight: bold;
           color: var(--color-ink-navy);
-          padding: 6px 2px;
-          margin: 4px;
+          padding: 8px;
+          margin: 6px 0;
           border-bottom: 1px solid var(--color-ice-glow);
-          display: flex;
-          align-items: center;
-          gap: 6px;
         }
 
         .footer-box {
@@ -702,6 +864,115 @@ const SodfaLayout = {
       `;
       document.head.appendChild(style);
     }
+
+    this.applyColorReplacementsToPage();
+  },
+
+  renderSevenColorStudioHtml: function () {
+    const colorMap = this.loadColorMap();
+    const activeOld = this.normalizeHex(this.selectedOldColor);
+    const activeNew = this.normalizeHex(colorMap[activeOld] || this.selectedNewColor);
+
+    let oldCardsHtml = "";
+    for (let i = 0; i < DEFAULT_SEVEN_COLORS.length; i++) {
+      const hex = DEFAULT_SEVEN_COLORS[i];
+      const currentAssigned = colorMap[hex] || hex;
+      const isSelected = hex === activeOld ? "selected-old" : "";
+      oldCardsHtml += `
+        <div class="old-color-chip ${isSelected}" onclick="SodfaLayout.chooseOldColor('${hex}')">
+          <span class="old-color-swatch" style="background:${currentAssigned};"></span>
+          <span class="old-color-hex">${hex}</span>
+          <span class="old-color-hex" style="color:#1e3a8a;">← ${currentAssigned}</span>
+        </div>
+      `;
+    }
+
+    let paletteDotsHtml = "";
+    for (let j = 0; j < EXTRA_NEW_COLORS.length; j++) {
+      const pHex = EXTRA_NEW_COLORS[j].toUpperCase();
+      const pickedCls = pHex === activeNew ? "picked-new" : "";
+      paletteDotsHtml += `
+        <span class="new-color-dot-btn ${pickedCls}" style="background:${pHex};" title="${pHex}" onclick="SodfaLayout.pickReplacementColor('${pHex}')"></span>
+      `;
+    }
+
+    return `
+      <div class="color-studio-box" id="sevenColorStudioBox">
+        <div class="color-studio-title">
+          <i class="fa-solid fa-palette"></i> التحكم بالألوان السبعة (بضغطة واحدة)
+        </div>
+
+        <div style="font-size:10.5px; color:#64748b; margin-bottom:4px;">
+          1. اختر اللون القديم المراد تغييره:
+        </div>
+        <div>${oldCardsHtml}</div>
+
+        <div style="font-size:10.5px; color:#64748b; margin:8px 0 4px 0;">
+          2. اختر اللون الجديد للون <strong style="color:#0f172a;">${activeOld}</strong>:
+        </div>
+        <div style="text-align:center;">${paletteDotsHtml}</div>
+
+        <div style="margin-top:6px;">
+          <input type="text" id="customReplacementHexInput" class="glass-input" style="margin:4px 0; padding:6px; font-size:11px; text-align:left;" value="${activeNew}" placeholder="#09A8EC" />
+        </div>
+
+        <div class="clearfix" style="margin-top:4px;">
+          <button type="button" class="btn-3d" style="float:right; margin:2px 0; padding:6px 10px; font-size:11px;" onclick="SodfaLayout.applySingleColorChange()">
+            <i class="fa-solid fa-check"></i> تطبيق اللون
+          </button>
+          <button type="button" class="btn-3d btn-soft" style="float:left; margin:2px 0; padding:6px 10px; font-size:11px;" onclick="SodfaLayout.resetSevenColors()">
+            <i class="fa-solid fa-rotate-left"></i> استعادة السبعة
+          </button>
+        </div>
+      </div>
+    `;
+  },
+
+  refreshColorStudioUi: function () {
+    const studioHost = document.getElementById("sevenColorStudioHost");
+    if (studioHost) {
+      studioHost.innerHTML = this.renderSevenColorStudioHtml();
+    }
+  },
+
+  chooseOldColor: function (hex) {
+    const normalized = this.normalizeHex(hex);
+    this.selectedOldColor = normalized;
+    const map = this.loadColorMap();
+    this.selectedNewColor = map[normalized] || normalized;
+    this.refreshColorStudioUi();
+  },
+
+  pickReplacementColor: function (hex) {
+    this.selectedNewColor = this.normalizeHex(hex);
+    const input = document.getElementById("customReplacementHexInput");
+    if (input) input.value = this.selectedNewColor;
+    this.refreshColorStudioUi();
+  },
+
+  applySingleColorChange: function () {
+    const input = document.getElementById("customReplacementHexInput");
+    const chosenHex = this.normalizeHex(input ? input.value : this.selectedNewColor);
+    if (!/^#[0-9A-F]{6}$/.test(chosenHex)) {
+      alert("يرجى إدخال كود لون صحيح بصيغة #RRGGBB");
+      return;
+    }
+
+    const oldHex = this.normalizeHex(this.selectedOldColor);
+    const map = this.loadColorMap();
+    map[oldHex] = chosenHex;
+    this.selectedNewColor = chosenHex;
+    this.saveColorMap(map);
+    this.applyColorReplacementsToPage();
+    this.refreshColorStudioUi();
+  },
+
+  resetSevenColors: function () {
+    localStorage.removeItem(PALETTE_STORAGE_KEY);
+    this.selectedOldColor = DEFAULT_SEVEN_COLORS[0];
+    this.selectedNewColor = DEFAULT_SEVEN_COLORS[0];
+    this.applyColorReplacementsToPage();
+    this.refreshColorStudioUi();
   },
 
   isAdmin: function () {
@@ -718,7 +989,6 @@ const SodfaLayout = {
     });
   },
 
-  // إرسال رسالة ترحيبية تلقائية في صندوق الرسائل من Manager عند تسجيل أي عضو جديد
   sendWelcomeMessageFromAdmin: async function (newUserUid, newUserName) {
     if (!newUserUid || newUserUid === ADMIN_UID) return;
     try {
@@ -756,7 +1026,6 @@ const SodfaLayout = {
     }
   },
 
-  // دالة المزامنة الشاملة للاسم والصورة في جميع أرجاء الموقع
   syncUserEverywhere: async function (uid, newName, newAvatar, extraUserFields) {
     const updates = {};
 
@@ -884,6 +1153,7 @@ const SodfaLayout = {
           </div>
         </div>
       `;
+      this.applyColorReplacementsToPage();
       return;
     }
 
@@ -906,16 +1176,14 @@ const SodfaLayout = {
 
     headerTarget.innerHTML = `
       <div class="mobile-header-3d">
-        <!-- شريط الشعار -->
         <div class="mobile-brand-row">
           <a href="index.html" class="mobile-brand-title">
             <i class="fa-solid fa-feather-pointed"></i> صدفة حلوة
           </a>
         </div>
 
-        <!-- شريط المشترك والأيقونات -->
-        <div class="mobile-user-bar">
-          <a href="profile.html" class="mobile-user-pill">
+        <div class="mobile-user-bar clearfix">
+          <a href="profile.html" class="mobile-user-pill clearfix">
             <img src="${userAvatar}" class="mobile-user-avatar" alt="avatar">
             <div class="mobile-user-info">
               <span class="mobile-user-name">${userName}</span>
@@ -938,7 +1206,6 @@ const SodfaLayout = {
           </div>
         </div>
 
-        <!-- شريط التمرير السريع -->
         <div class="mob-nav-strip">
           ${navStripHtml}
         </div>
@@ -947,69 +1214,74 @@ const SodfaLayout = {
       <!-- القائمة الجانبية (Drawer) -->
       <div class="drawer-overlay" id="sideDrawerOverlay">
         <div class="drawer-sidebar">
-          <div class="drawer-header">
-            <div class="drawer-user-info">
-              <img src="${userAvatar}" class="drawer-avatar" alt="avatar">
-              <div>
-                <strong style="font-size:13px; color:var(--color-ink-navy);">${userName}</strong>
-                <div style="font-size:10px; color:var(--color-gray-dark);">${userRank}</div>
-              </div>
-            </div>
+          <div class="drawer-header clearfix">
             <button type="button" class="drawer-close" id="drawerCloseBtn">
               <i class="fa-solid fa-xmark"></i>
             </button>
+            <img src="${userAvatar}" class="drawer-avatar" alt="avatar">
+            <div style="overflow:hidden; padding-top:2px;">
+              <strong style="font-size:13px; color:var(--color-ink-navy);">${userName}</strong>
+              <div style="font-size:10px; color:var(--color-gray-dark);">${userRank}</div>
+            </div>
           </div>
 
-          <div class="drawer-menu-list">
-            ${this.isAdmin() ? `
-              <a href="admin.html" class="drawer-item admin-only ${this.activePage === 'admin' ? 'active' : ''}">
-                <i class="fa-solid fa-shield-halved"></i> لوحة الإدارة الخاصة
-              </a>
-            ` : ''}
-            <a href="index.html" class="drawer-item ${this.activePage === 'home' ? 'active' : ''}">
-              <i class="fa-solid fa-house"></i> الرئيسية
+          ${this.isAdmin() ? `
+            <a href="admin.html" class="drawer-item admin-only ${this.activePage === 'admin' ? 'active' : ''}">
+              <i class="fa-solid fa-shield-halved"></i> لوحة الإدارة الخاصة
             </a>
-            <a href="profile.html" class="drawer-item ${this.activePage === 'profile' ? 'active' : ''}">
-              <i class="fa-solid fa-user"></i> الملف الشخصي
-            </a>
-            <a href="edit-profile.html" class="drawer-item">
-              <i class="fa-solid fa-user-pen"></i> تعديل الملف الشخصي
-            </a>
-            <a href="online.html" class="drawer-item ${this.activePage === 'online' ? 'active' : ''}">
-              <i class="fa-solid fa-circle-dot"></i> المتواجدون الآن
-            </a>
-            <a href="members.html" class="drawer-item ${this.activePage === 'members' ? 'active' : ''}">
-              <i class="fa-solid fa-users"></i> جميع المسجلين
-            </a>
-            <a href="chat.html" class="drawer-item ${this.activePage === 'chat' ? 'active' : ''}">
-              <i class="fa-solid fa-comments"></i> غرفة الدردشة العامة
-            </a>
-            <a href="messages.html" class="drawer-item ${this.activePage === 'messages' ? 'active' : ''}">
-              <i class="fa-solid fa-envelope"></i> الرسائل الخاصة
-            </a>
-            <a href="forum.html" class="drawer-item ${this.activePage === 'forums' || this.activePage === 'forum' ? 'active' : ''}">
-              <i class="fa-solid fa-newspaper"></i> منتدى صدفة حلوة
-            </a>
-            <a href="user-friends.html" class="drawer-item ${this.activePage === 'friends' ? 'active' : ''}">
-              <i class="fa-solid fa-user-group"></i> أصدقائي
-            </a>
-            <a href="user-photos.html" class="drawer-item">
-              <i class="fa-solid fa-images"></i> ألبوم صوري
-            </a>
-            <a href="upload-photo.html" class="drawer-item ${this.activePage === 'photos' ? 'active' : ''}">
-              <i class="fa-solid fa-cloud-arrow-up"></i> معرض وتنزيل الصور
-            </a>
-            <a href="photos.html" class="drawer-item">
-              <i class="fa-solid fa-camera"></i> رفع صورة جديدة
-            </a>
-            <a href="notifications.html" class="drawer-item ${this.activePage === 'notifications' ? 'active' : ''}">
-              <i class="fa-solid fa-bell"></i> الإشعارات
-            </a>
-            <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--color-gray-silver);">
-              <button type="button" class="drawer-item" style="width:100%; text-align:right;" id="drawerLogoutBtn">
-                <i class="fa-solid fa-right-from-bracket" style="color:#ef4444;"></i> تسجيل الخروج
-              </button>
-            </div>
+          ` : ''}
+          <a href="index.html" class="drawer-item ${this.activePage === 'home' ? 'active' : ''}">
+            <i class="fa-solid fa-house"></i> الرئيسية
+          </a>
+          <a href="profile.html" class="drawer-item ${this.activePage === 'profile' ? 'active' : ''}">
+            <i class="fa-solid fa-user"></i> الملف الشخصي
+          </a>
+          <a href="edit-profile.html" class="drawer-item">
+            <i class="fa-solid fa-user-pen"></i> تعديل الملف الشخصي
+          </a>
+          <a href="online.html" class="drawer-item ${this.activePage === 'online' ? 'active' : ''}">
+            <i class="fa-solid fa-circle-dot"></i> المتواجدون الآن
+          </a>
+          <a href="members.html" class="drawer-item ${this.activePage === 'members' ? 'active' : ''}">
+            <i class="fa-solid fa-users"></i> جميع المسجلين
+          </a>
+          <a href="chat.html" class="drawer-item ${this.activePage === 'chat' ? 'active' : ''}">
+            <i class="fa-solid fa-comments"></i> غرفة الدردشة العامة
+          </a>
+          <a href="messages.html" class="drawer-item ${this.activePage === 'messages' ? 'active' : ''}">
+            <i class="fa-solid fa-envelope"></i> الرسائل الخاصة
+          </a>
+          <a href="forum.html" class="drawer-item ${this.activePage === 'forums' || this.activePage === 'forum' ? 'active' : ''}">
+            <i class="fa-solid fa-newspaper"></i> منتدى صدفة حلوة
+          </a>
+          <a href="user-friends.html" class="drawer-item ${this.activePage === 'friends' ? 'active' : ''}">
+            <i class="fa-solid fa-user-group"></i> أصدقائي
+          </a>
+          <a href="user-photos.html" class="drawer-item">
+            <i class="fa-solid fa-images"></i> ألبوم صوري
+          </a>
+          <a href="upload-photo.html" class="drawer-item ${this.activePage === 'photos' ? 'active' : ''}">
+            <i class="fa-solid fa-cloud-arrow-up"></i> معرض وتنزيل الصور
+          </a>
+          <a href="photos.html" class="drawer-item">
+            <i class="fa-solid fa-camera"></i> رفع صورة جديدة
+          </a>
+          <a href="notifications.html" class="drawer-item ${this.activePage === 'notifications' ? 'active' : ''}">
+            <i class="fa-solid fa-bell"></i> الإشعارات
+          </a>
+
+          <!-- زر فتح/إغلاق لوحة التحكم بالألوان السبعة -->
+          <button type="button" class="drawer-item" id="toggleSevenColorStudioBtn">
+            <i class="fa-solid fa-palette" style="color:var(--color-ink-navy);"></i> تغيير ألوان الموقع (7 ألوان)
+          </button>
+          <div id="sevenColorStudioHost" class="hidden">
+            ${this.renderSevenColorStudioHtml()}
+          </div>
+
+          <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--color-gray-silver);">
+            <button type="button" class="drawer-item" id="drawerLogoutBtn">
+              <i class="fa-solid fa-right-from-bracket" style="color:#ef4444;"></i> تسجيل الخروج
+            </button>
           </div>
         </div>
       </div>
@@ -1019,6 +1291,8 @@ const SodfaLayout = {
     const toggleBtn = document.getElementById("drawerToggleBtn");
     const closeBtn = document.getElementById("drawerCloseBtn");
     const logoutBtn = document.getElementById("drawerLogoutBtn");
+    const studioToggleBtn = document.getElementById("toggleSevenColorStudioBtn");
+    const studioHost = document.getElementById("sevenColorStudioHost");
 
     if (toggleBtn && overlay) {
       toggleBtn.onclick = () => overlay.classList.add("open");
@@ -1031,6 +1305,12 @@ const SodfaLayout = {
         if (e.target === overlay) overlay.classList.remove("open");
       };
     }
+    if (studioToggleBtn && studioHost) {
+      studioToggleBtn.onclick = () => {
+        studioHost.classList.toggle("hidden");
+        this.refreshColorStudioUi();
+      };
+    }
     if (logoutBtn) {
       logoutBtn.onclick = () => {
         if (confirm("هل تريد تسجيل الخروج؟")) this.logout();
@@ -1041,6 +1321,8 @@ const SodfaLayout = {
       this.listenToUnreadNotifications();
       this.listenToUnreadMessages();
     }
+
+    this.applyColorReplacementsToPage();
   },
 
   renderFooter: function () {
@@ -1052,6 +1334,7 @@ const SodfaLayout = {
         جميع الحقوق محفوظة لموقع صدفة حلوة <i class="fa-regular fa-copyright"></i> 2026
       </div>
     `;
+    this.applyColorReplacementsToPage();
   },
 
   renderBottomBar: function () {
@@ -1084,6 +1367,7 @@ const SodfaLayout = {
 
     bottomBar.innerHTML = html;
     document.body.appendChild(bottomBar);
+    this.applyColorReplacementsToPage();
   },
 
   uploadToImgBB: async function (file) {
