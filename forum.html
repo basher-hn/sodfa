@@ -2,47 +2,175 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>صدفة حلوة - المنتديات</title>
   <style>
-    .topic-card {
-      background: rgba(255, 255, 255, 0.90);
-      border: 1px solid #fde68a;
-      border-bottom: 3px solid #f59e0b;
+    .forum-hero-bar {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      border-bottom: 3px solid #020617;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    }
+
+    .add-topic-trigger-btn {
+      display: block;
+      width: calc(100% - 12px);
+      margin: 6px;
+      padding: 10px 8px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      color: #1e3a8a;
+      border: 1px solid #bae6fd;
+      border-bottom: 3px solid #7dd3fc;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+    }
+
+    .add-topic-trigger-btn:active {
+      transform: translateY(1px);
+      border-bottom-width: 1px;
+    }
+
+    /* شريط أدوات المحرر */
+    .editor-tools-bar {
+      margin: 6px;
+      padding-top: 6px;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .editor-tool-icon {
+      display: inline-block;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 6px 2px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #1e3a8a;
+      vertical-align: middle;
+    }
+
+    /* قائمة الألوان الـ 10 المخفية */
+    .colors-popup-box {
+      position: absolute;
+      bottom: 42px;
+      right: 0;
+      width: 182px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #1e3a8a;
+      border-radius: 6px;
+      padding: 8px;
+      z-index: 150;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+      text-align: center;
+    }
+
+    .color-swatch-item {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      margin: 3px;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    /* قائمة السمايلات المخفية */
+    .smilies-popup-box {
+      position: absolute;
+      bottom: 42px;
+      right: 0;
+      width: 215px;
+      max-height: 140px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #1e3a8a;
+      border-radius: 6px;
+      padding: 8px;
+      z-index: 150;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+      text-align: center;
+    }
+
+    .smiley-choice {
+      display: inline-block;
+      font-size: 17px;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    /* بطاقة الموضوع في قائمة المنتديات */
+    .topic-row-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 2px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 3px solid #93c5fd;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.09), inset 0 1px 0 #ffffff;
+    }
+
+    .topic-author-thumb {
+      float: right;
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin-left: 8px;
+      border: 1px solid #1e3a8a;
     }
 
     .topic-title-link {
       display: block;
-      font-size: 16px;
+      font-size: 14px;
       font-weight: bold;
-      color: #b45309;
+      color: #1e3a8a;
       text-decoration: none;
-      padding: 4px;
-      margin: 4px 0;
+      margin-bottom: 4px;
     }
 
-    .topic-meta-bar {
+    .topic-snippet-text {
       font-size: 12px;
-      color: #475569;
-      padding: 6px;
+      color: #64748b;
       margin: 4px 0;
-      background: #fffbeb;
-      border-radius: 6px;
-      border: 1px solid #fef3c7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .stat-pill {
+    .topic-meta-footer {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 6px;
+      margin-top: 6px;
+      font-size: 10px;
+      color: #64748b;
+    }
+
+    .topic-stat-pill {
       display: inline-block;
-      background: #ffffff;
-      border: 1px solid #fde68a;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
-      padding: 3px 8px;
-      margin: 2px 3px;
-      font-size: 11px;
-      color: #78350f;
+      padding: 2px 6px;
+      margin-left: 4px;
+      font-weight: bold;
     }
   </style>
 </head>
@@ -51,36 +179,118 @@
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
-    <div id="forumPageContent" class="hidden">
-      <!-- صندوق إضافة موضوع جديد للمنتدى -->
-      <div class="glass-box clearfix">
-        <div class="section-heading" style="color: #d97706;">
-          <i class="fa-solid fa-pen-to-square"></i> إضافة موضوع أو خبر جديد في المنتديات
+    <div id="forumPageWrapper" class="hidden">
+      <!-- شريط عنوان المنتديات -->
+      <div class="forum-hero-bar clearfix">
+        <div style="float:right; padding-top:4px;">
+          <strong style="font-size: 15px;">
+            <i class="fa-solid fa-newspaper" style="color: #7dd3fc;"></i> منتديات صدفة حلوة
+          </strong>
         </div>
-        <input type="text" id="newTopicTitle" class="glass-input" placeholder="عنوان الموضوع...">
-        <textarea id="newTopicContent" class="glass-textarea" placeholder="اكتب نص الموضوع بالتفصيل..."></textarea>
-        <input type="file" id="newTopicImage" accept="image/*" class="hidden" onchange="showTopicFileLabel()">
-        <div id="topicFileLabel" class="status-banner hidden"></div>
-
-        <div style="float: right;">
-          <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('newTopicImage').click()">
-            <i class="fa-solid fa-image"></i> إرفاق صورة للموضوع
-          </button>
-        </div>
-        <div style="float: left;">
-          <button type="button" class="btn-3d btn-amber" id="addTopicBtn" onclick="createForumTopic()">
-            <i class="fa-solid fa-plus"></i> نشر الموضوع
-          </button>
+        <div style="float:left; padding-top:5px; font-size:11px; color:#e0f2fe;">
+          المواضيع: <strong id="totalTopicsCount">0</strong>
         </div>
       </div>
 
-      <!-- قائمة مواضيع المنتديات -->
+      <!-- زر إضافة موضوع جديد (يفتح المحرر عند الضغط) -->
+      <button type="button" id="openNewTopicBtn" class="add-topic-trigger-btn" onclick="toggleTopicComposer()">
+        <i class="fa-solid fa-pen-to-square"></i> إضافة موضوع جديد
+      </button>
+
+      <!-- صندوق كتابة الموضوع الجديد (مخفي افتراضياً) -->
+      <div id="newTopicEditorBox" class="glass-box clearfix hidden">
+        <div class="section-heading clearfix" style="display: block;">
+          <span style="float:right; padding-top:3px;">
+            <i class="fa-solid fa-feather-pointed"></i> كتابة موضوع جديد
+          </span>
+          <button type="button" class="btn-3d btn-danger" style="float:left; margin:0; padding:4px 8px; font-size:10px;" onclick="toggleTopicComposer()">
+            <i class="fa-solid fa-xmark"></i> إغلاق
+          </button>
+        </div>
+
+        <!-- مستطيل عنوان الموضوع -->
+        <input type="text" id="topicTitleInput" class="glass-input" placeholder="عنوان الموضوع...">
+
+        <!-- مربع نص الموضوع -->
+        <textarea id="topicContentInput" class="glass-textarea" style="min-height: 110px;" placeholder="اكتب تفاصيل موضوعك هنا..."></textarea>
+
+        <!-- معاينة الصورة المرفقة من الأستوديو -->
+        <div id="topicImagePreviewWrap" class="hidden" style="margin: 6px; position: relative; text-align: center;">
+          <img id="topicImagePreview" src="" alt="معاينة" style="max-width: 100%; max-height: 190px; border-radius: 6px; border: 1px solid #bae6fd;">
+          <button type="button" class="btn-3d btn-danger" style="position: absolute; top: 4px; left: 4px; padding: 4px 8px; font-size: 10px;" onclick="cancelTopicImage()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- شريط الأدوات: الألوان الـ 10، السمايلات، إرفاق صورة -->
+        <div class="editor-tools-bar clearfix">
+          <div style="float:right;">
+            <!-- أيقونة الألوان الـ 10 -->
+            <div class="editor-tool-icon" id="topicColorBtn" title="تلوين الكتابة">
+              <i class="fa-solid fa-palette" id="topicColorActiveIcon"></i>
+              <div class="colors-popup-box hidden" id="topicColorMenu">
+                <span class="color-swatch-item" style="background:#0f172a;" onclick="selectTopicColor('#0f172a')"></span>
+                <span class="color-swatch-item" style="background:#1e3a8a;" onclick="selectTopicColor('#1e3a8a')"></span>
+                <span class="color-swatch-item" style="background:#0284c7;" onclick="selectTopicColor('#0284c7')"></span>
+                <span class="color-swatch-item" style="background:#0d9488;" onclick="selectTopicColor('#0d9488')"></span>
+                <span class="color-swatch-item" style="background:#059669;" onclick="selectTopicColor('#059669')"></span>
+                <span class="color-swatch-item" style="background:#e11d48;" onclick="selectTopicColor('#e11d48')"></span>
+                <span class="color-swatch-item" style="background:#7c3aed;" onclick="selectTopicColor('#7c3aed')"></span>
+                <span class="color-swatch-item" style="background:#9333ea;" onclick="selectTopicColor('#9333ea')"></span>
+                <span class="color-swatch-item" style="background:#d97706;" onclick="selectTopicColor('#d97706')"></span>
+                <span class="color-swatch-item" style="background:#475569;" onclick="selectTopicColor('#475569')"></span>
+              </div>
+            </div>
+
+            <!-- أيقونة السمايلات -->
+            <div class="editor-tool-icon" id="topicEmojiBtn" title="إدراج سمايل">
+              <i class="fa-regular fa-face-smile"></i>
+              <div class="smilies-popup-box hidden" id="topicEmojiMenu">
+                <span class="smiley-choice" onclick="insertTopicEmoji('😊')">😊</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('❤️')">❤️</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('🌹')">🌹</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('🌸')">🌸</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('✨')">✨</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('👍')">👍</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('🔥')">🔥</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('😂')">😂</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('😍')">😍</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('🕊️')">🕊️</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('☕')">☕</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('🎉')">🎉</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('💎')">💎</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('👏')">👏</span>
+                <span class="smiley-choice" onclick="insertTopicEmoji('🌟')">🌟</span>
+              </div>
+            </div>
+
+            <!-- أيقونة إرفاق صورة مباشرة من الأستوديو -->
+            <input type="file" id="topicImageFile" accept="image/*" class="hidden" onchange="previewTopicImage()">
+            <button type="button" class="editor-tool-icon" onclick="document.getElementById('topicImageFile').click()" title="إرفاق صورة من الأستوديو">
+              <i class="fa-solid fa-image"></i>
+            </button>
+          </div>
+
+          <div style="float:left;">
+            <button type="button" id="publishTopicBtn" class="btn-3d" onclick="publishNewTopic()">
+              <i class="fa-solid fa-paper-plane"></i> نشر الموضوع
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- مربع البحث في المواضيع -->
       <div class="glass-box">
-        <div class="section-heading" style="color: #d97706;">
-          <i class="fa-solid fa-newspaper"></i> مواضيع المنتديات
+        <div class="input-group-table" style="margin: 0; width: 100%;">
+          <div class="input-icon-cell"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <div class="input-field-cell">
+            <input type="text" id="forumSearchInput" class="clean-input" placeholder="ابحث في عناوين المواضيع..." oninput="renderTopicsList()">
+          </div>
         </div>
-        <div id="topicsListContainer"></div>
       </div>
+
+      <!-- قائمة مواضيع المنتدى -->
+      <div id="topicsListContainer"></div>
     </div>
 
     <div id="layout-footer"></div>
@@ -90,42 +300,102 @@
   <script type="module">
     const { ref, set, push, remove, onValue } = SodfaLayout.dbRefs;
 
+    let selectedTopicColor = "#0f172a";
+    let selectedTopicFile = null;
+    let allTopicsCache = [];
+
     SodfaLayout.init({
       pageType: "app",
       activePage: "forums",
       onReady: () => {
-        document.getElementById("forumPageContent").classList.remove("hidden");
+        document.getElementById("forumPageWrapper").classList.remove("hidden");
+        setupEditorPopups();
         listenToTopics();
       }
     });
 
-    window.showTopicFileLabel = () => {
-      const f = document.getElementById("newTopicImage").files[0];
-      const el = document.getElementById("topicFileLabel");
-      if (f) {
-        el.innerText = "الصورة المرفقة: " + f.name;
-        el.classList.remove("hidden");
-      }
+    window.toggleTopicComposer = () => {
+      const box = document.getElementById("newTopicEditorBox");
+      box.classList.toggle("hidden");
     };
 
-    window.createForumTopic = async () => {
-      const title = document.getElementById("newTopicTitle").value.trim();
-      const content = document.getElementById("newTopicContent").value.trim();
-      const fileInput = document.getElementById("newTopicImage");
-      const file = fileInput.files[0];
+    function setupEditorPopups() {
+      const colorBtn = document.getElementById("topicColorBtn");
+      const colorMenu = document.getElementById("topicColorMenu");
+      const emojiBtn = document.getElementById("topicEmojiBtn");
+      const emojiMenu = document.getElementById("topicEmojiMenu");
 
-      if (!title || !content) {
-        alert("يرجى كتابة عنوان الموضوع ونصه");
+      colorBtn.onclick = (e) => {
+        e.stopPropagation();
+        colorMenu.classList.toggle("hidden");
+        emojiMenu.classList.add("hidden");
+      };
+
+      emojiBtn.onclick = (e) => {
+        e.stopPropagation();
+        emojiMenu.classList.toggle("hidden");
+        colorMenu.classList.add("hidden");
+      };
+
+      colorMenu.onclick = (e) => e.stopPropagation();
+      emojiMenu.onclick = (e) => e.stopPropagation();
+
+      document.addEventListener("click", () => {
+        colorMenu.classList.add("hidden");
+        emojiMenu.classList.add("hidden");
+      });
+    }
+
+    window.selectTopicColor = (hexColor) => {
+      selectedTopicColor = hexColor;
+      document.getElementById("topicContentInput").style.color = hexColor;
+      document.getElementById("topicColorActiveIcon").style.color = hexColor;
+      document.getElementById("topicColorMenu").classList.add("hidden");
+    };
+
+    window.insertTopicEmoji = (emoji) => {
+      const area = document.getElementById("topicContentInput");
+      area.value += emoji;
+      document.getElementById("topicEmojiMenu").classList.add("hidden");
+    };
+
+    window.previewTopicImage = () => {
+      const file = document.getElementById("topicImageFile").files[0];
+      if (!file) return;
+      selectedTopicFile = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById("topicImagePreview").src = e.target.result;
+        document.getElementById("topicImagePreviewWrap").classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.cancelTopicImage = () => {
+      selectedTopicFile = null;
+      document.getElementById("topicImageFile").value = "";
+      document.getElementById("topicImagePreviewWrap").classList.add("hidden");
+    };
+
+    window.publishNewTopic = async () => {
+      const titleInput = document.getElementById("topicTitleInput");
+      const contentInput = document.getElementById("topicContentInput");
+      const title = titleInput.value.trim();
+      const content = contentInput.value.trim();
+
+      if (!title || (!content && !selectedTopicFile)) {
+        alert("يرجى كتابة عنوان الموضوع ومحتواه قبل النشر");
         return;
       }
 
-      const btn = document.getElementById("addTopicBtn");
+      const btn = document.getElementById("publishTopicBtn");
       btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري النشر...`;
 
       try {
         let imageUrl = "";
-        if (file) {
-          imageUrl = await SodfaLayout.uploadToImgBB(file);
+        if (selectedTopicFile) {
+          imageUrl = await SodfaLayout.uploadToImgBB(selectedTopicFile);
         }
 
         const topicRef = push(ref(SodfaLayout.db, "topics"));
@@ -133,89 +403,113 @@
           id: topicRef.key,
           title: title,
           content: content,
+          textColor: selectedTopicColor,
           imageUrl: imageUrl,
           authorUid: SodfaLayout.currentUser.uid,
           authorName: SodfaLayout.userProfile.name,
-          authorAvatar: SodfaLayout.userProfile.avatar,
-          authorRank: SodfaLayout.userProfile.rank || "عضو",
-          views: 0,
+          authorAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
+          authorRank: SodfaLayout.isAdmin() ? "مدير الموقع" : (SodfaLayout.userProfile.rank || "عضو"),
           timestamp: Date.now()
         });
 
-        document.getElementById("newTopicTitle").value = "";
-        document.getElementById("newTopicContent").value = "";
-        fileInput.value = "";
-        document.getElementById("topicFileLabel").classList.add("hidden");
-      } catch (e) {
-        alert("خطأ أثناء نشر الموضوع: " + e.message);
+        titleInput.value = "";
+        contentInput.value = "";
+        selectedTopicColor = "#0f172a";
+        contentInput.style.color = "#0f172a";
+        document.getElementById("topicColorActiveIcon").style.color = "#1e3a8a";
+        cancelTopicImage();
+        document.getElementById("newTopicEditorBox").classList.add("hidden");
+      } catch (err) {
+        alert("تعذر نشر الموضوع: " + err.message);
       } finally {
         btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> نشر الموضوع`;
       }
+    };
+
+    function listenToTopics() {
+      onValue(ref(SodfaLayout.db, "topics"), (snap) => {
+        allTopicsCache = [];
+        if (snap.exists()) {
+          snap.forEach((child) => allTopicsCache.push(child.val()));
+        }
+        allTopicsCache.sort((a, b) => b.timestamp - a.timestamp);
+        document.getElementById("totalTopicsCount").innerText = allTopicsCache.length;
+        renderTopicsList();
+      });
+    }
+
+    window.renderTopicsList = () => {
+      const container = document.getElementById("topicsListContainer");
+      const query = (document.getElementById("forumSearchInput").value || "").trim().toLowerCase();
+      const myUid = SodfaLayout.currentUser.uid;
+
+      const filtered = query
+        ? allTopicsCache.filter((t) =>
+            (t.title || "").toLowerCase().includes(query) ||
+            (t.authorName || "").toLowerCase().includes(query)
+          )
+        : allTopicsCache;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="status-banner">لا توجد مواضيع في المنتدى حالياً، كن أول من يطرح موضوعاً!</div>`;
+        return;
+      }
+
+      let html = "";
+      for (let i = 0; i < filtered.length; i++) {
+        const t = filtered[i];
+        const repliesCount = t.replies ? Object.keys(t.replies).length : 0;
+        const likesCount = t.likes ? Object.keys(t.likes).length : 0;
+        const canManage = (t.authorUid === myUid) || SodfaLayout.isAdmin();
+
+        html += `
+          <div class="topic-row-card">
+            <div class="clearfix">
+              <a href="profile.html?uid=${t.authorUid}">
+                <img src="${t.authorAvatar || 'male.jpg'}" class="topic-author-thumb" alt="صورة">
+              </a>
+              <div style="float:right; width: 68%;">
+                <a href="topic.html?id=${t.id}" class="topic-title-link">
+                  ${t.imageUrl ? `<i class="fa-regular fa-image" style="color:#0284c7; margin-left:4px;"></i>` : ""}
+                  ${t.title}
+                </a>
+                <div style="font-size: 11px;">
+                  <a href="profile.html?uid=${t.authorUid}" style="color:#0f172a; font-weight:bold; text-decoration:none;">${t.authorName}</a>
+                  <span class="rank-badge">${t.authorRank || "عضو"}</span>
+                </div>
+              </div>
+              ${canManage ? `
+                <button type="button" class="btn-3d btn-danger" style="float:left; margin:0; padding:4px 7px; font-size:10px;" onclick="deleteForumTopic('${t.id}')">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              ` : ""}
+            </div>
+
+            <div class="topic-snippet-text" style="color:${t.textColor || '#64748b'};">
+              ${t.content || "موضوع مصور"}
+            </div>
+
+            <div class="topic-meta-footer clearfix">
+              <div style="float:right; padding-top:3px;">
+                <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(t.timestamp)}
+              </div>
+              <div style="float:left;">
+                <span class="topic-stat-pill"><i class="fa-solid fa-heart" style="color:#1e3a8a;"></i> ${likesCount}</span>
+                <span class="topic-stat-pill"><i class="fa-solid fa-comments" style="color:#1e3a8a;"></i> ${repliesCount}</span>
+                <a href="topic.html?id=${t.id}" class="btn-3d" style="margin:0 4px 0 0; padding:4px 9px; font-size:10px;">قراءة</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
     };
 
     window.deleteForumTopic = async (topicId) => {
       if (!confirm("هل أنت متأكد من حذف هذا الموضوع نهائياً؟")) return;
-      await remove(ref(SodfaLayout.db, "topics/" + topicId));
+      await remove(ref(SodfaLayout.db, `topics/${topicId}`));
     };
-
-    function listenToTopics() {
-      const myUid = SodfaLayout.currentUser.uid;
-      onValue(ref(SodfaLayout.db, "topics"), (snap) => {
-        const container = document.getElementById("topicsListContainer");
-        const list = [];
-        snap.forEach((child) => list.push(child.val()));
-        list.sort((a, b) => b.timestamp - a.timestamp);
-
-        if (list.length === 0) {
-          container.innerHTML = `<div class="status-banner">لا توجد مواضيع في المنتدى حالياً، كن أول من يطرح موضوعاً!</div>`;
-          return;
-        }
-
-        let html = "";
-        for (let i = 0; i < list.length; i++) {
-          const t = list[i];
-          const repliesCount = t.replies ? Object.keys(t.replies).length : 0;
-          const viewsCount = t.views || 0;
-          const canDelete = (t.authorUid === myUid) || SodfaLayout.isAdmin();
-
-          html += `
-            <div class="topic-card clearfix">
-              <a href="topic.html?id=${t.id}" class="topic-title-link">
-                <i class="fa-solid fa-file-lines" style="color:#d97706;"></i> ${t.title}
-              </a>
-
-              <div class="topic-meta-bar">
-                <span class="stat-pill">
-                  <i class="fa-solid fa-user"></i> الكاتب:
-                  <a href="profile.html?uid=${t.authorUid}" style="color:#0284c7; font-weight:bold; text-decoration:none;">${t.authorName}</a>
-                </span>
-                <span class="stat-pill">
-                  <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(t.timestamp)}
-                </span>
-                <span class="stat-pill">
-                  <i class="fa-solid fa-eye"></i> المشاهدات: ${viewsCount}
-                </span>
-                <span class="stat-pill">
-                  <i class="fa-solid fa-comments"></i> الردود: ${repliesCount}
-                </span>
-              </div>
-
-              <div style="text-align: left; margin-top: 6px;">
-                <a href="topic.html?id=${t.id}" class="btn-3d btn-amber">
-                  <i class="fa-solid fa-eye"></i> معاينة الموضوع
-                </a>
-                ${canDelete ? `
-                  <button type="button" class="btn-3d btn-danger" onclick="deleteForumTopic('${t.id}')">
-                    <i class="fa-solid fa-trash"></i> حذف
-                  </button>
-                ` : ""}
-              </div>
-            </div>
-          `;
-        }
-        container.innerHTML = html;
-      });
-    }
   </script>
 </body>
 </html>
