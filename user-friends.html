@@ -1,64 +1,390 @@
 <!DOCTYPE html>
 <html lang="ar">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>صدفة حلوة - أصدقاء المشترك</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الأصدقاء • صدفة حلوة</title>
   <style>
-    .friend-row {
-      background: rgba(255, 255, 255, 0.90);
-      border: 1px solid #fecdd3;
-      border-bottom: 3px solid #fb7185;
+    .clear { clear: both; }
+
+    /* الحاوية الزجاجية 3D */
+    .uf3d-glass-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.98) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
+      border-top: 1.5px solid #ffffff;
+      border-left: 1.5px solid #ffffff;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.12), -3px -3px 8px #ffffff;
+      text-align: right;
     }
 
-    .friend-row-avatar {
-      float: right;
-      width: 48px;
-      height: 48px;
+    /* الشريط الحبري الزجاجي اللامع */
+    .uf3d-gloss-header {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 8px;
       border-radius: 6px;
-      object-fit: cover;
-      margin: 6px;
-      border: 1px solid #f43f5e;
+      font-size: 13.5px;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      border-bottom: 2px solid #020617;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.28);
     }
 
-    .friend-row-info {
-      float: right;
-      margin: 6px;
-      padding: 4px;
-    }
-
-    .friend-row-actions {
+    .uf3d-count-pill {
       float: left;
+      background: #e0f2fe;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #7dd3fc;
+    }
+
+    /* بطاقات الإحصائيات الثلاث */
+    .uf3d-stats-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .uf3d-stat-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .uf3d-stat-box {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      border: 1px solid #bae6fd;
+      border-bottom: 3px solid #7dd3fc;
+      border-radius: 6px;
+      padding: 8px 4px;
+      margin: 4px 2px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .uf3d-stat-num {
+      font-size: 15px;
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+
+    .uf3d-stat-lbl {
+      font-size: 10px;
+      font-weight: bold;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* حقل البحث المحفور 3D */
+    .uf3d-search-input {
+      width: 100%;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      font-size: 13px;
+      font-weight: bold;
+      font-family: Tahoma, Arial, sans-serif;
+      color: #0f172a;
+      text-align: right;
+      outline: none;
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.28);
+    }
+
+    /* تبويبات الفلترة الثلاثة */
+    .uf3d-tabs-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .uf3d-tab-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .uf3d-tab-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      padding: 8px 4px;
+      border-radius: 6px;
+      text-align: center;
+      text-decoration: none;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      cursor: pointer;
+    }
+
+    .uf3d-tab-btn.active {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-color: #0f172a;
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      border-bottom: 2px solid #020617;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.28);
+    }
+
+    /* بطاقة الصديق 3D */
+    .uf3d-friend-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.98) 100%);
+      border-radius: 6px;
+      padding: 8px;
       margin: 6px;
+      border-top: 1.5px solid #ffffff;
+      border-left: 1.5px solid #ffffff;
+      border-right: 4px solid #1e3a8a;
+      border-bottom: 2px solid #94a3b8;
+      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.12), -3px -3px 8px #ffffff;
+      text-align: right;
+    }
+
+    .uf3d-friend-card.online-friend {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(224, 242, 254, 0.65) 100%);
+      border-bottom-color: #7dd3fc;
+    }
+
+    .uf3d-friend-card.request-card {
+      background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 100%);
+      border-right-color: #0f172a;
+      border-bottom-color: #38bdf8;
+    }
+
+    .uf3d-avatar-frame {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      padding: 2px;
+      background: linear-gradient(145deg, #1e3a8a, #7dd3fc);
+      border-radius: 6px;
+      float: right;
+      margin-left: 8px;
+      box-shadow: 2px 2px 6px rgba(15, 23, 42, 0.2);
+    }
+
+    .uf3d-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 5px;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+      display: block;
+    }
+
+    .uf3d-status-dot {
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      width: 13px;
+      height: 13px;
+      border-radius: 6px;
+      border: 2px solid #ffffff;
+      background: #94a3b8;
+    }
+
+    .uf3d-status-dot.online {
+      background: #1e3a8a;
+      box-shadow: 0 0 6px #38bdf8;
+    }
+
+    .uf3d-friend-info {
+      overflow: hidden;
+      text-align: right;
+    }
+
+    .uf3d-friend-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .uf3d-rank-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #1e3a8a;
+      font-size: 9.5px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid #7dd3fc;
+      margin-right: 4px;
+    }
+
+    .uf3d-state-pill {
+      float: left;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .uf3d-state-pill.online {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border: 1px solid #7dd3fc;
+    }
+
+    .uf3d-state-pill.offline {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .uf3d-sub-line {
+      font-size: 11px;
+      font-weight: bold;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .uf3d-bio-well {
+      background: rgba(241, 245, 249, 0.9);
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #1e293b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .uf3d-actions-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .uf3d-action-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .uf3d-pill-btn {
+      display: block;
+      width: 100%;
+      padding: 8px 4px;
+      border-radius: 6px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      box-shadow: 2px 2px 5px rgba(15, 23, 42, 0.06);
+    }
+
+    .uf3d-pill-btn:active {
+      transform: translateY(1px);
+    }
+
+    .uf3d-pill-btn.navy {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-color: #0f172a;
+      border-top: 1px solid rgba(255, 255, 255, 0.5);
+      border-bottom: 2px solid #020617;
+    }
+
+    .uf3d-pill-btn.ice {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      color: #1e3a8a;
+      border-color: #bae6fd;
+      border-bottom: 2px solid #7dd3fc;
     }
   </style>
 </head>
 <body>
-
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
     <div id="userFriendsWrapper" class="hidden">
-      <!-- قسم طلبات الصداقة الواردة (يظهر في صفحة أصدقائك فقط) -->
-      <div id="incomingRequestsBox" class="glass-box hidden">
-        <div class="section-heading" style="color: #059669;">
-          <i class="fa-solid fa-user-clock"></i> طلبات الصداقة الواردة
+      <!-- بطاقة رأس الصفحة والإحصائيات والبحث -->
+      <div class="uf3d-glass-panel">
+        <div class="uf3d-gloss-header">
+          <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
+          <span id="friendsPageTitle">أصدقائي</span>
+          <span class="uf3d-count-pill">
+            <i class="fa-solid fa-user-group" style="color:#1e3a8a;"></i> <span id="friendsHeaderBadge">0</span>
+          </span>
+          <div class="clear"></div>
+        </div>
+
+        <div class="uf3d-stats-table">
+          <div class="uf3d-stat-cell">
+            <div class="uf3d-stat-box">
+              <div class="uf3d-stat-num" id="statTotalFriends">0</div>
+              <div class="uf3d-stat-lbl">إجمالي الأصدقاء</div>
+            </div>
+          </div>
+          <div class="uf3d-stat-cell">
+            <div class="uf3d-stat-box">
+              <div class="uf3d-stat-num" id="statOnlineFriends">0</div>
+              <div class="uf3d-stat-lbl">متصل الآن</div>
+            </div>
+          </div>
+          <div class="uf3d-stat-cell">
+            <div class="uf3d-stat-box">
+              <div class="uf3d-stat-num" id="statRequestsFriends">0</div>
+              <div class="uf3d-stat-lbl">طلبات واردة</div>
+            </div>
+          </div>
+        </div>
+
+        <input type="text" id="friendSearchInput" class="uf3d-search-input" placeholder="ابحث في قائمة الأصدقاء بالاسم أو المدينة..." onkeyup="renderFriendsUI()" />
+
+        <div class="uf3d-tabs-table">
+          <div class="uf3d-tab-cell">
+            <button type="button" id="fTabAll" class="uf3d-tab-btn active" onclick="setFriendsFilter('all')">جميع الأصدقاء</button>
+          </div>
+          <div class="uf3d-tab-cell">
+            <button type="button" id="fTabOnline" class="uf3d-tab-btn" onclick="setFriendsFilter('online')">متصل الآن</button>
+          </div>
+          <div class="uf3d-tab-cell">
+            <a href="members.html" class="uf3d-tab-btn"><i class="fa-solid fa-user-plus"></i> إضافة أصدقاء</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="friendsToastMsg" class="status-banner hidden"></div>
+
+      <!-- قسم طلبات الصداقة الواردة -->
+      <div id="incomingRequestsBox" class="uf3d-glass-panel hidden">
+        <div class="uf3d-gloss-header" style="margin-bottom:6px;">
+          <i class="fa-solid fa-user-clock" style="color:#7dd3fc;"></i> طلبات الصداقة الواردة
         </div>
         <div id="incomingRequestsList"></div>
       </div>
 
-      <!-- قائمة الأصدقاء المقبولين -->
-      <div class="glass-box clearfix">
-        <div class="section-heading clearfix" style="color: #e11d48;">
-          <span id="friendsPageTitle"><i class="fa-solid fa-user-group"></i> أصدقاء المشترك</span>
-          <a href="members.html" class="btn-3d btn-soft" style="float: left; padding: 4px 10px; font-size: 12px;">
-            <i class="fa-solid fa-user-plus"></i> البحث عن أصدقاء
-          </a>
-        </div>
-        <div id="acceptedFriendsList"></div>
+      <!-- قائمة الأصدقاء -->
+      <div id="acceptedFriendsList">
+        <div class="uf3d-glass-panel" style="text-align:center; color:#64748b; font-weight:bold;">جاري تحميل قائمة الأصدقاء...</div>
       </div>
     </div>
 
@@ -71,6 +397,11 @@
     const params = new URLSearchParams(window.location.search);
     let targetUid = params.get("uid");
 
+    let usersLiveMap = {};
+    let onlineLiveMap = {};
+    let rawFriendsMap = {};
+    let friendsFilter = "all";
+
     SodfaLayout.init({
       pageType: "app",
       activePage: "friends",
@@ -81,108 +412,226 @@
         document.getElementById("userFriendsWrapper").classList.remove("hidden");
 
         if (targetUid === myUid) {
-          document.getElementById("friendsPageTitle").innerHTML = `<i class="fa-solid fa-user-group"></i> أصدقائي`;
+          document.getElementById("friendsPageTitle").innerText = "أصدقائي";
         } else {
           const uSnap = await get(ref(SodfaLayout.db, "users/" + targetUid));
           const uName = uSnap.exists() ? uSnap.val().name : "المشترك";
-          document.getElementById("friendsPageTitle").innerHTML = `<i class="fa-solid fa-user-group"></i> أصدقاء ${uName}`;
+          document.getElementById("friendsPageTitle").innerText = `أصدقاء ${uName}`;
         }
 
-        listenToUserFriends();
+        startFriendsListeners();
       }
     });
 
-    function listenToUserFriends() {
-      const myUid = SodfaLayout.currentUser.uid;
-      const isMe = (targetUid === myUid);
+    window.setFriendsFilter = (mode) => {
+      friendsFilter = mode;
+      document.getElementById("fTabAll").className = "uf3d-tab-btn" + (mode === "all" ? " active" : "");
+      document.getElementById("fTabOnline").className = "uf3d-tab-btn" + (mode === "online" ? " active" : "");
+      renderFriendsUI();
+    };
+
+    function showFriendToast(msg) {
+      const el = document.getElementById("friendsToastMsg");
+      el.innerText = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function startFriendsListeners() {
+      onValue(ref(SodfaLayout.db, "users"), (snap) => {
+        usersLiveMap = snap.val() || {};
+        renderFriendsUI();
+      });
+
+      onValue(ref(SodfaLayout.db, "online"), (snap) => {
+        onlineLiveMap = snap.val() || {};
+        renderFriendsUI();
+      });
 
       onValue(ref(SodfaLayout.db, `friends/${targetUid}`), (snap) => {
-        const reqBox = document.getElementById("incomingRequestsBox");
-        const reqList = document.getElementById("incomingRequestsList");
-        const accList = document.getElementById("acceptedFriendsList");
+        rawFriendsMap = snap.val() || {};
+        renderFriendsUI();
+      });
+    }
 
-        const incoming = [];
-        const accepted = [];
+    window.renderFriendsUI = () => {
+      const myUid = SodfaLayout.currentUser.uid;
+      const isMe = (targetUid === myUid);
+      const query = (document.getElementById("friendSearchInput").value || "").trim().toLowerCase();
 
-        if (snap.exists()) {
-          snap.forEach((child) => {
-            const f = child.val();
-            if (f.status === "pending_received") incoming.push(f);
-            if (f.status === "accepted") accepted.push(f);
-          });
+      const reqBox = document.getElementById("incomingRequestsBox");
+      const reqList = document.getElementById("incomingRequestsList");
+      const accList = document.getElementById("acceptedFriendsList");
+
+      const incoming = [];
+      const accepted = [];
+      let onlineFriendsCount = 0;
+
+      Object.keys(rawFriendsMap).forEach((fUid) => {
+        const f = rawFriendsMap[fUid];
+        if (!f || typeof f !== "object") return;
+        const uid = f.uid || fUid;
+        const prof = usersLiveMap[uid] || {};
+        const isOnline = !!onlineLiveMap[uid];
+
+        const merged = {
+          uid: uid,
+          name: prof.name || f.name || "مشترك",
+          avatar: prof.avatar || f.avatar || (prof.gender === "أنثى" ? "female.jpg" : "male.jpg"),
+          rank: uid === SodfaLayout.ADMIN_UID ? "مدير الموقع" : (prof.rank || f.rank || "عضو"),
+          city: prof.city || "العراق",
+          gender: prof.gender || "ذكر",
+          bio: prof.bio || "صديق في صدفة حلوة",
+          isOnline: isOnline,
+          addedAt: f.addedAt || 0,
+          status: f.status || "accepted"
+        };
+
+        if (merged.status === "pending_received") {
+          incoming.push(merged);
+        } else if (!merged.status || merged.status === "accepted") {
+          if (isOnline) onlineFriendsCount++;
+          accepted.push(merged);
         }
+      });
 
-        if (isMe && incoming.length > 0) {
-          reqBox.classList.remove("hidden");
-          let rHtml = "";
-          for (let i = 0; i < incoming.length; i++) {
-            const r = incoming[i];
-            rHtml += `
-              <div class="friend-row clearfix">
-                <a href="profile.html?uid=${r.uid}">
-                  <img src="${r.avatar}" alt="صورة" class="friend-row-avatar">
+      document.getElementById("friendsHeaderBadge").innerText = accepted.length;
+      document.getElementById("statTotalFriends").innerText = accepted.length;
+      document.getElementById("statOnlineFriends").innerText = onlineFriendsCount;
+      document.getElementById("statRequestsFriends").innerText = isMe ? incoming.length : 0;
+
+      // 1. عرض طلبات الصداقة الواردة إن وجدت
+      if (isMe && incoming.length > 0) {
+        reqBox.classList.remove("hidden");
+        let rHtml = "";
+        for (let i = 0; i < incoming.length; i++) {
+          const r = incoming[i];
+          rHtml += `
+            <div class="uf3d-friend-card request-card">
+              <div>
+                <a href="profile.html?uid=${r.uid}" class="uf3d-avatar-frame">
+                  <img src="${r.avatar}" alt="صورة" />
+                  <span class="uf3d-status-dot ${r.isOnline ? 'online' : ''}"></span>
                 </a>
-                <div class="friend-row-info">
-                  <a href="profile.html?uid=${r.uid}" style="font-weight:bold; font-size:15px; color:#0f172a; text-decoration:none;">
-                    ${r.name}
-                  </a>
-                  <div style="font-size:12px; color:#059669;">يرغب بإضافتك كصديق</div>
+                <div class="uf3d-friend-info">
+                  <a href="profile.html?uid=${r.uid}" class="uf3d-friend-name">${r.name}</a>
+                  <span class="uf3d-rank-tag">${r.rank}</span>
+                  <div class="uf3d-sub-line" style="color:#1e3a8a;">
+                    <i class="fa-solid fa-user-plus"></i> يرغب بإضافتك إلى قائمة أصدقائه
+                  </div>
                 </div>
-                <div class="friend-row-actions">
-                  <button type="button" class="btn-3d btn-emerald" onclick="acceptFriendFromList('${r.uid}')">
-                    <i class="fa-solid fa-check"></i> قبول
-                  </button>
-                  <button type="button" class="btn-3d btn-danger" onclick="removeFriendRelation('${r.uid}')">
-                    <i class="fa-solid fa-xmark"></i> رفض
+                <div class="clear"></div>
+              </div>
+
+              <div class="uf3d-actions-table">
+                <div class="uf3d-action-cell">
+                  <button type="button" class="uf3d-pill-btn navy" onclick="acceptFriendFromList('${r.uid}')">
+                    <i class="fa-solid fa-check"></i> قبول الصداقة
                   </button>
                 </div>
-              </div>
-            `;
-          }
-          reqList.innerHTML = rHtml;
-        } else {
-          reqBox.classList.add("hidden");
-        }
-
-        if (accepted.length === 0) {
-          accList.innerHTML = `<div class="status-banner">لا يوجد أصدقاء مضافون في هذه القائمة حالياً</div>`;
-          return;
-        }
-
-        let aHtml = "";
-        for (let j = 0; j < accepted.length; j++) {
-          const f = accepted[j];
-          aHtml += `
-            <div class="friend-row clearfix">
-              <a href="profile.html?uid=${f.uid}">
-                <img src="${f.avatar}" alt="صورة" class="friend-row-avatar">
-              </a>
-              <div class="friend-row-info">
-                <a href="profile.html?uid=${f.uid}" style="font-weight:bold; font-size:15px; color:#0f172a; text-decoration:none;">
-                  ${f.name}
-                </a>
-                <div style="font-size:12px; color:#64748b;">صديق في صدفة حلوة</div>
-              </div>
-              <div class="friend-row-actions">
-                ${isMe ? `
-                  <a href="messages.html?uid=${f.uid}" class="btn-3d">
-                    <i class="fa-solid fa-envelope"></i> مراسلة
-                  </a>
-                  <button type="button" class="btn-3d btn-danger" onclick="removeFriendRelation('${f.uid}')">
-                    <i class="fa-solid fa-user-minus"></i>
+                <div class="uf3d-action-cell">
+                  <button type="button" class="uf3d-pill-btn" onclick="removeFriendRelation('${r.uid}')">
+                    <i class="fa-solid fa-xmark"></i> رفض الطلب
                   </button>
-                ` : `
-                  <a href="profile.html?uid=${f.uid}" class="btn-3d btn-soft">
-                    <i class="fa-solid fa-user"></i> الملف
-                  </a>
-                `}
+                </div>
               </div>
             </div>
           `;
         }
-        accList.innerHTML = aHtml;
+        reqList.innerHTML = rHtml;
+      } else {
+        reqBox.classList.add("hidden");
+      }
+
+      // 2. ترتيب وعرض الأصدقاء المقبولين
+      accepted.sort((a, b) => {
+        if (a.isOnline !== b.isOnline) return a.isOnline ? -1 : 1;
+        return (b.addedAt || 0) - (a.addedAt || 0);
       });
-    }
+
+      const filtered = accepted.filter((f) => {
+        if (friendsFilter === "online" && !f.isOnline) return false;
+        if (!query) return true;
+        return (
+          f.name.toLowerCase().includes(query) ||
+          f.city.toLowerCase().includes(query) ||
+          f.rank.toLowerCase().includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        accList.innerHTML = `<div class="uf3d-glass-panel" style="text-align:center; color:#64748b; font-weight:bold;">لا يوجد أصدقاء مطابقون في هذه القائمة حالياً</div>`;
+        return;
+      }
+
+      let aHtml = "";
+      for (let j = 0; j < filtered.length; j++) {
+        const f = filtered[j];
+        aHtml += `
+          <div class="uf3d-friend-card ${f.isOnline ? 'online-friend' : ''}">
+            <div>
+              <span class="uf3d-state-pill ${f.isOnline ? 'online' : 'offline'}">
+                <i class="fa-solid fa-circle" style="font-size:7px; margin-left:3px;"></i> ${f.isOnline ? "متصل الآن" : "غير متصل"}
+              </span>
+
+              <a href="profile.html?uid=${f.uid}" class="uf3d-avatar-frame">
+                <img src="${f.avatar}" alt="صورة" />
+                <span class="uf3d-status-dot ${f.isOnline ? 'online' : ''}"></span>
+              </a>
+
+              <div class="uf3d-friend-info">
+                <a href="profile.html?uid=${f.uid}" class="uf3d-friend-name">${f.name}</a>
+                <span class="uf3d-rank-tag">${f.rank}</span>
+                <div class="uf3d-sub-line">
+                  <i class="fa-solid fa-location-dot" style="color:#1e3a8a; margin-left:3px;"></i> ${f.city}
+                  &nbsp;•&nbsp;
+                  <i class="fa-solid ${f.gender === 'أنثى' ? 'fa-venus' : 'fa-mars'}" style="color:#1e3a8a;"></i> ${f.gender}
+                </div>
+              </div>
+              <div class="clear"></div>
+            </div>
+
+            <div class="uf3d-bio-well">
+              <i class="fa-solid fa-quote-right" style="color:#1e3a8a; margin-left:4px;"></i> ${f.bio}
+            </div>
+
+            ${isMe ? `
+              <div class="uf3d-actions-table">
+                <div class="uf3d-action-cell">
+                  <a href="messages.html?uid=${f.uid}" class="uf3d-pill-btn navy">
+                    <i class="fa-solid fa-envelope"></i> مراسلة
+                  </a>
+                </div>
+                <div class="uf3d-action-cell">
+                  <a href="profile.html?uid=${f.uid}" class="uf3d-pill-btn ice">
+                    <i class="fa-solid fa-user"></i> الملف
+                  </a>
+                </div>
+                <div class="uf3d-action-cell">
+                  <button type="button" class="uf3d-pill-btn" onclick="removeFriendRelation('${f.uid}')">
+                    <i class="fa-solid fa-user-minus"></i> إزالة
+                  </button>
+                </div>
+              </div>
+            ` : `
+              <div class="uf3d-actions-table">
+                <div class="uf3d-action-cell">
+                  <a href="profile.html?uid=${f.uid}" class="uf3d-pill-btn navy">
+                    <i class="fa-solid fa-user"></i> عرض الملف الشخصي
+                  </a>
+                </div>
+                <div class="uf3d-action-cell">
+                  <a href="messages.html?uid=${f.uid}" class="uf3d-pill-btn ice">
+                    <i class="fa-solid fa-envelope"></i> مراسلة خاصة
+                  </a>
+                </div>
+              </div>
+            `}
+          </div>
+        `;
+      }
+      accList.innerHTML = aHtml;
+    };
 
     window.acceptFriendFromList = async (uid) => {
       const myUid = SodfaLayout.currentUser.uid;
@@ -194,13 +643,15 @@
         `وافق ${SodfaLayout.userProfile.name} على طلب صداقتك`,
         "user-friends.html"
       );
+      showFriendToast("تم قبول طلب الصداقة بنجاح ✓");
     };
 
     window.removeFriendRelation = async (uid) => {
-      if (!confirm("هل تريد إزالة هذا الصديق؟")) return;
+      if (!confirm("هل تريد إزالة هذا الصديق من القائمة؟")) return;
       const myUid = SodfaLayout.currentUser.uid;
       await remove(ref(SodfaLayout.db, `friends/${myUid}/${uid}`));
       await remove(ref(SodfaLayout.db, `friends/${uid}/${myUid}`));
+      showFriendToast("تمت إزالة الصديق");
     };
   </script>
 </body>
