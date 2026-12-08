@@ -1,1 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - صور المشترك</title>
+  <style>
+    .user-photo-tile {
+      display: inline-block;
+      width: 155px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #bae6fd;
+      border-bottom: 3px solid #38bdf8;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      text-align: center;
+      vertical-align: top;
+    }
 
+    .user-photo-tile img {
+      width: 100%;
+      height: 120px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid #e0f2fe;
+    }
+
+    .photo-tile-title {
+      font-size: 12px;
+      font-weight: bold;
+      color: #1e293b;
+      margin: 6px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="userPhotosWrapper" class="glass-box clearfix hidden">
+      <div class="section-heading clearfix">
+        <span id="userPhotosTitle"><i class="fa-solid fa-images"></i> صور المشترك</span>
+        <a href="photos.html" class="btn-3d" style="float: left; padding: 4px 10px; font-size: 12px;">
+          <i class="fa-solid fa-cloud-arrow-up"></i> رفع صورة جديدة
+        </a>
+      </div>
+
+      <div id="userPhotosGrid" style="text-align: center;"></div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, get, remove, onValue } = SodfaLayout.dbRefs;
+    const params = new URLSearchParams(window.location.search);
+    let targetUid = params.get("uid");
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "photos",
+      onReady: async () => {
+        const myUid = SodfaLayout.currentUser.uid;
+        if (!targetUid) targetUid = myUid;
+
+        document.getElementById("userPhotosWrapper").classList.remove("hidden");
+
+        if (targetUid === myUid) {
+          document.getElementById("userPhotosTitle").innerHTML = `<i class="fa-solid fa-images"></i> ألبوم صوري`;
+        } else {
+          const uSnap = await get(ref(SodfaLayout.db, "users/" + targetUid));
+          const uName = uSnap.exists() ? uSnap.val().name : "المشترك";
+          document.getElementById("userPhotosTitle").innerHTML = `<i class="fa-solid fa-images"></i> صور ${uName}`;
+        }
+
+        listenToUserAlbum();
+      }
+    });
+
+    window.deleteAlbumPhoto = async (photoId) => {
+      if (!confirm("هل تريد حذف هذه الصورة من الألبوم؟")) return;
+      await remove(ref(SodfaLayout.db, "gallery/" + photoId));
+    };
+
+    function listenToUserAlbum() {
+      const myUid = SodfaLayout.currentUser.uid;
+      onValue(ref(SodfaLayout.db, "gallery"), (snap) => {
+        const grid = document.getElementById("userPhotosGrid");
+        const list = [];
+
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const p = child.val();
+            if (p.authorUid === targetUid) list.push(p);
+          });
+        }
+
+        list.sort((a, b) => b.timestamp - a.timestamp);
+
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="status-banner">لا توجد صور منشورة في هذا الألبوم حتى الآن</div>`;
+          return;
+        }
+
+        let html = "";
+        for (let i = 0; i < list.length; i++) {
+          const item = list[i];
+          const canDel = (item.authorUid === myUid) || SodfaLayout.isAdmin();
+
+          html += `
+            <div class="user-photo-tile">
+              <a href="upload-photo.html?id=${item.id}">
+                <img src="${item.imageUrl}" alt="صورة">
+              </a>
+              <div class="photo-tile-title">${item.title || "صورة"}</div>
+              <div>
+                <a href="upload-photo.html?id=${item.id}" class="btn-3d btn-soft" style="padding: 4px 8px; font-size: 11px;">
+                  <i class="fa-solid fa-download"></i> معاينة وتنزيل
+                </a>
+                ${canDel ? `
+                  <button type="button" class="btn-3d btn-danger" style="padding: 4px 8px; font-size: 11px;" onclick="deleteAlbumPhoto('${item.id}')">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }
+        grid.innerHTML = html;
+      });
+    }
+  </script>
+</body>
+</html>
