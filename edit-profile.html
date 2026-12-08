@@ -2,46 +2,193 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>صدفة حلوة - تعديل الملف الشخصي</title>
+  <style>
+    .edit-cover-box {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #bae6fd;
+      background: linear-gradient(135deg, #1e3a8a 0%, #64748b 50%, #bae6fd 100%);
+      text-align: center;
+    }
+
+    .edit-cover-preview {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .change-cover-overlay-btn {
+      position: absolute;
+      top: 38px;
+      left: 0;
+      right: 0;
+      width: 175px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.94) 100%);
+      color: #0f172a;
+      border: 1px solid #ffffff;
+      border-bottom: 3px solid #93c5fd;
+      border-radius: 6px;
+      padding: 8px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    }
+
+    .edit-avatar-center-wrap {
+      position: relative;
+      margin-top: -46px;
+      text-align: center;
+    }
+
+    .edit-avatar-frame {
+      display: inline-block;
+      width: 88px;
+      height: 88px;
+      border-radius: 6px;
+      padding: 3px;
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      border: 2px solid #ffffff;
+      border-bottom: 3px solid #93c5fd;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+    }
+
+    .edit-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .field-label-title {
+      font-size: 12px;
+      font-weight: bold;
+      color: #1e3a8a;
+      margin: 8px 6px 2px 6px;
+      text-align: right;
+    }
+
+    .gender-row-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    .gender-row-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .gender-toggle-pill {
+      display: block;
+      text-align: center;
+      padding: 8px;
+      margin: 6px 2px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #94a3b8;
+    }
+
+    .gender-toggle-pill.active {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-color: #0f172a;
+      border-bottom: 3px solid #020617;
+    }
+  </style>
 </head>
 <body>
 
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
-    <div id="editProfileBox" class="glass-box clearfix hidden">
+    <div id="editProfileWrapper" class="glass-box hidden">
       <div class="section-heading">
-        <i class="fa-solid fa-user-pen"></i> تعديل بيانات الملف الشخصي
+        <i class="fa-solid fa-pen-to-square"></i> تعديل الملف الشخصي
       </div>
 
-      <div style="text-align: center; margin: 6px;">
-        <img id="editAvatarPreview" src="" alt="الصورة الشخصية" style="width:96px; height:96px; border-radius:6px; object-fit:cover; border:2px solid #38bdf8; padding:3px; background:#ffffff;">
+      <!-- معاينة وتغيير صورة الغلاف -->
+      <div class="edit-cover-box">
+        <img id="editCoverPreview" src="" alt="غلاف" class="edit-cover-preview hidden">
+        <input type="file" id="coverFileInput" accept="image/*" class="hidden" onchange="previewSelectedCover()">
+        <button type="button" class="change-cover-overlay-btn" onclick="document.getElementById('coverFileInput').click()">
+          <i class="fa-solid fa-camera"></i> تغيير صورة الغلاف
+        </button>
+      </div>
+
+      <!-- معاينة وتغيير الصورة الشخصية -->
+      <div class="edit-avatar-center-wrap">
+        <div class="edit-avatar-frame">
+          <img id="editAvatarPreview" src="male.jpg" alt="صورة شخصية" class="edit-avatar-img">
+        </div>
         <div style="margin-top: 6px;">
-          <input type="file" id="newAvatarInput" accept="image/*" class="hidden" onchange="previewAvatarChoice()">
-          <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('newAvatarInput').click()">
-            <i class="fa-solid fa-camera"></i> اختيار صورة شخصية جديدة
+          <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="previewSelectedAvatar()">
+          <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('avatarFileInput').click()">
+            <i class="fa-solid fa-camera"></i> تغيير الصورة الشخصية
           </button>
         </div>
       </div>
 
-      <div style="padding: 4px 8px; font-size: 12px; font-weight: bold; color: #0369a1;">الاسم المستعار:</div>
-      <input type="text" id="editNameInput" class="glass-input" placeholder="اكتب اسمك المستعار">
+      <!-- حقل الاسم المستعار -->
+      <div class="field-label-title">الاسم المستعار</div>
+      <div class="input-group-table">
+        <div class="input-icon-cell"><i class="fa-solid fa-user-pen"></i></div>
+        <div class="input-field-cell">
+          <input type="text" id="editNameInput" class="clean-input" placeholder="اكتب اسمك المستعار">
+        </div>
+      </div>
 
-      <div style="padding: 4px 8px; font-size: 12px; font-weight: bold; color: #0369a1;">المدينة / البلد:</div>
-      <input type="text" id="editCityInput" class="glass-input" placeholder="مثال: بغداد، البصرة، كربلاء...">
+      <!-- حقل المدينة -->
+      <div class="field-label-title">المدينة</div>
+      <div class="input-group-table">
+        <div class="input-icon-cell"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="input-field-cell">
+          <input type="text" id="editCityInput" class="clean-input" placeholder="اكتب اسم مدينتك">
+        </div>
+      </div>
 
-      <div style="padding: 4px 8px; font-size: 12px; font-weight: bold; color: #0369a1;">النبذة الشخصية:</div>
-      <textarea id="editBioInput" class="glass-textarea" placeholder="اكتب عبارة تعريفية قصيرة عن نفسك..."></textarea>
+      <!-- اختيار الجنس -->
+      <div class="field-label-title">الجنس</div>
+      <div class="gender-row-table">
+        <div class="gender-row-cell">
+          <div id="editGenderMale" class="gender-toggle-pill active" onclick="setEditGender('ذكر')">
+            <i class="fa-solid fa-mars"></i> ذكر
+          </div>
+        </div>
+        <div class="gender-row-cell">
+          <div id="editGenderFemale" class="gender-toggle-pill" onclick="setEditGender('أنثى')">
+            <i class="fa-solid fa-venus"></i> أنثى
+          </div>
+        </div>
+      </div>
 
-      <div id="editProfileStatus" class="status-banner hidden"></div>
+      <!-- حقل النبذة التعريفية -->
+      <div class="field-label-title">نبذة عني</div>
+      <textarea id="editBioInput" class="glass-textarea" placeholder="اكتب نبذة قصيرة عنك..."></textarea>
 
+      <div id="editStatusBanner" class="status-banner hidden"></div>
+
+      <!-- أزرار الحفظ والرجوع -->
       <div style="text-align: center; margin-top: 8px;">
-        <button type="button" id="saveProfileBtn" class="btn-3d btn-emerald" onclick="saveProfileChanges()">
-          <i class="fa-solid fa-check"></i> حفظ التعديلات
+        <button type="button" id="saveProfileBtn" class="btn-3d" style="padding: 10px 22px; font-size: 13px;" onclick="saveProfileChanges()">
+          <i class="fa-solid fa-circle-check"></i> حفظ التغييرات
         </button>
-        <a href="profile.html" class="btn-3d btn-soft">
-          <i class="fa-solid fa-arrow-right"></i> العودة للبروفايل
+        <a href="profile.html" class="btn-3d btn-soft" style="padding: 10px 16px;">
+          <i class="fa-solid fa-arrow-left"></i> رجوع للملف
         </a>
       </div>
     </div>
@@ -51,23 +198,54 @@
 
   <script type="module" src="layout.js"></script>
   <script type="module">
-    const { ref, update } = SodfaLayout.dbRefs;
+    let currentGender = "ذكر";
+    let newAvatarFile = null;
+    let newCoverFile = null;
+    let existingAvatarUrl = "male.jpg";
+    let existingCoverUrl = "";
 
     SodfaLayout.init({
       pageType: "app",
       activePage: "profile",
       onReady: (profile) => {
-        document.getElementById("editProfileBox").classList.remove("hidden");
-        document.getElementById("editAvatarPreview").src = profile.avatar;
-        document.getElementById("editNameInput").value = profile.name || "";
-        document.getElementById("editCityInput").value = profile.city || "العراق";
-        document.getElementById("editBioInput").value = profile.bio || "";
+        document.getElementById("editProfileWrapper").classList.remove("hidden");
+        populateCurrentProfile(profile);
       }
     });
 
-    window.previewAvatarChoice = () => {
-      const file = document.getElementById("newAvatarInput").files[0];
+    function populateCurrentProfile(p) {
+      currentGender = p.gender || "ذكر";
+      existingAvatarUrl = p.avatar || (currentGender === "أنثى" ? "female.jpg" : "male.jpg");
+      existingCoverUrl = p.coverUrl || "";
+
+      document.getElementById("editAvatarPreview").src = existingAvatarUrl;
+      if (existingCoverUrl) {
+        const covImg = document.getElementById("editCoverPreview");
+        covImg.src = existingCoverUrl;
+        covImg.classList.remove("hidden");
+      }
+
+      document.getElementById("editNameInput").value = p.name || "";
+      document.getElementById("editCityInput").value = p.city || "العراق";
+      document.getElementById("editBioInput").value = p.bio || "";
+      setEditGender(currentGender);
+    }
+
+    window.setEditGender = (gender) => {
+      currentGender = gender;
+      document.getElementById("editGenderMale").classList.toggle("active", gender === "ذكر");
+      document.getElementById("editGenderFemale").classList.toggle("active", gender === "أنثى");
+
+      if (!newAvatarFile && (existingAvatarUrl === "male.jpg" || existingAvatarUrl === "female.jpg")) {
+        existingAvatarUrl = gender === "أنثى" ? "female.jpg" : "male.jpg";
+        document.getElementById("editAvatarPreview").src = existingAvatarUrl;
+      }
+    };
+
+    window.previewSelectedAvatar = () => {
+      const file = document.getElementById("avatarFileInput").files[0];
       if (file) {
+        newAvatarFile = file;
         const reader = new FileReader();
         reader.onload = (e) => {
           document.getElementById("editAvatarPreview").src = e.target.result;
@@ -76,48 +254,63 @@
       }
     };
 
-    window.saveProfileChanges = async () => {
-      const name = document.getElementById("editNameInput").value.trim();
-      const city = document.getElementById("editCityInput").value.trim();
-      const bio = document.getElementById("editBioInput").value.trim();
-      const avatarFile = document.getElementById("newAvatarInput").files[0];
+    window.previewSelectedCover = () => {
+      const file = document.getElementById("coverFileInput").files[0];
+      if (file) {
+        newCoverFile = file;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const covImg = document.getElementById("editCoverPreview");
+          covImg.src = e.target.result;
+          covImg.classList.remove("hidden");
+        };
+        reader.readAsDataURL(file);
+      }
+    };
 
-      if (!name) {
-        alert("الاسم المستعار مطلوب");
+    window.saveProfileChanges = async () => {
+      const newName = document.getElementById("editNameInput").value.trim();
+      const newCity = document.getElementById("editCityInput").value.trim() || "العراق";
+      const newBio = document.getElementById("editBioInput").value.trim();
+      const statusEl = document.getElementById("editStatusBanner");
+      const saveBtn = document.getElementById("saveProfileBtn");
+
+      if (!newName) {
+        statusEl.innerText = "يرجى إدخال الاسم المستعار قبل الحفظ";
+        statusEl.classList.remove("hidden");
         return;
       }
 
-      const btn = document.getElementById("saveProfileBtn");
-      const statusEl = document.getElementById("editProfileStatus");
-      btn.disabled = true;
-      statusEl.innerText = "جاري حفظ البيانات وتحديث الملف الشخصي...";
+      saveBtn.disabled = true;
+      statusEl.innerText = "جاري رفع الصور ومزامنة التعديلات في جميع صفحات الموقع...";
       statusEl.classList.remove("hidden");
 
       try {
-        const uid = SodfaLayout.currentUser.uid;
-        let avatarUrl = SodfaLayout.userProfile.avatar;
+        let finalAvatar = existingAvatarUrl;
+        let finalCover = existingCoverUrl;
 
-        if (avatarFile) {
-          avatarUrl = await SodfaLayout.uploadToImgBB(avatarFile);
+        if (newAvatarFile) {
+          finalAvatar = await SodfaLayout.uploadToImgBB(newAvatarFile);
+        }
+        if (newCoverFile) {
+          finalCover = await SodfaLayout.uploadToImgBB(newCoverFile);
         }
 
-        const updates = {
-          name: name,
-          city: city || "العراق",
-          bio: bio,
-          avatar: avatarUrl
-        };
-
-        await update(ref(SodfaLayout.db, "users/" + uid), updates);
-        await update(ref(SodfaLayout.db, "online/" + uid), {
-          name: name,
-          avatar: avatarUrl
+        const uid = SodfaLayout.currentUser.uid;
+        await SodfaLayout.syncUserEverywhere(uid, newName, finalAvatar, {
+          city: newCity,
+          gender: currentGender,
+          bio: newBio,
+          coverUrl: finalCover
         });
 
-        window.location.replace("profile.html");
-      } catch (e) {
-        btn.disabled = false;
-        statusEl.innerText = "حدث خطأ أثناء الحفظ: " + e.message;
+        statusEl.innerText = "تم حفظ التغييرات ومزامنة ملفك الشخصي بنجاح!";
+        setTimeout(() => {
+          window.location.replace("profile.html");
+        }, 900);
+      } catch (err) {
+        saveBtn.disabled = false;
+        statusEl.innerText = "حدث خطأ أثناء الحفظ: " + err.message;
       }
     };
   </script>
