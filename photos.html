@@ -2,47 +2,389 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>صدفة حلوة - رفع صور</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>صدفة حلوة - سيرفر رفع الصور</title>
+  <style>
+    .server-banner-box {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      border-bottom: 3px solid #020617;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+      text-align: center;
+    }
+
+    .upload-drop-area {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      border: 2px dashed #7dd3fc;
+      border-bottom: 3px solid #93c5fd;
+      border-radius: 6px;
+      padding: 20px 8px;
+      margin: 6px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .upload-drop-icon {
+      display: inline-block;
+      width: 54px;
+      height: 54px;
+      line-height: 54px;
+      border-radius: 6px;
+      margin: 6px;
+      font-size: 24px;
+      color: #ffffff;
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+      border-bottom: 3px solid #020617;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
+    }
+
+    .preview-frame-3d {
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-bottom: 3px solid #93c5fd;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+    }
+
+    .preview-frame-img {
+      max-width: 100%;
+      max-height: 260px;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .quick-emoji-bar {
+      background: rgba(241, 245, 249, 0.9);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px;
+      margin: 6px;
+      text-align: center;
+    }
+
+    .quick-emoji-btn {
+      display: inline-block;
+      font-size: 16px;
+      padding: 4px 6px;
+      margin: 2px;
+      cursor: pointer;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+
+    .share-feed-check-box {
+      display: block;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #1e3a8a;
+      cursor: pointer;
+    }
+
+    /* حاوية الصورة بعد الرفع مع أيقونة التفاصيل بالزاوية العلوية اليمنى */
+    .uploaded-server-stage {
+      position: relative;
+      background: #f8fafc;
+      border: 1px solid #bae6fd;
+      border-bottom: 3px solid #1e3a8a;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    }
+
+    .uploaded-result-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* أيقونة تفاصيل الصورة فوق على اليمين */
+    .corner-details-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      background: linear-gradient(180deg, rgba(30, 58, 138, 0.96) 0%, rgba(15, 23, 42, 0.96) 100%);
+      color: #ffffff;
+      border: 1px solid #7dd3fc;
+      border-bottom: 3px solid #020617;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .corner-details-badge i {
+      color: #7dd3fc;
+      margin-left: 4px;
+    }
+
+    /* صناديق روابط السيرفر */
+    .link-copy-block {
+      background: rgba(241, 245, 249, 0.92);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
+
+    .link-copy-label {
+      font-size: 11px;
+      font-weight: bold;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+    }
+
+    .link-copy-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    .link-input-cell {
+      display: table-cell;
+      width: 74%;
+      vertical-align: middle;
+    }
+
+    .link-btn-cell {
+      display: table-cell;
+      width: 26%;
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    .server-code-input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #bae6fd;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      text-align: left;
+      outline: none;
+    }
+
+    .copy-mini-btn {
+      width: 94%;
+      padding: 8px 4px;
+      border-radius: 6px;
+      border: none;
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      border-bottom: 3px solid #020617;
+    }
+
+    .nav-links-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+    }
+
+    .nav-links-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+  </style>
 </head>
 <body>
 
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
-    <div id="uploadPageBox" class="glass-box clearfix hidden">
-      <div class="section-heading clearfix" style="color: #4f46e5;">
-        <span><i class="fa-solid fa-cloud-arrow-up"></i> رفع صورة جديدة إلى الألبوم</span>
-        <a href="upload-photo.html" class="btn-3d btn-soft" style="float: left; padding: 4px 10px; font-size: 12px;">
-          <i class="fa-solid fa-images"></i> معرض وتنزيل الصور
-        </a>
-      </div>
-
-      <div style="text-align: center; padding: 8px; margin: 6px; border: 2px dashed #a5b4fc; border-radius: 6px; background: rgba(255,255,255,0.65);">
-        <img id="uploadPreviewImg" src="" alt="معاينة الصورة" class="hidden" style="max-width: 240px; max-height: 240px; border-radius: 6px; margin: 6px; border: 1px solid #818cf8;">
-        <div id="uploadPlaceholderIcon" style="font-size: 36px; color: #6366f1; margin: 8px;">
-          <i class="fa-solid fa-image"></i>
+    <div id="uploadPhotoWrapper" class="hidden">
+      <!-- شريط عنوان السيرفر -->
+      <div class="server-banner-box">
+        <div style="font-size: 15px; font-weight: bold;">
+          <i class="fa-solid fa-server" style="color: #7dd3fc;"></i> مركز رفع واستضافة الصور السريع
         </div>
-        <input type="file" id="albumPhotoFile" accept="image/*" class="hidden" onchange="previewAlbumUpload()">
-        <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('albumPhotoFile').click()">
-          <i class="fa-solid fa-folder-open"></i> اختر صورة من جهازك
-        </button>
+        <div style="font-size: 10px; color: #e0f2fe; margin-top: 3px;">
+          ارفع صورك واحصل على روابط مباشرة وأكواد مشاركة للمنتديات فوراً
+        </div>
       </div>
 
-      <input type="text" id="photoTitleInput" class="glass-input" placeholder="عنوان أو وصف قصير للصورة...">
+      <!-- قسم اختيار ورفع الصورة -->
+      <div id="uploadFormSection" class="glass-box">
+        <input type="file" id="newPhotoFile" accept="image/*" class="hidden" onchange="handlePhotoSelected()">
 
-      <div style="padding: 6px; margin: 6px; font-size: 13px;">
-        <label style="cursor: pointer;">
-          <input type="checkbox" id="alsoPostToHome" checked> نشر الصورة أيضاً في الصفحة الرئيسية ليراها الأصدقاء
+        <div id="photoDropZone" class="upload-drop-area" onclick="document.getElementById('newPhotoFile').click()">
+          <div class="upload-drop-icon">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+          </div>
+          <div style="font-size: 14px; font-weight: bold; color: #1e3a8a; margin-top: 4px;">
+            اضغط هنا لاختيار صورة من جهازك
+          </div>
+          <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
+            JPG, PNG, GIF, WEBP — حفظ دائم وجودة أصلية
+          </div>
+        </div>
+
+        <div id="photoPreviewBox" class="preview-frame-3d hidden">
+          <img id="photoPreviewImg" src="" alt="معاينة الصورة" class="preview-frame-img">
+          <div style="margin-top: 8px;">
+            <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('newPhotoFile').click()">
+              <i class="fa-solid fa-rotate"></i> تبديل الصورة
+            </button>
+            <button type="button" class="btn-3d btn-danger" onclick="clearSelectedPhoto()">
+              <i class="fa-solid fa-trash"></i> إلغاء
+            </button>
+          </div>
+        </div>
+
+        <div class="input-group-table">
+          <div class="input-icon-cell"><i class="fa-solid fa-pen"></i></div>
+          <div class="input-field-cell">
+            <input type="text" id="photoTitleInput" class="clean-input" placeholder="عنوان أو وصف الصورة (اختياري)...">
+          </div>
+        </div>
+
+        <div class="quick-emoji-bar">
+          <span class="quick-emoji-btn" onclick="appendPhotoEmoji('🌹')">🌹</span>
+          <span class="quick-emoji-btn" onclick="appendPhotoEmoji('✨')">✨</span>
+          <span class="quick-emoji-btn" onclick="appendPhotoEmoji('❤️')">❤️</span>
+          <span class="quick-emoji-btn" onclick="appendPhotoEmoji('🌸')">🌸</span>
+          <span class="quick-emoji-btn" onclick="appendPhotoEmoji('📸')">📸</span>
+          <span class="quick-emoji-btn" onclick="appendPhotoEmoji('🕊️')">🕊️</span>
+          <span class="quick-emoji-btn" onclick="appendPhotoEmoji('😍')">😍</span>
+          <span class="quick-emoji-btn" onclick="appendPhotoEmoji('🌟')">🌟</span>
+        </div>
+
+        <label class="share-feed-check-box">
+          <input type="checkbox" id="alsoShareToFeed" checked style="vertical-align: middle; margin-left: 6px;">
+          نشر الصورة في الصفحة الرئيسية للموقع أيضاً
         </label>
+
+        <div id="uploadStatusBanner" class="status-banner hidden"></div>
+
+        <button type="button" id="startUploadBtn" class="btn-3d btn-full" onclick="uploadNewGalleryPhoto()">
+          <i class="fa-solid fa-cloud-arrow-up"></i> ابدأ رفع الصورة الآن
+        </button>
       </div>
 
-      <div id="uploadStatusBanner" class="status-banner hidden"></div>
+      <!-- قسم النتيجة العالمية بعد الرفع مباشرة -->
+      <div id="uploadedResultSection" class="glass-box hidden">
+        <div class="section-heading">
+          <i class="fa-solid fa-circle-check" style="color: #1e3a8a;"></i> تم رفع الصورة بنجاح على السيرفر
+        </div>
 
-      <div style="text-align: center;">
-        <button type="button" id="startUploadBtn" class="btn-3d btn-emerald" onclick="startAlbumUpload()">
-          <i class="fa-solid fa-cloud-arrow-up"></i> رفع الصورة الآن
-        </button>
+        <!-- الصورة المرفوعة وبزاويتها فوق على اليمين أيقونة تفاصيل الصورة -->
+        <div class="uploaded-server-stage">
+          <a id="cornerDetailsLink" href="upload-photo.html" class="corner-details-badge" title="صفحة تفاصيل وتنزيل الصورة">
+            <i class="fa-solid fa-circle-info"></i> تفاصيل الصورة
+          </a>
+          <a id="uploadedImageLink" href="upload-photo.html">
+            <img id="uploadedResultImg" src="" alt="الصورة المرفوعة" class="uploaded-result-img">
+          </a>
+        </div>
+
+        <!-- أزرار سريعة لصفحة التنزيل أو رفع صورة أخرى -->
+        <div class="nav-links-table">
+          <div class="nav-links-cell">
+            <a id="openFullDetailsBtn" href="upload-photo.html" class="btn-3d" style="display: block; margin: 4px;">
+              <i class="fa-solid fa-download"></i> صفحة التنزيل والتفاصيل
+            </a>
+          </div>
+          <div class="nav-links-cell">
+            <button type="button" class="btn-3d btn-soft" style="display: block; width: calc(100% - 8px); margin: 4px;" onclick="resetForAnotherUpload()">
+              <i class="fa-solid fa-plus"></i> رفع صورة أخرى
+            </button>
+          </div>
+        </div>
+
+        <!-- روابط المشاركة الجاهزة للنسخ -->
+        <div class="link-copy-block">
+          <div class="link-copy-label"><i class="fa-solid fa-link"></i> رابط صفحة الصورة والتنزيل:</div>
+          <div class="link-copy-table">
+            <div class="link-input-cell">
+              <input type="text" id="resPageUrl" class="server-code-input" readonly>
+            </div>
+            <div class="link-btn-cell">
+              <button type="button" class="copy-mini-btn" onclick="copyServerCode('resPageUrl', this)">نسخ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="link-copy-block">
+          <div class="link-copy-label"><i class="fa-solid fa-image"></i> الرابط المباشر للصورة (Direct Link):</div>
+          <div class="link-copy-table">
+            <div class="link-input-cell">
+              <input type="text" id="resDirectUrl" class="server-code-input" readonly>
+            </div>
+            <div class="link-btn-cell">
+              <button type="button" class="copy-mini-btn" onclick="copyServerCode('resDirectUrl', this)">نسخ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="link-copy-block">
+          <div class="link-copy-label"><i class="fa-solid fa-newspaper"></i> كود المشاركة في المنتديات (BBCode):</div>
+          <div class="link-copy-table">
+            <div class="link-input-cell">
+              <input type="text" id="resForumCode" class="server-code-input" readonly>
+            </div>
+            <div class="link-btn-cell">
+              <button type="button" class="copy-mini-btn" onclick="copyServerCode('resForumCode', this)">نسخ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="link-copy-block">
+          <div class="link-copy-label"><i class="fa-solid fa-code"></i> كود المواقع والمدونات (HTML):</div>
+          <div class="link-copy-table">
+            <div class="link-input-cell">
+              <input type="text" id="resHtmlCode" class="server-code-input" readonly>
+            </div>
+            <div class="link-btn-cell">
+              <button type="button" class="copy-mini-btn" onclick="copyServerCode('resHtmlCode', this)">نسخ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- روابط سريعة للمعرض والألبوم -->
+      <div class="glass-box">
+        <div class="nav-links-table">
+          <div class="nav-links-cell">
+            <a href="upload-photo.html" class="btn-3d btn-soft" style="display: block; margin: 4px;">
+              <i class="fa-solid fa-images"></i> معرض وتنزيل الصور
+            </a>
+          </div>
+          <div class="nav-links-cell">
+            <a href="user-photos.html" class="btn-3d btn-soft" style="display: block; margin: 4px;">
+              <i class="fa-solid fa-folder-open"></i> ألبوم صوري
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -52,76 +394,139 @@
   <script type="module" src="layout.js"></script>
   <script type="module">
     const { ref, set, push } = SodfaLayout.dbRefs;
+    let selectedFile = null;
 
     SodfaLayout.init({
       pageType: "app",
       activePage: "photos",
       onReady: () => {
-        document.getElementById("uploadPageBox").classList.remove("hidden");
+        document.getElementById("uploadPhotoWrapper").classList.remove("hidden");
       }
     });
 
-    window.previewAlbumUpload = () => {
-      const file = document.getElementById("albumPhotoFile").files[0];
+    window.handlePhotoSelected = () => {
+      const file = document.getElementById("newPhotoFile").files[0];
       if (!file) return;
+
+      selectedFile = file;
       const reader = new FileReader();
       reader.onload = (e) => {
-        document.getElementById("uploadPreviewImg").src = e.target.result;
-        document.getElementById("uploadPreviewImg").classList.remove("hidden");
-        document.getElementById("uploadPlaceholderIcon").classList.add("hidden");
+        document.getElementById("photoPreviewImg").src = e.target.result;
+        document.getElementById("photoDropZone").classList.add("hidden");
+        document.getElementById("photoPreviewBox").classList.remove("hidden");
       };
       reader.readAsDataURL(file);
     };
 
-    window.startAlbumUpload = async () => {
-      const file = document.getElementById("albumPhotoFile").files[0];
-      const title = document.getElementById("photoTitleInput").value.trim();
-      const postHome = document.getElementById("alsoPostToHome").checked;
+    window.clearSelectedPhoto = () => {
+      selectedFile = null;
+      document.getElementById("newPhotoFile").value = "";
+      document.getElementById("photoPreviewBox").classList.add("hidden");
+      document.getElementById("photoDropZone").classList.remove("hidden");
+    };
 
-      if (!file) {
-        alert("يرجى اختيار صورة أولاً");
+    window.appendPhotoEmoji = (emoji) => {
+      document.getElementById("photoTitleInput").value += emoji;
+    };
+
+    window.uploadNewGalleryPhoto = async () => {
+      const statusEl = document.getElementById("uploadStatusBanner");
+      const btn = document.getElementById("startUploadBtn");
+
+      if (!selectedFile) {
+        statusEl.innerText = "يرجى اختيار صورة أولاً قبل الضغط على الرفع";
+        statusEl.classList.remove("hidden");
         return;
       }
 
-      const btn = document.getElementById("startUploadBtn");
-      const statusEl = document.getElementById("uploadStatusBanner");
+      const title = document.getElementById("photoTitleInput").value.trim() || "صورة مرفوعة";
+      const shareToFeed = document.getElementById("alsoShareToFeed").checked;
+
       btn.disabled = true;
-      statusEl.innerText = "جاري رفع الصورة وحفظها في ألبومك...";
+      statusEl.innerText = "جاري رفع الصورة وتوليد الروابط العالمية...";
       statusEl.classList.remove("hidden");
 
       try {
-        const imageUrl = await SodfaLayout.uploadToImgBB(file);
+        const imageUrl = await SodfaLayout.uploadToImgBB(selectedFile);
         const now = Date.now();
+        const myUid = SodfaLayout.currentUser.uid;
+        const myName = SodfaLayout.userProfile.name;
+        const myAvatar = SodfaLayout.userProfile.avatar || "male.jpg";
+        const myRank = SodfaLayout.isAdmin() ? "مدير الموقع" : (SodfaLayout.userProfile.rank || "عضو");
 
         const galRef = push(ref(SodfaLayout.db, "gallery"));
+        const photoId = galRef.key;
+
         await set(galRef, {
-          id: galRef.key,
-          title: title || "صورة جديدة",
+          id: photoId,
+          title: title,
           imageUrl: imageUrl,
-          authorUid: SodfaLayout.currentUser.uid,
-          authorName: SodfaLayout.userProfile.name,
-          authorAvatar: SodfaLayout.userProfile.avatar,
+          authorUid: myUid,
+          authorName: myName,
+          authorAvatar: myAvatar,
+          authorRank: myRank,
           timestamp: now
         });
 
-        if (postHome) {
+        if (shareToFeed) {
           const postRef = push(ref(SodfaLayout.db, "posts"));
           await set(postRef, {
             id: postRef.key,
             text: title,
+            textColor: "#0f172a",
             imageUrl: imageUrl,
-            authorUid: SodfaLayout.currentUser.uid,
-            authorName: SodfaLayout.userProfile.name,
-            authorAvatar: SodfaLayout.userProfile.avatar,
+            authorUid: myUid,
+            authorName: myName,
+            authorAvatar: myAvatar,
+            authorRank: myRank,
             timestamp: now
           });
         }
 
-        window.location.replace("upload-photo.html?id=" + galRef.key);
-      } catch (e) {
+        // تجهيز روابط السيرفر وعرض الصورة فوراً مع أيقونة التفاصيل بالزاوية
+        const detailsPageUrl = new URL(`upload-photo.html?id=${photoId}`, window.location.href).href;
+
+        document.getElementById("uploadedResultImg").src = imageUrl;
+        document.getElementById("cornerDetailsLink").href = `upload-photo.html?id=${photoId}`;
+        document.getElementById("uploadedImageLink").href = `upload-photo.html?id=${photoId}`;
+        document.getElementById("openFullDetailsBtn").href = `upload-photo.html?id=${photoId}`;
+
+        document.getElementById("resPageUrl").value = detailsPageUrl;
+        document.getElementById("resDirectUrl").value = imageUrl;
+        document.getElementById("resForumCode").value = `[url=${detailsPageUrl}][img]${imageUrl}[/img][/url]`;
+        document.getElementById("resHtmlCode").value = `<a href="${detailsPageUrl}" target="_blank"><img src="${imageUrl}" alt="${title}"></a>`;
+
         btn.disabled = false;
-        statusEl.innerText = "فشل رفع الصورة: " + e.message;
+        statusEl.classList.add("hidden");
+        document.getElementById("uploadFormSection").classList.add("hidden");
+        document.getElementById("uploadedResultSection").classList.remove("hidden");
+      } catch (err) {
+        btn.disabled = false;
+        statusEl.innerText = "حدث خطأ أثناء رفع الصورة: " + err.message;
       }
+    };
+
+    window.resetForAnotherUpload = () => {
+      clearSelectedPhoto();
+      document.getElementById("photoTitleInput").value = "";
+      document.getElementById("uploadedResultSection").classList.add("hidden");
+      document.getElementById("uploadFormSection").classList.remove("hidden");
+    };
+
+    window.copyServerCode = async (inputId, btnEl) => {
+      const input = document.getElementById(inputId);
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        await navigator.clipboard.writeText(input.value);
+      } catch (e) {
+        document.execCommand("copy");
+      }
+      const oldText = btnEl.innerText;
+      btnEl.innerText = "تم النسخ ✓";
+      setTimeout(() => {
+        btnEl.innerText = oldText;
+      }, 1500);
     };
   </script>
 </body>
