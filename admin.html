@@ -1,1 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - لوحة الإدارة</title>
+  <style>
+    .admin-stat-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+    }
 
+    .admin-stat-cell {
+      display: table-cell;
+      padding: 6px;
+    }
+
+    .admin-stat-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #bae6fd;
+      border-bottom: 3px solid #0284c7;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 4px;
+    }
+
+    .admin-row {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
+
+    .rank-select {
+      padding: 6px;
+      margin: 4px;
+      border-radius: 6px;
+      border: 1px solid #bae6fd;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="adminPanelWrapper" class="hidden">
+      <!-- إحصائيات الموقع السريعة -->
+      <div class="glass-box">
+        <div class="section-heading" style="color: #d97706;">
+          <i class="fa-solid fa-shield-halved"></i> لوحة إدارة موقع صدفة حلوة
+        </div>
+        <div class="admin-stat-table">
+          <div class="admin-stat-cell">
+            <div class="admin-stat-box">
+              <div style="font-size: 18px; font-weight: bold; color: #0284c7;" id="statUsers">0</div>
+              <div style="font-size: 12px; color: #64748b;">المشتركين</div>
+            </div>
+          </div>
+          <div class="admin-stat-cell">
+            <div class="admin-stat-box">
+              <div style="font-size: 18px; font-weight: bold; color: #059669;" id="statPosts">0</div>
+              <div style="font-size: 12px; color: #64748b;">المنشورات</div>
+            </div>
+          </div>
+          <div class="admin-stat-cell">
+            <div class="admin-stat-box">
+              <div style="font-size: 18px; font-weight: bold; color: #d97706;" id="statTopics">0</div>
+              <div style="font-size: 12px; color: #64748b;">المواضيع</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- إرسال تنبيه إداري لجميع المشتركين -->
+      <div class="glass-box clearfix">
+        <div class="section-heading">
+          <i class="fa-solid fa-bullhorn"></i> إرسال تنبيه عام لجميع المشتركين
+        </div>
+        <input type="text" id="broadcastText" class="glass-input" placeholder="اكتب نص الإشعار الإداري ليصل للجميع...">
+        <div style="float: left;">
+          <button type="button" class="btn-3d btn-amber" onclick="sendBroadcastNotification()">
+            <i class="fa-solid fa-paper-plane"></i> إرسال للجميع
+          </button>
+        </div>
+      </div>
+
+      <!-- إدارة الأعضاء والرتب والحظر -->
+      <div class="glass-box">
+        <div class="section-heading">
+          <i class="fa-solid fa-users-gear"></i> إدارة الأعضاء والرتب والحظر
+        </div>
+        <div id="adminUsersList"></div>
+      </div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, get, push, set, update, onValue } = SodfaLayout.dbRefs;
+    let cachedUsers = [];
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "admin",
+      onReady: () => {
+        if (!SodfaLayout.isAdmin()) {
+          alert("هذه الصفحة مخصصة لإدارة الموقع فقط.");
+          window.location.replace("index.html");
+          return;
+        }
+        document.getElementById("adminPanelWrapper").classList.remove("hidden");
+        loadAdminData();
+      }
+    });
+
+    function loadAdminData() {
+      onValue(ref(SodfaLayout.db, "users"), (snap) => {
+        cachedUsers = [];
+        snap.forEach((child) => cachedUsers.push(child.val()));
+        document.getElementById("statUsers").innerText = cachedUsers.length;
+
+        let html = "";
+        for (let i = 0; i < cachedUsers.length; i++) {
+          const u = cachedUsers[i];
+          const isBanned = !!u.banned;
+          html += `
+            <div class="admin-row clearfix">
+              <div style="float: right; margin: 4px;">
+                <img src="${u.avatar}" alt="صورة" style="width:40px; height:40px; border-radius:6px; vertical-align:middle; object-fit:cover;">
+                <strong style="margin-right:6px;">${u.name}</strong>
+                <span style="font-size:11px; color:#64748b;">(${u.email})</span>
+              </div>
+              <div style="float: left; margin: 4px;">
+                <select class="rank-select" onchange="changeUserRank('${u.uid}', this.value)">
+                  <option value="عضو جديد" ${u.rank === "عضو جديد" ? "selected" : ""}>عضو جديد</option>
+                  <option value="عضو مميز" ${u.rank === "عضو مميز" ? "selected" : ""}>عضو مميز</option>
+                  <option value="مشرف" ${u.rank === "مشرف" ? "selected" : ""}>مشرف</option>
+                  <option value="مدير الموقع" ${u.rank === "مدير الموقع" ? "selected" : ""}>مدير الموقع</option>
+                </select>
+                <button type="button" class="btn-3d ${isBanned ? "btn-emerald" : "btn-danger"}" style="padding:5px 10px; font-size:11px;" onclick="toggleBanUser('${u.uid}', ${!isBanned})">
+                  <i class="fa-solid ${isBanned ? "fa-unlock" : "fa-ban"}"></i> ${isBanned ? "فك الحظر" : "حظر"}
+                </button>
+              </div>
+            </div>
+          `;
+        }
+        document.getElementById("adminUsersList").innerHTML = html;
+      });
+
+      onValue(ref(SodfaLayout.db, "posts"), (snap) => {
+        document.getElementById("statPosts").innerText = snap.exists() ? Object.keys(snap.val()).length : 0;
+      });
+
+      onValue(ref(SodfaLayout.db, "topics"), (snap) => {
+        document.getElementById("statTopics").innerText = snap.exists() ? Object.keys(snap.val()).length : 0;
+      });
+    }
+
+    window.changeUserRank = async (uid, newRank) => {
+      await update(ref(SodfaLayout.db, "users/" + uid), { rank: newRank });
+      alert("تم تحديث رتبة العضو إلى: " + newRank);
+    };
+
+    window.toggleBanUser = async (uid, banState) => {
+      if (uid === SodfaLayout.currentUser.uid) {
+        alert("لا يمكنك حظر حسابك الشخصي!");
+        return;
+      }
+      await update(ref(SodfaLayout.db, "users/" + uid), { banned: banState });
+    };
+
+    window.sendBroadcastNotification = async () => {
+      const text = document.getElementById("broadcastText").value.trim();
+      if (!text) return;
+
+      for (let i = 0; i < cachedUsers.length; i++) {
+        const u = cachedUsers[i];
+        const notifRef = push(ref(SodfaLayout.db, "notifications/" + u.uid));
+        await set(notifRef, {
+          id: notifRef.key,
+          icon: "fa-bullhorn",
+          color: "#d97706",
+          text: "إشعار إداري: " + text,
+          linkUrl: "index.html",
+          read: false,
+          timestamp: Date.now()
+        });
+      }
+
+      document.getElementById("broadcastText").value = "";
+      alert("تم إرسال التنبيه العام لجميع المشتركين بنجاح!");
+    };
+  </script>
+</body>
+</html>
