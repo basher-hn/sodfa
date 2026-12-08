@@ -1,55 +1,295 @@
 <!DOCTYPE html>
 <html lang="ar">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>صدفة حلوة - المتواجدون الآن</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>المتواجدون الآن • صدفة حلوة</title>
   <style>
-    .online-card {
-      background: rgba(255, 255, 255, 0.90);
-      border: 1px solid #a7f3d0;
-      border-bottom: 3px solid #10b981;
+    .clear { clear: both; }
+
+    /* الحاوية الزجاجية 3D */
+    .on3d-glass-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.98) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
+      border-top: 1.5px solid #ffffff;
+      border-left: 1.5px solid #ffffff;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.12), -3px -3px 8px #ffffff;
+      text-align: right;
     }
 
-    .online-avatar {
-      float: right;
-      width: 48px;
-      height: 48px;
+    /* الشريط الحبري الزجاجي اللامع */
+    .on3d-gloss-header {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 8px;
       border-radius: 6px;
-      object-fit: cover;
-      margin: 6px;
-      border: 2px solid #10b981;
+      font-size: 13.5px;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      border-bottom: 2px solid #020617;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.28);
     }
 
-    .online-info {
-      float: right;
-      margin: 6px;
-      padding: 4px;
-    }
-
-    .online-actions {
+    .on3d-live-badge {
       float: left;
+      background: #e0f2fe;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #7dd3fc;
+    }
+
+    /* أزرار التنقل السريع العلوية */
+    .on3d-nav-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .on3d-nav-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .on3d-nav-pill {
+      display: block;
+      width: 100%;
+      padding: 8px 4px;
+      border-radius: 6px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      text-decoration: none;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      cursor: pointer;
+    }
+
+    .on3d-nav-pill.active {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-color: #0f172a;
+      border-bottom: 2px solid #020617;
+    }
+
+    /* حقل البحث المحفور 3D */
+    .on3d-search-input {
+      width: 100%;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      font-size: 13px;
+      font-weight: bold;
+      font-family: Tahoma, Arial, sans-serif;
+      color: #0f172a;
+      text-align: right;
+      outline: none;
+      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.28);
+    }
+
+    /* بطاقة المتصل الآن 3D */
+    .on3d-user-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(224, 242, 254, 0.65) 100%);
+      border-radius: 6px;
+      padding: 8px;
       margin: 6px;
+      border-top: 1.5px solid #ffffff;
+      border-left: 1.5px solid #ffffff;
+      border-right: 4px solid #1e3a8a;
+      border-bottom: 2px solid #7dd3fc;
+      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.12), -3px -3px 8px #ffffff;
+      text-align: right;
+    }
+
+    .on3d-avatar-box {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      padding: 2px;
+      background: linear-gradient(145deg, #1e3a8a, #7dd3fc);
+      border-radius: 6px;
+      float: right;
+      margin-left: 8px;
+      box-shadow: 2px 2px 8px rgba(30, 58, 138, 0.25);
+    }
+
+    .on3d-avatar-box img {
+      width: 100%;
+      height: 100%;
+      border-radius: 5px;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+      display: block;
+    }
+
+    .on3d-active-dot {
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      width: 13px;
+      height: 13px;
+      border-radius: 6px;
+      background: #1e3a8a;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .on3d-user-details {
+      overflow: hidden;
+      text-align: right;
+    }
+
+    .on3d-user-link {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .on3d-rank-tag {
+      display: inline-block;
+      background: #ffffff;
+      color: #1e3a8a;
+      font-size: 9.5px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid #7dd3fc;
+      margin-right: 4px;
+    }
+
+    .on3d-now-pill {
+      float: left;
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid #7dd3fc;
+    }
+
+    .on3d-sub-line {
+      font-size: 11px;
+      font-weight: bold;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .on3d-bio-strip {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #1e293b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .on3d-btns-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed #93c5fd;
+    }
+
+    .on3d-btn-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .on3d-action-pill {
+      display: block;
+      width: 100%;
+      padding: 8px 4px;
+      border-radius: 6px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2px solid #94a3b8;
+      box-shadow: 2px 2px 5px rgba(15, 23, 42, 0.06);
+    }
+
+    .on3d-action-pill.navy {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-color: #0f172a;
+      border-top: 1px solid rgba(255, 255, 255, 0.5);
+      border-bottom: 2px solid #020617;
+    }
+
+    .on3d-action-pill.ice {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      color: #1e3a8a;
+      border-color: #bae6fd;
+      border-bottom: 2px solid #7dd3fc;
     }
   </style>
 </head>
 <body>
-
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
-    <div id="onlinePageBox" class="glass-box clearfix hidden">
-      <div class="section-heading clearfix" style="color: #059669;">
-        <span><i class="fa-solid fa-circle-dot"></i> المتواجدون بالموقع الآن (<span id="onlineCounter">0</span>)</span>
-        <a href="members.html" class="btn-3d btn-soft" style="float: left; padding: 4px 10px; font-size: 12px;">
-          <i class="fa-solid fa-users"></i> جميع المسجلين
-        </a>
+    <div id="onlineWrapper" class="hidden">
+      <!-- بطاقة رأس الصفحة والفلترة -->
+      <div class="on3d-glass-panel">
+        <div class="on3d-gloss-header">
+          <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
+          <span>المتواجدون الآن</span>
+          <span class="on3d-live-badge">
+            <i class="fa-solid fa-circle-dot" style="color:#1e3a8a;"></i> <span id="onlineTotalBadge">0</span> متصل
+          </span>
+          <div class="clear"></div>
+        </div>
+
+        <input type="text" id="onlineSearchInput" class="on3d-search-input" placeholder="ابحث في الأعضاء المتصلين الآن..." onkeyup="renderOnlineUsers()" />
+
+        <div class="on3d-nav-table">
+          <div class="on3d-nav-cell">
+            <button type="button" id="onTabAll" class="on3d-nav-pill active" onclick="setOnlineFilter('all')">كل المتصلين</button>
+          </div>
+          <div class="on3d-nav-cell">
+            <button type="button" id="onTabFriends" class="on3d-nav-pill" onclick="setOnlineFilter('friends')">أصدقائي</button>
+          </div>
+          <div class="on3d-nav-cell">
+            <a href="members.html" class="on3d-nav-pill"><i class="fa-solid fa-users"></i> كل المسجلين</a>
+          </div>
+        </div>
       </div>
 
-      <div id="onlineListContainer"></div>
+      <div id="onlineToastBanner" class="status-banner hidden"></div>
+
+      <!-- قائمة المتصلين الآن -->
+      <div id="onlineUsersContainer">
+        <div class="on3d-glass-panel" style="text-align:center; color:#64748b;">جاري فحص المتصلين الآن...</div>
+      </div>
     </div>
 
     <div id="layout-footer"></div>
@@ -57,58 +297,211 @@
 
   <script type="module" src="layout.js"></script>
   <script type="module">
-    const { ref, onValue } = SodfaLayout.dbRefs;
+    const { ref, set, remove, onValue } = SodfaLayout.dbRefs;
+
+    let onlineLiveMap = {};
+    let usersLiveMap = {};
+    let friendsLiveMap = {};
+    let onlineFilterMode = "all";
 
     SodfaLayout.init({
       pageType: "app",
       activePage: "online",
       onReady: () => {
-        document.getElementById("onlinePageBox").classList.remove("hidden");
-        listenToOnlineUsers();
+        document.getElementById("onlineWrapper").classList.remove("hidden");
+        startOnlineListeners();
       }
     });
 
-    function listenToOnlineUsers() {
+    window.setOnlineFilter = (mode) => {
+      onlineFilterMode = mode;
+      document.getElementById("onTabAll").className = "on3d-nav-pill" + (mode === "all" ? " active" : "");
+      document.getElementById("onTabFriends").className = "on3d-nav-pill" + (mode === "friends" ? " active" : "");
+      renderOnlineUsers();
+    };
+
+    function showOnlineToast(msg) {
+      const el = document.getElementById("onlineToastBanner");
+      el.innerText = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function startOnlineListeners() {
+      const myUid = SodfaLayout.currentUser.uid;
+
       onValue(ref(SodfaLayout.db, "online"), (snap) => {
-        const container = document.getElementById("onlineListContainer");
-        const counter = document.getElementById("onlineCounter");
+        onlineLiveMap = snap.val() || {};
+        renderOnlineUsers();
+      });
 
-        if (!snap.exists()) {
-          counter.innerText = "0";
-          container.innerHTML = `<div class="status-banner">لا يوجد أعضاء متصلون حالياً</div>`;
-          return;
-        }
+      onValue(ref(SodfaLayout.db, "users"), (snap) => {
+        usersLiveMap = snap.val() || {};
+        renderOnlineUsers();
+      });
 
-        const users = [];
-        snap.forEach((child) => users.push(child.val()));
-        counter.innerText = users.length;
-
-        let html = "";
-        for (let i = 0; i < users.length; i++) {
-          const u = users[i];
-          html += `
-            <div class="online-card clearfix">
-              <a href="profile.html?uid=${u.uid}">
-                <img src="${u.avatar}" alt="صورة" class="online-avatar">
-              </a>
-              <div class="online-info">
-                <a href="profile.html?uid=${u.uid}" style="font-weight:bold; font-size:15px; color:#059669; text-decoration:none;">
-                  <i class="fa-solid fa-circle" style="font-size:10px;"></i> ${u.name}
-                </a>
-                <span class="rank-badge">${u.rank || "عضو"}</span>
-                <div style="font-size:11px; color:#64748b; margin-top:4px;">متواجد الآن في صدفة حلوة</div>
-              </div>
-              <div class="online-actions">
-                <a href="profile.html?uid=${u.uid}" class="btn-3d btn-emerald">
-                  <i class="fa-solid fa-user"></i> الملف الشخصي
-                </a>
-              </div>
-            </div>
-          `;
-        }
-        container.innerHTML = html;
+      onValue(ref(SodfaLayout.db, "friends/" + myUid), (snap) => {
+        friendsLiveMap = snap.val() || {};
+        renderOnlineUsers();
       });
     }
+
+    window.renderOnlineUsers = () => {
+      const container = document.getElementById("onlineUsersContainer");
+      const myUid = SodfaLayout.currentUser.uid;
+      const query = (document.getElementById("onlineSearchInput").value || "").trim().toLowerCase();
+
+      const activeList = [];
+      Object.keys(onlineLiveMap).forEach((uid) => {
+        const onData = onlineLiveMap[uid];
+        if (!onData || typeof onData !== "object") return;
+        const prof = usersLiveMap[uid] || {};
+
+        activeList.push({
+          uid: uid,
+          name: prof.name || onData.name || "مشترك",
+          avatar: prof.avatar || onData.avatar || (prof.gender === "أنثى" ? "female.jpg" : "male.jpg"),
+          rank: uid === SodfaLayout.ADMIN_UID ? "مدير الموقع" : (prof.rank || onData.rank || "عضو"),
+          city: prof.city || "العراق",
+          gender: prof.gender || "ذكر",
+          bio: prof.bio || "متواجد حالياً في صدفة حلوة",
+          lastSeen: onData.lastSeen || Date.now()
+        });
+      });
+
+      document.getElementById("onlineTotalBadge").innerText = activeList.length;
+
+      // ترتيب: الأدمن أولاً، ثم بقية المتصلين حسب أحدث نشاط
+      activeList.sort((a, b) => {
+        if (a.uid === SodfaLayout.ADMIN_UID) return -1;
+        if (b.uid === SodfaLayout.ADMIN_UID) return 1;
+        return (b.lastSeen || 0) - (a.lastSeen || 0);
+      });
+
+      const filtered = activeList.filter((u) => {
+        if (onlineFilterMode === "friends" && !friendsLiveMap[u.uid]) return false;
+        if (!query) return true;
+        return (
+          u.name.toLowerCase().includes(query) ||
+          u.city.toLowerCase().includes(query) ||
+          u.rank.toLowerCase().includes(query)
+        );
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="on3d-glass-panel" style="text-align:center; color:#64748b; font-weight:bold;">لا يوجد متصلون مطابقون حالياً</div>`;
+        return;
+      }
+
+      let html = "";
+      for (let i = 0; i < filtered.length; i++) {
+        const u = filtered[i];
+        const isMe = u.uid === myUid;
+        const isFriend = !!friendsLiveMap[u.uid];
+
+        html += `
+          <div class="on3d-user-card">
+            <div>
+              <span class="on3d-now-pill">
+                <i class="fa-solid fa-bolt" style="color:#7dd3fc;"></i> متصل الآن
+              </span>
+
+              <a href="profile.html?uid=${u.uid}" class="on3d-avatar-box">
+                <img src="${u.avatar}" alt="صورة" />
+                <span class="on3d-active-dot"></span>
+              </a>
+
+              <div class="on3d-user-details">
+                <a href="profile.html?uid=${u.uid}" class="on3d-user-link">${u.name}</a>
+                <span class="on3d-rank-tag">${u.rank}</span>
+                <div class="on3d-sub-line">
+                  <i class="fa-solid fa-location-dot" style="color:#1e3a8a; margin-left:3px;"></i> ${u.city}
+                  &nbsp;•&nbsp;
+                  <i class="fa-regular fa-clock" style="color:#1e3a8a;"></i> ${SodfaLayout.formatTime(u.lastSeen)}
+                </div>
+              </div>
+              <div class="clear"></div>
+            </div>
+
+            <div class="on3d-bio-strip">
+              <i class="fa-solid fa-comment-dots" style="color:#1e3a8a; margin-left:4px;"></i> ${u.bio}
+            </div>
+
+            ${isMe ? `
+              <div class="on3d-btns-table">
+                <div class="on3d-btn-cell">
+                  <a href="profile.html" class="on3d-action-pill navy">
+                    <i class="fa-solid fa-user"></i> ملفي الشخصي
+                  </a>
+                </div>
+                <div class="on3d-btn-cell">
+                  <a href="chat.html" class="on3d-action-pill ice">
+                    <i class="fa-solid fa-comments"></i> الدردشة العامة
+                  </a>
+                </div>
+              </div>
+            ` : `
+              <div class="on3d-btns-table">
+                <div class="on3d-btn-cell">
+                  <a href="messages.html?uid=${u.uid}" class="on3d-action-pill navy">
+                    <i class="fa-solid fa-envelope"></i> دردشة خاصة
+                  </a>
+                </div>
+                <div class="on3d-btn-cell">
+                  <a href="profile.html?uid=${u.uid}" class="on3d-action-pill ice">
+                    <i class="fa-solid fa-user"></i> الملف
+                  </a>
+                </div>
+                <div class="on3d-btn-cell">
+                  <button type="button" class="on3d-action-pill ${isFriend ? 'ice' : ''}" onclick="toggleOnlineFriend('${u.uid}')">
+                    <i class="fa-solid ${isFriend ? 'fa-user-check' : 'fa-user-plus'}"></i> ${isFriend ? "أصدقاء ✓" : "صداقة"}
+                  </button>
+                </div>
+              </div>
+            `}
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    };
+
+    window.toggleOnlineFriend = async (targetUid) => {
+      const myUid = SodfaLayout.currentUser.uid;
+      if (!targetUid || targetUid === myUid) return;
+
+      const targetProf = usersLiveMap[targetUid] || onlineLiveMap[targetUid];
+      if (!targetProf) return;
+
+      const isFriend = !!friendsLiveMap[targetUid];
+      if (isFriend) {
+        if (!confirm(`هل تريد إلغاء الصداقة مع (${targetProf.name})؟`)) return;
+        await remove(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`));
+        await remove(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`));
+        showOnlineToast("تم إلغاء الصداقة");
+      } else {
+        await set(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), {
+          uid: targetUid,
+          name: targetProf.name || "مشترك",
+          avatar: targetProf.avatar || "male.jpg",
+          rank: targetProf.rank || "عضو",
+          addedAt: Date.now()
+        });
+        await set(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`), {
+          uid: myUid,
+          name: SodfaLayout.userProfile.name,
+          avatar: SodfaLayout.userProfile.avatar || "male.jpg",
+          rank: SodfaLayout.userProfile.rank || "عضو",
+          addedAt: Date.now()
+        });
+        await SodfaLayout.sendNotification(
+          targetUid,
+          "friend",
+          `أضافك ${SodfaLayout.userProfile.name} إلى قائمة أصدقائه`,
+          `profile.html?uid=${myUid}`
+        );
+        showOnlineToast(`تمت إضافة ${targetProf.name} للأصدقاء ✓`);
+      }
+    };
   </script>
 </body>
 </html>
