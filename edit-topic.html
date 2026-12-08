@@ -1,1 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صدفة حلوة - تعديل الموضوع</title>
+</head>
+<body>
 
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="editTopicBox" class="glass-box clearfix hidden">
+      <div class="section-heading" style="color: #d97706;">
+        <i class="fa-solid fa-pen-to-square"></i> تعديل موضوع المنتدى
+      </div>
+
+      <input type="text" id="editTitleInput" class="glass-input" placeholder="عنوان الموضوع">
+      <textarea id="editContentInput" class="glass-textarea" style="min-height: 150px;" placeholder="نص الموضوع"></textarea>
+
+      <div id="currentImageBox" class="hidden" style="text-align: center; margin: 6px;">
+        <img id="currentTopicImg" src="" alt="صورة الموضوع" style="max-width: 180px; border-radius: 6px; border: 1px solid #bae6fd;">
+      </div>
+
+      <input type="file" id="editImageFile" accept="image/*" class="hidden">
+      <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('editImageFile').click()">
+        <i class="fa-solid fa-image"></i> تغيير صورة الموضوع (اختياري)
+      </button>
+
+      <div id="editStatusMsg" class="status-banner hidden"></div>
+
+      <div style="margin-top: 8px;">
+        <button type="button" id="saveTopicBtn" class="btn-3d btn-emerald" onclick="saveEditedTopic()">
+          <i class="fa-solid fa-check"></i> حفظ التعديلات
+        </button>
+        <a id="cancelEditLink" href="forum.html" class="btn-3d btn-soft">
+          <i class="fa-solid fa-xmark"></i> إلغاء والعودة
+        </a>
+      </div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module" src="layout.js"></script>
+  <script type="module">
+    const { ref, get, update } = SodfaLayout.dbRefs;
+    const params = new URLSearchParams(window.location.search);
+    const topicId = params.get("id");
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "forums",
+      onReady: async () => {
+        if (!topicId) {
+          window.location.replace("forum.html");
+          return;
+        }
+        const snap = await get(ref(SodfaLayout.db, "topics/" + topicId));
+        if (!snap.exists()) {
+          window.location.replace("forum.html");
+          return;
+        }
+
+        const t = snap.val();
+        if (t.authorUid !== SodfaLayout.currentUser.uid && !SodfaLayout.isAdmin()) {
+          alert("ليس لديك صلاحية تعديل هذا الموضوع");
+          window.location.replace("topic.html?id=" + topicId);
+          return;
+        }
+
+        document.getElementById("editTopicBox").classList.remove("hidden");
+        document.getElementById("editTitleInput").value = t.title;
+        document.getElementById("editContentInput").value = t.content;
+        document.getElementById("cancelEditLink").href = "topic.html?id=" + topicId;
+
+        if (t.imageUrl) {
+          document.getElementById("currentTopicImg").src = t.imageUrl;
+          document.getElementById("currentImageBox").classList.remove("hidden");
+        }
+      }
+    });
+
+    window.saveEditedTopic = async () => {
+      const title = document.getElementById("editTitleInput").value.trim();
+      const content = document.getElementById("editContentInput").value.trim();
+      const file = document.getElementById("editImageFile").files[0];
+
+      if (!title || !content) {
+        alert("العنوان والنص مطلوبان");
+        return;
+      }
+
+      const btn = document.getElementById("saveTopicBtn");
+      const statusEl = document.getElementById("editStatusMsg");
+      btn.disabled = true;
+      statusEl.innerText = "جاري حفظ التعديلات...";
+      statusEl.classList.remove("hidden");
+
+      try {
+        const updates = { title, content };
+        if (file) {
+          updates.imageUrl = await SodfaLayout.uploadToImgBB(file);
+        }
+        await update(ref(SodfaLayout.db, "topics/" + topicId), updates);
+        window.location.replace("topic.html?id=" + topicId);
+      } catch (e) {
+        btn.disabled = false;
+        statusEl.innerText = "حدث خطأ أثناء الحفظ: " + e.message;
+      }
+    };
+  </script>
+</body>
+</html>
