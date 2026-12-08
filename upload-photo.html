@@ -2,48 +2,273 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>صدفة حلوة - تنزيل الصور والمعرض</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>صدفة حلوة - تفاصيل وتنزيل الصور</title>
   <style>
-    .featured-photo-box {
-      text-align: center;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #c7d2fe;
-      border-bottom: 3px solid #4f46e5;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-    }
-
-    .featured-full-img {
-      display: block;
-      max-width: 100%;
-      max-height: 460px;
-      margin: 6px auto;
-      border-radius: 6px;
-      padding: 3px;
-      background: #ffffff;
+    /* بطاقة عرض وتفاصيل الصورة الواحدة (Server View) */
+    .server-photo-showcase {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border: 1px solid #bae6fd;
-    }
-
-    .gallery-grid-item {
-      display: inline-block;
-      width: 155px;
-      background: rgba(255, 255, 255, 0.90);
-      border: 1px solid #bae6fd;
-      border-bottom: 3px solid #38bdf8;
+      border-bottom: 3px solid #1e3a8a;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
       text-align: center;
-      vertical-align: top;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
     }
 
-    .gallery-grid-item img {
+    .server-full-image {
       width: 100%;
-      height: 115px;
+      max-height: 360px;
+      object-fit: contain;
       border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* جدول بيانات صاحب الصورة وتاريخ الرفع */
+    .meta-info-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #93c5fd;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
+
+    .meta-row-item {
+      padding: 7px 6px;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 12px;
+    }
+
+    .meta-row-item:last-child {
+      border-bottom: none;
+    }
+
+    .meta-key-label {
+      color: #64748b;
+      font-weight: bold;
+      margin-left: 6px;
+    }
+
+    .meta-val-text {
+      color: #0f172a;
+      font-weight: bold;
+    }
+
+    .owner-mini-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      vertical-align: middle;
       object-fit: cover;
+      border: 1px solid #1e3a8a;
+      margin-left: 5px;
+    }
+
+    /* أزرار التحكم (تنزيل، حذف، إعجاب) */
+    .detail-actions-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+      margin: 6px 0;
+    }
+
+    .detail-action-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    /* صناديق روابط المشاركة */
+    .share-box-item {
+      background: rgba(241, 245, 249, 0.92);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+    }
+
+    .share-box-title {
+      font-size: 11px;
+      font-weight: bold;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+    }
+
+    .share-box-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    .share-input-cell {
+      display: table-cell;
+      width: 74%;
+      vertical-align: middle;
+    }
+
+    .share-btn-cell {
+      display: table-cell;
+      width: 26%;
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    .share-url-input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #bae6fd;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      text-align: left;
+      outline: none;
+    }
+
+    .share-copy-btn {
+      width: 94%;
+      padding: 8px 4px;
+      border-radius: 6px;
+      border: none;
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      border-bottom: 3px solid #020617;
+    }
+
+    /* شبكة المعرض العام */
+    .gallery-filter-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .gallery-filter-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .gal-filter-btn {
+      display: block;
+      width: calc(100% - 6px);
+      margin: 4px 3px;
+      padding: 8px 4px;
+      border-radius: 6px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #94a3b8;
+    }
+
+    .gal-filter-btn.active {
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border-color: #0f172a;
+      border-bottom: 3px solid #020617;
+    }
+
+    .gallery-card-3d {
+      display: inline-block;
+      width: calc(50% - 12px);
+      margin: 6px;
+      padding: 8px;
+      vertical-align: top;
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 2px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      border-right: 1px solid #cbd5e1;
+      border-bottom: 3px solid #93c5fd;
+      border-radius: 6px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10), inset 0 1px 0 #ffffff;
+    }
+
+    .gal-photo-frame {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #bae6fd;
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+
+    .gal-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* أيقونة تفاصيل الصورة في الزاوية العلوية اليمنى لكل صورة بالمعرض */
+    .gal-corner-info-icon {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.88);
+      color: #ffffff;
+      border: 1px solid #7dd3fc;
+      border-radius: 6px;
+      padding: 5px 7px;
+      font-size: 11px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .gal-corner-info-icon i {
+      color: #7dd3fc;
+    }
+
+    .gal-photo-caption {
+      font-size: 11px;
+      font-weight: bold;
+      color: #0f172a;
+      margin: 6px 0 3px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gal-owner-sub {
+      font-size: 10px;
+      color: #64748b;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gal-mini-btn {
+      display: block;
+      width: 100%;
+      padding: 6px 2px;
+      border-radius: 6px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      border: 1px solid #0f172a;
+      border-bottom: 2px solid #020617;
+      text-align: center;
+      text-decoration: none;
     }
   </style>
 </head>
@@ -52,20 +277,145 @@
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
-    <div id="downloadGalleryWrapper" class="hidden">
-      <!-- بطاقة معاينة وتنزيل الصورة المحددة بالحجم الكامل -->
-      <div id="singlePhotoViewer" class="glass-box hidden"></div>
+    <div id="galleryPageWrapper" class="hidden">
 
-      <!-- معرض جميع الصور القابلة للتنزيل -->
-      <div class="glass-box clearfix">
-        <div class="section-heading clearfix" style="color: #4f46e5;">
-          <span><i class="fa-solid fa-images"></i> معرض الصور والتنزيل المباشر</span>
-          <a href="photos.html" class="btn-3d" style="float: left; padding: 4px 10px; font-size: 12px;">
-            <i class="fa-solid fa-cloud-arrow-up"></i> رفع صورة جديدة
-          </a>
+      <!-- 1. واجهة تفاصيل وتنزيل الصورة (تفتح عند الضغط على أيقونة التفاصيل أو رابط الصورة) -->
+      <div id="singlePhotoDetailView" class="glass-box hidden">
+        <div class="section-heading clearfix" style="display: block;">
+          <span style="float:right; padding-top:4px;">
+            <i class="fa-solid fa-circle-info"></i> تفاصيل وتنزيل الصورة
+          </span>
+          <button type="button" class="btn-3d btn-soft" style="float:left; margin:0; padding:6px 10px; font-size:11px;" onclick="backToGalleryGrid()">
+            <i class="fa-solid fa-images"></i> كل الصور
+          </button>
         </div>
-        <div id="allGalleryGrid" style="text-align: center;"></div>
+
+        <!-- عرض الصورة بالحجم الكامل -->
+        <div class="server-photo-showcase">
+          <img id="detailFullImage" src="" alt="صورة" class="server-full-image" onload="updateImageDimensions(this)">
+        </div>
+
+        <!-- أزرار التحكم: تنزيل الصورة، إعجاب، حذف الصورة -->
+        <div class="detail-actions-table">
+          <div class="detail-action-cell">
+            <button type="button" id="detailDownloadBtn" class="btn-3d" style="width: 95%; margin: 4px 0;">
+              <i class="fa-solid fa-download"></i> تنزيل الصورة
+            </button>
+          </div>
+          <div class="detail-action-cell">
+            <button type="button" id="detailLikeBtn" class="btn-3d btn-soft" style="width: 95%; margin: 4px 0;">
+              <i class="fa-solid fa-heart"></i> إعجاب (<span id="detailLikesCount">0</span>)
+            </button>
+          </div>
+          <div class="detail-action-cell hidden" id="detailDeleteCell">
+            <button type="button" id="detailDeleteBtn" class="btn-3d btn-danger" style="width: 95%; margin: 4px 0;">
+              <i class="fa-solid fa-trash"></i> حذف الصورة
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقة معلومات السيرفر: صاحب الصورة وتاريخ الرفع والأبعاد -->
+        <div class="meta-info-card">
+          <div class="meta-row-item">
+            <span class="meta-key-label"><i class="fa-solid fa-user"></i> صاحب الصورة:</span>
+            <a id="detailOwnerLink" href="profile.html" style="text-decoration:none; color:#1e3a8a; font-weight:bold;">
+              <img id="detailOwnerAvatar" src="male.jpg" class="owner-mini-avatar" alt="صورة">
+              <span id="detailOwnerName">المشترك</span>
+            </a>
+          </div>
+          <div class="meta-row-item">
+            <span class="meta-key-label"><i class="fa-solid fa-tag"></i> عنوان الصورة:</span>
+            <span class="meta-val-text" id="detailPhotoTitle">صورة</span>
+          </div>
+          <div class="meta-row-item">
+            <span class="meta-key-label"><i class="fa-regular fa-calendar-check"></i> تاريخ الرفع:</span>
+            <span class="meta-val-text" id="detailUploadDate">-</span>
+          </div>
+          <div class="meta-row-item">
+            <span class="meta-key-label"><i class="fa-solid fa-expand"></i> أبعاد الصورة:</span>
+            <span class="meta-val-text" id="detailDimensions">جاري الحساب...</span>
+          </div>
+        </div>
+
+        <!-- روابط المشاركة العالمية (للمنتديات والمواقع والرابط المباشر) -->
+        <div class="share-box-item">
+          <div class="share-box-title"><i class="fa-solid fa-link"></i> رابط صفحة الصورة والتنزيل:</div>
+          <div class="share-box-table">
+            <div class="share-input-cell">
+              <input type="text" id="detailPageUrl" class="share-url-input" readonly>
+            </div>
+            <div class="share-btn-cell">
+              <button type="button" class="share-copy-btn" onclick="copyDetailLink('detailPageUrl', this)">نسخ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="share-box-item">
+          <div class="share-box-title"><i class="fa-solid fa-image"></i> الرابط المباشر للصورة (Direct URL):</div>
+          <div class="share-box-table">
+            <div class="share-input-cell">
+              <input type="text" id="detailDirectUrl" class="share-url-input" readonly>
+            </div>
+            <div class="share-btn-cell">
+              <button type="button" class="share-copy-btn" onclick="copyDetailLink('detailDirectUrl', this)">نسخ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="share-box-item">
+          <div class="share-box-title"><i class="fa-solid fa-newspaper"></i> كود المشاركة في المنتديات (BBCode):</div>
+          <div class="share-box-table">
+            <div class="share-input-cell">
+              <input type="text" id="detailForumCode" class="share-url-input" readonly>
+            </div>
+            <div class="share-btn-cell">
+              <button type="button" class="share-copy-btn" onclick="copyDetailLink('detailForumCode', this)">نسخ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="share-box-item">
+          <div class="share-box-title"><i class="fa-solid fa-code"></i> كود المواقع (HTML):</div>
+          <div class="share-box-table">
+            <div class="share-input-cell">
+              <input type="text" id="detailHtmlCode" class="share-url-input" readonly>
+            </div>
+            <div class="share-btn-cell">
+              <button type="button" class="share-copy-btn" onclick="copyDetailLink('detailHtmlCode', this)">نسخ</button>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <!-- 2. واجهة معرض الصور العام -->
+      <div id="galleryListView">
+        <div class="glass-box clearfix">
+          <div class="section-heading clearfix" style="display: block;">
+            <span style="float:right; padding-top:4px;">
+              <i class="fa-solid fa-images"></i> معرض وتنزيل الصور (<span id="totalGalleryCount">0</span>)
+            </span>
+            <a href="photos.html" class="btn-3d" style="float:left; margin:0; padding:6px 10px; font-size:11px;">
+              <i class="fa-solid fa-cloud-arrow-up"></i> رفع صورة
+            </a>
+          </div>
+
+          <div class="gallery-filter-table">
+            <div class="gallery-filter-cell">
+              <button type="button" class="gal-filter-btn active" id="filterAllBtn" onclick="setGalleryFilter('all')">
+                <i class="fa-solid fa-globe"></i> جميع الصور
+              </button>
+            </div>
+            <div class="gallery-filter-cell">
+              <button type="button" class="gal-filter-btn" id="filterMineBtn" onclick="setGalleryFilter('mine')">
+                <i class="fa-solid fa-user"></i> صوري فقط
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="galleryGridContainer"></div>
+      </div>
+
     </div>
 
     <div id="layout-footer"></div>
@@ -73,113 +423,213 @@
 
   <script type="module" src="layout.js"></script>
   <script type="module">
-    const { ref, onValue } = SodfaLayout.dbRefs;
-    const params = new URLSearchParams(window.location.search);
-    const selectedPhotoId = params.get("id");
-    let galleryCache = [];
+    const { ref, set, get, remove, onValue } = SodfaLayout.dbRefs;
+
+    let allPhotosCache = [];
+    let currentFilter = "all";
+    let activeDetailPhotoId = null;
 
     SodfaLayout.init({
       pageType: "app",
       activePage: "photos",
       onReady: () => {
-        document.getElementById("downloadGalleryWrapper").classList.remove("hidden");
-        listenToAllGallery();
+        const params = new URLSearchParams(window.location.search);
+        activeDetailPhotoId = params.get("id");
+        document.getElementById("galleryPageWrapper").classList.remove("hidden");
+        listenToGallery();
       }
     });
 
-    // دالة تنزيل الصورة مباشرة إلى جهاز المستخدم
-    window.downloadImageFile = async (imageUrl, fileName) => {
+    window.setGalleryFilter = (mode) => {
+      currentFilter = mode;
+      document.getElementById("filterAllBtn").classList.toggle("active", mode === "all");
+      document.getElementById("filterMineBtn").classList.toggle("active", mode === "mine");
+      renderGalleryGrid();
+    };
+
+    function listenToGallery() {
+      onValue(ref(SodfaLayout.db, "gallery"), (snap) => {
+        allPhotosCache = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            allPhotosCache.push(child.val());
+          });
+        }
+        allPhotosCache.sort((a, b) => b.timestamp - a.timestamp);
+        document.getElementById("totalGalleryCount").innerText = allPhotosCache.length;
+
+        if (activeDetailPhotoId) {
+          openPhotoDetails(activeDetailPhotoId);
+        } else {
+          renderGalleryGrid();
+        }
+      });
+    }
+
+    function renderGalleryGrid() {
+      document.getElementById("singlePhotoDetailView").classList.add("hidden");
+      document.getElementById("galleryListView").classList.remove("hidden");
+
+      const container = document.getElementById("galleryGridContainer");
+      const filtered = currentFilter === "mine"
+        ? allPhotosCache.filter((item) => item.authorUid === SodfaLayout.currentUser.uid)
+        : allPhotosCache;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="status-banner">لا توجد صور في هذا القسم حالياً</div>`;
+        return;
+      }
+
+      let html = `<div>`;
+      for (let i = 0; i < filtered.length; i++) {
+        const g = filtered[i];
+        html += `
+          <div class="gallery-card-3d">
+            <div class="gal-photo-frame" onclick="openPhotoDetails('${g.id}')">
+              <!-- أيقونة تفاصيل الصورة في الزاوية العلوية اليمنى -->
+              <span class="gal-corner-info-icon" title="تفاصيل وتنزيل الصورة">
+                <i class="fa-solid fa-circle-info"></i>
+              </span>
+              <img src="${g.imageUrl}" class="gal-photo-img" alt="${g.title || 'صورة'}">
+            </div>
+
+            <div class="gal-photo-caption">${g.title || "صورة"}</div>
+            <div class="gal-owner-sub">
+              <i class="fa-solid fa-user" style="color:#1e3a8a;"></i> ${g.authorName || "عضو"}
+            </div>
+
+            <button type="button" class="gal-mini-btn" onclick="openPhotoDetails('${g.id}')">
+              <i class="fa-solid fa-download"></i> التفاصيل والتنزيل
+            </button>
+          </div>
+        `;
+      }
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    window.openPhotoDetails = (photoId) => {
+      const g = allPhotosCache.find((item) => item.id === photoId);
+      if (!g) {
+        activeDetailPhotoId = null;
+        renderGalleryGrid();
+        return;
+      }
+
+      activeDetailPhotoId = photoId;
+      const myUid = SodfaLayout.currentUser.uid;
+      const likes = g.likes || {};
+      const likesCount = Object.keys(likes).length;
+      const isLiked = !!likes[myUid];
+      const canDelete = (g.authorUid === myUid) || SodfaLayout.isAdmin();
+
+      document.getElementById("galleryListView").classList.add("hidden");
+      document.getElementById("singlePhotoDetailView").classList.remove("hidden");
+
+      document.getElementById("detailDimensions").innerText = "جاري الحساب...";
+      document.getElementById("detailFullImage").src = g.imageUrl;
+
+      document.getElementById("detailOwnerAvatar").src = g.authorAvatar || "male.jpg";
+      document.getElementById("detailOwnerName").innerText = g.authorName || "عضو";
+      document.getElementById("detailOwnerLink").href = `profile.html?uid=${g.authorUid}`;
+      document.getElementById("detailPhotoTitle").innerText = g.title || "صورة";
+      document.getElementById("detailUploadDate").innerText = SodfaLayout.formatTime(g.timestamp);
+      document.getElementById("detailLikesCount").innerText = likesCount;
+
+      const likeBtn = document.getElementById("detailLikeBtn");
+      likeBtn.style.background = isLiked
+        ? "linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%)"
+        : "linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%)";
+      likeBtn.style.color = isLiked ? "#ffffff" : "#1e3a8a";
+      likeBtn.onclick = () => togglePhotoLike(g.id, g.authorUid);
+
+      document.getElementById("detailDownloadBtn").onclick = () => downloadPhotoFile(g.imageUrl, g.id);
+
+      const deleteCell = document.getElementById("detailDeleteCell");
+      if (canDelete) {
+        deleteCell.classList.remove("hidden");
+        document.getElementById("detailDeleteBtn").onclick = () => deleteGalleryPhoto(g.id);
+      } else {
+        deleteCell.classList.add("hidden");
+      }
+
+      const detailsPageUrl = new URL(`upload-photo.html?id=${g.id}`, window.location.href).href;
+      document.getElementById("detailPageUrl").value = detailsPageUrl;
+      document.getElementById("detailDirectUrl").value = g.imageUrl;
+      document.getElementById("detailForumCode").value = `[url=${detailsPageUrl}][img]${g.imageUrl}[/img][/url]`;
+      document.getElementById("detailHtmlCode").value = `<a href="${detailsPageUrl}" target="_blank"><img src="${g.imageUrl}" alt="${g.title || 'صورة'}"></a>`;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.updateImageDimensions = (imgEl) => {
+      if (imgEl && imgEl.naturalWidth) {
+        document.getElementById("detailDimensions").innerText = `${imgEl.naturalWidth} × ${imgEl.naturalHeight} بكسل`;
+      }
+    };
+
+    window.backToGalleryGrid = () => {
+      activeDetailPhotoId = null;
+      const cleanUrl = window.location.pathname;
+      window.history.replaceState({}, "", cleanUrl);
+      renderGalleryGrid();
+    };
+
+    window.togglePhotoLike = async (photoId, authorUid) => {
+      const uid = SodfaLayout.currentUser.uid;
+      const likeRef = ref(SodfaLayout.db, `gallery/${photoId}/likes/${uid}`);
+      const snap = await get(likeRef);
+      if (snap.exists()) {
+        await remove(likeRef);
+      } else {
+        await set(likeRef, true);
+        await SodfaLayout.sendNotification(
+          authorUid,
+          "like",
+          `أعجب ${SodfaLayout.userProfile.name} بصورتك في المعرض`,
+          `upload-photo.html?id=${photoId}`
+        );
+      }
+    };
+
+    window.deleteGalleryPhoto = async (photoId) => {
+      if (!confirm("هل أنت متأكد من حذف هذه الصورة نهائياً؟")) return;
+      await remove(ref(SodfaLayout.db, `gallery/${photoId}`));
+      backToGalleryGrid();
+    };
+
+    window.downloadPhotoFile = async (imageUrl, photoId) => {
       try {
-        const res = await fetch(imageUrl);
-        const blob = await res.blob();
+        const response = await fetch(imageUrl);
+        const blob = await response.blob();
         const blobUrl = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = blobUrl;
-        a.download = (fileName || "sodfa-photo") + ".jpg";
+        a.download = `sodfa-photo-${photoId || Date.now()}.jpg`;
         document.body.appendChild(a);
         a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(blobUrl);
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
       } catch (e) {
         window.open(imageUrl, "_blank");
       }
     };
 
-    window.openPhotoPreview = (photoId) => {
-      const item = galleryCache.find((p) => p.id === photoId);
-      if (!item) return;
-
-      const viewer = document.getElementById("singlePhotoViewer");
-      viewer.classList.remove("hidden");
-      viewer.innerHTML = `
-        <div class="featured-photo-box">
-          <div style="font-size: 16px; font-weight: bold; color: #4f46e5; margin: 6px;">
-            ${item.title || "صورة"}
-          </div>
-          <div style="font-size: 12px; color: #64748b; margin-bottom: 6px;">
-            <i class="fa-solid fa-user"></i> بواسطة:
-            <a href="profile.html?uid=${item.authorUid}" style="color:#0284c7; font-weight:bold; text-decoration:none;">${item.authorName}</a>
-            | <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(item.timestamp)}
-          </div>
-
-          <img src="${item.imageUrl}" alt="صورة" class="featured-full-img">
-
-          <div style="margin-top: 8px;">
-            <button type="button" class="btn-3d btn-emerald" onclick="downloadImageFile('${item.imageUrl}', '${item.title || "sodfa"}')">
-              <i class="fa-solid fa-download"></i> تنزيل الصورة للجهاز
-            </button>
-            <a href="${item.imageUrl}" target="_blank" class="btn-3d btn-soft">
-              <i class="fa-solid fa-up-right-from-square"></i> فتح بالحجم الكامل
-            </a>
-          </div>
-        </div>
-      `;
-      viewer.scrollIntoView({ behavior: "smooth" });
+    window.copyDetailLink = async (inputId, btnEl) => {
+      const input = document.getElementById(inputId);
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        await navigator.clipboard.writeText(input.value);
+      } catch (e) {
+        document.execCommand("copy");
+      }
+      const oldText = btnEl.innerText;
+      btnEl.innerText = "تم النسخ ✓";
+      setTimeout(() => {
+        btnEl.innerText = oldText;
+      }, 1500);
     };
-
-    function listenToAllGallery() {
-      onValue(ref(SodfaLayout.db, "gallery"), (snap) => {
-        const grid = document.getElementById("allGalleryGrid");
-        galleryCache = [];
-
-        if (snap.exists()) {
-          snap.forEach((child) => galleryCache.push(child.val()));
-        }
-        galleryCache.sort((a, b) => b.timestamp - a.timestamp);
-
-        if (galleryCache.length === 0) {
-          grid.innerHTML = `<div class="status-banner">لا توجد صور في المعرض بعد، كن أول من يرفع صورة!</div>`;
-          return;
-        }
-
-        if (selectedPhotoId) {
-          openPhotoPreview(selectedPhotoId);
-        }
-
-        let html = "";
-        for (let i = 0; i < galleryCache.length; i++) {
-          const item = galleryCache[i];
-          html += `
-            <div class="gallery-grid-item">
-              <img src="${item.imageUrl}" alt="صورة" style="cursor:pointer;" onclick="openPhotoPreview('${item.id}')">
-              <div style="font-size:12px; font-weight:bold; color:#0f172a; margin:4px 0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;">
-                ${item.title || "صورة"}
-              </div>
-              <div style="font-size:11px; color:#64748b; margin-bottom:6px;">
-                بواسطة: ${item.authorName}
-              </div>
-              <button type="button" class="btn-3d btn-emerald" style="padding:4px 8px; font-size:11px;" onclick="downloadImageFile('${item.imageUrl}', '${item.title || "sodfa"}')">
-                <i class="fa-solid fa-download"></i> تنزيل
-              </button>
-              <button type="button" class="btn-3d btn-soft" style="padding:4px 8px; font-size:11px;" onclick="openPhotoPreview('${item.id}')">
-                <i class="fa-solid fa-eye"></i>
-              </button>
-            </div>
-          `;
-        }
-        grid.innerHTML = html;
-      });
-    }
   </script>
 </body>
 </html>
