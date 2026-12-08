@@ -51,7 +51,6 @@ const SodfaLayout = {
   isRegistering: false,
   onReadyCallback: null,
 
-  // قائمة الصفحات للروابط السريعة والقائمة الجانبية
   navItems: [
     { key: "home", label: "الرئيسية", icon: "fa-house", url: "index.html" },
     { key: "online", label: "المتواجدون", icon: "fa-circle-dot", url: "online.html" },
@@ -719,6 +718,44 @@ const SodfaLayout = {
     });
   },
 
+  // إرسال رسالة ترحيبية تلقائية في صندوق الرسائل من Manager عند تسجيل أي عضو جديد
+  sendWelcomeMessageFromAdmin: async function (newUserUid, newUserName) {
+    if (!newUserUid || newUserUid === ADMIN_UID) return;
+    try {
+      let managerAvatar = "male.jpg";
+      const adminSnap = await get(ref(db, "users/" + ADMIN_UID));
+      if (adminSnap.exists() && adminSnap.val().avatar) {
+        managerAvatar = adminSnap.val().avatar;
+      }
+
+      const roomId = [ADMIN_UID, newUserUid].sort().join("_");
+      const msgRef = push(ref(db, "privateMessages/" + roomId));
+      await set(msgRef, {
+        id: msgRef.key,
+        senderUid: ADMIN_UID,
+        senderName: "Manager",
+        senderAvatar: managerAvatar,
+        receiverUid: newUserUid,
+        text: `أهلاً وسهلاً بك يا ${newUserName} في موقع صدفة حلوة 🌹\nنتمنى لك أوقاتاً ممتعة وتواصلاً جميلاً مع الأصدقاء. إذا احتجت أي مساعدة أنا بالخدمة دائماً!`,
+        read: false,
+        timestamp: Date.now()
+      });
+
+      const notifRef = push(ref(db, "notifications/" + newUserUid));
+      await set(notifRef, {
+        id: notifRef.key,
+        icon: "fa-envelope",
+        color: "#1e3a8a",
+        text: "لديك رسالة ترحيبية جديدة من Manager",
+        linkUrl: "messages.html?uid=" + ADMIN_UID,
+        read: false,
+        timestamp: Date.now()
+      });
+    } catch (e) {
+      console.error("Welcome message error:", e);
+    }
+  },
+
   // دالة المزامنة الشاملة للاسم والصورة في جميع أرجاء الموقع
   syncUserEverywhere: async function (uid, newName, newAvatar, extraUserFields) {
     const updates = {};
@@ -745,6 +782,9 @@ const SodfaLayout = {
         if (p.authorUid === uid) {
           updates[`posts/${pId}/authorName`] = newName;
           updates[`posts/${pId}/authorAvatar`] = newAvatar;
+          if (uid === ADMIN_UID) {
+            updates[`posts/${pId}/authorRank`] = "مدير الموقع";
+          }
         }
         if (p.comments) {
           Object.keys(p.comments).forEach((cId) => {
@@ -821,6 +861,7 @@ const SodfaLayout = {
           const pm = pmChild.val();
           if (pm.senderUid === uid) {
             updates[`privateMessages/${roomId}/${pmId}/senderName`] = newName;
+            updates[`privateMessages/${roomId}/${pmId}/senderAvatar`] = newAvatar;
           }
         });
       });
@@ -887,8 +928,9 @@ const SodfaLayout = {
               <i class="fa-solid fa-bell"></i>
               <span class="mob-notif-badge" id="notifCountBadge">0</span>
             </a>
-            <a href="messages.html" class="mob-icon-btn" title="الرسائل">
+            <a href="messages.html" class="mob-icon-btn" title="الرسائل الخاصة">
               <i class="fa-solid fa-envelope"></i>
+              <span class="mob-notif-badge" id="msgCountBadge">0</span>
             </a>
             <button type="button" class="mob-icon-btn" id="drawerToggleBtn" title="القائمة">
               <i class="fa-solid fa-bars"></i>
@@ -973,7 +1015,6 @@ const SodfaLayout = {
       </div>
     `;
 
-    // تفعيل أحداث القائمة الجانبية
     const overlay = document.getElementById("sideDrawerOverlay");
     const toggleBtn = document.getElementById("drawerToggleBtn");
     const closeBtn = document.getElementById("drawerCloseBtn");
@@ -998,6 +1039,7 @@ const SodfaLayout = {
 
     if (this.currentUser) {
       this.listenToUnreadNotifications();
+      this.listenToUnreadMessages();
     }
   },
 
@@ -1072,6 +1114,9 @@ const SodfaLayout = {
     } else if (type === "friend") {
       icon = "fa-user-plus";
       color = "#059669";
+    } else if (type === "message") {
+      icon = "fa-envelope";
+      color = "#1e3a8a";
     }
 
     const notifRef = push(ref(db, "notifications/" + targetUid));
@@ -1104,6 +1149,32 @@ const SodfaLayout = {
     });
   },
 
+  listenToUnreadMessages: function () {
+    if (!this.currentUser) return;
+    const myUid = this.currentUser.uid;
+    const pmRef = ref(db, "privateMessages");
+    onValue(pmRef, (snapshot) => {
+      const badgeEl = document.getElementById("msgCountBadge");
+      if (!badgeEl) return;
+
+      let unreadMsgs = 0;
+      if (snapshot.exists()) {
+        snapshot.forEach((roomChild) => {
+          const roomId = roomChild.key || "";
+          if (roomId.split("_").includes(myUid)) {
+            roomChild.forEach((msgChild) => {
+              const m = msgChild.val();
+              if (m && m.senderUid !== myUid && !m.read) {
+                unreadMsgs++;
+              }
+            });
+          }
+        });
+      }
+      badgeEl.innerText = unreadMsgs;
+    });
+  },
+
   register: async function (name, email, password, gender, avatarFile) {
     this.isRegistering = true;
     try {
@@ -1131,6 +1202,7 @@ const SodfaLayout = {
       };
 
       await set(ref(db, "users/" + cred.user.uid), profileData);
+      await this.sendWelcomeMessageFromAdmin(cred.user.uid, name);
       this.isRegistering = false;
       window.location.replace("index.html");
     } catch (err) {
@@ -1157,9 +1229,10 @@ const SodfaLayout = {
 
       if (!snap.exists()) {
         const assignedRank = user.uid === ADMIN_UID ? "مدير الموقع" : "عضو جديد";
+        const newName = user.displayName || user.email.split("@")[0];
         const profileData = {
           uid: user.uid,
-          name: user.displayName || user.email.split("@")[0],
+          name: newName,
           email: user.email,
           gender: "ذكر",
           avatar: user.photoURL || "male.jpg",
@@ -1171,6 +1244,7 @@ const SodfaLayout = {
           createdAt: Date.now()
         };
         await set(userRef, profileData);
+        await this.sendWelcomeMessageFromAdmin(user.uid, newName);
       }
       this.isRegistering = false;
       window.location.replace("index.html");
@@ -1219,9 +1293,10 @@ const SodfaLayout = {
           }
         } else {
           const assignedRank = user.uid === ADMIN_UID ? "مدير الموقع" : "عضو جديد";
+          const newName = user.displayName || user.email.split("@")[0];
           this.userProfile = {
             uid: user.uid,
-            name: user.displayName || user.email.split("@")[0],
+            name: newName,
             email: user.email,
             gender: "ذكر",
             avatar: user.photoURL || "male.jpg",
@@ -1232,6 +1307,7 @@ const SodfaLayout = {
             banned: false
           };
           await set(ref(db, "users/" + user.uid), this.userProfile);
+          await this.sendWelcomeMessageFromAdmin(user.uid, newName);
         }
 
         if (this.userProfile.banned && user.uid !== ADMIN_UID) {
