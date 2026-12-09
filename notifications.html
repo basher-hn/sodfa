@@ -8,18 +8,24 @@
     .notif-card-link {
       display: block;
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.90);
-      border: 1px solid #bae6fd;
-      border-bottom: 2px solid #7dd3fc;
+      background: linear-gradient(145deg, #f0f4f8, #e6e9ef);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-right: 4px solid #3498db;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      color: #1e293b;
+      color: #2c3e50;
+      box-shadow: 6px 6px 12px #d1d9e6, -6px -6px 12px #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .notif-card-link:active {
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
     }
 
     .notif-card-unread {
-      background: #f0f9ff;
-      border-right: 4px solid #0284c7;
+      background: linear-gradient(145deg, #f4f9fd, #e6f0f8);
+      border-right: 4px solid #2980b9;
     }
   </style>
 </head>
@@ -87,9 +93,9 @@
           const n = items[i];
           html += `
             <a href="${n.linkUrl || "index.html"}" class="notif-card-link ${!n.read ? "notif-card-unread" : ""}">
-              <i class="fa-solid ${n.icon || "fa-bell"}" style="color: ${n.color || "#0284c7"}; margin-left: 6px;"></i>
-              <span style="font-size: 14px;">${n.text}</span>
-              <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
+              <i class="fa-solid ${n.icon || "fa-bell"}" style="color: ${n.color || "#3498db"}; margin-left: 6px;"></i>
+              <span style="font-size: 14px; font-weight: bold;">${n.text}</span>
+              <div style="font-size: 11px; color: #5d6d7e; margin-top: 4px;">
                 <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(n.timestamp)}
               </div>
             </a>
