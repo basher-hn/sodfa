@@ -14,70 +14,75 @@
     }
 
     .admin-stat-card {
-      background: linear-gradient(180deg, #ffffff 0%, var(--color-ice) 100%);
-      border: 1px solid #bae6fd;
-      border-bottom: 3px solid var(--color-ink-navy);
-      border-radius: 10px;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
       padding: 8px 4px;
-      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.08);
+      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
     }
 
     .admin-stat-num {
       font-size: 16px;
-      font-weight: bold;
-      color: var(--color-ink-navy);
+      font-weight: 900;
+      color: #3498db;
     }
 
     .admin-stat-lbl {
       font-size: 10px;
-      color: var(--color-gray-dark);
+      font-weight: bold;
+      color: #5d6d7e;
       margin-top: 2px;
     }
 
     .admin-tabs-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      gap: 6px;
       margin-bottom: 8px;
     }
 
     .admin-tab-btn {
       padding: 8px 2px;
-      border-radius: 8px;
-      font-family: Tahoma, Arial, sans-serif;
+      border-radius: 6px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: bold;
       cursor: pointer;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      color: var(--color-ink);
-      border: 1px solid var(--color-gray-silver);
-      border-bottom: 3px solid #94a3b8;
+      background: #eef2f7;
+      color: #2c3e50;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
+      transition: 0.25s ease;
     }
 
     .admin-tab-btn.active {
-      background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      border-color: var(--color-ink);
-      border-bottom: 3px solid #020617;
+      border: none;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
     }
 
     .admin-item-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--color-gray-silver);
-      border-bottom: 3px solid var(--color-ice-glow);
-      border-radius: 10px;
+      background: linear-gradient(145deg, #f0f4f8, #e6e9ef);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-right: 4px solid #3498db;
+      border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
+      box-shadow: 6px 6px 12px #d1d9e6, -6px -6px 12px #ffffff;
     }
 
     .rank-select {
-      padding: 5px 8px;
-      border-radius: 8px;
-      border: 1px solid #bae6fd;
-      background: #ffffff;
-      color: var(--color-ink);
-      font-family: Tahoma, Arial, sans-serif;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: #eef2f7;
+      color: #2c3e50;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
+      font-weight: bold;
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+      outline: none;
     }
   </style>
 </head>
@@ -195,7 +200,6 @@
     };
 
     function loadAllAdminControls() {
-      // 1. إدارة الأعضاء
       onValue(ref(SodfaLayout.db, "users"), (snap) => {
         cachedUsers = [];
         snap.forEach((child) => cachedUsers.push(child.val()));
@@ -210,11 +214,11 @@
           html += `
             <div class="admin-item-card">
               <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                <img src="${u.avatar}" alt="avatar" style="width:38px; height:38px; border-radius:8px; object-fit:cover; border:1px solid var(--color-ink-navy);">
+                <img src="${u.avatar}" alt="avatar" style="width:38px; height:38px; border-radius:6px; object-fit:cover; border:2px solid #ffffff; box-shadow:2px 2px 6px #d1d9e6;">
                 <div>
-                  <a href="profile.html?uid=${u.uid}" style="font-weight:bold; font-size:13px; color:var(--color-ink-navy); text-decoration:none;">${u.name}</a>
+                  <a href="profile.html?uid=${u.uid}" style="font-weight:bold; font-size:13px; color:#3498db; text-decoration:none;">${u.name}</a>
                   <span class="rank-badge">${isMe ? "مدير الموقع" : (u.rank || "عضو")}</span>
-                  <div style="font-size:10px; color:var(--color-gray-dark);">${u.email || ""}</div>
+                  <div style="font-size:10px; color:#5d6d7e;">${u.email || ""}</div>
                 </div>
               </div>
               ${!isMe ? `
@@ -231,14 +235,13 @@
                     <i class="fa-solid fa-trash"></i> حذف
                   </button>
                 </div>
-              ` : `<div style="font-size:11px; color:var(--color-ink-navy); font-weight:bold;">حساب الأدمن الرئيسي</div>`}
+              ` : `<div style="font-size:11px; color:#3498db; font-weight:bold;">حساب الأدمن الرئيسي</div>`}
             </div>
           `;
         }
         document.getElementById("adminUsersList").innerHTML = html;
       });
 
-      // 2. إدارة المنشورات
       onValue(ref(SodfaLayout.db, "posts"), (snap) => {
         const list = [];
         snap.forEach((child) => list.push(child.val()));
@@ -251,9 +254,9 @@
           html += `
             <div class="admin-item-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div>
-                <strong style="font-size:12px; color:var(--color-ink-navy);">${p.authorName}</strong>
-                <span style="font-size:10px; color:var(--color-gray-dark);"> (${SodfaLayout.formatTime(p.timestamp)})</span>
-                <div style="font-size:12px; color:var(--color-ink-light); margin-top:4px;">${(p.text || "منشور مصور").substring(0, 75)}</div>
+                <strong style="font-size:12px; color:#3498db;">${p.authorName}</strong>
+                <span style="font-size:10px; color:#5d6d7e;"> (${SodfaLayout.formatTime(p.timestamp)})</span>
+                <div style="font-size:12px; color:#2c3e50; margin-top:4px;">${(p.text || "منشور مصور").substring(0, 75)}</div>
               </div>
               <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px; margin:0; flex-shrink:0;" onclick="adminDeletePost('${p.id}')">
                 <i class="fa-solid fa-trash"></i> حذف
@@ -264,7 +267,6 @@
         document.getElementById("adminPostsList").innerHTML = html || `<div class="status-banner">لا توجد منشورات</div>`;
       });
 
-      // 3. إدارة مواضيع المنتدى
       onValue(ref(SodfaLayout.db, "topics"), (snap) => {
         const list = [];
         snap.forEach((child) => list.push(child.val()));
@@ -277,8 +279,8 @@
           html += `
             <div class="admin-item-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div>
-                <a href="topic.html?id=${t.id}" style="font-weight:bold; font-size:12px; color:var(--color-ink-navy); text-decoration:none;">${t.title}</a>
-                <div style="font-size:10px; color:var(--color-gray-dark); margin-top:3px;">الكاتب: ${t.authorName}</div>
+                <a href="topic.html?id=${t.id}" style="font-weight:bold; font-size:12px; color:#3498db; text-decoration:none;">${t.title}</a>
+                <div style="font-size:10px; color:#5d6d7e; margin-top:3px;">الكاتب: ${t.authorName}</div>
               </div>
               <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px; margin:0; flex-shrink:0;" onclick="adminDeleteTopic('${t.id}')">
                 <i class="fa-solid fa-trash"></i> حذف
@@ -289,7 +291,6 @@
         document.getElementById("adminTopicsList").innerHTML = html || `<div class="status-banner">لا توجد مواضيع</div>`;
       });
 
-      // 4. إدارة الصور
       onValue(ref(SodfaLayout.db, "gallery"), (snap) => {
         const list = [];
         snap.forEach((child) => list.push(child.val()));
@@ -302,10 +303,10 @@
           html += `
             <div class="admin-item-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="display:flex; align-items:center; gap:8px;">
-                <img src="${g.imageUrl}" alt="صورة" style="width:48px; height:48px; border-radius:8px; object-fit:cover; border:1px solid #bae6fd;">
+                <img src="${g.imageUrl}" alt="صورة" style="width:48px; height:48px; border-radius:6px; object-fit:cover; border:2px solid #ffffff; box-shadow:2px 2px 6px #d1d9e6;">
                 <div>
-                  <strong style="font-size:12px; color:var(--color-ink);">${g.title || "صورة"}</strong>
-                  <div style="font-size:10px; color:var(--color-gray-dark); margin-top:2px;">بواسطة: ${g.authorName}</div>
+                  <strong style="font-size:12px; color:#2c3e50;">${g.title || "صورة"}</strong>
+                  <div style="font-size:10px; color:#5d6d7e; margin-top:2px;">بواسطة: ${g.authorName}</div>
                 </div>
               </div>
               <button type="button" class="btn-3d btn-danger" style="padding:5px 9px; font-size:11px; margin:0; flex-shrink:0;" onclick="adminDeletePhoto('${g.id}')">
@@ -358,7 +359,7 @@
         await set(notifRef, {
           id: notifRef.key,
           icon: "fa-bullhorn",
-          color: "#1e3a8a",
+          color: "#3498db",
           text: "تنبيه من الإدارة: " + text,
           linkUrl: "index.html",
           read: false,
