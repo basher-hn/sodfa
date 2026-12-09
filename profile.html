@@ -6,15 +6,12 @@
   <title>صدفة حلوة - الملف الشخصي</title>
   <style>
     .profile-hero-card {
-      background: rgba(255, 255, 255, 0.94);
+      background: #eef2f7;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 2px solid #ffffff;
-      border-left: 1px solid #ffffff;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 3px solid #93c5fd;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
     }
 
     .profile-cover-frame {
@@ -23,9 +20,9 @@
       height: 155px;
       border-radius: 6px;
       overflow: hidden;
-      border: 1px solid #bae6fd;
-      background: linear-gradient(135deg, #1e3a8a 0%, #64748b 50%, #bae6fd 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.12);
     }
 
     .profile-cover-img {
@@ -48,10 +45,9 @@
       border-radius: 6px;
       padding: 3px;
       margin-left: 10px;
-      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-      border: 2px solid #ffffff;
-      border-bottom: 3px solid #93c5fd;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 6px 6px 12px #d1d9e6, -6px -6px 12px #ffffff;
     }
 
     .profile-avatar-img {
@@ -69,35 +65,36 @@
 
     .profile-main-name {
       font-size: 18px;
-      font-weight: bold;
-      color: #0f172a;
+      font-weight: 900;
+      color: #2c3e50;
       margin-bottom: 4px;
     }
 
     .profile-city-pill {
       display: inline-block;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #1e3a8a;
-      border: 1px solid #cbd5e1;
+      background: #eef2f7;
+      color: #3498db;
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
       padding: 3px 8px;
       margin: 2px 3px;
       font-size: 10px;
       font-weight: bold;
+      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
     }
 
     .profile-bio-text {
       font-size: 12px;
       line-height: 1.6;
-      color: #1e293b;
-      background: rgba(224, 242, 254, 0.45);
-      border: 1px solid #bae6fd;
+      color: #2c3e50;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.75);
       border-radius: 6px;
       padding: 8px;
       margin: 8px 0 6px 0;
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
     }
 
-    /* بطاقات الإحصائيات الثلاث */
     .stats-table {
       display: table;
       width: 100%;
@@ -111,37 +108,33 @@
     }
 
     .stat-glass-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
-      border-top: 2px solid #ffffff;
-      border-left: 1px solid #ffffff;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 3px solid #93c5fd;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
       padding: 8px 4px;
       margin: 6px 2px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      box-shadow: 6px 6px 12px #d1d9e6, -6px -6px 12px #ffffff;
     }
 
     .stat-card-title {
       font-size: 11px;
-      color: #64748b;
+      color: #5d6d7e;
       font-weight: bold;
       margin-bottom: 4px;
     }
 
     .stat-card-value {
       font-size: 16px;
-      font-weight: bold;
-      color: #0f172a;
+      font-weight: 900;
+      color: #2c3e50;
     }
 
     .stat-card-value i {
-      color: #1e3a8a;
+      color: #3498db;
       font-size: 14px;
       margin-right: 4px;
     }
 
-    /* تبويبات منشوراتي وصوري */
     .profile-tabs-table {
       display: table;
       width: 100%;
@@ -159,33 +152,31 @@
       margin: 6px 4px;
       padding: 8px;
       border-radius: 6px;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 13px;
       font-weight: bold;
       cursor: pointer;
-      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
-      color: #64748b;
-      border: 1px solid #cbd5e1;
-      border-bottom: 3px solid #94a3b8;
+      background: #eef2f7;
+      color: #5d6d7e;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
     }
 
     .profile-tab-btn.active {
-      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-      color: #0f172a;
-      border-color: #93c5fd;
-      border-bottom: 3px solid #1e3a8a;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.10);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
     }
 
-    /* بطاقة المنشور في البروفايل */
     .prof-post-card {
-      background: rgba(255, 255, 255, 0.94);
+      background: linear-gradient(145deg, #f0f4f8, #e6e9ef);
       border-radius: 6px;
-      border: 1px solid #bae6fd;
-      border-bottom: 3px solid #93c5fd;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-right: 4px solid #3498db;
       padding: 8px;
       margin: 6px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      box-shadow: 6px 6px 12px #d1d9e6, -6px -6px 12px #ffffff;
     }
 
     .prof-post-img {
@@ -194,22 +185,22 @@
       max-height: 240px;
       object-fit: cover;
       border-radius: 6px;
-      border: 1px solid #bae6fd;
+      border: 3px solid #ffffff;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
       margin: 6px 0;
     }
 
-    /* شبكة الصور */
     .prof-photo-item {
       display: inline-block;
       width: calc(50% - 12px);
       margin: 6px;
-      background: #ffffff;
-      border: 1px solid #bae6fd;
-      border-bottom: 3px solid #93c5fd;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
       padding: 6px;
       vertical-align: top;
       text-align: center;
+      box-shadow: 5px 5px 10px #d1d9e6, -5px -5px 10px #ffffff;
     }
 
     .prof-photo-thumb {
@@ -217,6 +208,7 @@
       height: 120px;
       object-fit: cover;
       border-radius: 6px;
+      border: 2px solid #ffffff;
       display: block;
     }
   </style>
@@ -227,7 +219,6 @@
     <div id="layout-header"></div>
 
     <div id="profilePageWrapper" class="hidden">
-      <!-- بطاقة البروفايل الرئيسية بصورتين: الغلاف والشخصية -->
       <div class="profile-hero-card">
         <div class="profile-cover-frame" id="profileCoverFrame">
           <img id="profileCoverImg" src="" alt="صورة الغلاف" class="profile-cover-img hidden">
@@ -255,11 +246,9 @@
           أهلاً بكم في ملفي الشخصي على موقع صدفة حلوة
         </div>
 
-        <!-- أزرار التحكم (تعديل الملف أو مراسلة وإضافة صديق) -->
         <div id="profileActionButtons" style="text-align: left;"></div>
       </div>
 
-      <!-- بطاقات الإحصائيات الثلاث -->
       <div class="stats-table">
         <div class="stats-cell">
           <div class="stat-glass-card">
@@ -290,7 +279,6 @@
         </div>
       </div>
 
-      <!-- تبويبات المحتوى -->
       <div class="glass-box">
         <div class="profile-tabs-table">
           <div class="profile-tab-cell">
@@ -476,8 +464,8 @@
 
           html += `
             <div class="prof-post-card">
-              <div class="clearfix" style="margin-bottom: 6px; border-bottom: 1px solid #e0f2fe; padding-bottom: 4px;">
-                <span style="float:right; font-size:10px; color:#64748b;">
+              <div class="clearfix" style="margin-bottom: 6px; border-bottom: 1px solid #d1d9e6; padding-bottom: 4px;">
+                <span style="float:right; font-size:10px; color:#5d6d7e;">
                   <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(p.timestamp)}
                 </span>
                 ${canDelete ? `
@@ -487,10 +475,10 @@
                 ` : ""}
               </div>
 
-              ${p.text ? `<div style="font-size:13px; line-height:1.6; color:${p.textColor || '#0f172a'}; white-space:pre-wrap;">${p.text}</div>` : ""}
+              ${p.text ? `<div style="font-size:13px; line-height:1.6; color:${p.textColor || '#2c3e50'}; white-space:pre-wrap;">${p.text}</div>` : ""}
               ${p.imageUrl ? `<img src="${p.imageUrl}" class="prof-post-img" alt="صورة">` : ""}
 
-              <div style="margin-top: 6px; font-size: 11px; color: #1e3a8a; font-weight: bold;">
+              <div style="margin-top: 6px; font-size: 11px; color: #3498db; font-weight: bold;">
                 <i class="fa-solid fa-heart"></i> ${likesCount} إعجاب
                 &nbsp;&nbsp;
                 <i class="fa-solid fa-comment"></i> ${commentsCount} تعليق
@@ -538,7 +526,7 @@
               <a href="${g.imageUrl}" target="_blank">
                 <img src="${g.imageUrl}" class="prof-photo-thumb" alt="صورة">
               </a>
-              <div style="font-size:10px; color:#0f172a; font-weight:bold; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              <div style="font-size:10px; color:#2c3e50; font-weight:bold; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                 ${g.title || "صورة"}
               </div>
             </div>
