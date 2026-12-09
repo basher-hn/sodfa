@@ -1,5 +1,5 @@
 /* layout.js - المحرك المركزي لموقع صدفة حلوة */
-/* تصميم 3D نيومورفيزم زجاجي مجسم للهواتف الذكية */
+/* تصميم 3D زجاجي مجسم للهواتف الذكية - ألوان: ثلجي، رمادي، أبيض، حبري */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -192,7 +192,7 @@ const SodfaLayout = {
       .page-nav-btn:not(:disabled),
       .feed-divider-bar,
       .pub-plus-badge {
-        background: linear-gradient(135deg, ${accentPrimary} 0%, ${c71} 100%) !important;
+        background: linear-gradient(180deg, ${accentPrimary} 0%, ${c71} 100%) !important;
         color: #ffffff !important;
         border-color: ${accentBorder} !important;
       }
@@ -278,15 +278,15 @@ const SodfaLayout = {
         :root {
           --color-ice: #e0f2fe;
           --color-ice-glow: #93c5fd;
-          --color-gray-silver: #d1d9e6;
+          --color-gray-silver: #cbd5e1;
           --color-gray-dark: #64748b;
           --color-white: #ffffff;
-          --color-ink: #2c3e50;
+          --color-ink: #0f172a;
           --color-ink-light: #1e293b;
           --color-ink-navy: #1e3a8a;
-          --glass-bg: #eef2f7;
-          --glass-border: 1px solid rgba(255, 255, 255, 0.85);
-          --glass-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+          --glass-bg: rgba(255, 255, 255, 0.94);
+          --glass-border: 1px solid rgba(255, 255, 255, 0.9);
+          --glass-shadow: 0 8px 24px rgba(15, 32, 67, 0.12);
         }
 
         * {
@@ -297,11 +297,12 @@ const SodfaLayout = {
         body {
           margin: 0;
           padding: 6px 6px 74px 6px;
-          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-          background: radial-gradient(circle at 20% 0%, #ffffff 0%, #eef2f7 55%, #e0e5ec 100%);
+          font-family: Tahoma, Arial, sans-serif;
+          background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 50%, #e0f2fe 100%);
           background-attachment: fixed;
           color: var(--color-ink);
           text-align: right;
+          direction: rtl;
         }
 
         .site-wrapper {
@@ -319,43 +320,53 @@ const SodfaLayout = {
           display: none !important;
         }
 
-        /* ستايل البطاقات النيومورفيزم 3D من الثيم مع الحفاظ على قياسات 6px و 8px */
+        /* التصميم الزجاجي المجسم 3D */
         .glass-box {
-          background: linear-gradient(145deg, #f4f7fb, #e6ebf2);
-          border-radius: 6px;
-          padding: 8px;
-          margin: 6px;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 6px 6px 14px #d1d9e6, -6px -6px 14px #ffffff;
-          transition: transform 0.25s ease, box-shadow 0.25s ease;
+          background: var(--glass-bg);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          border-radius: 12px;
+          padding: 10px;
+          margin: 8px 4px;
+          border-top: 2px solid rgba(255, 255, 255, 0.95);
+          border-left: 1px solid rgba(255, 255, 255, 0.85);
+          border-right: 1px solid rgba(203, 213, 225, 0.7);
+          border-bottom: 3px solid rgba(15, 23, 42, 0.28);
+          box-shadow: var(--glass-shadow), inset 0 1px 0 #ffffff;
         }
 
         /* الهيدر 3D المحمول */
         .mobile-header-3d {
-          background: #eef2f7;
-          border-radius: 6px;
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.9) 100%);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border-radius: 12px;
           padding: 8px;
-          margin: 6px;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+          margin: 4px 4px 8px 4px;
+          border-top: 2px solid #ffffff;
+          border-left: 1px solid rgba(255, 255, 255, 0.9);
+          border-right: 1px solid #bae6fd;
+          border-bottom: 3px solid var(--color-ice-glow);
+          box-shadow: 0 8px 20px rgba(2, 132, 199, 0.14), inset 0 1px 0 #ffffff;
         }
 
         .mobile-brand-row {
           text-align: center;
-          padding: 8px;
-          background: linear-gradient(135deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
-          border-radius: 6px;
-          border-top: 1px solid rgba(255, 255, 255, 0.45);
-          box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
-          margin-bottom: 6px;
+          padding: 6px;
+          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
+          border-radius: 10px;
+          border-top: 1px solid rgba(255, 255, 255, 0.35);
+          border-bottom: 3px solid #021a44;
+          box-shadow: 0 4px 10px rgba(15, 23, 42, 0.3);
+          margin-bottom: 8px;
         }
 
         .mobile-brand-title {
           font-size: 19px;
-          font-weight: 900;
+          font-weight: bold;
           color: #ffffff;
           text-decoration: none;
-          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
           letter-spacing: 0.5px;
         }
 
@@ -365,43 +376,43 @@ const SodfaLayout = {
         }
 
         .mobile-user-bar {
-          display: table;
-          width: 100%;
-          padding: 2px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 2px 4px;
         }
 
         .mobile-user-pill {
-          display: inline-block;
-          background: #eef2f7;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          border-radius: 6px;
-          padding: 6px 8px;
+          display: flex;
+          align-items: center;
+          background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+          border: 1px solid #bae6fd;
+          border-bottom: 3px solid var(--color-ice-glow);
+          border-radius: 10px;
+          padding: 4px 8px;
           text-decoration: none;
           color: var(--color-ink);
-          box-shadow: 3px 3px 7px #d1d9e6, -3px -3px 7px #ffffff;
-          vertical-align: middle;
+          box-shadow: 0 3px 6px rgba(2, 132, 199, 0.1);
         }
 
         .mobile-user-avatar {
-          float: right;
           width: 32px;
           height: 32px;
-          border-radius: 6px;
+          border-radius: 8px;
           object-fit: cover;
-          border: 1.5px solid #ffffff;
-          box-shadow: 2px 2px 5px #d1d9e6;
+          border: 1px solid var(--color-ink-navy);
           margin-left: 6px;
         }
 
         .mobile-user-info {
-          float: right;
-          text-align: right;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
         }
 
         .mobile-user-name {
-          display: block;
           font-size: 11px;
-          font-weight: 800;
+          font-weight: bold;
           color: var(--color-ink-navy);
           max-width: 90px;
           white-space: nowrap;
@@ -410,38 +421,36 @@ const SodfaLayout = {
         }
 
         .mobile-user-rank {
-          display: block;
-          font-size: 8.5px;
+          font-size: 8px;
           color: var(--color-gray-dark);
-          font-weight: bold;
         }
 
         .mobile-header-actions {
-          float: left;
-          padding-top: 2px;
+          display: flex;
+          gap: 5px;
         }
 
         .mob-icon-btn {
-          display: inline-block;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           position: relative;
           width: 34px;
           height: 34px;
-          line-height: 32px;
-          text-align: center;
-          margin: 0 2px;
-          background: #eef2f7;
+          background: linear-gradient(180deg, #ffffff 0%, var(--color-ice) 100%);
           color: var(--color-ink-navy);
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          border-radius: 6px;
+          border: 1px solid #bae6fd;
+          border-bottom: 3px solid var(--color-ice-glow);
+          border-radius: 8px;
           cursor: pointer;
           text-decoration: none;
-          box-shadow: 3px 3px 7px #d1d9e6, -3px -3px 7px #ffffff;
+          box-shadow: 0 3px 6px rgba(15, 23, 42, 0.08);
           font-size: 14px;
-          vertical-align: middle;
         }
 
         .mob-icon-btn:active {
-          box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+          transform: translateY(1px);
+          border-bottom-width: 1px;
         }
 
         .mob-notif-badge {
@@ -453,14 +462,14 @@ const SodfaLayout = {
           font-size: 9px;
           font-weight: bold;
           padding: 1px 4px;
-          line-height: normal;
           border-radius: 6px;
           border: 1px solid #ffffff;
         }
 
         /* شريط التمرير الأفقي العلوي */
         .mob-nav-strip {
-          white-space: nowrap;
+          display: flex;
+          gap: 6px;
           overflow-x: auto;
           padding: 6px 2px;
           margin-top: 6px;
@@ -471,23 +480,28 @@ const SodfaLayout = {
         }
 
         .mob-nav-pill {
-          display: inline-block;
-          background: #eef2f7;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          flex-shrink: 0;
+          background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
           color: var(--color-ink-light);
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          border-radius: 6px;
+          border: 1px solid #cbd5e1;
+          border-bottom: 3px solid #94a3b8;
+          border-radius: 8px;
           padding: 6px 10px;
-          margin: 0 3px;
           font-size: 11px;
           font-weight: bold;
           text-decoration: none;
-          box-shadow: 2px 2px 6px #d1d9e6, -2px -2px 6px #ffffff;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
 
         .mob-nav-pill.active {
-          background: linear-gradient(135deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
+          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
           color: #ffffff;
-          box-shadow: 0 3px 8px rgba(30, 58, 138, 0.3);
+          border-color: var(--color-ink);
+          border-bottom: 3px solid #000000;
+          box-shadow: 0 3px 8px rgba(15, 23, 42, 0.25);
         }
 
         /* القائمة الجانبية 3D المتنقلة (Drawer) */
@@ -497,7 +511,7 @@ const SodfaLayout = {
           left: 0;
           width: 100%;
           height: 100%;
-          background: rgba(15, 23, 42, 0.52);
+          background: rgba(15, 23, 42, 0.55);
           backdrop-filter: blur(4px);
           z-index: 1000;
           opacity: 0;
@@ -513,16 +527,17 @@ const SodfaLayout = {
         .drawer-sidebar {
           position: fixed;
           top: 0;
-          right: -290px;
-          width: 280px;
+          right: -280px;
+          width: 270px;
           height: 100%;
-          background: #eef2f7;
-          box-shadow: -8px 0 24px rgba(15, 23, 42, 0.22);
+          background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+          box-shadow: -6px 0 26px rgba(15, 23, 42, 0.25);
           z-index: 1001;
           transition: right 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
-          padding: 8px;
-          border-left: 1px solid rgba(255, 255, 255, 0.9);
-          overflow-y: auto;
+          padding: 14px;
+          border-left: 2px solid var(--color-ice-glow);
+          display: flex;
+          flex-direction: column;
         }
 
         .drawer-overlay.open .drawer-sidebar {
@@ -530,81 +545,101 @@ const SodfaLayout = {
         }
 
         .drawer-header {
-          padding-bottom: 8px;
-          border-bottom: 1px solid #d1d9e6;
-          margin-bottom: 8px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding-bottom: 12px;
+          border-bottom: 1px solid var(--color-gray-silver);
+          margin-bottom: 12px;
+        }
+
+        .drawer-user-info {
+          display: flex;
+          align-items: center;
+          gap: 8px;
         }
 
         .drawer-avatar {
-          float: right;
           width: 44px;
           height: 44px;
-          border-radius: 6px;
+          border-radius: 8px;
           object-fit: cover;
-          border: 2px solid #ffffff;
-          box-shadow: 2px 2px 6px #d1d9e6;
-          margin-left: 8px;
+          border: 2px solid var(--color-ink-navy);
         }
 
         .drawer-close {
-          float: left;
           width: 32px;
           height: 32px;
-          border-radius: 6px;
-          background: #eef2f7;
-          color: #e74c3c;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
+          border-radius: 8px;
+          background: linear-gradient(180deg, #ffffff 0%, #fee2e2 100%);
+          color: #ef4444;
+          border: 1px solid #fca5a5;
+          border-bottom: 3px solid #ef4444;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           cursor: pointer;
         }
 
+        .drawer-menu-list {
+          flex: 1;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+
         .drawer-item {
-          display: block;
-          width: 100%;
-          padding: 8px 10px;
-          margin: 6px 0;
-          border-radius: 6px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 10px 12px;
+          border-radius: 8px;
           text-decoration: none;
           color: var(--color-ink);
-          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-          font-size: 12.5px;
+          font-family: Tahoma, Arial, sans-serif;
+          font-size: 13px;
           font-weight: bold;
-          background: #eef2f7;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 3px 3px 7px #d1d9e6, -3px -3px 7px #ffffff;
-          text-align: right;
+          background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+          border: 1px solid var(--color-gray-silver);
+          border-bottom: 3px solid #cbd5e1;
+          transition: all 0.2s;
           cursor: pointer;
         }
 
         .drawer-item:active {
-          box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+          transform: translateY(1px);
+          border-bottom-width: 1px;
         }
 
         .drawer-item.active {
-          background: linear-gradient(135deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
+          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
           color: #ffffff;
+          border-color: var(--color-ink);
+          border-bottom: 3px solid #021a44;
         }
 
         .drawer-item i {
           width: 18px;
           text-align: center;
-          font-size: 13px;
-          margin-left: 6px;
+          font-size: 14px;
         }
 
         .drawer-item.admin-only {
-          background: linear-gradient(145deg, #fef3c7, #fde68a);
+          background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
           color: #92400e;
+          border-color: #fcd34d;
+          border-bottom: 3px solid #b45309;
         }
 
         /* لوحة التحكم بالألوان السبعة */
         .color-studio-box {
-          background: #eef2f7;
-          border: 1px solid rgba(255, 255, 255, 0.85);
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          border-bottom: 3px solid var(--color-ink-navy);
           border-radius: 6px;
           padding: 8px;
           margin: 6px 0;
-          box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
         }
 
         .color-studio-title {
@@ -620,17 +655,16 @@ const SodfaLayout = {
           margin: 3px;
           padding: 6px 4px;
           border-radius: 6px;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          background: #eef2f7;
-          box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
+          border: 1px solid #cbd5e1;
+          background: #f8fafc;
           text-align: center;
           cursor: pointer;
           vertical-align: top;
         }
 
         .old-color-chip.selected-old {
-          box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
-          border: 1px solid var(--color-ink-navy);
+          border: 2px solid var(--color-ink-navy);
+          background: var(--color-ice);
         }
 
         .old-color-swatch {
@@ -638,7 +672,7 @@ const SodfaLayout = {
           width: 100%;
           height: 20px;
           border-radius: 6px;
-          border: 1px solid rgba(15, 23, 42, 0.2);
+          border: 1px solid rgba(15, 23, 42, 0.25);
           margin-bottom: 3px;
         }
 
@@ -655,13 +689,13 @@ const SodfaLayout = {
           height: 24px;
           border-radius: 6px;
           margin: 2px;
-          border: 1.5px solid #ffffff;
-          box-shadow: 2px 2px 4px #d1d9e6;
+          border: 1px solid rgba(15, 23, 42, 0.25);
           cursor: pointer;
         }
 
         .new-color-dot-btn.picked-new {
-          border: 2px solid var(--color-ink-navy);
+          border: 2px solid var(--color-ink);
+          box-shadow: 0 0 0 2px var(--color-ice-glow);
         }
 
         /* شريط التنقل السفلي الثابت للجوال */
@@ -670,32 +704,35 @@ const SodfaLayout = {
           bottom: 0;
           left: 0;
           right: 0;
-          background: #eef2f7;
-          border-top: 1px solid rgba(255, 255, 255, 0.9);
-          box-shadow: 0 -6px 16px rgba(209, 217, 230, 0.8);
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.92) 100%);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          border-top: 2px solid #ffffff;
+          border-bottom: 1px solid #bae6fd;
+          box-shadow: 0 -4px 16px rgba(15, 32, 67, 0.12);
+          display: flex;
+          justify-content: space-around;
           padding: 6px 0;
           z-index: 999;
-          text-align: center;
         }
 
         .bottom-tab-item {
-          display: inline-block;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 2px;
           text-decoration: none;
           color: var(--color-gray-dark);
           font-size: 10px;
           font-weight: bold;
-          width: 19%;
-          text-align: center;
-          vertical-align: middle;
+          flex: 1;
         }
 
         .bottom-tab-item i {
-          display: block;
-          width: 34px;
-          margin: 0 auto 2px auto;
-          font-size: 15px;
-          padding: 4px;
-          border-radius: 6px;
+          font-size: 16px;
+          padding: 4px 10px;
+          border-radius: 8px;
+          transition: all 0.2s;
         }
 
         .bottom-tab-item.active {
@@ -703,25 +740,25 @@ const SodfaLayout = {
         }
 
         .bottom-tab-item.active i {
-          background: #eef2f7;
+          background: linear-gradient(180deg, var(--color-ice) 0%, var(--color-ice-glow) 100%);
           color: var(--color-ink-navy);
-          box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+          box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(2, 132, 199, 0.2);
         }
 
-        /* حقول الإدخال والأزرار 3D النيومورفيزم */
+        /* حقول الإدخال والأزرار 3D المشتركة */
         .glass-input, .glass-textarea {
           display: block;
           width: 100%;
-          padding: 8px;
+          padding: 9px 11px;
           margin: 6px 0;
-          border-radius: 6px;
-          border: 1px solid rgba(255, 255, 255, 0.75);
-          background: #eef2f7;
+          border-radius: 8px;
+          border: 1px solid #cbd5e1;
+          background: rgba(255, 255, 255, 0.95);
           color: var(--color-ink);
-          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          font-family: Tahoma, Arial, sans-serif;
           font-size: 13px;
           text-align: right;
-          box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+          box-shadow: inset 0 2px 4px rgba(2, 132, 199, 0.05);
           outline: none;
         }
 
@@ -734,10 +771,11 @@ const SodfaLayout = {
           display: table;
           width: 100%;
           margin: 6px 0;
-          background: #eef2f7;
-          border: 1px solid rgba(255, 255, 255, 0.75);
-          border-radius: 6px;
-          box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+          background: rgba(255, 255, 255, 0.95);
+          border: 1px solid #cbd5e1;
+          border-bottom: 2px solid #94a3b8;
+          border-radius: 8px;
+          box-shadow: inset 0 2px 4px rgba(2, 132, 199, 0.05);
         }
 
         .input-icon-cell {
@@ -747,7 +785,7 @@ const SodfaLayout = {
           vertical-align: middle;
           color: var(--color-ink-navy);
           font-size: 14px;
-          border-left: 1px solid #d1d9e6;
+          border-left: 1px solid var(--color-ice);
         }
 
         .input-field-cell {
@@ -759,8 +797,8 @@ const SodfaLayout = {
           width: 100%;
           border: none;
           background: transparent;
-          padding: 8px;
-          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          padding: 9px 10px;
+          font-family: Tahoma, Arial, sans-serif;
           font-size: 13px;
           color: var(--color-ink);
           text-align: right;
@@ -769,96 +807,80 @@ const SodfaLayout = {
 
         .btn-3d {
           display: inline-block;
-          position: relative;
-          overflow: hidden;
-          background: linear-gradient(135deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
+          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
           color: #ffffff;
           border: none;
-          border-radius: 6px;
-          padding: 8px;
-          margin: 6px;
-          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          border-radius: 8px;
+          padding: 8px 14px;
+          margin: 4px;
+          font-family: Tahoma, Arial, sans-serif;
           font-size: 12px;
           font-weight: bold;
           cursor: pointer;
           text-decoration: none;
-          border-top: 1px solid rgba(255, 255, 255, 0.45);
-          box-shadow: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
+          border-top: 1px solid rgba(255, 255, 255, 0.35);
+          border-bottom: 3px solid #000000;
+          box-shadow: 0 4px 8px rgba(15, 23, 42, 0.2);
           text-align: center;
-          transition: all 0.25s ease;
-        }
-
-        .btn-3d::after {
-          content: '';
-          position: absolute;
-          top: -50%;
-          left: -50%;
-          width: 200%;
-          height: 200%;
-          background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-          transform: rotate(45deg);
-          animation: sodfaShine 3.2s infinite;
-        }
-
-        @keyframes sodfaShine {
-          0% { left: -120%; }
-          100% { left: 120%; }
         }
 
         .btn-3d:active {
-          transform: translateY(1px);
-          box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.25);
+          transform: translateY(2px);
+          border-bottom-width: 1px;
         }
 
         .btn-full {
           display: block;
-          width: calc(100% - 12px);
-          margin: 6px;
-          padding: 8px;
+          width: 100%;
+          margin: 6px 0;
+          padding: 10px 8px;
           font-size: 13px;
         }
 
         .btn-soft {
-          background: #eef2f7;
+          background: linear-gradient(180deg, #ffffff 0%, var(--color-ice) 100%);
           color: var(--color-ink-navy);
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 3px 3px 7px #d1d9e6, -3px -3px 7px #ffffff;
-        }
-
-        .btn-soft::after {
-          display: none;
+          border: 1px solid #bae6fd;
+          border-bottom: 3px solid var(--color-ice-glow);
+          box-shadow: 0 3px 6px rgba(15, 23, 42, 0.06);
         }
 
         .btn-emerald {
-          background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+          background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+          border-bottom: 3px solid #047857;
         }
 
         .btn-amber {
-          background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+          background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+          border-bottom: 3px solid #b45309;
         }
 
         .btn-violet {
-          background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+          background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+          border-bottom: 3px solid #5b21b6;
         }
 
         .btn-danger {
-          background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+          background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+          border-bottom: 3px solid #be123c;
         }
 
         .btn-google-3d {
           display: block;
-          width: calc(100% - 12px);
-          margin: 6px;
-          padding: 8px;
-          border-radius: 6px;
-          background: #eef2f7;
+          width: 100%;
+          margin: 6px 0;
+          padding: 10px 8px;
+          border-radius: 8px;
+          background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
           color: var(--color-ink);
-          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          font-family: Tahoma, Arial, sans-serif;
           font-size: 13px;
           font-weight: bold;
           cursor: pointer;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
+          border: 1px solid #cbd5e1;
+          border-top: 2px solid #ffffff;
+          border-bottom: 3px solid #94a3b8;
+          box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10);
         }
 
         .google-icon-badge {
@@ -870,8 +892,8 @@ const SodfaLayout = {
 
         .auth-card {
           max-width: 440px;
-          margin: 6px auto;
-          padding: 8px;
+          margin: 14px auto;
+          padding: 12px;
           text-align: center;
         }
 
@@ -880,12 +902,14 @@ const SodfaLayout = {
           width: 52px;
           height: 52px;
           line-height: 52px;
-          border-radius: 6px;
+          border-radius: 10px;
           margin: 6px;
           font-size: 22px;
           color: #ffffff;
-          background: linear-gradient(135deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
-          box-shadow: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
+          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
+          border-top: 1px solid rgba(255, 255, 255, 0.4);
+          border-bottom: 3px solid #021a44;
+          box-shadow: 0 6px 14px rgba(15, 23, 42, 0.25);
         }
 
         .auth-divider {
@@ -898,17 +922,16 @@ const SodfaLayout = {
         }
 
         .auth-divider span {
-          background: #eef2f7;
+          background: #f8fafc;
           padding: 0 10px;
           border-radius: 6px;
         }
 
         .rank-badge {
           display: inline-block;
-          background: #eef2f7;
+          background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
           color: #92400e;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 2px 2px 4px #d1d9e6, -2px -2px 4px #ffffff;
+          border: 1px solid #fcd34d;
           border-radius: 6px;
           padding: 2px 6px;
           margin: 1px 3px;
@@ -917,13 +940,12 @@ const SodfaLayout = {
         }
 
         .status-banner {
-          background: #eef2f7;
+          background: var(--color-ice);
           color: var(--color-ink-navy);
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
-          border-radius: 6px;
+          border: 1px solid var(--color-ice-glow);
+          border-radius: 8px;
           padding: 8px;
-          margin: 6px;
+          margin: 6px 4px;
           font-size: 12px;
           text-align: center;
           font-weight: bold;
@@ -933,9 +955,12 @@ const SodfaLayout = {
           font-size: 14px;
           font-weight: bold;
           color: var(--color-ink-navy);
-          padding: 8px;
-          margin: 6px 0;
-          border-bottom: 1px solid #d1d9e6;
+          padding: 6px 2px;
+          margin: 4px;
+          border-bottom: 1px solid var(--color-ice-glow);
+          display: flex;
+          align-items: center;
+          gap: 6px;
         }
 
         .footer-box {
@@ -995,14 +1020,14 @@ const SodfaLayout = {
         <div style="text-align:center;">${paletteDotsHtml}</div>
 
         <div style="margin-top:6px;">
-          <input type="text" id="customReplacementHexInput" class="glass-input" style="margin:4px 0; padding:8px; font-size:11px; text-align:left;" value="${activeNew}" placeholder="#09A8EC" />
+          <input type="text" id="customReplacementHexInput" class="glass-input" style="margin:4px 0; padding:6px; font-size:11px; text-align:left;" value="${activeNew}" placeholder="#09A8EC" />
         </div>
 
         <div class="clearfix" style="margin-top:4px;">
-          <button type="button" class="btn-3d" style="float:right; margin:2px 0; padding:8px 10px; font-size:11px;" onclick="SodfaLayout.applySingleColorChange()">
+          <button type="button" class="btn-3d" style="float:right; margin:2px 0; padding:6px 10px; font-size:11px;" onclick="SodfaLayout.applySingleColorChange()">
             <i class="fa-solid fa-check"></i> تطبيق اللون
           </button>
-          <button type="button" class="btn-3d btn-soft" style="float:left; margin:2px 0; padding:8px 10px; font-size:11px;" onclick="SodfaLayout.resetSevenColors()">
+          <button type="button" class="btn-3d btn-soft" style="float:left; margin:2px 0; padding:6px 10px; font-size:11px;" onclick="SodfaLayout.resetSevenColors()">
             <i class="fa-solid fa-rotate-left"></i> استعادة السبعة
           </button>
         </div>
@@ -1264,8 +1289,8 @@ const SodfaLayout = {
           </a>
         </div>
 
-        <div class="mobile-user-bar clearfix">
-          <a href="profile.html" class="mobile-user-pill clearfix">
+        <div class="mobile-user-bar">
+          <a href="profile.html" class="mobile-user-pill">
             <img src="${userAvatar}" class="mobile-user-avatar" alt="avatar">
             <div class="mobile-user-info">
               <span class="mobile-user-name">${userName}</span>
@@ -1296,15 +1321,17 @@ const SodfaLayout = {
       <!-- القائمة الجانبية (Drawer) -->
       <div class="drawer-overlay" id="sideDrawerOverlay">
         <div class="drawer-sidebar">
-          <div class="drawer-header clearfix">
+          <div class="drawer-header">
+            <div class="drawer-user-info">
+              <img src="${userAvatar}" class="drawer-avatar" alt="avatar">
+              <div>
+                <strong style="font-size:13px; color:var(--color-ink-navy);">${userName}</strong>
+                <div style="font-size:10px; color:var(--color-gray-dark);">${userRank}</div>
+              </div>
+            </div>
             <button type="button" class="drawer-close" id="drawerCloseBtn">
               <i class="fa-solid fa-xmark"></i>
             </button>
-            <img src="${userAvatar}" class="drawer-avatar" alt="avatar">
-            <div style="overflow:hidden; padding-top:2px;">
-              <strong style="font-size:13px; color:var(--color-ink-navy);">${userName}</strong>
-              <div style="font-size:10px; color:var(--color-gray-dark);">${userRank}</div>
-            </div>
           </div>
 
           <div class="drawer-menu-list">
@@ -1361,8 +1388,8 @@ const SodfaLayout = {
               ${SodfaLayout.renderSevenColorStudioHtml()}
             </div>
 
-            <div style="margin-top:8px; padding-top:8px; border-top:1px solid #d1d9e6;">
-              <button type="button" class="drawer-item" id="drawerLogoutBtn">
+            <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--color-gray-silver);">
+              <button type="button" class="drawer-item" style="width:100%; text-align:right;" id="drawerLogoutBtn">
                 <i class="fa-solid fa-right-from-bracket" style="color:#ef4444;"></i> تسجيل الخروج
               </button>
             </div>
