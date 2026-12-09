@@ -11,8 +11,9 @@
       height: 150px;
       border-radius: 6px;
       overflow: hidden;
-      border: 1px solid #bae6fd;
-      background: linear-gradient(135deg, #1e3a8a 0%, #64748b 50%, #bae6fd 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.12);
       text-align: center;
     }
 
@@ -30,17 +31,16 @@
       right: 0;
       width: 175px;
       margin: 0 auto;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.94) 100%);
-      color: #0f172a;
-      border: 1px solid #ffffff;
-      border-bottom: 3px solid #93c5fd;
+      background: rgba(238, 242, 247, 0.95);
+      color: #2c3e50;
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 6px;
       padding: 8px;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 12px;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+      box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
     }
 
     .edit-avatar-center-wrap {
@@ -54,11 +54,10 @@
       width: 88px;
       height: 88px;
       border-radius: 6px;
-      padding: 3px;
-      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-      border: 2px solid #ffffff;
-      border-bottom: 3px solid #93c5fd;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      padding: 4px;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 6px 6px 12px #d1d9e6, -6px -6px 12px #ffffff;
     }
 
     .edit-avatar-img {
@@ -72,7 +71,7 @@
     .field-label-title {
       font-size: 12px;
       font-weight: bold;
-      color: #1e3a8a;
+      color: #3498db;
       margin: 8px 6px 2px 6px;
       text-align: right;
     }
@@ -97,17 +96,17 @@
       font-size: 13px;
       font-weight: bold;
       cursor: pointer;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      border-bottom: 3px solid #94a3b8;
+      background: #eef2f7;
+      color: #2c3e50;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
     }
 
     .gender-toggle-pill.active {
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      border-color: #0f172a;
-      border-bottom: 3px solid #020617;
+      border: none;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
     }
   </style>
 </head>
@@ -121,7 +120,6 @@
         <i class="fa-solid fa-pen-to-square"></i> تعديل الملف الشخصي
       </div>
 
-      <!-- معاينة وتغيير صورة الغلاف -->
       <div class="edit-cover-box">
         <img id="editCoverPreview" src="" alt="غلاف" class="edit-cover-preview hidden">
         <input type="file" id="coverFileInput" accept="image/*" class="hidden" onchange="previewSelectedCover()">
@@ -130,7 +128,6 @@
         </button>
       </div>
 
-      <!-- معاينة وتغيير الصورة الشخصية -->
       <div class="edit-avatar-center-wrap">
         <div class="edit-avatar-frame">
           <img id="editAvatarPreview" src="male.jpg" alt="صورة شخصية" class="edit-avatar-img">
@@ -143,7 +140,6 @@
         </div>
       </div>
 
-      <!-- حقل الاسم المستعار -->
       <div class="field-label-title">الاسم المستعار</div>
       <div class="input-group-table">
         <div class="input-icon-cell"><i class="fa-solid fa-user-pen"></i></div>
@@ -152,7 +148,6 @@
         </div>
       </div>
 
-      <!-- حقل المدينة -->
       <div class="field-label-title">المدينة</div>
       <div class="input-group-table">
         <div class="input-icon-cell"><i class="fa-solid fa-location-dot"></i></div>
@@ -161,7 +156,6 @@
         </div>
       </div>
 
-      <!-- اختيار الجنس -->
       <div class="field-label-title">الجنس</div>
       <div class="gender-row-table">
         <div class="gender-row-cell">
@@ -176,13 +170,11 @@
         </div>
       </div>
 
-      <!-- حقل النبذة التعريفية -->
       <div class="field-label-title">نبذة عني</div>
       <textarea id="editBioInput" class="glass-textarea" placeholder="اكتب نبذة قصيرة عنك..."></textarea>
 
       <div id="editStatusBanner" class="status-banner hidden"></div>
 
-      <!-- أزرار الحفظ والرجوع -->
       <div style="text-align: center; margin-top: 8px;">
         <button type="button" id="saveProfileBtn" class="btn-3d" style="padding: 10px 22px; font-size: 13px;" onclick="saveProfileChanges()">
           <i class="fa-solid fa-circle-check"></i> حفظ التغييرات
