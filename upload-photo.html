@@ -5,17 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>صدفة حلوة - تفاصيل وتنزيل الصور</title>
   <style>
-    /* بطاقة عرض وتفاصيل الصورة الواحدة (Server View) */
     .server-photo-showcase {
       position: relative;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 1px solid #bae6fd;
-      border-bottom: 3px solid #1e3a8a;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
       text-align: center;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
     }
 
     .server-full-image {
@@ -26,22 +24,22 @@
       display: block;
       margin: 0 auto;
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 3px solid #ffffff;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
     }
 
-    /* جدول بيانات صاحب الصورة وتاريخ الرفع */
     .meta-info-card {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid #cbd5e1;
-      border-bottom: 3px solid #93c5fd;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
+      box-shadow: 6px 6px 12px #d1d9e6, -6px -6px 12px #ffffff;
     }
 
     .meta-row-item {
       padding: 7px 6px;
-      border-bottom: 1px dashed #cbd5e1;
+      border-bottom: 1px dashed #d1d9e6;
       font-size: 12px;
     }
 
@@ -50,13 +48,13 @@
     }
 
     .meta-key-label {
-      color: #64748b;
+      color: #5d6d7e;
       font-weight: bold;
       margin-left: 6px;
     }
 
     .meta-val-text {
-      color: #0f172a;
+      color: #2c3e50;
       font-weight: bold;
     }
 
@@ -66,11 +64,10 @@
       border-radius: 6px;
       vertical-align: middle;
       object-fit: cover;
-      border: 1px solid #1e3a8a;
+      border: 1.5px solid #3498db;
       margin-left: 5px;
     }
 
-    /* أزرار التحكم (تنزيل، حذف، إعجاب) */
     .detail-actions-table {
       display: table;
       width: 100%;
@@ -84,19 +81,19 @@
       padding: 2px;
     }
 
-    /* صناديق روابط المشاركة */
     .share-box-item {
-      background: rgba(241, 245, 249, 0.92);
-      border: 1px solid #cbd5e1;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
+      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
     }
 
     .share-box-title {
       font-size: 11px;
       font-weight: bold;
-      color: #1e3a8a;
+      color: #3498db;
       margin-bottom: 4px;
     }
 
@@ -123,13 +120,14 @@
       width: 100%;
       padding: 8px;
       border-radius: 6px;
-      border: 1px solid #bae6fd;
-      background: #ffffff;
-      color: #0f172a;
-      font-family: Tahoma, Arial, sans-serif;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: #eef2f7;
+      color: #2c3e50;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       text-align: left;
       outline: none;
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
     }
 
     .share-copy-btn {
@@ -137,16 +135,15 @@
       padding: 8px 4px;
       border-radius: 6px;
       border: none;
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: bold;
       cursor: pointer;
-      border-bottom: 3px solid #020617;
+      box-shadow: 3px 3px 8px rgba(52, 152, 219, 0.35);
     }
 
-    /* أزرار فلترة المعرض */
     .gallery-filter-table {
       display: table;
       width: 100%;
@@ -166,24 +163,23 @@
       margin: 4px 3px;
       padding: 8px 4px;
       border-radius: 6px;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 12px;
       font-weight: bold;
       cursor: pointer;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      border-bottom: 3px solid #94a3b8;
+      background: #eef2f7;
+      color: #2c3e50;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
     }
 
     .gal-filter-btn.active {
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      border-color: #0f172a;
-      border-bottom: 3px solid #020617;
+      border: none;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
     }
 
-    /* شبكة المعرض بنظام صفين متوازيين (2 جوه 2) */
     .gal-grid-table {
       display: table;
       width: 100%;
@@ -203,13 +199,10 @@
     .gallery-card-3d {
       margin: 6px;
       padding: 8px;
-      background: rgba(255, 255, 255, 0.94);
-      border-top: 2px solid #ffffff;
-      border-left: 1px solid #ffffff;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 3px solid #93c5fd;
+      background: linear-gradient(145deg, #f0f4f8, #e6e9ef);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10), inset 0 1px 0 #ffffff;
+      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
     }
 
     .gal-photo-frame {
@@ -218,9 +211,10 @@
       height: 145px;
       border-radius: 6px;
       overflow: hidden;
-      border: 1px solid #bae6fd;
-      background: #f1f5f9;
+      border: 2px solid #ffffff;
+      background: #eef2f7;
       cursor: pointer;
+      box-shadow: inset 3px 3px 6px #d1d9e6;
     }
 
     .gal-photo-img {
@@ -230,29 +224,27 @@
       display: block;
     }
 
-    /* أيقونة تفاصيل الصورة في الزاوية العلوية اليمنى */
     .gal-corner-info-icon {
       position: absolute;
       top: 6px;
       right: 6px;
       z-index: 10;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(52, 152, 219, 0.92);
       color: #ffffff;
-      border: 1px solid #7dd3fc;
       border-radius: 6px;
       padding: 5px 7px;
       font-size: 11px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
     .gal-corner-info-icon i {
-      color: #7dd3fc;
+      color: #ffffff;
     }
 
     .gal-photo-caption {
       font-size: 11px;
       font-weight: bold;
-      color: #0f172a;
+      color: #2c3e50;
       margin: 6px 0 3px 0;
       white-space: nowrap;
       overflow: hidden;
@@ -261,7 +253,7 @@
 
     .gal-owner-sub {
       font-size: 10px;
-      color: #64748b;
+      color: #5d6d7e;
       margin-bottom: 6px;
       white-space: nowrap;
       overflow: hidden;
@@ -273,14 +265,14 @@
       width: 100%;
       padding: 8px 4px;
       border-radius: 6px;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 10px;
       font-weight: bold;
       cursor: pointer;
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      border: 1px solid #0f172a;
-      border-bottom: 2px solid #020617;
+      border: none;
+      box-shadow: 3px 3px 8px rgba(52, 152, 219, 0.35);
       text-align: center;
       text-decoration: none;
     }
@@ -293,7 +285,6 @@
 
     <div id="galleryPageWrapper" class="hidden">
 
-      <!-- 1. واجهة تفاصيل وتنزيل الصورة -->
       <div id="singlePhotoDetailView" class="glass-box hidden">
         <div class="section-heading clearfix" style="display: block;">
           <span style="float:right; padding-top:4px;">
@@ -329,7 +320,7 @@
         <div class="meta-info-card">
           <div class="meta-row-item">
             <span class="meta-key-label"><i class="fa-solid fa-user"></i> صاحب الصورة:</span>
-            <a id="detailOwnerLink" href="profile.html" style="text-decoration:none; color:#1e3a8a; font-weight:bold;">
+            <a id="detailOwnerLink" href="profile.html" style="text-decoration:none; color:#3498db; font-weight:bold;">
               <img id="detailOwnerAvatar" src="male.jpg" class="owner-mini-avatar" alt="صورة">
               <span id="detailOwnerName">المشترك</span>
             </a>
@@ -397,7 +388,6 @@
         </div>
       </div>
 
-      <!-- 2. واجهة معرض الصور العام -->
       <div id="galleryListView">
         <div class="glass-box clearfix">
           <div class="section-heading clearfix" style="display: block;">
@@ -488,7 +478,7 @@
 
           <div class="gal-photo-caption">${g.title || "صورة"}</div>
           <div class="gal-owner-sub">
-            <i class="fa-solid fa-user" style="color:#1e3a8a;"></i> ${g.authorName || "عضو"}
+            <i class="fa-solid fa-user" style="color:#3498db;"></i> ${g.authorName || "عضو"}
           </div>
 
           <button type="button" class="gal-mini-btn" onclick="openPhotoDetails('${g.id}')">
@@ -558,9 +548,9 @@
 
       const likeBtn = document.getElementById("detailLikeBtn");
       likeBtn.style.background = isLiked
-        ? "linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%)"
-        : "linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%)";
-      likeBtn.style.color = isLiked ? "#ffffff" : "#1e3a8a";
+        ? "linear-gradient(135deg, #3498db 0%, #2980b9 100%)"
+        : "#eef2f7";
+      likeBtn.style.color = isLiked ? "#ffffff" : "#3498db";
       likeBtn.onclick = () => togglePhotoLike(g.id, g.authorUid);
 
       document.getElementById("detailDownloadBtn").onclick = () => downloadPhotoFile(g.imageUrl, g.id);
