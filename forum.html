@@ -7,51 +7,41 @@
   <style>
     .clear { clear: both; }
 
-    /* الحاوية الزجاجية 3D بنمط Bento */
     .f3d-glass-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.98) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: #eef2f7;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 1.5px solid #ffffff;
-      border-left: 1.5px solid #ffffff;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 2px solid #94a3b8;
-      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.12), -3px -3px 8px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
       text-align: right;
     }
 
-    /* الشريط الحبري الزجاجي اللامع */
     .f3d-gloss-header {
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      padding: 8px;
+      padding: 8px 10px;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.65);
-      border-bottom: 2px solid #020617;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.32);
     }
 
-    /* حقول الإدخال المحفورة 3D */
     .f3d-input, .f3d-textarea {
       width: 100%;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
+      background: #eef2f7;
+      border: 2px dashed rgba(52, 152, 219, 0.35);
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
       font-size: 13px;
       font-weight: bold;
-      font-family: Tahoma, Arial, sans-serif;
-      color: #0f172a;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #2c3e50;
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
-      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.28);
+      box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
     }
 
     .f3d-textarea {
@@ -60,30 +50,25 @@
       resize: vertical;
     }
 
-    /* زر إنشاء موضوع جديد */
     .f3d-create-btn {
       display: block;
       width: calc(100% - 12px);
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff !important;
-      padding: 8px;
+      padding: 10px 8px;
       margin: 6px;
       border-radius: 6px;
       text-align: center;
       font-size: 13.5px;
       font-weight: bold;
       border: none;
-      border-top: 1.5px solid rgba(255, 255, 255, 0.7);
-      border-bottom: 3px solid #020617;
-      box-shadow: 3px 3px 8px rgba(15, 23, 42, 0.28);
+      box-shadow: 4px 4px 10px rgba(52, 152, 219, 0.35);
       cursor: pointer;
     }
     .f3d-create-btn:active {
-      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.35);
-      transform: translateY(1px);
+      transform: scale(0.98);
     }
 
-    /* تبويبات الفرز */
     .f3d-tabs-row {
       margin-top: 6px;
       font-size: 0;
@@ -93,34 +78,31 @@
       display: inline-block;
       width: 49%;
       margin: 0 0.5%;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #475569;
+      background: #eef2f7;
+      color: #2c3e50;
       padding: 8px 4px;
       border-radius: 6px;
       text-align: center;
       font-size: 12px;
       font-weight: bold;
-      border: 1px solid #cbd5e1;
-      border-bottom: 2px solid #94a3b8;
-      box-shadow: 2px 2px 5px rgba(148, 163, 184, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
       cursor: pointer;
     }
     .f3d-tab.active {
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      border-color: #0f172a;
-      border-top: 1px solid rgba(255, 255, 255, 0.65);
-      border-bottom: 2px solid #020617;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.28);
+      border: none;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
     }
 
-    /* شريط أدوات التنسيق */
     .f3d-toolbar-strip {
-      background: #f8fafc;
+      background: #eef2f7;
       border-radius: 6px;
       padding: 6px;
       margin: 6px 0;
-      border: 1px solid #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
       text-align: center;
     }
     .f3d-tool-btn {
@@ -130,13 +112,12 @@
       height: 34px;
       line-height: 32px;
       text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-      color: #1e3a8a !important;
+      background: #eef2f7;
+      color: #3498db !important;
       border-radius: 6px;
       margin: 2px;
-      border: 1px solid #bae6fd;
-      border-bottom: 2px solid #7dd3fc;
-      box-shadow: 2px 2px 4px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
       cursor: pointer;
       vertical-align: middle;
     }
@@ -146,13 +127,13 @@
       bottom: 40px;
       right: 0;
       width: 186px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-bottom: 3px solid #1e3a8a;
+      background: rgba(238, 242, 247, 0.98);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
       padding: 8px;
       z-index: 200;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+      box-shadow: 8px 8px 18px #d1d9e6, -6px -6px 14px #ffffff;
       text-align: center;
       line-height: normal;
     }
@@ -164,7 +145,7 @@
       border-radius: 6px;
       margin: 3px;
       cursor: pointer;
-      border: 1px solid #cbd5e1;
+      border: 1.5px solid #ffffff;
     }
 
     .f3d-smiley-btn {
@@ -174,17 +155,14 @@
       cursor: pointer;
     }
 
-    /* بطاقة الموضوع 3D */
     .f3d-topic-row {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.97) 0%, rgba(241, 245, 249, 0.98) 100%);
+      background: linear-gradient(145deg, #f0f4f8, #e6e9ef);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 1.5px solid #ffffff;
-      border-left: 1.5px solid #ffffff;
-      border-right: 4px solid #1e3a8a;
-      border-bottom: 2px solid #94a3b8;
-      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.12), -3px -3px 8px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-right: 4px solid #3498db;
+      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
       text-align: right;
     }
 
@@ -192,11 +170,11 @@
       width: 50px;
       height: 50px;
       padding: 2px;
-      background: linear-gradient(145deg, #1e3a8a, #7dd3fc);
+      background: #eef2f7;
       border-radius: 6px;
       float: right;
       margin-left: 8px;
-      box-shadow: 2px 2px 6px rgba(15, 23, 42, 0.2);
+      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
     }
 
     .f3d-avatar-frame img {
@@ -217,7 +195,7 @@
       display: block;
       font-size: 14.5px;
       font-weight: 800;
-      color: #0f172a;
+      color: #2c3e50;
       line-height: 1.4;
       margin-bottom: 4px;
       text-decoration: none;
@@ -226,50 +204,50 @@
     .f3d-detail-line {
       font-size: 11.5px;
       font-weight: bold;
-      color: #64748b;
+      color: #5d6d7e;
       line-height: 1.5;
     }
 
     .f3d-rank-tag {
       display: inline-block;
-      background: #e0f2fe;
-      color: #1e3a8a;
+      background: rgba(52, 152, 219, 0.12);
+      color: #3498db;
       font-size: 9.5px;
       padding: 1px 6px;
       border-radius: 6px;
-      border: 1px solid #7dd3fc;
+      border: 1px solid rgba(52, 152, 219, 0.25);
       margin-right: 4px;
     }
 
     .f3d-bottom-strip {
       margin-top: 7px;
       padding-top: 6px;
-      border-top: 1px dashed #cbd5e1;
+      border-top: 1px dashed #d1d9e6;
       text-align: right;
     }
 
     .f3d-stat-pill {
       display: inline-block;
-      background: #f1f5f9;
-      color: #0f172a;
+      background: #eef2f7;
+      color: #2c3e50;
       padding: 4px 8px;
       border-radius: 6px;
       font-size: 11px;
       font-weight: bold;
-      border: 1px solid #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 2px 2px 4px #d1d9e6, inset -2px -2px 4px #ffffff;
       margin-left: 4px;
     }
 
     .f3d-read-pill {
       float: left;
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff !important;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 6px;
       font-size: 11px;
       font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.5);
-      box-shadow: 2px 2px 5px rgba(15, 23, 42, 0.25);
+      box-shadow: 3px 3px 8px rgba(52, 152, 219, 0.35);
       text-decoration: none;
     }
 
@@ -279,11 +257,12 @@
       height: 28px;
       line-height: 28px;
       text-align: center;
-      background: #f1f5f9;
-      color: #0f172a !important;
+      background: #eef2f7;
+      color: #e74c3c !important;
       border-radius: 6px;
       font-size: 11px;
-      border: 1px solid #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
       float: left;
     }
   </style>
@@ -293,12 +272,11 @@
     <div id="layout-header"></div>
 
     <div id="forumWrapper" class="hidden">
-      <!-- الهيدر وشريط البحث والفرز -->
       <div class="f3d-glass-panel">
         <div class="f3d-gloss-header" style="margin-bottom:6px;">
           <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
           <span>منتديات صدفة حلوة (<span id="topicsTotalCnt">0</span>)</span>
-          <span style="float:left; font-size:11px; color:#bae6fd;"><i class="fa-solid fa-comments"></i></span>
+          <span style="float:left; font-size:11px; color:#ffffff;"><i class="fa-solid fa-comments"></i></span>
           <div class="clear"></div>
         </div>
 
@@ -313,12 +291,10 @@
         </div>
       </div>
 
-      <!-- زر فتح صندوق موضوع جديد -->
       <button type="button" id="toggleNewTopicBtn" class="f3d-create-btn" onclick="document.getElementById('newTopicPanel').classList.toggle('hidden')">
         <i class="fa-solid fa-circle-plus"></i> إنشاء موضوع جديد
       </button>
 
-      <!-- لوحة كتابة الموضوع الجديد -->
       <div id="newTopicPanel" class="f3d-glass-panel hidden">
         <div class="f3d-gloss-header" style="margin-bottom:6px;">
           <i class="fa-solid fa-pen-nib"></i> إضافة موضوع جديد في صدفة حلوة
@@ -334,24 +310,22 @@
           <a href="javascript:void(0)" onclick="addTag('[u]','[/u]')" class="f3d-tool-btn" title="تحته خط"><i class="fa-solid fa-underline"></i></a>
           <a href="javascript:void(0)" onclick="addTag('[center]','[/center]')" class="f3d-tool-btn" title="توسيط"><i class="fa-solid fa-align-center"></i></a>
 
-          <!-- الألوان الـ 10 -->
           <div class="f3d-tool-btn" id="topicColorTrigger" title="ألوان الخط">
             <i class="fa-solid fa-palette"></i>
             <div class="f3d-popup-box hidden" id="topicColorBox">
-              <span class="f3d-color-dot" style="background:#0f172a;" onclick="pickTopicColor('#0f172a')"></span>
-              <span class="f3d-color-dot" style="background:#1e3a8a;" onclick="pickTopicColor('#1e3a8a')"></span>
-              <span class="f3d-color-dot" style="background:#0284c7;" onclick="pickTopicColor('#0284c7')"></span>
+              <span class="f3d-color-dot" style="background:#2c3e50;" onclick="pickTopicColor('#2c3e50')"></span>
+              <span class="f3d-color-dot" style="background:#3498db;" onclick="pickTopicColor('#3498db')"></span>
+              <span class="f3d-color-dot" style="background:#2980b9;" onclick="pickTopicColor('#2980b9')"></span>
               <span class="f3d-color-dot" style="background:#0d9488;" onclick="pickTopicColor('#0d9488')"></span>
-              <span class="f3d-color-dot" style="background:#059669;" onclick="pickTopicColor('#059669')"></span>
-              <span class="f3d-color-dot" style="background:#e11d48;" onclick="pickTopicColor('#e11d48')"></span>
+              <span class="f3d-color-dot" style="background:#2ecc71;" onclick="pickTopicColor('#2ecc71')"></span>
+              <span class="f3d-color-dot" style="background:#e74c3c;" onclick="pickTopicColor('#e74c3c')"></span>
               <span class="f3d-color-dot" style="background:#7c3aed;" onclick="pickTopicColor('#7c3aed')"></span>
               <span class="f3d-color-dot" style="background:#9333ea;" onclick="pickTopicColor('#9333ea')"></span>
               <span class="f3d-color-dot" style="background:#d97706;" onclick="pickTopicColor('#d97706')"></span>
-              <span class="f3d-color-dot" style="background:#475569;" onclick="pickTopicColor('#475569')"></span>
+              <span class="f3d-color-dot" style="background:#5d6d7e;" onclick="pickTopicColor('#5d6d7e')"></span>
             </div>
           </div>
 
-          <!-- السمايلات -->
           <div class="f3d-tool-btn" id="topicSmileyTrigger" title="سمايلات">
             <i class="fa-regular fa-face-smile"></i>
             <div class="f3d-popup-box hidden" id="topicSmileyBox">
@@ -381,9 +355,8 @@
         </button>
       </div>
 
-      <!-- قائمة المواضيع -->
       <div id="topicsList">
-        <div class="f3d-glass-panel" style="text-align:center; color:#64748b;">جاري تحميل المواضيع...</div>
+        <div class="f3d-glass-panel" style="text-align:center; color:#5d6d7e;">جاري تحميل المواضيع...</div>
       </div>
     </div>
 
@@ -397,7 +370,7 @@
     let usersLiveMap = {};
     let allTopicsCache = [];
     let currentSort = "newest";
-    let selectedTopicColor = "#0f172a";
+    let selectedTopicColor = "#2c3e50";
 
     SodfaLayout.init({
       pageType: "app",
@@ -502,8 +475,8 @@
 
         document.getElementById("tTitle").value = "";
         document.getElementById("tBody").value = "";
-        selectedTopicColor = "#0f172a";
-        document.getElementById("tBody").style.color = "#0f172a";
+        selectedTopicColor = "#2c3e50";
+        document.getElementById("tBody").style.color = "#2c3e50";
         document.getElementById("newTopicPanel").classList.add("hidden");
       } catch (e) {
         alert("حدث خطأ أثناء النشر: " + e.message);
@@ -568,7 +541,7 @@
       }
 
       if (!filtered.length) {
-        box.innerHTML = `<div class="f3d-glass-panel" style="text-align:center; color:#64748b;">لا توجد مواضيع مطابقة للبحث</div>`;
+        box.innerHTML = `<div class="f3d-glass-panel" style="text-align:center; color:#5d6d7e;">لا توجد مواضيع مطابقة للبحث</div>`;
         return;
       }
 
@@ -596,20 +569,20 @@
               <div class="f3d-topic-info">
                 <a href="topic.html?id=${t.id}" class="f3d-topic-link">${t.title || t.subject || "موضوع بدون عنوان"}</a>
                 <div class="f3d-detail-line">
-                  <a href="profile.html?uid=${uid}" style="color:#1e3a8a; text-decoration:none;">${liveAuthor}</a>
+                  <a href="profile.html?uid=${uid}" style="color:#3498db; text-decoration:none;">${liveAuthor}</a>
                   <span class="f3d-rank-tag">${liveRank}</span>
                 </div>
                 <div class="f3d-detail-line">
-                  <i class="fa-solid fa-clock" style="color:#1e3a8a; margin-left:3px;"></i> ${relTime}
+                  <i class="fa-solid fa-clock" style="color:#3498db; margin-left:3px;"></i> ${relTime}
                 </div>
               </div>
               <div class="clear"></div>
             </div>
 
             <div class="f3d-bottom-strip">
-              <span class="f3d-stat-pill"><i class="fa-solid fa-comments" style="color:#1e3a8a;"></i> ${rCount} ردود</span>
-              <span class="f3d-stat-pill"><i class="fa-solid fa-heart" style="color:#1e3a8a;"></i> ${likesCount}</span>
-              <span class="f3d-stat-pill"><i class="fa-solid fa-eye" style="color:#64748b;"></i> ${t.views || 0}</span>
+              <span class="f3d-stat-pill"><i class="fa-solid fa-comments" style="color:#3498db;"></i> ${rCount} ردود</span>
+              <span class="f3d-stat-pill"><i class="fa-solid fa-heart" style="color:#3498db;"></i> ${likesCount}</span>
+              <span class="f3d-stat-pill"><i class="fa-solid fa-eye" style="color:#5d6d7e;"></i> ${t.views || 0}</span>
               <a href="topic.html?id=${t.id}" class="f3d-read-pill">قراءة الموضوع »</a>
               <div class="clear"></div>
             </div>
