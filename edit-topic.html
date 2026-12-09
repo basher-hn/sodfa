@@ -8,30 +8,23 @@
     .clear { clear: both; }
 
     .et3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.98) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: #eef2f7;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 1.5px solid #ffffff;
-      border-left: 1.5px solid #ffffff;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 2px solid #94a3b8;
-      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.12), -3px -3px 8px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
       text-align: right;
     }
 
     .et3d-gloss-bar {
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      padding: 8px;
+      padding: 8px 10px;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.65);
-      border-bottom: 2px solid #020617;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.32);
       margin-bottom: 8px;
     }
 
@@ -39,25 +32,25 @@
       display: block;
       font-size: 12.5px;
       font-weight: bold;
-      color: #1e3a8a;
+      color: #3498db;
       margin: 6px 0 3px 0;
     }
 
     .et3d-input, .et3d-textarea {
       width: 100%;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
+      background: #eef2f7;
+      border: 2px dashed rgba(52, 152, 219, 0.35);
       border-radius: 6px;
       padding: 8px;
       margin: 4px 0 6px 0;
       font-size: 13.5px;
       font-weight: bold;
-      font-family: Tahoma, Arial, sans-serif;
-      color: #0f172a;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #2c3e50;
       text-align: right;
       unicode-bidi: plaintext;
       outline: none;
-      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.28);
+      box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
     }
 
     .et3d-textarea {
@@ -67,11 +60,12 @@
     }
 
     .et3d-toolbar-strip {
-      background: #f8fafc;
+      background: #eef2f7;
       border-radius: 6px;
       padding: 6px;
       margin: 6px 0;
-      border: 1px solid #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
       text-align: center;
     }
 
@@ -82,13 +76,12 @@
       height: 34px;
       line-height: 32px;
       text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-      color: #1e3a8a !important;
+      background: #eef2f7;
+      color: #3498db !important;
       border-radius: 6px;
       margin: 2px;
-      border: 1px solid #bae6fd;
-      border-bottom: 2px solid #7dd3fc;
-      box-shadow: 2px 2px 4px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
       cursor: pointer;
       vertical-align: middle;
     }
@@ -98,13 +91,13 @@
       bottom: 40px;
       right: 0;
       width: 186px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-bottom: 3px solid #1e3a8a;
+      background: rgba(238, 242, 247, 0.98);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
       padding: 8px;
       z-index: 200;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+      box-shadow: 8px 8px 18px #d1d9e6, -6px -6px 14px #ffffff;
       text-align: center;
       line-height: normal;
     }
@@ -116,7 +109,7 @@
       border-radius: 6px;
       margin: 3px;
       cursor: pointer;
-      border: 1px solid #cbd5e1;
+      border: 1.5px solid #ffffff;
     }
 
     .et3d-smiley-btn {
@@ -129,18 +122,16 @@
     .et3d-btn-primary {
       display: block;
       width: 100%;
-      padding: 8px;
+      padding: 10px 8px;
       margin-top: 6px;
       border-radius: 6px;
       border: none;
-      border-top: 1.5px solid rgba(255, 255, 255, 0.7);
-      border-bottom: 3px solid #020617;
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 13.5px;
       font-weight: bold;
-      box-shadow: 3px 3px 8px rgba(15, 23, 42, 0.28);
+      box-shadow: 4px 4px 10px rgba(52, 152, 219, 0.35);
       cursor: pointer;
       text-align: center;
     }
@@ -148,18 +139,18 @@
     .et3d-btn-glass {
       display: block;
       width: 100%;
-      padding: 8px;
+      padding: 9px 8px;
       margin-top: 6px;
       border-radius: 6px;
-      border: 1px solid #bae6fd;
-      border-bottom: 2px solid #7dd3fc;
-      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-      color: #1e3a8a !important;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: #eef2f7;
+      color: #3498db !important;
       font-size: 13px;
       font-weight: bold;
       text-align: center;
       text-decoration: none;
       cursor: pointer;
+      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
     }
   </style>
 </head>
@@ -186,16 +177,16 @@
         <div class="et3d-tool-btn" id="editColorTrigger" title="ألوان الخط">
           <i class="fa-solid fa-palette"></i>
           <div class="et3d-popup-box hidden" id="editColorBox">
-            <span class="et3d-color-dot" style="background:#0f172a;" onclick="pickEditColor('#0f172a')"></span>
-            <span class="et3d-color-dot" style="background:#1e3a8a;" onclick="pickEditColor('#1e3a8a')"></span>
-            <span class="et3d-color-dot" style="background:#0284c7;" onclick="pickEditColor('#0284c7')"></span>
+            <span class="et3d-color-dot" style="background:#2c3e50;" onclick="pickEditColor('#2c3e50')"></span>
+            <span class="et3d-color-dot" style="background:#3498db;" onclick="pickEditColor('#3498db')"></span>
+            <span class="et3d-color-dot" style="background:#2980b9;" onclick="pickEditColor('#2980b9')"></span>
             <span class="et3d-color-dot" style="background:#0d9488;" onclick="pickEditColor('#0d9488')"></span>
-            <span class="et3d-color-dot" style="background:#059669;" onclick="pickEditColor('#059669')"></span>
-            <span class="et3d-color-dot" style="background:#e11d48;" onclick="pickEditColor('#e11d48')"></span>
+            <span class="et3d-color-dot" style="background:#2ecc71;" onclick="pickEditColor('#2ecc71')"></span>
+            <span class="et3d-color-dot" style="background:#e74c3c;" onclick="pickEditColor('#e74c3c')"></span>
             <span class="et3d-color-dot" style="background:#7c3aed;" onclick="pickEditColor('#7c3aed')"></span>
             <span class="et3d-color-dot" style="background:#9333ea;" onclick="pickEditColor('#9333ea')"></span>
             <span class="et3d-color-dot" style="background:#d97706;" onclick="pickEditColor('#d97706')"></span>
-            <span class="et3d-color-dot" style="background:#475569;" onclick="pickEditColor('#475569')"></span>
+            <span class="et3d-color-dot" style="background:#5d6d7e;" onclick="pickEditColor('#5d6d7e')"></span>
           </div>
         </div>
 
@@ -242,7 +233,7 @@
 
     const params = new URLSearchParams(window.location.search);
     const editId = params.get("id");
-    let selectedEditColor = "#0f172a";
+    let selectedEditColor = "#2c3e50";
 
     if (!editId) window.location.replace("forum.html");
     document.getElementById("backTopicLink").href = "topic.html?id=" + editId;
@@ -263,7 +254,7 @@
         }
         document.getElementById("editTTitle").value = t.title || t.subject || "";
         document.getElementById("editTBody").value = t.content || t.body || t.text || "";
-        selectedEditColor = t.textColor || "#0f172a";
+        selectedEditColor = t.textColor || "#2c3e50";
         document.getElementById("editTBody").style.color = selectedEditColor;
         document.getElementById("editTopicPanel").classList.remove("hidden");
       }
