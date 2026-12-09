@@ -19,9 +19,8 @@
 
     .gender-option-card {
       display: block;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 1px solid #cbd5e1;
-      border-bottom: 3px solid #94a3b8;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
       padding: 8px;
       margin: 6px 2px;
@@ -29,14 +28,15 @@
       cursor: pointer;
       font-size: 13px;
       font-weight: bold;
-      color: #0f172a;
+      color: #2c3e50;
+      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
     }
 
     .gender-option-card.selected {
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      border-color: #0f172a;
-      border-bottom: 3px solid #020617;
+      border: none;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
     }
   </style>
 </head>
@@ -49,13 +49,12 @@
       <div class="auth-welcome-icon">
         <i class="fa-solid fa-user-plus"></i>
       </div>
-      <div style="font-size: 16px; font-weight: bold; color: #1e3a8a; margin: 6px;">
+      <div style="font-size: 16px; font-weight: bold; color: #3498db; margin: 6px;">
         إنشاء حساب جديد في صدفة حلوة
       </div>
 
-      <!-- معاينة الصورة الافتراضية حسب الجنس -->
       <div style="margin: 6px; text-align: center;">
-        <img id="registerAvatarPreview" src="male.jpg" alt="صورة" style="width:82px; height:82px; border-radius:6px; object-fit:cover; border:2px solid #1e3a8a; padding:2px; background:#ffffff;">
+        <img id="registerAvatarPreview" src="male.jpg" alt="صورة" style="width:82px; height:82px; border-radius:6px; object-fit:cover; border:3px solid #ffffff; box-shadow:4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff; background:#eef2f7;">
         <div style="margin-top: 6px;">
           <input type="file" id="regAvatarFile" accept="image/*" class="hidden" onchange="previewCustomRegAvatar()">
           <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('regAvatarFile').click()">
@@ -85,7 +84,6 @@
         </div>
       </div>
 
-      <!-- اختيار الجنس -->
       <div class="gender-choice-table">
         <div class="gender-choice-cell">
           <div id="genderMaleBtn" class="gender-option-card selected" onclick="selectGender('ذكر')">
@@ -111,8 +109,8 @@
         <i class="fa-brands fa-google google-icon-badge"></i> المتابعة عبر حساب Google
       </button>
 
-      <div style="margin-top: 10px; font-size: 12px; color: #64748b;">
-        لديك حساب بالفعل؟ <a href="sign-in.html" style="color: #1e3a8a; font-weight: bold; text-decoration: none;">تسجيل الدخول</a>
+      <div style="margin-top: 10px; font-size: 12px; color: #5d6d7e;">
+        لديك حساب بالفعل؟ <a href="sign-in.html" style="color: #3498db; font-weight: bold; text-decoration: none;">تسجيل الدخول</a>
       </div>
     </div>
 
