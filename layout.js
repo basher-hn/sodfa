@@ -1,5 +1,5 @@
 /* layout.js - المحرك المركزي لموقع صدفة حلوة */
-/* تصميم 3D زجاجي مجسم للهواتف الذكية - ألوان: ثلجي، رمادي، أبيض، حبري */
+/* ستايل Neumorphism 3D الزجاجي اللامع (هوية Sodfa.json الموحدة) */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -48,10 +48,10 @@ const DEFAULT_SEVEN_COLORS = [
 ];
 
 const EXTRA_NEW_COLORS = [
-  "#09A8EC", "#0284C7", "#1E3A8A", "#0F172A", "#0D9488", "#14B8A6",
+  "#09A8EC", "#3498DB", "#2980B9", "#0F172A", "#0D9488", "#14B8A6",
   "#059669", "#10B981", "#71ADB7", "#8A8EA9", "#909CF9", "#7C3AED",
   "#9333EA", "#E11D48", "#EC4899", "#D97706", "#F59E0B", "#EA580C",
-  "#C1E0C8", "#DEE9DF", "#E3EBFA", "#F1F5F9", "#64748B", "#334155"
+  "#C1E0C8", "#DEE9DF", "#EEF2F7", "#F1F5F9", "#64748B", "#2C3E50"
 ];
 
 const app = initializeApp(firebaseConfig);
@@ -69,7 +69,7 @@ const SodfaLayout = {
   isRegistering: false,
   onReadyCallback: null,
   selectedOldColor: DEFAULT_SEVEN_COLORS[0],
-  selectedNewColor: "#1E3A8A",
+  selectedNewColor: "#3498DB",
 
   navItems: [
     { key: "home", label: "الرئيسية", icon: "fa-house", url: "index.html" },
@@ -149,21 +149,20 @@ const SodfaLayout = {
       colorMap["#09A8EC"] !== "#09A8EC" ? colorMap["#09A8EC"] :
       colorMap["#909CF9"] !== "#909CF9" ? colorMap["#909CF9"] :
       colorMap["#71ADB7"] !== "#71ADB7" ? colorMap["#71ADB7"] :
-      colorMap["#8A8EA9"] !== "#8A8EA9" ? colorMap["#8A8EA9"] : "#09A8EC";
+      colorMap["#8A8EA9"] !== "#8A8EA9" ? colorMap["#8A8EA9"] : "#3498db";
 
     const accentSoft =
       colorMap["#E3EBFA"] !== "#E3EBFA" ? colorMap["#E3EBFA"] :
       colorMap["#C1E0C8"] !== "#C1E0C8" ? colorMap["#C1E0C8"] :
-      colorMap["#DEE9DF"] !== "#DEE9DF" ? colorMap["#DEE9DF"] : "#E3EBFA";
+      colorMap["#DEE9DF"] !== "#DEE9DF" ? colorMap["#DEE9DF"] : "#eef2f7";
 
     const accentBorder =
       colorMap["#71ADB7"] !== "#71ADB7" ? colorMap["#71ADB7"] :
-      colorMap["#8A8EA9"] !== "#8A8EA9" ? colorMap["#8A8EA9"] : "#71ADB7";
+      colorMap["#8A8EA9"] !== "#8A8EA9" ? colorMap["#8A8EA9"] : "#d1d9e6";
 
     dynStyle.textContent = `
       body {
-        background: linear-gradient(135deg, ${accentSoft} 0%, ${cDE} 55%, ${cE3} 100%) !important;
-        background-attachment: fixed !important;
+        background: ${accentSoft} !important;
         color: ${c8A} !important;
       }
 
@@ -192,7 +191,7 @@ const SodfaLayout = {
       .page-nav-btn:not(:disabled),
       .feed-divider-bar,
       .pub-plus-badge {
-        background: linear-gradient(180deg, ${accentPrimary} 0%, ${c71} 100%) !important;
+        background: linear-gradient(135deg, ${accentPrimary} 0%, ${c71} 100%) !important;
         color: #ffffff !important;
         border-color: ${accentBorder} !important;
       }
@@ -218,12 +217,11 @@ const SodfaLayout = {
       .pub-trigger-card,
       .publisher-body-box,
       .pagination-card-3d {
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, ${accentSoft} 100%) !important;
+        background: ${accentSoft} !important;
         border-color: ${accentBorder} !important;
       }
 
       .f3d-topic-row,
-      .f3d-member-card,
       .m3d-member-card,
       .on3d-user-card,
       .c3d-msg-card,
@@ -256,7 +254,7 @@ const SodfaLayout = {
       .on3d-live-badge,
       .uf3d-count-pill {
         background: ${cC1} !important;
-        color: #0f172a !important;
+        color: #2c3e50 !important;
         border-color: ${c71} !important;
       }
     `;
@@ -276,17 +274,17 @@ const SodfaLayout = {
       style.id = "sodfa-core-style";
       style.textContent = `
         :root {
-          --color-ice: #e0f2fe;
-          --color-ice-glow: #93c5fd;
-          --color-gray-silver: #cbd5e1;
-          --color-gray-dark: #64748b;
+          --color-ice: #eef2f7;
+          --color-ice-glow: #3498db;
+          --color-gray-silver: #d1d9e6;
+          --color-gray-dark: #5d6d7e;
           --color-white: #ffffff;
-          --color-ink: #0f172a;
-          --color-ink-light: #1e293b;
-          --color-ink-navy: #1e3a8a;
-          --glass-bg: rgba(255, 255, 255, 0.94);
-          --glass-border: 1px solid rgba(255, 255, 255, 0.9);
-          --glass-shadow: 0 8px 24px rgba(15, 32, 67, 0.12);
+          --color-ink: #2c3e50;
+          --color-ink-light: #34495e;
+          --color-ink-navy: #3498db;
+          --glass-bg: #eef2f7;
+          --glass-border: 1px solid rgba(255, 255, 255, 0.85);
+          --glass-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
         }
 
         * {
@@ -297,12 +295,10 @@ const SodfaLayout = {
         body {
           margin: 0;
           padding: 6px 6px 74px 6px;
-          font-family: Tahoma, Arial, sans-serif;
-          background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 50%, #e0f2fe 100%);
-          background-attachment: fixed;
-          color: var(--color-ink);
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background: #eef2f7;
+          color: #2c3e50;
           text-align: right;
-          direction: rtl;
         }
 
         .site-wrapper {
@@ -320,59 +316,46 @@ const SodfaLayout = {
           display: none !important;
         }
 
-        /* التصميم الزجاجي المجسم 3D */
+        /* التصميم الزجاجي المجسم 3D (Neumorphism) */
         .glass-box {
-          background: var(--glass-bg);
-          backdrop-filter: blur(14px);
-          -webkit-backdrop-filter: blur(14px);
-          border-radius: 12px;
-          padding: 10px;
-          margin: 8px 4px;
-          border-top: 2px solid rgba(255, 255, 255, 0.95);
-          border-left: 1px solid rgba(255, 255, 255, 0.85);
-          border-right: 1px solid rgba(203, 213, 225, 0.7);
-          border-bottom: 3px solid rgba(15, 23, 42, 0.28);
-          box-shadow: var(--glass-shadow), inset 0 1px 0 #ffffff;
+          background: #eef2f7;
+          border-radius: 6px;
+          padding: 8px;
+          margin: 6px;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
         }
 
         /* الهيدر 3D المحمول */
         .mobile-header-3d {
-          background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.9) 100%);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-          border-radius: 12px;
+          background: #eef2f7;
+          border-radius: 6px;
           padding: 8px;
-          margin: 4px 4px 8px 4px;
-          border-top: 2px solid #ffffff;
-          border-left: 1px solid rgba(255, 255, 255, 0.9);
-          border-right: 1px solid #bae6fd;
-          border-bottom: 3px solid var(--color-ice-glow);
-          box-shadow: 0 8px 20px rgba(2, 132, 199, 0.14), inset 0 1px 0 #ffffff;
+          margin: 6px;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
         }
 
         .mobile-brand-row {
           text-align: center;
-          padding: 6px;
-          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
-          border-radius: 10px;
-          border-top: 1px solid rgba(255, 255, 255, 0.35);
-          border-bottom: 3px solid #021a44;
-          box-shadow: 0 4px 10px rgba(15, 23, 42, 0.3);
+          padding: 8px;
+          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+          border-radius: 6px;
+          box-shadow: 0 4px 12px rgba(52, 152, 219, 0.32);
           margin-bottom: 8px;
         }
 
         .mobile-brand-title {
           font-size: 19px;
-          font-weight: bold;
+          font-weight: 900;
           color: #ffffff;
           text-decoration: none;
-          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
           letter-spacing: 0.5px;
         }
 
         .mobile-brand-title i {
-          color: var(--color-ice-glow);
-          margin-left: 4px;
+          color: #ffffff;
+          margin-left: 5px;
         }
 
         .mobile-user-bar {
@@ -385,22 +368,21 @@ const SodfaLayout = {
         .mobile-user-pill {
           display: flex;
           align-items: center;
-          background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
-          border: 1px solid #bae6fd;
-          border-bottom: 3px solid var(--color-ice-glow);
-          border-radius: 10px;
+          background: #eef2f7;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          border-radius: 6px;
           padding: 4px 8px;
           text-decoration: none;
-          color: var(--color-ink);
-          box-shadow: 0 3px 6px rgba(2, 132, 199, 0.1);
+          color: #2c3e50;
+          box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
         }
 
         .mobile-user-avatar {
           width: 32px;
           height: 32px;
-          border-radius: 8px;
+          border-radius: 6px;
           object-fit: cover;
-          border: 1px solid var(--color-ink-navy);
+          border: 1.5px solid #3498db;
           margin-left: 6px;
         }
 
@@ -413,7 +395,7 @@ const SodfaLayout = {
         .mobile-user-name {
           font-size: 11px;
           font-weight: bold;
-          color: var(--color-ink-navy);
+          color: #2c3e50;
           max-width: 90px;
           white-space: nowrap;
           overflow: hidden;
@@ -421,13 +403,13 @@ const SodfaLayout = {
         }
 
         .mobile-user-rank {
-          font-size: 8px;
-          color: var(--color-gray-dark);
+          font-size: 8.5px;
+          color: #5d6d7e;
         }
 
         .mobile-header-actions {
           display: flex;
-          gap: 5px;
+          gap: 6px;
         }
 
         .mob-icon-btn {
@@ -435,29 +417,27 @@ const SodfaLayout = {
           align-items: center;
           justify-content: center;
           position: relative;
-          width: 34px;
-          height: 34px;
-          background: linear-gradient(180deg, #ffffff 0%, var(--color-ice) 100%);
-          color: var(--color-ink-navy);
-          border: 1px solid #bae6fd;
-          border-bottom: 3px solid var(--color-ice-glow);
-          border-radius: 8px;
+          width: 36px;
+          height: 36px;
+          background: #eef2f7;
+          color: #3498db;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          border-radius: 6px;
           cursor: pointer;
           text-decoration: none;
-          box-shadow: 0 3px 6px rgba(15, 23, 42, 0.08);
+          box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
           font-size: 14px;
         }
 
         .mob-icon-btn:active {
-          transform: translateY(1px);
-          border-bottom-width: 1px;
+          box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
         }
 
         .mob-notif-badge {
           position: absolute;
           top: -4px;
           left: -4px;
-          background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+          background: #e74c3c;
           color: #ffffff;
           font-size: 9px;
           font-weight: bold;
@@ -484,24 +464,22 @@ const SodfaLayout = {
           align-items: center;
           gap: 4px;
           flex-shrink: 0;
-          background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-          color: var(--color-ink-light);
-          border: 1px solid #cbd5e1;
-          border-bottom: 3px solid #94a3b8;
-          border-radius: 8px;
+          background: #eef2f7;
+          color: #2c3e50;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          border-radius: 6px;
           padding: 6px 10px;
           font-size: 11px;
           font-weight: bold;
           text-decoration: none;
-          box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+          box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
         }
 
         .mob-nav-pill.active {
-          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
+          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
           color: #ffffff;
-          border-color: var(--color-ink);
-          border-bottom: 3px solid #000000;
-          box-shadow: 0 3px 8px rgba(15, 23, 42, 0.25);
+          border: none;
+          box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
         }
 
         /* القائمة الجانبية 3D المتنقلة (Drawer) */
@@ -511,8 +489,8 @@ const SodfaLayout = {
           left: 0;
           width: 100%;
           height: 100%;
-          background: rgba(15, 23, 42, 0.55);
-          backdrop-filter: blur(4px);
+          background: rgba(44, 62, 80, 0.45);
+          backdrop-filter: blur(6px);
           z-index: 1000;
           opacity: 0;
           visibility: hidden;
@@ -530,12 +508,13 @@ const SodfaLayout = {
           right: -280px;
           width: 270px;
           height: 100%;
-          background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
-          box-shadow: -6px 0 26px rgba(15, 23, 42, 0.25);
+          background: rgba(238, 242, 247, 0.98);
+          backdrop-filter: blur(15px);
+          box-shadow: -8px 0 24px rgba(163, 177, 198, 0.35);
           z-index: 1001;
           transition: right 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
           padding: 14px;
-          border-left: 2px solid var(--color-ice-glow);
+          border-left: 1px solid rgba(255, 255, 255, 0.85);
           display: flex;
           flex-direction: column;
         }
@@ -549,7 +528,7 @@ const SodfaLayout = {
           justify-content: space-between;
           align-items: center;
           padding-bottom: 12px;
-          border-bottom: 1px solid var(--color-gray-silver);
+          border-bottom: 1px solid #d1d9e6;
           margin-bottom: 12px;
         }
 
@@ -562,19 +541,19 @@ const SodfaLayout = {
         .drawer-avatar {
           width: 44px;
           height: 44px;
-          border-radius: 8px;
+          border-radius: 6px;
           object-fit: cover;
-          border: 2px solid var(--color-ink-navy);
+          border: 2px solid #3498db;
         }
 
         .drawer-close {
           width: 32px;
           height: 32px;
-          border-radius: 8px;
-          background: linear-gradient(180deg, #ffffff 0%, #fee2e2 100%);
-          color: #ef4444;
-          border: 1px solid #fca5a5;
-          border-bottom: 3px solid #ef4444;
+          border-radius: 6px;
+          background: #eef2f7;
+          color: #e74c3c;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -594,49 +573,56 @@ const SodfaLayout = {
           align-items: center;
           gap: 10px;
           padding: 10px 12px;
-          border-radius: 8px;
+          border-radius: 6px;
           text-decoration: none;
-          color: var(--color-ink);
-          font-family: Tahoma, Arial, sans-serif;
+          color: #2c3e50;
+          font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
           font-size: 13px;
           font-weight: bold;
-          background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-          border: 1px solid var(--color-gray-silver);
-          border-bottom: 3px solid #cbd5e1;
+          background: #eef2f7;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
           transition: all 0.2s;
           cursor: pointer;
         }
 
         .drawer-item:active {
-          transform: translateY(1px);
-          border-bottom-width: 1px;
+          box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
         }
 
         .drawer-item.active {
-          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
+          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
           color: #ffffff;
-          border-color: var(--color-ink);
-          border-bottom: 3px solid #021a44;
+          border: none;
+          box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
         }
 
         .drawer-item i {
           width: 18px;
           text-align: center;
           font-size: 14px;
+          color: #3498db;
+        }
+
+        .drawer-item.active i {
+          color: #ffffff;
         }
 
         .drawer-item.admin-only {
-          background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
-          color: #92400e;
-          border-color: #fcd34d;
-          border-bottom: 3px solid #b45309;
+          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+          color: #ffffff;
+          border: none;
+        }
+
+        .drawer-item.admin-only i {
+          color: #ffffff;
         }
 
         /* لوحة التحكم بالألوان السبعة */
         .color-studio-box {
-          background: #ffffff;
-          border: 1px solid #cbd5e1;
-          border-bottom: 3px solid var(--color-ink-navy);
+          background: #eef2f7;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
           border-radius: 6px;
           padding: 8px;
           margin: 6px 0;
@@ -645,7 +631,7 @@ const SodfaLayout = {
         .color-studio-title {
           font-size: 12px;
           font-weight: bold;
-          color: var(--color-ink-navy);
+          color: #3498db;
           margin-bottom: 6px;
         }
 
@@ -655,16 +641,16 @@ const SodfaLayout = {
           margin: 3px;
           padding: 6px 4px;
           border-radius: 6px;
-          border: 1px solid #cbd5e1;
-          background: #f8fafc;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          background: #eef2f7;
+          box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
           text-align: center;
           cursor: pointer;
           vertical-align: top;
         }
 
         .old-color-chip.selected-old {
-          border: 2px solid var(--color-ink-navy);
-          background: var(--color-ice);
+          border: 2px solid #3498db;
         }
 
         .old-color-swatch {
@@ -672,7 +658,7 @@ const SodfaLayout = {
           width: 100%;
           height: 20px;
           border-radius: 6px;
-          border: 1px solid rgba(15, 23, 42, 0.25);
+          border: 1px solid rgba(0, 0, 0, 0.15);
           margin-bottom: 3px;
         }
 
@@ -680,7 +666,7 @@ const SodfaLayout = {
           display: block;
           font-size: 9px;
           font-weight: bold;
-          color: var(--color-ink);
+          color: #2c3e50;
         }
 
         .new-color-dot-btn {
@@ -689,13 +675,13 @@ const SodfaLayout = {
           height: 24px;
           border-radius: 6px;
           margin: 2px;
-          border: 1px solid rgba(15, 23, 42, 0.25);
+          border: 1px solid rgba(0, 0, 0, 0.15);
           cursor: pointer;
         }
 
         .new-color-dot-btn.picked-new {
-          border: 2px solid var(--color-ink);
-          box-shadow: 0 0 0 2px var(--color-ice-glow);
+          border: 2px solid #2c3e50;
+          box-shadow: 0 0 0 2px #3498db;
         }
 
         /* شريط التنقل السفلي الثابت للجوال */
@@ -704,12 +690,11 @@ const SodfaLayout = {
           bottom: 0;
           left: 0;
           right: 0;
-          background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.92) 100%);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-          border-top: 2px solid #ffffff;
-          border-bottom: 1px solid #bae6fd;
-          box-shadow: 0 -4px 16px rgba(15, 32, 67, 0.12);
+          background: rgba(238, 242, 247, 0.96);
+          backdrop-filter: blur(15px);
+          -webkit-backdrop-filter: blur(15px);
+          border-top: 1px solid rgba(255, 255, 255, 0.9);
+          box-shadow: 0 -6px 16px rgba(163, 177, 198, 0.25);
           display: flex;
           justify-content: space-around;
           padding: 6px 0;
@@ -722,7 +707,7 @@ const SodfaLayout = {
           align-items: center;
           gap: 2px;
           text-decoration: none;
-          color: var(--color-gray-dark);
+          color: #5d6d7e;
           font-size: 10px;
           font-weight: bold;
           flex: 1;
@@ -730,35 +715,35 @@ const SodfaLayout = {
 
         .bottom-tab-item i {
           font-size: 16px;
-          padding: 4px 10px;
-          border-radius: 8px;
+          padding: 5px 12px;
+          border-radius: 6px;
           transition: all 0.2s;
         }
 
         .bottom-tab-item.active {
-          color: var(--color-ink-navy);
+          color: #3498db;
         }
 
         .bottom-tab-item.active i {
-          background: linear-gradient(180deg, var(--color-ice) 0%, var(--color-ice-glow) 100%);
-          color: var(--color-ink-navy);
-          box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(2, 132, 199, 0.2);
+          background: #eef2f7;
+          color: #3498db;
+          box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
         }
 
         /* حقول الإدخال والأزرار 3D المشتركة */
         .glass-input, .glass-textarea {
           display: block;
           width: 100%;
-          padding: 9px 11px;
+          padding: 8px 10px;
           margin: 6px 0;
-          border-radius: 8px;
-          border: 1px solid #cbd5e1;
-          background: rgba(255, 255, 255, 0.95);
-          color: var(--color-ink);
-          font-family: Tahoma, Arial, sans-serif;
+          border-radius: 6px;
+          border: 2px dashed rgba(52, 152, 219, 0.35);
+          background: #eef2f7;
+          color: #2c3e50;
+          font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
           font-size: 13px;
           text-align: right;
-          box-shadow: inset 0 2px 4px rgba(2, 132, 199, 0.05);
+          box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
           outline: none;
         }
 
@@ -771,11 +756,10 @@ const SodfaLayout = {
           display: table;
           width: 100%;
           margin: 6px 0;
-          background: rgba(255, 255, 255, 0.95);
-          border: 1px solid #cbd5e1;
-          border-bottom: 2px solid #94a3b8;
-          border-radius: 8px;
-          box-shadow: inset 0 2px 4px rgba(2, 132, 199, 0.05);
+          background: #eef2f7;
+          border: 1px solid rgba(255, 255, 255, 0.75);
+          border-radius: 6px;
+          box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
         }
 
         .input-icon-cell {
@@ -783,9 +767,9 @@ const SodfaLayout = {
           width: 38px;
           text-align: center;
           vertical-align: middle;
-          color: var(--color-ink-navy);
+          color: #3498db;
           font-size: 14px;
-          border-left: 1px solid var(--color-ice);
+          border-left: 1px solid rgba(52, 152, 219, 0.15);
         }
 
         .input-field-cell {
@@ -798,35 +782,32 @@ const SodfaLayout = {
           border: none;
           background: transparent;
           padding: 9px 10px;
-          font-family: Tahoma, Arial, sans-serif;
+          font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
           font-size: 13px;
-          color: var(--color-ink);
+          color: #2c3e50;
           text-align: right;
           outline: none;
         }
 
         .btn-3d {
           display: inline-block;
-          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
+          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
           color: #ffffff;
           border: none;
-          border-radius: 8px;
+          border-radius: 6px;
           padding: 8px 14px;
           margin: 4px;
-          font-family: Tahoma, Arial, sans-serif;
+          font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
           font-size: 12px;
           font-weight: bold;
           cursor: pointer;
           text-decoration: none;
-          border-top: 1px solid rgba(255, 255, 255, 0.35);
-          border-bottom: 3px solid #000000;
-          box-shadow: 0 4px 8px rgba(15, 23, 42, 0.2);
+          box-shadow: 4px 4px 10px rgba(52, 152, 219, 0.32), -2px -2px 6px rgba(255, 255, 255, 0.8);
           text-align: center;
         }
 
         .btn-3d:active {
-          transform: translateY(2px);
-          border-bottom-width: 1px;
+          transform: scale(0.97);
         }
 
         .btn-full {
@@ -838,31 +819,32 @@ const SodfaLayout = {
         }
 
         .btn-soft {
-          background: linear-gradient(180deg, #ffffff 0%, var(--color-ice) 100%);
-          color: var(--color-ink-navy);
-          border: 1px solid #bae6fd;
-          border-bottom: 3px solid var(--color-ice-glow);
-          box-shadow: 0 3px 6px rgba(15, 23, 42, 0.06);
+          background: #eef2f7;
+          color: #3498db;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
         }
 
         .btn-emerald {
-          background: linear-gradient(180deg, #34d399 0%, #059669 100%);
-          border-bottom: 3px solid #047857;
+          background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+          color: #ffffff;
         }
 
         .btn-amber {
-          background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
-          border-bottom: 3px solid #b45309;
+          background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+          color: #ffffff;
         }
 
         .btn-violet {
-          background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
-          border-bottom: 3px solid #5b21b6;
+          background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+          color: #ffffff;
         }
 
         .btn-danger {
-          background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
-          border-bottom: 3px solid #be123c;
+          background: #eef2f7;
+          color: #e74c3c;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
         }
 
         .btn-google-3d {
@@ -870,17 +852,15 @@ const SodfaLayout = {
           width: 100%;
           margin: 6px 0;
           padding: 10px 8px;
-          border-radius: 8px;
-          background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-          color: var(--color-ink);
-          font-family: Tahoma, Arial, sans-serif;
+          border-radius: 6px;
+          background: #eef2f7;
+          color: #2c3e50;
+          font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
           font-size: 13px;
           font-weight: bold;
           cursor: pointer;
-          border: 1px solid #cbd5e1;
-          border-top: 2px solid #ffffff;
-          border-bottom: 3px solid #94a3b8;
-          box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10);
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
         }
 
         .google-icon-badge {
@@ -902,36 +882,34 @@ const SodfaLayout = {
           width: 52px;
           height: 52px;
           line-height: 52px;
-          border-radius: 10px;
+          border-radius: 6px;
           margin: 6px;
           font-size: 22px;
           color: #ffffff;
-          background: linear-gradient(180deg, var(--color-ink-navy) 0%, var(--color-ink) 100%);
-          border-top: 1px solid rgba(255, 255, 255, 0.4);
-          border-bottom: 3px solid #021a44;
-          box-shadow: 0 6px 14px rgba(15, 23, 42, 0.25);
+          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+          box-shadow: 4px 4px 10px rgba(52, 152, 219, 0.35);
         }
 
         .auth-divider {
           margin: 12px 0;
           padding: 4px;
           font-size: 11px;
-          color: var(--color-gray-dark);
-          border-bottom: 1px solid var(--color-gray-silver);
+          color: #5d6d7e;
+          border-bottom: 1px solid #d1d9e6;
           line-height: 0.1em;
         }
 
         .auth-divider span {
-          background: #f8fafc;
+          background: #eef2f7;
           padding: 0 10px;
           border-radius: 6px;
         }
 
         .rank-badge {
           display: inline-block;
-          background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
-          color: #92400e;
-          border: 1px solid #fcd34d;
+          background: rgba(52, 152, 219, 0.12);
+          color: #3498db;
+          border: 1px solid rgba(52, 152, 219, 0.25);
           border-radius: 6px;
           padding: 2px 6px;
           margin: 1px 3px;
@@ -940,33 +918,38 @@ const SodfaLayout = {
         }
 
         .status-banner {
-          background: var(--color-ice);
-          color: var(--color-ink-navy);
-          border: 1px solid var(--color-ice-glow);
-          border-radius: 8px;
+          background: #eef2f7;
+          color: #3498db;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          border-radius: 6px;
           padding: 8px;
           margin: 6px 4px;
           font-size: 12px;
           text-align: center;
           font-weight: bold;
+          box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
         }
 
         .section-heading {
           font-size: 14px;
           font-weight: bold;
-          color: var(--color-ink-navy);
+          color: #2c3e50;
           padding: 6px 2px;
           margin: 4px;
-          border-bottom: 1px solid var(--color-ice-glow);
+          border-bottom: 2px dashed rgba(52, 152, 219, 0.25);
           display: flex;
           align-items: center;
           gap: 6px;
         }
 
+        .section-heading i {
+          color: #3498db;
+        }
+
         .footer-box {
           text-align: center;
           font-size: 11px;
-          color: var(--color-gray-dark);
+          color: #5d6d7e;
         }
       `;
       document.head.appendChild(style);
@@ -989,7 +972,7 @@ const SodfaLayout = {
         <div class="old-color-chip ${isSelected}" onclick="SodfaLayout.chooseOldColor('${hex}')">
           <span class="old-color-swatch" style="background:${currentAssigned};"></span>
           <span class="old-color-hex">${hex}</span>
-          <span class="old-color-hex" style="color:#1e3a8a;">← ${currentAssigned}</span>
+          <span class="old-color-hex" style="color:#3498db;">← ${currentAssigned}</span>
         </div>
       `;
     }
@@ -1009,18 +992,18 @@ const SodfaLayout = {
           <i class="fa-solid fa-palette"></i> التحكم بالألوان السبعة (بضغطة واحدة)
         </div>
 
-        <div style="font-size:10.5px; color:#64748b; margin-bottom:4px;">
+        <div style="font-size:10.5px; color:#5d6d7e; margin-bottom:4px;">
           1. اختر اللون القديم المراد تغييره:
         </div>
         <div>${oldCardsHtml}</div>
 
-        <div style="font-size:10.5px; color:#64748b; margin:8px 0 4px 0;">
-          2. اختر اللون الجديد للون <strong style="color:#0f172a;">${activeOld}</strong>:
+        <div style="font-size:10.5px; color:#5d6d7e; margin:8px 0 4px 0;">
+          2. اختر اللون الجديد للون <strong style="color:#2c3e50;">${activeOld}</strong>:
         </div>
         <div style="text-align:center;">${paletteDotsHtml}</div>
 
         <div style="margin-top:6px;">
-          <input type="text" id="customReplacementHexInput" class="glass-input" style="margin:4px 0; padding:6px; font-size:11px; text-align:left;" value="${activeNew}" placeholder="#09A8EC" />
+          <input type="text" id="customReplacementHexInput" class="glass-input" style="margin:4px 0; padding:6px; font-size:11px; text-align:left;" value="${activeNew}" placeholder="#3498DB" />
         </div>
 
         <div class="clearfix" style="margin-top:4px;">
@@ -1122,7 +1105,7 @@ const SodfaLayout = {
       await set(notifRef, {
         id: notifRef.key,
         icon: "fa-envelope",
-        color: "#1e3a8a",
+        color: "#3498db",
         text: "لديك رسالة ترحيبية جديدة من Manager",
         linkUrl: "messages.html?uid=" + ADMIN_UID,
         read: false,
@@ -1294,7 +1277,7 @@ const SodfaLayout = {
             <img src="${userAvatar}" class="mobile-user-avatar" alt="avatar">
             <div class="mobile-user-info">
               <span class="mobile-user-name">${userName}</span>
-              <span class="mobile-user-rank"><i class="fa-solid fa-award" style="color:#d97706;"></i> ${userRank}</span>
+              <span class="mobile-user-rank"><i class="fa-solid fa-award" style="color:#3498db;"></i> ${userRank}</span>
             </div>
           </a>
 
@@ -1325,8 +1308,8 @@ const SodfaLayout = {
             <div class="drawer-user-info">
               <img src="${userAvatar}" class="drawer-avatar" alt="avatar">
               <div>
-                <strong style="font-size:13px; color:var(--color-ink-navy);">${userName}</strong>
-                <div style="font-size:10px; color:var(--color-gray-dark);">${userRank}</div>
+                <strong style="font-size:13px; color:#2c3e50;">${userName}</strong>
+                <div style="font-size:10px; color:#5d6d7e;">${userRank}</div>
               </div>
             </div>
             <button type="button" class="drawer-close" id="drawerCloseBtn">
@@ -1382,15 +1365,15 @@ const SodfaLayout = {
 
             <!-- زر فتح/إغلاق لوحة التحكم بالألوان السبعة -->
             <button type="button" class="drawer-item" id="toggleSevenColorStudioBtn">
-              <i class="fa-solid fa-palette" style="color:var(--color-ink-navy);"></i> تغيير ألوان الموقع (7 ألوان)
+              <i class="fa-solid fa-palette"></i> تغيير ألوان الموقع (7 ألوان)
             </button>
             <div id="sevenColorStudioHost" class="hidden">
               ${SodfaLayout.renderSevenColorStudioHtml()}
             </div>
 
-            <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--color-gray-silver);">
-              <button type="button" class="drawer-item" style="width:100%; text-align:right;" id="drawerLogoutBtn">
-                <i class="fa-solid fa-right-from-bracket" style="color:#ef4444;"></i> تسجيل الخروج
+            <div style="margin-top:auto; padding-top:10px; border-top:1px solid #d1d9e6;">
+              <button type="button" class="drawer-item" style="width:100%; text-align:right; color:#e74c3c;" id="drawerLogoutBtn">
+                <i class="fa-solid fa-right-from-bracket" style="color:#e74c3c;"></i> تسجيل الخروج
               </button>
             </div>
           </div>
@@ -1499,19 +1482,19 @@ const SodfaLayout = {
   sendNotification: async function (targetUid, type, text, linkUrl) {
     if (!targetUid || !this.currentUser || targetUid === this.currentUser.uid) return;
     let icon = "fa-bell";
-    let color = "#1e3a8a";
+    let color = "#3498db";
     if (type === "like") {
       icon = "fa-heart";
-      color = "#e11d48";
+      color = "#e74c3c";
     } else if (type === "comment" || type === "reply") {
       icon = "fa-comment";
-      color = "#1e3a8a";
+      color = "#3498db";
     } else if (type === "friend") {
       icon = "fa-user-plus";
-      color = "#059669";
+      color = "#2ecc71";
     } else if (type === "message") {
       icon = "fa-envelope";
-      color = "#1e3a8a";
+      color = "#3498db";
     }
 
     const notifRef = push(ref(db, "notifications/" + targetUid));
