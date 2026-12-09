@@ -7,47 +7,37 @@
   <style>
     .clear { clear: both; }
 
-    /* الحاوية الزجاجية 3D */
     .on3d-glass-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.98) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: #eef2f7;
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 1.5px solid #ffffff;
-      border-left: 1.5px solid #ffffff;
-      border-right: 1px solid #cbd5e1;
-      border-bottom: 2px solid #94a3b8;
-      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.12), -3px -3px 8px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
       text-align: right;
     }
 
-    /* الشريط الحبري الزجاجي اللامع */
     .on3d-gloss-header {
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      padding: 8px;
+      padding: 8px 10px;
       border-radius: 6px;
       font-size: 13.5px;
       font-weight: bold;
-      border-top: 1px solid rgba(255, 255, 255, 0.65);
-      border-bottom: 2px solid #020617;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.32);
     }
 
     .on3d-live-badge {
       float: left;
-      background: #e0f2fe;
-      color: #0f172a;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
       font-size: 11px;
       font-weight: bold;
       padding: 2px 8px;
       border-radius: 6px;
-      border: 1px solid #7dd3fc;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
-    /* أزرار التنقل السريع العلوية */
     .on3d-nav-table {
       display: table;
       width: 100%;
@@ -66,53 +56,49 @@
       width: 100%;
       padding: 8px 4px;
       border-radius: 6px;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: bold;
       text-decoration: none;
       text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      border-bottom: 2px solid #94a3b8;
+      background: #eef2f7;
+      color: #2c3e50;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
       cursor: pointer;
     }
 
     .on3d-nav-pill.active {
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      border-color: #0f172a;
-      border-bottom: 2px solid #020617;
+      border: none;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
     }
 
-    /* حقل البحث المحفور 3D */
     .on3d-search-input {
       width: 100%;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
+      background: #eef2f7;
+      border: 2px dashed rgba(52, 152, 219, 0.35);
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
       font-size: 13px;
       font-weight: bold;
-      font-family: Tahoma, Arial, sans-serif;
-      color: #0f172a;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #2c3e50;
       text-align: right;
       outline: none;
-      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.28);
+      box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
     }
 
-    /* بطاقة المتصل الآن 3D */
     .on3d-user-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(224, 242, 254, 0.65) 100%);
+      background: linear-gradient(145deg, #f0f4f8, #e6e9ef);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border-top: 1.5px solid #ffffff;
-      border-left: 1.5px solid #ffffff;
-      border-right: 4px solid #1e3a8a;
-      border-bottom: 2px solid #7dd3fc;
-      box-shadow: 4px 4px 12px rgba(15, 23, 42, 0.12), -3px -3px 8px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-right: 4px solid #3498db;
+      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
       text-align: right;
     }
 
@@ -121,11 +107,11 @@
       width: 54px;
       height: 54px;
       padding: 2px;
-      background: linear-gradient(145deg, #1e3a8a, #7dd3fc);
+      background: #eef2f7;
       border-radius: 6px;
       float: right;
       margin-left: 8px;
-      box-shadow: 2px 2px 8px rgba(30, 58, 138, 0.25);
+      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
     }
 
     .on3d-avatar-box img {
@@ -144,9 +130,9 @@
       width: 13px;
       height: 13px;
       border-radius: 6px;
-      background: #1e3a8a;
+      background: #2ecc71;
       border: 2px solid #ffffff;
-      box-shadow: 0 0 8px #38bdf8;
+      box-shadow: 0 0 6px rgba(46, 204, 113, 0.6);
     }
 
     .on3d-user-details {
@@ -157,51 +143,52 @@
     .on3d-user-link {
       font-size: 14px;
       font-weight: 800;
-      color: #0f172a;
+      color: #3498db;
       text-decoration: none;
     }
 
     .on3d-rank-tag {
       display: inline-block;
-      background: #ffffff;
-      color: #1e3a8a;
+      background: rgba(52, 152, 219, 0.12);
+      color: #3498db;
       font-size: 9.5px;
       font-weight: bold;
       padding: 2px 6px;
       border-radius: 6px;
-      border: 1px solid #7dd3fc;
+      border: 1px solid rgba(52, 152, 219, 0.25);
       margin-right: 4px;
     }
 
     .on3d-now-pill {
       float: left;
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
       font-size: 10px;
       font-weight: bold;
       padding: 3px 7px;
       border-radius: 6px;
-      border: 1px solid #7dd3fc;
+      box-shadow: 2px 2px 6px rgba(52, 152, 219, 0.3);
     }
 
     .on3d-sub-line {
       font-size: 11px;
       font-weight: bold;
-      color: #64748b;
+      color: #5d6d7e;
       margin-top: 3px;
     }
 
     .on3d-bio-strip {
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid #bae6fd;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.75);
       border-radius: 6px;
       padding: 6px 8px;
       margin-top: 6px;
       font-size: 11.5px;
-      color: #1e293b;
+      color: #2c3e50;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
     }
 
     .on3d-btns-table {
@@ -211,7 +198,7 @@
       text-align: center;
       margin-top: 7px;
       padding-top: 6px;
-      border-top: 1px dashed #93c5fd;
+      border-top: 1px dashed #d1d9e6;
     }
 
     .on3d-btn-cell {
@@ -224,32 +211,28 @@
       width: 100%;
       padding: 8px 4px;
       border-radius: 6px;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: bold;
       cursor: pointer;
       text-decoration: none;
       text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      border-bottom: 2px solid #94a3b8;
-      box-shadow: 2px 2px 5px rgba(15, 23, 42, 0.06);
+      background: #eef2f7;
+      color: #2c3e50;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
     }
 
     .on3d-action-pill.navy {
-      background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      border-color: #0f172a;
-      border-top: 1px solid rgba(255, 255, 255, 0.5);
-      border-bottom: 2px solid #020617;
+      border: none;
+      box-shadow: 3px 3px 8px rgba(52, 152, 219, 0.35);
     }
 
     .on3d-action-pill.ice {
-      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-      color: #1e3a8a;
-      border-color: #bae6fd;
-      border-bottom: 2px solid #7dd3fc;
+      background: #eef2f7;
+      color: #3498db;
     }
   </style>
 </head>
@@ -258,13 +241,12 @@
     <div id="layout-header"></div>
 
     <div id="onlineWrapper" class="hidden">
-      <!-- بطاقة رأس الصفحة والفلترة -->
       <div class="on3d-glass-panel">
         <div class="on3d-gloss-header">
           <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
           <span>المتواجدون الآن</span>
           <span class="on3d-live-badge">
-            <i class="fa-solid fa-circle-dot" style="color:#1e3a8a;"></i> <span id="onlineTotalBadge">0</span> متصل
+            <i class="fa-solid fa-circle-dot"></i> <span id="onlineTotalBadge">0</span> متصل
           </span>
           <div class="clear"></div>
         </div>
@@ -286,9 +268,8 @@
 
       <div id="onlineToastBanner" class="status-banner hidden"></div>
 
-      <!-- قائمة المتصلين الآن -->
       <div id="onlineUsersContainer">
-        <div class="on3d-glass-panel" style="text-align:center; color:#64748b;">جاري فحص المتصلين الآن...</div>
+        <div class="on3d-glass-panel" style="text-align:center; color:#5d6d7e;">جاري فحص المتصلين الآن...</div>
       </div>
     </div>
 
@@ -371,7 +352,6 @@
 
       document.getElementById("onlineTotalBadge").innerText = activeList.length;
 
-      // ترتيب: الأدمن أولاً، ثم بقية المتصلين حسب أحدث نشاط
       activeList.sort((a, b) => {
         if (a.uid === SodfaLayout.ADMIN_UID) return -1;
         if (b.uid === SodfaLayout.ADMIN_UID) return 1;
@@ -389,7 +369,7 @@
       });
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="on3d-glass-panel" style="text-align:center; color:#64748b; font-weight:bold;">لا يوجد متصلون مطابقون حالياً</div>`;
+        container.innerHTML = `<div class="on3d-glass-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">لا يوجد متصلون مطابقون حالياً</div>`;
         return;
       }
 
@@ -403,7 +383,7 @@
           <div class="on3d-user-card">
             <div>
               <span class="on3d-now-pill">
-                <i class="fa-solid fa-bolt" style="color:#7dd3fc;"></i> متصل الآن
+                <i class="fa-solid fa-bolt"></i> متصل الآن
               </span>
 
               <a href="profile.html?uid=${u.uid}" class="on3d-avatar-box">
@@ -415,16 +395,16 @@
                 <a href="profile.html?uid=${u.uid}" class="on3d-user-link">${u.name}</a>
                 <span class="on3d-rank-tag">${u.rank}</span>
                 <div class="on3d-sub-line">
-                  <i class="fa-solid fa-location-dot" style="color:#1e3a8a; margin-left:3px;"></i> ${u.city}
+                  <i class="fa-solid fa-location-dot" style="color:#3498db; margin-left:3px;"></i> ${u.city}
                   &nbsp;•&nbsp;
-                  <i class="fa-regular fa-clock" style="color:#1e3a8a;"></i> ${SodfaLayout.formatTime(u.lastSeen)}
+                  <i class="fa-regular fa-clock" style="color:#3498db;"></i> ${SodfaLayout.formatTime(u.lastSeen)}
                 </div>
               </div>
               <div class="clear"></div>
             </div>
 
             <div class="on3d-bio-strip">
-              <i class="fa-solid fa-comment-dots" style="color:#1e3a8a; margin-left:4px;"></i> ${u.bio}
+              <i class="fa-solid fa-comment-dots" style="color:#3498db; margin-left:4px;"></i> ${u.bio}
             </div>
 
             ${isMe ? `
