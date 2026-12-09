@@ -328,21 +328,21 @@ const SodfaLayout = {
           font-weight: 900;
           color: #ffffff;
           text-decoration: none;
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
+          display: inline-block;
           text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
         }
 
         .logo-shell {
           background: #eef2f7;
-          width: 36px;
-          height: 36px;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
+          width: 34px;
+          height: 34px;
+          line-height: 34px;
+          display: inline-block;
+          text-align: center;
           border-radius: 8px;
           color: #3498db;
+          margin-left: 6px;
+          vertical-align: middle;
           box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
         }
 
@@ -353,6 +353,7 @@ const SodfaLayout = {
         }
 
         .mobile-user-pill {
+          float: right;
           display: inline-block;
           background: #eef2f7;
           border: 1px solid rgba(255, 255, 255, 0.8);
@@ -549,7 +550,7 @@ const SodfaLayout = {
         .drawer-item {
           display: block;
           width: 100%;
-          padding: 8px 10px;
+          padding: 9px 10px;
           margin: 6px 0;
           border-radius: 8px;
           text-decoration: none;
@@ -561,6 +562,7 @@ const SodfaLayout = {
           box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
           text-align: right;
           cursor: pointer;
+          overflow: hidden;
         }
 
         .drawer-item:active {
@@ -573,10 +575,12 @@ const SodfaLayout = {
         }
 
         .drawer-item i {
-          width: 18px;
+          float: right;
+          width: 20px;
+          line-height: 18px;
           text-align: center;
           font-size: 13px;
-          margin-left: 6px;
+          margin-left: 8px;
           color: #3498db;
         }
 
