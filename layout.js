@@ -1149,6 +1149,10 @@ const SodfaLayout = {
           Object.keys(p.comments).forEach((cId) => {
             if (p.comments[cId].authorUid === uid) {
               updates[`posts/${pId}/comments/${cId}/authorName`] = newName;
+              updates[`posts/${pId}/comments/${cId}/authorAvatar`] = newAvatar;
+              if (uid === ADMIN_UID) {
+                updates[`posts/${pId}/comments/${cId}/authorRank`] = "مدير الموقع";
+              }
             }
           });
         }
