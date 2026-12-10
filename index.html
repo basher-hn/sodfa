@@ -383,13 +383,145 @@
       margin: 6px 0;
       border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 2px 2px 6px #d1d9e6, -2px -2px 6px #ffffff;
-      font-size: 11.5px;
+      overflow: hidden;
+    }
+
+    .comment-avatar {
+      float: right;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-left: 8px;
+      border: 2px solid #ffffff;
+      box-shadow: 2px 2px 5px #d1d9e6;
+      background: #ffffff;
+    }
+
+    .comment-body {
+      overflow: hidden;
+      text-align: right;
+    }
+
+    .comment-header {
+      margin-bottom: 4px;
     }
 
     .comment-author {
-      font-weight: bold;
-      color: #3498db;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: #2c3e50;
       text-decoration: none;
+    }
+
+    .comment-dot {
+      color: #7f8c8d;
+      margin: 0 4px;
+      font-size: 11px;
+    }
+
+    .comment-time {
+      font-size: 10.5px;
+      color: #5d6d7e;
+      font-weight: bold;
+    }
+
+    .comment-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1c2833;
+      line-height: 1.55;
+      margin: 4px 0 6px 0;
+      word-wrap: break-word;
+    }
+
+    .comment-actions {
+      overflow: hidden;
+      padding-top: 5px;
+      margin-top: 4px;
+      border-top: 1px solid rgba(209, 217, 230, 0.65);
+      font-size: 11px;
+    }
+
+    .comment-actions-right {
+      float: right;
+      padding-top: 2px;
+    }
+
+    .comment-actions-left {
+      float: left;
+    }
+
+    .comment-reply-btn {
+      display: inline-block;
+      color: #5d6d7e;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    .comment-like-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: bold;
+      margin-left: 8px;
+      box-shadow: 1px 1px 4px rgba(52, 152, 219, 0.35);
+    }
+
+    .comment-del-btn {
+      display: inline-block;
+      color: #e74c3c;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .comment-react-btn {
+      display: inline-block;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      padding: 3px 8px;
+      margin-right: 4px;
+      color: #5d6d7e;
+      cursor: pointer;
+      font-size: 12px;
+      box-shadow: 2px 2px 4px #d1d9e6, -2px -2px 4px #ffffff;
+    }
+
+    .comment-react-btn.active-like {
+      color: #3498db;
+      box-shadow: inset 2px 2px 4px #d1d9e6, inset -2px -2px 4px #ffffff;
+    }
+
+    .comment-react-btn.active-dislike {
+      color: #e74c3c;
+      box-shadow: inset 2px 2px 4px #d1d9e6, inset -2px -2px 4px #ffffff;
+    }
+
+    .comment-emoji-bar {
+      text-align: center;
+      padding: 6px 2px 4px 2px;
+      margin-top: 6px;
+      border-top: 1px solid #d1d9e6;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .comment-emoji-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .comment-quick-emoji {
+      display: inline-block;
+      font-size: 17px;
+      padding: 2px 5px;
+      cursor: pointer;
     }
 
     .comment-input-table {
@@ -399,14 +531,33 @@
       margin-top: 6px;
     }
 
+    .comment-avatar-cell {
+      display: table-cell;
+      width: 38px;
+      vertical-align: middle;
+      text-align: right;
+    }
+
+    .comment-my-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+      box-shadow: 2px 2px 4px #d1d9e6;
+      vertical-align: middle;
+      background: #ffffff;
+    }
+
     .comment-input-cell {
       display: table-cell;
       vertical-align: middle;
+      padding: 0 4px;
     }
 
     .comment-btn-cell {
       display: table-cell;
-      width: 52px;
+      width: 48px;
       vertical-align: middle;
       text-align: left;
     }
@@ -862,12 +1013,25 @@
 
             <div class="comments-box hidden" id="commentsBox_${p.id}">
               <div id="commentsList_${p.id}"></div>
+              <div class="comment-emoji-bar">
+                <span class="comment-quick-emoji" onclick="insertCommentEmoji('${p.id}', '❤️')">❤️</span>
+                <span class="comment-quick-emoji" onclick="insertCommentEmoji('${p.id}', '🙌')">🙌</span>
+                <span class="comment-quick-emoji" onclick="insertCommentEmoji('${p.id}', '🔥')">🔥</span>
+                <span class="comment-quick-emoji" onclick="insertCommentEmoji('${p.id}', '👏')">👏</span>
+                <span class="comment-quick-emoji" onclick="insertCommentEmoji('${p.id}', '😢')">😢</span>
+                <span class="comment-quick-emoji" onclick="insertCommentEmoji('${p.id}', '😍')">😍</span>
+                <span class="comment-quick-emoji" onclick="insertCommentEmoji('${p.id}', '😮')">😮</span>
+                <span class="comment-quick-emoji" onclick="insertCommentEmoji('${p.id}', '😂')">😂</span>
+              </div>
               <div class="comment-input-table">
+                <div class="comment-avatar-cell">
+                  <img src="${(SodfaLayout.userProfile && SodfaLayout.userProfile.avatar) || 'male.jpg'}" class="comment-my-avatar" alt="صورة">
+                </div>
                 <div class="comment-input-cell">
-                  <input type="text" id="commentInput_${p.id}" class="glass-input" placeholder="اكتب تعليقك هنا..." style="padding:7px; font-size:11.5px; margin:0;">
+                  <input type="text" id="commentInput_${p.id}" class="glass-input" placeholder="اكتب تعليقاً عاماً..." style="padding:7px; font-size:11.5px; margin:0;">
                 </div>
                 <div class="comment-btn-cell">
-                  <button type="button" class="btn-3d" style="margin:0; padding:7px 12px; font-size:11px;" onclick="addComment('${p.id}', '${p.authorUid}')">
+                  <button type="button" class="btn-3d" style="margin:0; padding:7px 11px; font-size:11px;" onclick="addComment('${p.id}', '${p.authorUid}')">
                     <i class="fa-solid fa-paper-plane"></i>
                   </button>
                 </div>
@@ -939,25 +1103,50 @@
         const listDiv = document.getElementById(`commentsList_${postId}`);
         if (!listDiv) return;
         if (!snap.exists()) {
-          listDiv.innerHTML = `<div style="font-size:10.5px; color:#5d6d7e; padding:4px;">لا توجد تعليقات بعد</div>`;
+          listDiv.innerHTML = `<div style="font-size:10.5px; color:#5d6d7e; padding:4px; text-align:center;">لا توجد تعليقات بعد</div>`;
           return;
         }
 
+        const myUid = SodfaLayout.currentUser.uid;
         let html = "";
         snap.forEach((child) => {
           const c = child.val();
-          const canDel = (c.authorUid === SodfaLayout.currentUser.uid) || SodfaLayout.isAdmin();
+          const cId = c.id || child.key;
+          const canDel = (c.authorUid === myUid) || SodfaLayout.isAdmin();
+          const cLikes = c.likes || {};
+          const cDislikes = c.dislikes || {};
+          const likesCount = Object.keys(cLikes).length;
+          const isLiked = !!cLikes[myUid];
+          const isDisliked = !!cDislikes[myUid];
+          const safeName = (c.authorName || "مشترك").replace(/'/g, "\'");
+
           html += `
             <div class="comment-item clearfix">
-              <div>
-                <a href="profile.html?uid=${c.authorUid}" class="comment-author">${c.authorName}</a>:
-                <span>${c.text}</span>
-              </div>
-              <div style="font-size:9px; color:#5d6d7e; margin-top:3px;">
-                ${SodfaLayout.formatTime(c.timestamp)}
-                ${canDel ? `
-                  <span style="color:#e74c3c; font-weight:bold; cursor:pointer; margin-right:8px;" onclick="deleteComment('${postId}', '${c.id}')">حذف</span>
-                ` : ""}
+              <a href="profile.html?uid=${c.authorUid}">
+                <img src="${c.authorAvatar || 'male.jpg'}" class="comment-avatar" alt="صورة">
+              </a>
+              <div class="comment-body">
+                <div class="comment-header">
+                  <a href="profile.html?uid=${c.authorUid}" class="comment-author">${c.authorName || "مشترك"}</a>
+                  <span class="comment-dot">•</span>
+                  <span class="comment-time">${SodfaLayout.formatTime(c.timestamp)}</span>
+                </div>
+                <div class="comment-text">${c.text}</div>
+                <div class="comment-actions clearfix">
+                  <div class="comment-actions-right">
+                    <span class="comment-reply-btn" onclick="replyToComment('${postId}', '${safeName}')">رد</span>
+                    ${likesCount > 0 ? `<span class="comment-like-badge"><i class="fa-solid fa-thumbs-up"></i> ${likesCount}</span>` : ""}
+                    ${canDel ? `<span class="comment-del-btn" onclick="deleteComment('${postId}', '${cId}')">حذف</span>` : ""}
+                  </div>
+                  <div class="comment-actions-left">
+                    <span class="comment-react-btn ${isLiked ? 'active-like' : ''}" onclick="toggleCommentReaction('${postId}', '${cId}', 'like')" title="أعجبني">
+                      <i class="fa-regular fa-thumbs-up"></i>
+                    </span>
+                    <span class="comment-react-btn ${isDisliked ? 'active-dislike' : ''}" onclick="toggleCommentReaction('${postId}', '${cId}', 'dislike')" title="لم يعجبني">
+                      <i class="fa-regular fa-thumbs-down"></i>
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           `;
@@ -965,6 +1154,46 @@
         listDiv.innerHTML = html;
       });
     }
+
+    window.insertCommentEmoji = (postId, emoji) => {
+      const input = document.getElementById(`commentInput_${postId}`);
+      if (input) {
+        input.value += emoji;
+        input.focus();
+      }
+    };
+
+    window.replyToComment = (postId, authorName) => {
+      const input = document.getElementById(`commentInput_${postId}`);
+      if (input) {
+        input.value = `@${authorName} `;
+        input.focus();
+      }
+    };
+
+    window.toggleCommentReaction = async (postId, commentId, type) => {
+      const uid = SodfaLayout.currentUser.uid;
+      const likeRef = ref(SodfaLayout.db, `posts/${postId}/comments/${commentId}/likes/${uid}`);
+      const dislikeRef = ref(SodfaLayout.db, `posts/${postId}/comments/${commentId}/dislikes/${uid}`);
+
+      if (type === "like") {
+        const snap = await get(likeRef);
+        if (snap.exists()) {
+          await remove(likeRef);
+        } else {
+          await set(likeRef, true);
+          await remove(dislikeRef);
+        }
+      } else {
+        const snap = await get(dislikeRef);
+        if (snap.exists()) {
+          await remove(dislikeRef);
+        } else {
+          await set(dislikeRef, true);
+          await remove(likeRef);
+        }
+      }
+    };
 
     window.addComment = async (postId, postAuthorUid) => {
       const input = document.getElementById(`commentInput_${postId}`);
@@ -976,6 +1205,7 @@
         id: commentRef.key,
         authorUid: SodfaLayout.currentUser.uid,
         authorName: SodfaLayout.userProfile.name,
+        authorAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
         text: text,
         timestamp: Date.now()
       });
