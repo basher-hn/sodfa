@@ -1149,10 +1149,6 @@ const SodfaLayout = {
           Object.keys(p.comments).forEach((cId) => {
             if (p.comments[cId].authorUid === uid) {
               updates[`posts/${pId}/comments/${cId}/authorName`] = newName;
-              updates[`posts/${pId}/comments/${cId}/authorAvatar`] = newAvatar;
-              if (uid === ADMIN_UID) {
-                updates[`posts/${pId}/comments/${cId}/authorRank`] = "مدير الموقع";
-              }
             }
           });
         }
@@ -1252,7 +1248,7 @@ const SodfaLayout = {
     }
 
     const userName = this.userProfile ? this.userProfile.name : "مشترك";
-    const userRank = this.isAdmin() ? "مدير الموقع" : ((this.userProfile && this.userProfile.rank) ? this.userProfile.rank : "عضو");
+    const userRank = this.isAdmin() ? ((this.userProfile && this.userProfile.rank) ? this.userProfile.rank : "مدير الموقع") : ((this.userProfile && this.userProfile.rank) ? this.userProfile.rank : "عضو");
     const userAvatar = (this.userProfile && this.userProfile.avatar)
       ? this.userProfile.avatar
       : "male.jpg";
@@ -1669,7 +1665,7 @@ const SodfaLayout = {
         const snap = await get(ref(db, "users/" + user.uid));
         if (snap.exists()) {
           this.userProfile = snap.val();
-          if (user.uid === ADMIN_UID && this.userProfile.rank !== "مدير الموقع") {
+          if (user.uid === ADMIN_UID && !this.userProfile.rank) {
             this.userProfile.rank = "مدير الموقع";
             await update(ref(db, "users/" + user.uid), { rank: "مدير الموقع" });
           }
@@ -1707,6 +1703,24 @@ const SodfaLayout = {
           lastSeen: Date.now()
         });
         onDisconnect(onlineRef).remove();
+
+        onValue(ref(db, "users/" + user.uid), async (liveSnap) => {
+          if (!liveSnap.exists() && user.uid !== ADMIN_UID) {
+            alert("تم حذف هذا الحساب من قبل إدارة الموقع.");
+            await this.logout();
+            return;
+          }
+          if (liveSnap.exists()) {
+            const updatedProfile = liveSnap.val();
+            if (updatedProfile.banned && user.uid !== ADMIN_UID) {
+              alert("تم حظر هذا الحساب من قبل إدارة الموقع.");
+              await this.logout();
+              return;
+            }
+            this.userProfile = updatedProfile;
+            this.renderHeader("app");
+          }
+        });
 
         this.renderHeader("app");
         this.renderBottomBar();
