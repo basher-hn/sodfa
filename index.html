@@ -367,6 +367,19 @@
       border: none;
     }
 
+        .post-card-highlight {
+      border: 1.5px solid #3498db !important;
+      box-shadow: 0 0 18px rgba(52, 152, 219, 0.45), 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff !important;
+      transition: all 0.4s ease;
+    }
+
+    .comment-bubble-highlight {
+      background: linear-gradient(145deg, #e8f4fd, #d6eaf8) !important;
+      border: 1.5px solid #3498db !important;
+      box-shadow: 0 0 16px rgba(52, 152, 219, 0.45), 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff !important;
+      transition: all 0.4s ease;
+    }
+
     /* ===== تصميم قسم التعليقات المطور 3D زجاجي ===== */
     .comments-box {
       margin-top: 6px;
@@ -912,6 +925,12 @@
     let onlineUidsSet = new Set();
     const commentUsersCache = {};
     const commentImageFiles = {};
+    const commentReplyTargets = {};
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialTargetPostId = urlParams.get("post") || "";
+    let pendingTargetCommentId = urlParams.get("comment") || "";
+    let initialDeepLinkHandled = false;
 
     SodfaLayout.init({
       pageType: "app",
@@ -1100,7 +1119,41 @@
 
         postsCache.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         document.getElementById("totalPostsBadge").innerText = postsCache.length;
+
+        if (initialTargetPostId && !initialDeepLinkHandled) {
+          const targetIdx = postsCache.findIndex((item) => item.id === initialTargetPostId);
+          if (targetIdx !== -1) {
+            currentPostsPage = Math.floor(targetIdx / POSTS_PER_PAGE) + 1;
+          }
+        }
+
         renderPostsPage();
+
+        if (initialTargetPostId && !initialDeepLinkHandled) {
+          initialDeepLinkHandled = true;
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+
+          if (pendingTargetCommentId) {
+            const box = document.getElementById(`commentsBox_${initialTargetPostId}`);
+            if (box) {
+              box.classList.remove("hidden");
+              loadComments(initialTargetPostId);
+            }
+          } else {
+            setTimeout(() => {
+              const postEl = document.getElementById(`postCard_${initialTargetPostId}`);
+              if (postEl) {
+                postEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                postEl.classList.add("post-card-highlight");
+                setTimeout(() => {
+                  postEl.classList.remove("post-card-highlight");
+                }, 4000);
+              }
+            }, 250);
+          }
+        }
       });
     }
 
@@ -1144,7 +1197,7 @@
         const displayRank = p.authorUid === SodfaLayout.ADMIN_UID ? "مدير الموقع" : (p.authorRank || "عضو");
 
         html += `
-          <div class="post-card">
+          <div class="post-card" id="postCard_${p.id}">
             <div class="post-header clearfix">
               ${canDelete ? `
                 <button type="button" class="btn-3d btn-danger" style="float:left; padding:4px 8px; font-size:10px; margin:0;" onclick="deletePost('${p.id}')" title="حذف المنشور">
@@ -1254,7 +1307,7 @@
           authorUid,
           "like",
           `أعجب ${SodfaLayout.userProfile.name} بمنشورك`,
-          "index.html"
+          `index.html?post=${postId}`
         );
       }
     };
@@ -1332,10 +1385,15 @@
       if (box) box.classList.add("hidden");
     };
 
-    window.replyToComment = (postId, authorName) => {
+    window.replyToComment = (postId, authorName, authorUid) => {
       const input = document.getElementById(`commentInput_${postId}`);
       if (!input) return;
-      input.value = `@${authorName} ` + input.value;
+      if (authorUid) {
+        commentReplyTargets[postId] = { uid: authorUid, name: authorName };
+      }
+      if (!input.value.startsWith(`@${authorName}`)) {
+        input.value = `@${authorName} ` + input.value;
+      }
       input.focus();
     };
 
@@ -1352,7 +1410,7 @@
             commentAuthorUid,
             "like",
             `أعجب ${SodfaLayout.userProfile.name} بتعليقك`,
-            "index.html"
+            `index.html?post=${postId}&comment=${commentId}`
           );
         }
       }
@@ -1426,9 +1484,9 @@
           const safeAuthorName = (c.authorName || "مشترك").replace(/'/g, "\\'");
 
           html += `
-            <div class="comment-row-table">
+            <div class="comment-row-table" id="commentRow_${commentId}">
               <div class="comment-body-cell">
-                <div class="comment-bubble">
+                <div class="comment-bubble" id="commentBubble_${commentId}">
                   <div class="comment-head-line">
                     <span class="comment-rank-pill" data-uid="${c.authorUid}" ${hasRank ? 'data-has-rank="1"' : ''}>
                       ${displayRank} <i class="fa-solid fa-star"></i>
@@ -1454,7 +1512,7 @@
                   ` : ""}
                   <span class="comment-meta-action ${isCommentLiked ? 'liked-active' : ''}" onclick="toggleCommentLike('${postId}', '${commentId}', '${c.authorUid}')">إعجاب</span>
                   <span class="comment-meta-sep">·</span>
-                  <span class="comment-meta-action" onclick="replyToComment('${postId}', '${safeAuthorName}')">رد</span>
+                  <span class="comment-meta-action" onclick="replyToComment('${postId}', '${safeAuthorName}', '${c.authorUid || ''}')">رد</span>
                   <span class="comment-meta-sep">·</span>
                   <span class="comment-meta-time">${SodfaLayout.formatTime(c.timestamp)} <i class="fa-regular fa-clock"></i></span>
                 </div>
@@ -1475,6 +1533,26 @@
         uidsToHydrate.forEach((uid) => {
           hydrateMissingCommentUser(uid);
         });
+
+        if (pendingTargetCommentId && postId === initialTargetPostId) {
+          const targetId = pendingTargetCommentId;
+          pendingTargetCommentId = "";
+          const focusTargetComment = () => {
+            const rowEl = document.getElementById(`commentRow_${targetId}`);
+            const bubbleEl = document.getElementById(`commentBubble_${targetId}`);
+            if (rowEl) {
+              rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            if (bubbleEl) {
+              bubbleEl.classList.add("comment-bubble-highlight");
+              setTimeout(() => {
+                bubbleEl.classList.remove("comment-bubble-highlight");
+              }, 4500);
+            }
+          };
+          setTimeout(focusTargetComment, 220);
+          setTimeout(focusTargetComment, 800);
+        }
       });
     }
 
@@ -1512,12 +1590,31 @@
         if (input) input.value = "";
         cancelCommentImage(postId);
 
+        const commentDeepLink = `index.html?post=${postId}&comment=${commentRef.key}`;
+        const replyTarget = commentReplyTargets[postId];
+        delete commentReplyTargets[postId];
+
         await SodfaLayout.sendNotification(
           postAuthorUid,
           "comment",
           `علق ${SodfaLayout.userProfile.name} على منشورك: "${(text || 'صورة').substring(0, 20)}..."`,
-          "index.html"
+          commentDeepLink
         );
+
+        if (
+          replyTarget &&
+          replyTarget.uid &&
+          replyTarget.uid !== SodfaLayout.currentUser.uid &&
+          replyTarget.uid !== postAuthorUid &&
+          text.includes(`@${replyTarget.name}`)
+        ) {
+          await SodfaLayout.sendNotification(
+            replyTarget.uid,
+            "reply",
+            `رد ${SodfaLayout.userProfile.name} على تعليقك: "${text.substring(0, 20)}..."`,
+            commentDeepLink
+          );
+        }
       } catch (e) {
         alert("تعذر إرسال التعليق: " + e.message);
       } finally {
