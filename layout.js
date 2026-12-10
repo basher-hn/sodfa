@@ -1501,16 +1501,7 @@ const SodfaLayout = {
         timestamp: Date.now()
       });
 
-      const notifRef = push(ref(db, "notifications/" + newUserUid));
-      await set(notifRef, {
-        id: notifRef.key,
-        icon: "fa-envelope",
-        color: "#3498db",
-        text: "لديك رسالة ترحيبية جديدة من Manager",
-        linkUrl: "messages.html?uid=" + ADMIN_UID,
-        read: false,
-        timestamp: Date.now()
-      });
+
     } catch (e) {
       console.error("Welcome message error:", e);
     }
@@ -2014,6 +2005,7 @@ const SodfaLayout = {
 
   sendNotification: async function (targetUid, type, text, linkUrl) {
     if (!targetUid || !this.currentUser || targetUid === this.currentUser.uid) return;
+    if (type === "message") return;
     let icon = "fa-bell";
     let color = "#3498db";
     if (type === "like") {
