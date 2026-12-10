@@ -72,6 +72,7 @@ const SodfaLayout = {
   onReadyCallback: null,
   selectedOldColor: DEFAULT_SEVEN_COLORS[0],
   selectedNewColor: "#3498DB",
+  deferredInstallPrompt: null,
 
   navItems: [
     { key: "home", label: "الرئيسية", icon: "fa-house", url: "index.html" },
@@ -266,7 +267,97 @@ const SodfaLayout = {
     `;
   },
 
+  setupPwaApp: function () {
+    if (!document.getElementById("sodfa-manifest-link")) {
+      const mLink = document.createElement("link");
+      mLink.id = "sodfa-manifest-link";
+      mLink.rel = "manifest";
+      mLink.href = "manifest.json";
+      document.head.appendChild(mLink);
+    }
+
+    if (!document.querySelector('meta[name="theme-color"]')) {
+      const tMeta = document.createElement("meta");
+      tMeta.name = "theme-color";
+      tMeta.content = "#3498db";
+      document.head.appendChild(tMeta);
+    }
+
+    if (!document.querySelector('meta[name="apple-mobile-web-app-capable"]')) {
+      const aMeta = document.createElement("meta");
+      aMeta.name = "apple-mobile-web-app-capable";
+      aMeta.content = "yes";
+      document.head.appendChild(aMeta);
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      SodfaLayout.deferredInstallPrompt = e;
+      const installBtn = document.getElementById("pwaInstallDrawerBtn");
+      if (installBtn) installBtn.classList.remove("hidden");
+    });
+  },
+
+  triggerPwaInstall: async function () {
+    if (!SodfaLayout.deferredInstallPrompt) {
+      SodfaLayout.showToast("للتثبيت: اضغط على قائمة المتصفح ثم (إضافة إلى الشاشة الرئيسية)");
+      return;
+    }
+    SodfaLayout.deferredInstallPrompt.prompt();
+    const choice = await SodfaLayout.deferredInstallPrompt.userChoice;
+    if (choice && choice.outcome === "accepted") {
+      SodfaLayout.showToast("تم تثبيت تطبيق صدفة حلوة على جهازك ✓");
+    }
+    SodfaLayout.deferredInstallPrompt = null;
+  },
+
+  showToast: function (msg) {
+    let toast = document.getElementById("sodfaGlobalToast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "sodfaGlobalToast";
+      toast.className = "sodfa-app-toast hidden";
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = `<i class="fa-solid fa-circle-info" style="margin-left:5px;"></i> ${msg}`;
+    toast.classList.remove("hidden");
+    clearTimeout(window._sodfaToastTimer);
+    window._sodfaToastTimer = setTimeout(() => {
+      toast.classList.add("hidden");
+    }, 2800);
+  },
+
+  showSplash: function () {
+    if (document.getElementById("sodfaAppSplash")) return;
+    const splash = document.createElement("div");
+    splash.id = "sodfaAppSplash";
+    splash.className = "sodfa-splash-screen";
+    splash.innerHTML = `
+      <div class="sodfa-splash-card">
+        <div class="sodfa-splash-logo"><i class="fa-solid fa-feather-pointed"></i></div>
+        <div class="sodfa-splash-title">صدفة حلوة</div>
+        <div class="sodfa-splash-sub">جاري تجهيز التطبيق...</div>
+      </div>
+    `;
+    document.body.appendChild(splash);
+  },
+
+  hideSplash: function () {
+    const splash = document.getElementById("sodfaAppSplash");
+    if (splash) {
+      splash.style.opacity = "0";
+      setTimeout(() => {
+        if (splash && splash.parentNode) splash.remove();
+      }, 280);
+    }
+  },
+
   injectStyles: function () {
+    this.setupPwaApp();
     if (!document.getElementById("fa-library")) {
       const fa = document.createElement("link");
       fa.id = "fa-library";
@@ -298,6 +389,10 @@ const SodfaLayout = {
           -webkit-tap-highlight-color: transparent;
         }
 
+        html, body {
+          overscroll-behavior-y: none;
+        }
+
         body {
           margin: 0;
           padding: 4px 6px 76px 6px;
@@ -305,6 +400,78 @@ const SodfaLayout = {
           background: #eef2f7;
           color: #2c3e50;
           text-align: right;
+        }
+
+        button, .btn-3d, .app-nav-pill, .drawer-item, .bottom-tab-item, .app-icon-btn {
+          -webkit-user-select: none;
+          user-select: none;
+        }
+
+        .sodfa-splash-screen {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: #eef2f7;
+          z-index: 99999;
+          text-align: center;
+          padding-top: 34vh;
+          transition: opacity 0.28s ease;
+        }
+
+        .sodfa-splash-card {
+          display: inline-block;
+          background: #eef2f7;
+          border: 1px solid rgba(255, 255, 255, 0.92);
+          border-radius: 6px;
+          padding: 18px 28px;
+          margin: 6px;
+          box-shadow: 8px 8px 18px #d1d9e6, -8px -8px 18px #ffffff;
+        }
+
+        .sodfa-splash-logo {
+          display: inline-block;
+          width: 54px;
+          height: 54px;
+          line-height: 54px;
+          border-radius: 6px;
+          background: linear-gradient(135deg, #3498db 0%, #2471a3 100%);
+          color: #ffffff;
+          font-size: 24px;
+          margin-bottom: 8px;
+          box-shadow: 0 6px 16px rgba(52, 152, 219, 0.35);
+        }
+
+        .sodfa-splash-title {
+          font-size: 18px;
+          font-weight: 900;
+          color: #1e293b;
+        }
+
+        .sodfa-splash-sub {
+          font-size: 11px;
+          font-weight: 700;
+          color: #5d6d7e;
+          margin-top: 4px;
+        }
+
+        .sodfa-app-toast {
+          position: fixed;
+          top: 14px;
+          left: 50%;
+          transform: translateX(-50%);
+          background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
+          color: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          border-radius: 6px;
+          padding: 8px 14px;
+          font-size: 12px;
+          font-weight: 800;
+          z-index: 99998;
+          box-shadow: 0 6px 18px rgba(41, 128, 185, 0.38);
+          max-width: 90%;
+          text-align: center;
         }
 
         .site-wrapper {
@@ -1712,6 +1879,11 @@ const SodfaLayout = {
               الإشعارات <i class="fa-solid fa-bell"></i>
             </a>
 
+            <!-- زر تثبيت التطبيق على الهاتف -->
+            <button type="button" class="drawer-item ${this.deferredInstallPrompt ? '' : 'hidden'}" id="pwaInstallDrawerBtn" style="color: #27ae60;" onclick="SodfaLayout.triggerPwaInstall()">
+              تثبيت تطبيق صدفة حلوة <i class="fa-solid fa-mobile-screen-button" style="color: #27ae60;"></i>
+            </button>
+
             <!-- زر فتح/إغلاق لوحة التحكم بالألوان السبعة -->
             <button type="button" class="drawer-item" id="toggleSevenColorStudioBtn">
               تغيير ألوان الموقع (7 ألوان) <i class="fa-solid fa-palette"></i>
@@ -2036,6 +2208,9 @@ const SodfaLayout = {
     this.onReadyCallback = (options && options.onReady) ? options.onReady : null;
 
     this.injectStyles();
+    if (pageType === "app") {
+      this.showSplash();
+    }
     this.renderHeader(pageType);
     this.renderFooter();
     if (pageType === "app") {
@@ -2114,6 +2289,7 @@ const SodfaLayout = {
 
         this.renderHeader("app");
         this.renderBottomBar();
+        this.hideSplash();
         if (this.onReadyCallback) this.onReadyCallback(this.userProfile);
       } else {
         if (pageType === "app") {
