@@ -266,6 +266,30 @@
       margin-right: 4px;
     }
 
+    .c3d-rank-badge.staff-manager {
+      background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .c3d-rank-badge.staff-admin {
+      background: linear-gradient(135deg, #8e44ad 0%, #6c3483 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .c3d-rank-badge.staff-mod {
+      background: linear-gradient(135deg, #16a085 0%, #117864 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .c3d-rank-badge.staff-vip {
+      background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+      color: #ffffff;
+      border: none;
+    }
+
     .c3d-msg-time {
       font-size: 10px;
       color: #5d6d7e;
@@ -477,6 +501,14 @@
       }
     });
 
+    function getChatRankBadgeClass(rank) {
+      if (rank === "المدير" || rank === "مدير الموقع") return "staff-manager";
+      if (rank === "أداري" || rank === "أدارية") return "staff-admin";
+      if (rank === "مشرف" || rank === "مشرفة") return "staff-mod";
+      if (rank === "عضو مميز") return "staff-vip";
+      return "";
+    }
+
     function setupChatToolbars() {
       const cBtn = document.getElementById("chatColorBtn");
       const cMenu = document.getElementById("chatColorMenu");
@@ -599,7 +631,7 @@
           authorUid: SodfaLayout.currentUser.uid,
           authorName: SodfaLayout.userProfile.name,
           authorAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
-          authorRank: SodfaLayout.isAdmin() ? "مدير الموقع" : (SodfaLayout.userProfile.rank || "عضو"),
+          authorRank: SodfaLayout.isAdmin() ? (SodfaLayout.userProfile.rank || "مدير الموقع") : (SodfaLayout.userProfile.rank || "عضو"),
           text: text,
           textColor: selectedChatColor,
           imageUrl: imageUrl,
@@ -716,7 +748,7 @@
       }
 
       const myUid = SodfaLayout.currentUser ? SodfaLayout.currentUser.uid : null;
-      const isAdminUser = SodfaLayout.isAdmin();
+      const canModerate = SodfaLayout.isStaff();
       let html = "";
 
       for (let i = 0; i < messagesCache.length; i++) {
@@ -725,10 +757,11 @@
         const liveU = (uid && usersLiveMap[uid]) || {};
         const liveName = liveU.name || m.authorName || "مشترك";
         const liveAvatar = liveU.avatar || m.authorAvatar || "male.jpg";
-        const liveRank = uid === SodfaLayout.ADMIN_UID ? "مدير الموقع" : (liveU.rank || m.authorRank || "عضو");
+        const liveRank = uid === SodfaLayout.ADMIN_UID ? (liveU.rank || m.authorRank || "مدير الموقع") : (liveU.rank || m.authorRank || "عضو");
+        const rankCls = getChatRankBadgeClass(liveRank);
         const isOnline = !!onlineLiveMap[uid];
         const isMine = myUid && uid === myUid;
-        const canDelete = isMine || isAdminUser;
+        const canDelete = isMine || canModerate;
 
         const likesObj = (m.likes && typeof m.likes === "object") ? m.likes : {};
         const likesCount = Object.keys(likesObj).length;
@@ -762,7 +795,7 @@
 
               <div class="c3d-msg-header">
                 <a href="profile.html?uid=${uid}" class="c3d-author-name">${safeName}</a>
-                <span class="c3d-rank-badge">${escapeHtmlSafe(liveRank)}</span>
+                <span class="c3d-rank-badge ${rankCls}">${escapeHtmlSafe(liveRank)}</span>
                 <div class="c3d-msg-time">
                   <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(m.timestamp)}
                 </div>
