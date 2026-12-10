@@ -286,6 +286,10 @@
       word-wrap: break-word;
       box-shadow: 3px 3px 10px rgba(52, 152, 219, 0.32);
       text-align: right;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      cursor: pointer;
     }
 
     .msg-bubble-theirs {
@@ -301,6 +305,107 @@
       word-wrap: break-word;
       box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
       text-align: right;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      cursor: pointer;
+    }
+
+    .msg-bubble-mine:active,
+    .msg-bubble-theirs:active {
+      opacity: 0.92;
+    }
+
+    .pm-edited-tag {
+      font-size: 9px;
+      opacity: 0.8;
+      margin-left: 4px;
+      font-style: italic;
+    }
+
+    /* ===== نافذة خيارات الرسالة عند الضغط المطول 3D ===== */
+    .pm-action-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(30, 41, 59, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 99990;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .pm-action-sheet {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 340px;
+      background: linear-gradient(145deg, rgba(248, 250, 253, 0.98), rgba(232, 238, 246, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 6px;
+      padding: 8px;
+      box-shadow: 0 14px 32px rgba(30, 41, 59, 0.28), 6px 6px 14px #d1d9e6, -6px -6px 14px #ffffff;
+      text-align: right;
+      z-index: 99991;
+    }
+
+    .pm-action-preview {
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-right: 3px solid #3498db;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #4a607a;
+      max-height: 58px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+    }
+
+    .pm-action-btn {
+      display: block;
+      width: 100%;
+      padding: 9px 10px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      background: #eef2f7;
+      color: #2c3e50;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: right;
+      cursor: pointer;
+      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
+    }
+
+    .pm-action-btn:active {
+      box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+    }
+
+    .pm-action-btn i {
+      display: inline-block;
+      width: 22px;
+      text-align: center;
+      margin-left: 6px;
+    }
+
+    .pm-action-btn.copy-btn i { color: #3498db; }
+    .pm-action-btn.edit-btn i { color: #f39c12; }
+    .pm-action-btn.del-btn { color: #e74c3c; }
+    .pm-action-btn.del-btn i { color: #e74c3c; }
+    .pm-action-btn.cancel-btn {
+      text-align: center;
+      color: #5d6d7e;
+      margin-top: 8px;
     }
 
     .pm-msg-text {
@@ -533,12 +638,52 @@
       </div>
     </div>
 
+    <!-- نافذة خيارات الرسالة عند الضغط المطول -->
+    <div id="pmActionOverlay" class="pm-action-overlay hidden" onclick="closePmActionSheet()">
+      <div class="pm-action-sheet" onclick="event.stopPropagation()">
+        <div class="pm-gloss-header" style="font-size:12.5px; padding:7px 10px;">
+          <i class="fa-solid fa-sliders"></i> خيارات الرسالة
+        </div>
+
+        <div id="pmActionPreviewText" class="pm-action-preview"></div>
+
+        <!-- وضع الخيارات -->
+        <div id="pmActionButtonsGroup">
+          <button type="button" id="pmActCopyBtn" class="pm-action-btn copy-btn" onclick="copySelectedPm()">
+            <i class="fa-regular fa-copy"></i> نسخ نص الرسالة
+          </button>
+          <button type="button" id="pmActEditBtn" class="pm-action-btn edit-btn" onclick="openEditSelectedPm()">
+            <i class="fa-solid fa-pen-to-square"></i> تعديل الرسالة
+          </button>
+          <button type="button" id="pmActDeleteBtn" class="pm-action-btn del-btn" onclick="deleteSelectedPm()">
+            <i class="fa-solid fa-trash"></i> حذف الرسالة
+          </button>
+          <button type="button" class="pm-action-btn cancel-btn" onclick="closePmActionSheet()">
+            إلغاء
+          </button>
+        </div>
+
+        <!-- وضع التعديل -->
+        <div id="pmEditBoxGroup" class="hidden">
+          <textarea id="pmEditTextarea" class="pm-composer-textarea" style="min-height:75px; margin:6px 0;" placeholder="عدّل نص الرسالة..."></textarea>
+          <div class="clearfix" style="margin-top:6px;">
+            <button type="button" class="btn-3d" style="float:right; margin:0; padding:7px 14px;" onclick="saveEditedPm()">
+              <i class="fa-solid fa-check"></i> حفظ التعديل
+            </button>
+            <button type="button" class="btn-3d btn-soft" style="float:left; margin:0; padding:7px 14px;" onclick="closePmActionSheet()">
+              إلغاء
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div id="layout-footer"></div>
   </div>
 
   <script type="module" src="layout.js"></script>
   <script type="module">
-    const { ref, set, push, get, update, onValue } = SodfaLayout.dbRefs;
+    const { ref, set, push, get, update, remove, onValue } = SodfaLayout.dbRefs;
 
     let allUsersMap = {};
     let onlineMap = {};
@@ -546,6 +691,9 @@
     let currentPartnerUid = null;
     let chosenPmImageFile = null;
     let activeChatUnsub = null;
+    let activeMsgsMap = {};
+    let selectedMsgKey = null;
+    let pmLongPressTimer = null;
 
     SodfaLayout.init({
       pageType: "app",
@@ -814,11 +962,14 @@
         }
 
         const msgs = [];
+        activeMsgsMap = {};
         const readUpdates = {};
         snap.forEach((child) => {
           const m = child.val();
           if (!m || typeof m !== "object") return;
-          msgs.push(m);
+          const msgObj = { msgKey: child.key, ...m };
+          msgs.push(msgObj);
+          activeMsgsMap[child.key] = msgObj;
           if (m.senderUid !== myUid && !m.read) {
             readUpdates[`privateMessages/${roomId}/${child.key}/read`] = true;
           }
@@ -834,13 +985,14 @@
         for (let i = 0; i < msgs.length; i++) {
           const m = msgs[i];
           const isMine = m.senderUid === myUid;
+          const editedTag = m.edited ? `<span class="pm-edited-tag">(معدّلة)</span>` : "";
           const readIcon = isMine
             ? (m.read
                 ? `<i class="fa-solid fa-check-double" style="margin-right:4px; color:#d6f5ff;" title="تمت القراءة"></i>`
                 : `<i class="fa-solid fa-check" style="margin-right:4px; opacity:0.75;" title="تم الإرسال"></i>`)
             : "";
 
-          html += `<div class="${isMine ? "msg-bubble-mine" : "msg-bubble-theirs"}">${m.text ? `<div class="pm-msg-text">${escapeHtmlSafe(m.text)}</div>` : ""}${m.imageUrl ? `<img src="${m.imageUrl}" class="pm-msg-photo" onclick="togglePmImgZoom(this)" alt="صورة">` : ""}<span class="msg-meta-line">${SodfaLayout.formatTime(m.timestamp)} ${readIcon}</span></div>`;
+          html += `<div class="${isMine ? "msg-bubble-mine" : "msg-bubble-theirs"}" ontouchstart="startPmLongPress('${m.msgKey}')" ontouchend="cancelPmLongPress()" ontouchmove="cancelPmLongPress()" ontouchcancel="cancelPmLongPress()" onmousedown="startPmLongPress('${m.msgKey}')" onmouseup="cancelPmLongPress()" onmouseleave="cancelPmLongPress()" oncontextmenu="openPmActionSheet(event, '${m.msgKey}')">${m.text ? `<div class="pm-msg-text">${escapeHtmlSafe(m.text)}</div>` : ""}${m.imageUrl ? `<img src="${m.imageUrl}" class="pm-msg-photo" onclick="event.stopPropagation(); togglePmImgZoom(this)" alt="صورة">` : ""}<span class="msg-meta-line">${editedTag}${SodfaLayout.formatTime(m.timestamp)} ${readIcon}</span></div>`;
         }
         box.innerHTML = html;
         box.scrollTop = 0;
@@ -909,6 +1061,124 @@
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> إرسال`;
       }
+    };
+
+    window.startPmLongPress = (msgKey) => {
+      clearTimeout(pmLongPressTimer);
+      pmLongPressTimer = setTimeout(() => {
+        openPmActionSheet(null, msgKey);
+      }, 480);
+    };
+
+    window.cancelPmLongPress = () => {
+      clearTimeout(pmLongPressTimer);
+    };
+
+    window.openPmActionSheet = (e, msgKey) => {
+      if (e && e.preventDefault) e.preventDefault();
+      clearTimeout(pmLongPressTimer);
+      const msg = activeMsgsMap[msgKey];
+      if (!msg) return;
+
+      selectedMsgKey = msgKey;
+      const myUid = SodfaLayout.currentUser.uid;
+      const isMine = msg.senderUid === myUid;
+      const canDelete = isMine || SodfaLayout.isAdmin();
+
+      const previewEl = document.getElementById("pmActionPreviewText");
+      previewEl.innerText = msg.text ? msg.text : (msg.imageUrl ? "📷 صورة مرفقة" : "رسالة");
+
+      document.getElementById("pmActCopyBtn").classList.toggle("hidden", !msg.text);
+      document.getElementById("pmActEditBtn").classList.toggle("hidden", !isMine);
+      document.getElementById("pmActDeleteBtn").classList.toggle("hidden", !canDelete);
+
+      document.getElementById("pmActionButtonsGroup").classList.remove("hidden");
+      document.getElementById("pmEditBoxGroup").classList.add("hidden");
+      document.getElementById("pmActionOverlay").classList.remove("hidden");
+
+      if (navigator.vibrate) {
+        try { navigator.vibrate(25); } catch (err) {}
+      }
+    };
+
+    window.closePmActionSheet = () => {
+      selectedMsgKey = null;
+      document.getElementById("pmActionOverlay").classList.add("hidden");
+    };
+
+    window.copySelectedPm = async () => {
+      const msg = selectedMsgKey ? activeMsgsMap[selectedMsgKey] : null;
+      if (!msg || !msg.text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(msg.text);
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = msg.text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+        }
+        if (SodfaLayout.showToast) {
+          SodfaLayout.showToast("تم نسخ الرسالة ✓");
+        }
+      } catch (err) {
+        alert("تعذر نسخ النص");
+      }
+      closePmActionSheet();
+    };
+
+    window.openEditSelectedPm = () => {
+      const msg = selectedMsgKey ? activeMsgsMap[selectedMsgKey] : null;
+      if (!msg) return;
+      document.getElementById("pmActionButtonsGroup").classList.add("hidden");
+      document.getElementById("pmEditBoxGroup").classList.remove("hidden");
+      const editArea = document.getElementById("pmEditTextarea");
+      editArea.value = msg.text || "";
+      editArea.focus();
+    };
+
+    window.saveEditedPm = async () => {
+      if (!selectedMsgKey || !currentPartnerUid) return;
+      const newText = document.getElementById("pmEditTextarea").value.trim();
+      const msg = activeMsgsMap[selectedMsgKey];
+      if (!newText && (!msg || !msg.imageUrl)) {
+        alert("لا يمكن ترك الرسالة فارغة!");
+        return;
+      }
+
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, currentPartnerUid].sort().join("_");
+      try {
+        await update(ref(SodfaLayout.db, `privateMessages/${roomId}/${selectedMsgKey}`), {
+          text: newText,
+          edited: true
+        });
+        if (SodfaLayout.showToast) {
+          SodfaLayout.showToast("تم تعديل الرسالة ✓");
+        }
+      } catch (e) {
+        alert("تعذر تعديل الرسالة: " + e.message);
+      }
+      closePmActionSheet();
+    };
+
+    window.deleteSelectedPm = async () => {
+      if (!selectedMsgKey || !currentPartnerUid) return;
+      if (!confirm("هل تريد حذف هذه الرسالة نهائياً؟")) return;
+
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, currentPartnerUid].sort().join("_");
+      try {
+        await remove(ref(SodfaLayout.db, `privateMessages/${roomId}/${selectedMsgKey}`));
+        if (SodfaLayout.showToast) {
+          SodfaLayout.showToast("تم حذف الرسالة");
+        }
+      } catch (e) {
+        alert("تعذر حذف الرسالة: " + e.message);
+      }
+      closePmActionSheet();
     };
   </script>
 </body>
