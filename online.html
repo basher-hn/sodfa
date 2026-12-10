@@ -7,24 +7,28 @@
   <style>
     .clear { clear: both; }
 
+    /* ===== لوحة التحكم العلوية 3D الزجاجية ===== */
     .on3d-glass-panel {
-      background: #eef2f7;
+      position: relative;
+      background: linear-gradient(145deg, rgba(246, 249, 252, 0.96), rgba(232, 238, 246, 0.94));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.92);
       box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
       text-align: right;
     }
 
     .on3d-gloss-header {
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2471a3 100%);
       color: #ffffff;
       padding: 8px 10px;
       border-radius: 6px;
       font-size: 13.5px;
-      font-weight: bold;
-      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.32);
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .on3d-live-badge {
@@ -32,86 +36,173 @@
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 800;
       padding: 2px 8px;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.4);
     }
 
-    .on3d-nav-table {
+    .on3d-pulse-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2ecc71;
+      margin-left: 4px;
+      vertical-align: middle;
+      box-shadow: 0 0 6px #2ecc71;
+    }
+
+    /* حقل البحث الزجاجي */
+    .on3d-search-box {
+      display: table;
+      width: 100%;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 6px;
+      margin: 8px 0 6px 0;
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+    }
+
+    .on3d-search-clear-cell {
+      display: table-cell;
+      width: 34px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .on3d-search-clear-btn {
+      background: transparent;
+      border: none;
+      color: #95a5a6;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .on3d-search-field-cell {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    .on3d-search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #2c3e50;
+      text-align: right;
+      outline: none;
+    }
+
+    .on3d-search-input::placeholder {
+      color: #8b9bb0;
+      font-weight: 600;
+    }
+
+    .on3d-search-icon-cell {
+      display: table-cell;
+      width: 36px;
+      vertical-align: middle;
+      text-align: center;
+      color: #3498db;
+      font-size: 13px;
+      border-right: 1px solid rgba(209, 217, 230, 0.75);
+    }
+
+    /* مسار الفلترة المدمج */
+    .on3d-nav-track {
       display: table;
       width: 100%;
       table-layout: fixed;
+      background: rgba(209, 217, 230, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      padding: 3px;
+      box-shadow: inset 2px 2px 4px rgba(185, 196, 212, 0.55), inset -2px -2px 4px rgba(255, 255, 255, 0.85);
       text-align: center;
-      margin-top: 6px;
     }
 
     .on3d-nav-cell {
       display: table-cell;
       padding: 2px;
+      vertical-align: middle;
     }
 
     .on3d-nav-pill {
       display: block;
       width: 100%;
-      padding: 8px 4px;
+      padding: 7px 3px;
       border-radius: 6px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 800;
       text-decoration: none;
       text-align: center;
-      background: #eef2f7;
-      color: #2c3e50;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      background: transparent;
+      color: #4a607a;
+      border: none;
       cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .on3d-nav-pill i {
+      margin-left: 3px;
+      color: #3498db;
     }
 
     .on3d-nav-pill.active {
       background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
-      border: none;
-      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
+      box-shadow: 0 3px 10px rgba(52, 152, 219, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
-    .on3d-search-input {
-      width: 100%;
-      background: #eef2f7;
-      border: 2px dashed rgba(52, 152, 219, 0.35);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      font-size: 13px;
-      font-weight: bold;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      color: #2c3e50;
-      text-align: right;
-      outline: none;
-      box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
+    .on3d-nav-pill.active i {
+      color: #ffffff;
     }
 
+    /* ===== بطاقة المشترك المتصل 3D الزجاجية اللامعة ===== */
     .on3d-user-card {
-      background: linear-gradient(145deg, #f0f4f8, #e6e9ef);
+      position: relative;
+      background: linear-gradient(145deg, #f4f7fb, #e5ebf3);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.92);
       border-right: 4px solid #3498db;
       box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
       text-align: right;
     }
 
+    .on3d-user-card.is-staff-card {
+      border-right: 4px solid #2980b9;
+      background: linear-gradient(145deg, #f2f8fd, #e3eef8);
+    }
+
+    .on3d-card-top-table {
+      display: table;
+      width: 100%;
+    }
+
+    .on3d-avatar-cell {
+      display: table-cell;
+      width: 60px;
+      vertical-align: top;
+      text-align: center;
+    }
+
     .on3d-avatar-box {
       position: relative;
+      display: inline-block;
       width: 54px;
       height: 54px;
       padding: 2px;
       background: #eef2f7;
       border-radius: 6px;
-      float: right;
-      margin-left: 8px;
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      box-shadow: 3px 3px 7px #cfd8e5, -3px -3px 7px #ffffff;
     }
 
     .on3d-avatar-box img {
@@ -125,65 +216,101 @@
 
     .on3d-active-dot {
       position: absolute;
-      top: -3px;
+      bottom: -3px;
       left: -3px;
       width: 13px;
       height: 13px;
-      border-radius: 6px;
+      border-radius: 50%;
       background: #2ecc71;
       border: 2px solid #ffffff;
-      box-shadow: 0 0 6px rgba(46, 204, 113, 0.6);
+      box-shadow: 0 0 6px rgba(46, 204, 113, 0.7);
     }
 
-    .on3d-user-details {
-      overflow: hidden;
+    .on3d-info-cell {
+      display: table-cell;
+      vertical-align: top;
+      padding-right: 8px;
       text-align: right;
     }
 
     .on3d-user-link {
       font-size: 14px;
-      font-weight: 800;
-      color: #3498db;
+      font-weight: 900;
+      color: #2980b9;
       text-decoration: none;
+      vertical-align: middle;
     }
 
+    /* أوسمة الرتب الملونة المتناسقة مع الموقع */
     .on3d-rank-tag {
       display: inline-block;
-      background: rgba(52, 152, 219, 0.12);
-      color: #3498db;
+      background: rgba(52, 152, 219, 0.13);
+      color: #2980b9;
       font-size: 9.5px;
-      font-weight: bold;
-      padding: 2px 6px;
+      font-weight: 800;
+      padding: 2px 7px;
       border-radius: 6px;
       border: 1px solid rgba(52, 152, 219, 0.25);
       margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .on3d-rank-tag.rank-manager {
+      background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 2px 5px rgba(41, 128, 185, 0.3);
+    }
+
+    .on3d-rank-tag.rank-admin {
+      background: linear-gradient(135deg, #8e44ad 0%, #6c3483 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .on3d-rank-tag.rank-mod {
+      background: linear-gradient(135deg, #16a085 0%, #117864 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .on3d-rank-tag.rank-vip {
+      background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+      color: #ffffff;
+      border: none;
     }
 
     .on3d-now-pill {
       float: left;
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: bold;
-      padding: 3px 7px;
+      background: rgba(46, 204, 113, 0.14);
+      color: #27ae60;
+      border: 1px solid rgba(46, 204, 113, 0.35);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
       border-radius: 6px;
-      box-shadow: 2px 2px 6px rgba(52, 152, 219, 0.3);
     }
 
     .on3d-sub-line {
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 700;
       color: #5d6d7e;
-      margin-top: 3px;
+      margin-top: 4px;
+    }
+
+    .on3d-sub-chip {
+      display: inline-block;
+      margin-left: 8px;
     }
 
     .on3d-bio-strip {
       background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
       padding: 6px 8px;
-      margin-top: 6px;
+      margin-top: 7px;
       font-size: 11.5px;
+      font-weight: 600;
       color: #2c3e50;
       white-space: nowrap;
       overflow: hidden;
@@ -213,26 +340,37 @@
       border-radius: 6px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 800;
       cursor: pointer;
       text-decoration: none;
       text-align: center;
       background: #eef2f7;
       color: #2c3e50;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      transition: all 0.2s ease;
+    }
+
+    .on3d-action-pill:active {
+      box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
     }
 
     .on3d-action-pill.navy {
       background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
       border: none;
-      box-shadow: 3px 3px 8px rgba(52, 152, 219, 0.35);
+      box-shadow: 0 3px 8px rgba(52, 152, 219, 0.35);
     }
 
     .on3d-action-pill.ice {
       background: #eef2f7;
-      color: #3498db;
+      color: #2980b9;
+    }
+
+    .on3d-action-pill.friend-active {
+      background: rgba(46, 204, 113, 0.14);
+      color: #27ae60;
+      border: 1px solid rgba(46, 204, 113, 0.35);
     }
   </style>
 </head>
@@ -246,22 +384,40 @@
           <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
           <span>المتواجدون الآن</span>
           <span class="on3d-live-badge">
-            <i class="fa-solid fa-circle-dot"></i> <span id="onlineTotalBadge">0</span> متصل
+            <span class="on3d-pulse-dot"></span> <span id="onlineTotalBadge">0</span> متصل
           </span>
           <div class="clear"></div>
         </div>
 
-        <input type="text" id="onlineSearchInput" class="on3d-search-input" placeholder="ابحث في الأعضاء المتصلين الآن..." onkeyup="renderOnlineUsers()" />
+        <div class="on3d-search-box">
+          <div class="on3d-search-clear-cell">
+            <button type="button" id="clearOnlineSearchBtn" class="on3d-search-clear-btn hidden" onclick="clearOnlineSearch()" title="مسح البحث">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="on3d-search-field-cell">
+            <input type="text" id="onlineSearchInput" class="on3d-search-input" placeholder="ابحث بالاسم أو المدينة أو الرتبة..." oninput="renderOnlineUsers()" />
+          </div>
+          <div class="on3d-search-icon-cell">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+        </div>
 
-        <div class="on3d-nav-table">
+        <div class="on3d-nav-track">
           <div class="on3d-nav-cell">
-            <button type="button" id="onTabAll" class="on3d-nav-pill active" onclick="setOnlineFilter('all')">كل المتصلين</button>
+            <button type="button" id="onTabAll" class="on3d-nav-pill active" onclick="setOnlineFilter('all')">
+              كل المتصلين (<span id="onCountAll">0</span>)
+            </button>
           </div>
           <div class="on3d-nav-cell">
-            <button type="button" id="onTabFriends" class="on3d-nav-pill" onclick="setOnlineFilter('friends')">أصدقائي</button>
+            <button type="button" id="onTabFriends" class="on3d-nav-pill" onclick="setOnlineFilter('friends')">
+              أصدقائي (<span id="onCountFriends">0</span>)
+            </button>
           </div>
           <div class="on3d-nav-cell">
-            <a href="members.html" class="on3d-nav-pill"><i class="fa-solid fa-users"></i> كل المسجلين</a>
+            <a href="members.html" class="on3d-nav-pill">
+              <i class="fa-solid fa-users"></i> المسجلين
+            </a>
           </div>
         </div>
       </div>
@@ -269,7 +425,7 @@
       <div id="onlineToastBanner" class="status-banner hidden"></div>
 
       <div id="onlineUsersContainer">
-        <div class="on3d-glass-panel" style="text-align:center; color:#5d6d7e;">جاري فحص المتصلين الآن...</div>
+        <div class="on3d-glass-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">جاري فحص المتصلين الآن...</div>
       </div>
     </div>
 
@@ -294,10 +450,33 @@
       }
     });
 
+    function getOnlineRankClass(rank) {
+      if (rank === "المدير" || rank === "مدير الموقع") return "rank-manager";
+      if (rank === "أداري" || rank === "أدارية") return "rank-admin";
+      if (rank === "مشرف" || rank === "مشرفة") return "rank-mod";
+      if (rank === "عضو مميز") return "rank-vip";
+      return "";
+    }
+
+    function escapeHtmlSafe(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     window.setOnlineFilter = (mode) => {
       onlineFilterMode = mode;
       document.getElementById("onTabAll").className = "on3d-nav-pill" + (mode === "all" ? " active" : "");
       document.getElementById("onTabFriends").className = "on3d-nav-pill" + (mode === "friends" ? " active" : "");
+      renderOnlineUsers();
+    };
+
+    window.clearOnlineSearch = () => {
+      const input = document.getElementById("onlineSearchInput");
+      if (input) input.value = "";
       renderOnlineUsers();
     };
 
@@ -330,27 +509,49 @@
     window.renderOnlineUsers = () => {
       const container = document.getElementById("onlineUsersContainer");
       const myUid = SodfaLayout.currentUser.uid;
-      const query = (document.getElementById("onlineSearchInput").value || "").trim().toLowerCase();
+      const rawQuery = document.getElementById("onlineSearchInput").value || "";
+      const query = rawQuery.trim().toLowerCase();
+
+      const clearBtn = document.getElementById("clearOnlineSearchBtn");
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !rawQuery.length);
+      }
 
       const activeList = [];
+      let onlineFriendsCount = 0;
+
       Object.keys(onlineLiveMap).forEach((uid) => {
         const onData = onlineLiveMap[uid];
         if (!onData || typeof onData !== "object") return;
         const prof = usersLiveMap[uid] || {};
 
+        if (prof.banned && uid !== SodfaLayout.ADMIN_UID) return;
+
+        if (friendsLiveMap[uid]) {
+          onlineFriendsCount++;
+        }
+
+        const gender = prof.gender || "ذكر";
+        const defaultAvatar = gender === "أنثى" ? "female.jpg" : "male.jpg";
+        const displayRank = uid === SodfaLayout.ADMIN_UID
+          ? (prof.rank || "مدير الموقع")
+          : (prof.rank || onData.rank || "عضو");
+
         activeList.push({
           uid: uid,
           name: prof.name || onData.name || "مشترك",
-          avatar: prof.avatar || onData.avatar || (prof.gender === "أنثى" ? "female.jpg" : "male.jpg"),
-          rank: uid === SodfaLayout.ADMIN_UID ? "مدير الموقع" : (prof.rank || onData.rank || "عضو"),
+          avatar: prof.avatar || onData.avatar || defaultAvatar,
+          rank: displayRank,
           city: prof.city || "العراق",
-          gender: prof.gender || "ذكر",
+          gender: gender,
           bio: prof.bio || "متواجد حالياً في صدفة حلوة",
           lastSeen: onData.lastSeen || Date.now()
         });
       });
 
       document.getElementById("onlineTotalBadge").innerText = activeList.length;
+      document.getElementById("onCountAll").innerText = activeList.length;
+      document.getElementById("onCountFriends").innerText = onlineFriendsCount;
 
       activeList.sort((a, b) => {
         if (a.uid === SodfaLayout.ADMIN_UID) return -1;
@@ -378,33 +579,46 @@
         const u = filtered[i];
         const isMe = u.uid === myUid;
         const isFriend = !!friendsLiveMap[u.uid];
+        const rankCls = getOnlineRankClass(u.rank);
+        const isStaffCard = rankCls !== "" && rankCls !== "rank-vip";
+        const genderIcon = u.gender === "أنثى" ? "fa-venus" : "fa-mars";
 
         html += `
-          <div class="on3d-user-card">
-            <div>
-              <span class="on3d-now-pill">
-                <i class="fa-solid fa-bolt"></i> متصل الآن
-              </span>
+          <div class="on3d-user-card ${isStaffCard ? 'is-staff-card' : ''}">
+            <div class="on3d-card-top-table">
+              <div class="on3d-avatar-cell">
+                <a href="profile.html?uid=${u.uid}" class="on3d-avatar-box">
+                  <img src="${u.avatar}" alt="صورة" />
+                  <span class="on3d-active-dot" title="نشط الآن"></span>
+                </a>
+              </div>
 
-              <a href="profile.html?uid=${u.uid}" class="on3d-avatar-box">
-                <img src="${u.avatar}" alt="صورة" />
-                <span class="on3d-active-dot"></span>
-              </a>
+              <div class="on3d-info-cell">
+                <div>
+                  <span class="on3d-now-pill">
+                    <i class="fa-solid fa-circle-dot"></i> متصل الآن
+                  </span>
 
-              <div class="on3d-user-details">
-                <a href="profile.html?uid=${u.uid}" class="on3d-user-link">${u.name}</a>
-                <span class="on3d-rank-tag">${u.rank}</span>
+                  <a href="profile.html?uid=${u.uid}" class="on3d-user-link">${escapeHtmlSafe(u.name)}</a>
+                  <span class="on3d-rank-tag ${rankCls}">${escapeHtmlSafe(u.rank)}</span>
+                </div>
+
                 <div class="on3d-sub-line">
-                  <i class="fa-solid fa-location-dot" style="color:#3498db; margin-left:3px;"></i> ${u.city}
-                  &nbsp;•&nbsp;
-                  <i class="fa-regular fa-clock" style="color:#3498db;"></i> ${SodfaLayout.formatTime(u.lastSeen)}
+                  <span class="on3d-sub-chip">
+                    <i class="fa-solid fa-location-dot" style="color:#3498db; margin-left:3px;"></i> ${escapeHtmlSafe(u.city)}
+                  </span>
+                  <span class="on3d-sub-chip">
+                    <i class="fa-solid ${genderIcon}" style="color:#3498db; margin-left:3px;"></i> ${escapeHtmlSafe(u.gender)}
+                  </span>
+                  <span class="on3d-sub-chip">
+                    <i class="fa-regular fa-clock" style="color:#3498db; margin-left:2px;"></i> ${SodfaLayout.formatTime(u.lastSeen)}
+                  </span>
                 </div>
               </div>
-              <div class="clear"></div>
             </div>
 
             <div class="on3d-bio-strip">
-              <i class="fa-solid fa-comment-dots" style="color:#3498db; margin-left:4px;"></i> ${u.bio}
+              <i class="fa-solid fa-quote-right" style="color:#3498db; margin-left:5px; font-size:10px;"></i> ${escapeHtmlSafe(u.bio)}
             </div>
 
             ${isMe ? `
@@ -433,7 +647,7 @@
                   </a>
                 </div>
                 <div class="on3d-btn-cell">
-                  <button type="button" class="on3d-action-pill ${isFriend ? 'ice' : ''}" onclick="toggleOnlineFriend('${u.uid}')">
+                  <button type="button" class="on3d-action-pill ${isFriend ? 'friend-active' : ''}" onclick="toggleOnlineFriend('${u.uid}')">
                     <i class="fa-solid ${isFriend ? 'fa-user-check' : 'fa-user-plus'}"></i> ${isFriend ? "أصدقاء ✓" : "صداقة"}
                   </button>
                 </div>
