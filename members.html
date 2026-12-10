@@ -8,23 +8,25 @@
     .clear { clear: both; }
 
     .m3d-glass-panel {
-      background: #eef2f7;
+      background: linear-gradient(145deg, rgba(248, 250, 253, 0.94), rgba(232, 238, 246, 0.9));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.94);
       box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
       text-align: right;
     }
 
     .m3d-gloss-header {
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      background: linear-gradient(135deg, #3498db 0%, #2471a3 100%);
       color: #ffffff;
       padding: 8px 10px;
       border-radius: 6px;
       font-size: 13.5px;
-      font-weight: bold;
-      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.32);
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .m3d-stats-table {
@@ -42,9 +44,9 @@
 
     .m3d-stat-pill {
       background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 6px;
-      padding: 8px 4px;
+      padding: 7px 4px;
       margin: 4px 2px;
       box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
     }
@@ -52,30 +54,68 @@
     .m3d-stat-num {
       font-size: 15px;
       font-weight: 900;
-      color: #3498db;
+      color: #2980b9;
     }
 
     .m3d-stat-lbl {
       font-size: 10px;
-      font-weight: bold;
+      font-weight: 800;
       color: #5d6d7e;
       margin-top: 2px;
     }
 
-    .m3d-search-input {
+    .m3d-search-box {
+      display: table;
       width: 100%;
       background: #eef2f7;
-      border: 2px dashed rgba(52, 152, 219, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 6px;
-      padding: 8px;
       margin: 6px 0;
-      font-size: 13px;
-      font-weight: bold;
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+    }
+
+    .m3d-search-clear-cell {
+      display: table-cell;
+      width: 34px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .m3d-search-clear-btn {
+      background: transparent;
+      border: none;
+      color: #95a5a6;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .m3d-search-field-cell {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    .m3d-search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       color: #2c3e50;
       text-align: right;
       outline: none;
-      box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
+    }
+
+    .m3d-search-icon-cell {
+      display: table-cell;
+      width: 36px;
+      vertical-align: middle;
+      text-align: center;
+      color: #3498db;
+      font-size: 13px;
+      border-right: 1px solid rgba(209, 217, 230, 0.75);
     }
 
     .m3d-tabs-table {
@@ -96,13 +136,13 @@
       width: 100%;
       background: #eef2f7;
       color: #2c3e50;
-      padding: 8px 2px;
+      padding: 7px 2px;
       border-radius: 6px;
       text-align: center;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
-      font-weight: bold;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
       cursor: pointer;
     }
@@ -111,17 +151,17 @@
       background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
       border: none;
-      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
+      box-shadow: 0 3px 10px rgba(52, 152, 219, 0.35);
     }
 
     .m3d-member-card {
-      background: linear-gradient(145deg, #f0f4f8, #e6e9ef);
+      background: linear-gradient(145deg, rgba(250, 252, 255, 0.95), rgba(234, 240, 248, 0.92));
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-right: 4px solid #3498db;
-      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+      box-shadow: 6px 6px 14px #d1d9e6, -6px -6px 14px #ffffff;
       text-align: right;
     }
 
@@ -137,8 +177,8 @@
       background: #eef2f7;
       border-radius: 6px;
       float: right;
-      margin-left: 8px;
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      margin-left: 10px;
+      box-shadow: 3px 3px 6px #cfd8e5, -3px -3px 6px #ffffff;
     }
 
     .m3d-avatar-wrap img {
@@ -152,64 +192,91 @@
 
     .m3d-presence-dot {
       position: absolute;
-      top: -3px;
-      left: -3px;
-      width: 13px;
-      height: 13px;
-      border-radius: 6px;
+      bottom: -2px;
+      left: -2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
       border: 2px solid #ffffff;
       background: #95a5a6;
     }
 
     .m3d-presence-dot.online {
       background: #2ecc71;
-      box-shadow: 0 0 6px rgba(46, 204, 113, 0.6);
+      box-shadow: 0 0 6px rgba(46, 204, 113, 0.7);
     }
 
     .m3d-member-info {
       overflow: hidden;
       text-align: right;
+      padding-top: 2px;
     }
 
     .m3d-member-name {
       font-size: 14px;
-      font-weight: 800;
-      color: #3498db;
+      font-weight: 900;
+      color: #2980b9;
       text-decoration: none;
+      vertical-align: middle;
     }
 
     .m3d-rank-badge {
       display: inline-block;
-      background: rgba(52, 152, 219, 0.12);
-      color: #3498db;
+      background: rgba(52, 152, 219, 0.13);
+      color: #2980b9;
       font-size: 9.5px;
-      font-weight: bold;
-      padding: 2px 6px;
+      font-weight: 800;
+      padding: 2px 7px;
       border-radius: 6px;
       border: 1px solid rgba(52, 152, 219, 0.25);
       margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .m3d-rank-badge.rank-manager {
+      background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .m3d-rank-badge.rank-admin {
+      background: linear-gradient(135deg, #8e44ad 0%, #6c3483 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .m3d-rank-badge.rank-mod {
+      background: linear-gradient(135deg, #16a085 0%, #117864 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .m3d-rank-badge.rank-vip {
+      background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+      color: #ffffff;
+      border: none;
     }
 
     .m3d-meta-line {
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 700;
       color: #5d6d7e;
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .m3d-status-tag {
       display: inline-block;
-      font-size: 10px;
-      font-weight: bold;
-      padding: 2px 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
       border-radius: 6px;
       float: left;
     }
 
     .m3d-status-tag.online {
-      background: rgba(46, 204, 113, 0.15);
+      background: rgba(46, 204, 113, 0.14);
       color: #27ae60;
-      border: 1px solid rgba(46, 204, 113, 0.3);
+      border: 1px solid rgba(46, 204, 113, 0.35);
     }
 
     .m3d-status-tag.offline {
@@ -220,11 +287,12 @@
 
     .m3d-bio-well {
       background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 6px;
       padding: 6px 8px;
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 11.5px;
+      font-weight: 600;
       color: #2c3e50;
       white-space: nowrap;
       overflow: hidden;
@@ -237,7 +305,7 @@
       width: 100%;
       table-layout: fixed;
       text-align: center;
-      margin-top: 7px;
+      margin-top: 8px;
       padding-top: 6px;
       border-top: 1px dashed #d1d9e6;
     }
@@ -250,17 +318,17 @@
     .m3d-pill-btn {
       display: block;
       width: 100%;
-      padding: 8px 4px;
+      padding: 7px 4px;
       border-radius: 6px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 800;
       cursor: pointer;
       text-decoration: none;
       text-align: center;
       background: #eef2f7;
       color: #2c3e50;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
     }
 
@@ -272,12 +340,18 @@
       background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
       border: none;
-      box-shadow: 3px 3px 8px rgba(52, 152, 219, 0.35);
+      box-shadow: 0 3px 8px rgba(52, 152, 219, 0.35);
     }
 
     .m3d-pill-btn.ice {
       background: #eef2f7;
-      color: #3498db;
+      color: #2980b9;
+    }
+
+    .m3d-pill-btn.friend-active {
+      background: rgba(46, 204, 113, 0.14);
+      color: #27ae60;
+      border: 1px solid rgba(46, 204, 113, 0.35);
     }
   </style>
 </head>
@@ -297,8 +371,8 @@
         <div class="m3d-stats-table">
           <div class="m3d-stat-cell">
             <div class="m3d-stat-pill">
-              <div class="m3d-stat-num" id="statAllMembers">0</div>
-              <div class="m3d-stat-lbl">إجمالي الأعضاء</div>
+              <div class="m3d-stat-num" id="statStaffMembers">0</div>
+              <div class="m3d-stat-lbl">الإدارة</div>
             </div>
           </div>
           <div class="m3d-stat-cell">
@@ -309,26 +383,38 @@
           </div>
           <div class="m3d-stat-cell">
             <div class="m3d-stat-pill">
-              <div class="m3d-stat-num" id="statStaffMembers">0</div>
-              <div class="m3d-stat-lbl">الإدارة</div>
+              <div class="m3d-stat-num" id="statAllMembers">0</div>
+              <div class="m3d-stat-lbl">إجمالي الأعضاء</div>
             </div>
           </div>
         </div>
 
-        <input type="text" id="memberSearchInput" class="m3d-search-input" placeholder="ابحث باسم العضو أو المدينة أو الرتبة..." onkeyup="renderMembersList()" />
+        <div class="m3d-search-box">
+          <div class="m3d-search-clear-cell">
+            <button type="button" id="clearMemberSearchBtn" class="m3d-search-clear-btn hidden" onclick="clearMemberSearch()" title="مسح البحث">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="m3d-search-field-cell">
+            <input type="text" id="memberSearchInput" class="m3d-search-input" placeholder="ابحث باسم العضو أو المدينة أو الرتبة..." oninput="renderMembersList()" />
+          </div>
+          <div class="m3d-search-icon-cell">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+        </div>
 
         <div class="m3d-tabs-table">
           <div class="m3d-tab-cell">
-            <button type="button" id="tabAll" class="m3d-tab-btn active" onclick="setMembersFilter('all')">الكل</button>
-          </div>
-          <div class="m3d-tab-cell">
-            <button type="button" id="tabOnline" class="m3d-tab-btn" onclick="setMembersFilter('online')">متصل الآن</button>
+            <button type="button" id="tabFriends" class="m3d-tab-btn" onclick="setMembersFilter('friends')">أصدقائي</button>
           </div>
           <div class="m3d-tab-cell">
             <button type="button" id="tabStaff" class="m3d-tab-btn" onclick="setMembersFilter('staff')">الإدارة</button>
           </div>
           <div class="m3d-tab-cell">
-            <button type="button" id="tabFriends" class="m3d-tab-btn" onclick="setMembersFilter('friends')">أصدقائي</button>
+            <button type="button" id="tabOnline" class="m3d-tab-btn" onclick="setMembersFilter('online')">متصل الآن</button>
+          </div>
+          <div class="m3d-tab-cell">
+            <button type="button" id="tabAll" class="m3d-tab-btn active" onclick="setMembersFilter('all')">الكل</button>
           </div>
         </div>
       </div>
@@ -336,7 +422,7 @@
       <div id="membersActionToast" class="status-banner hidden"></div>
 
       <div id="membersListContainer">
-        <div class="m3d-glass-panel" style="text-align:center; color:#5d6d7e;">جاري تحميل قائمة الأعضاء...</div>
+        <div class="m3d-glass-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">جاري تحميل قائمة الأعضاء...</div>
       </div>
     </div>
 
@@ -360,6 +446,29 @@
         startMembersListeners();
       }
     });
+
+    function escapeHtmlSafe(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getMemberRankClass(rank) {
+      if (rank === "المدير" || rank === "مدير الموقع") return "rank-manager";
+      if (rank === "أداري" || rank === "أدارية") return "rank-admin";
+      if (rank === "مشرف" || rank === "مشرفة") return "rank-mod";
+      if (rank === "عضو مميز") return "rank-vip";
+      return "";
+    }
+
+    window.clearMemberSearch = () => {
+      const input = document.getElementById("memberSearchInput");
+      if (input) input.value = "";
+      renderMembersList();
+    };
 
     window.setMembersFilter = (filterMode) => {
       currentFilter = filterMode;
@@ -399,8 +508,13 @@
     window.renderMembersList = () => {
       const container = document.getElementById("membersListContainer");
       const myUid = SodfaLayout.currentUser.uid;
-      const query = (document.getElementById("memberSearchInput").value || "").trim().toLowerCase();
+      const rawQ = document.getElementById("memberSearchInput").value || "";
+      const query = rawQ.trim().toLowerCase();
 
+      const clearBtn = document.getElementById("clearMemberSearchBtn");
+      if (clearBtn) clearBtn.classList.toggle("hidden", !rawQ.length);
+
+      const staffRanks = ["المدير", "مدير الموقع", "أداري", "أدارية", "مشرف", "مشرفة"];
       const allList = [];
       let onlineCount = 0;
       let staffCount = 0;
@@ -408,8 +522,11 @@
       Object.keys(usersMap).forEach((uid) => {
         const u = usersMap[uid];
         if (!u || typeof u !== "object") return;
+        if (u.banned && uid !== SodfaLayout.ADMIN_UID) return;
+
         const isOnline = !!onlineMap[uid];
-        const isStaff = (uid === SodfaLayout.ADMIN_UID) || u.rank === "مدير الموقع" || u.rank === "مشرف";
+        const displayRank = uid === SodfaLayout.ADMIN_UID ? (u.rank || "مدير الموقع") : (u.rank || "عضو");
+        const isStaff = (uid === SodfaLayout.ADMIN_UID) || staffRanks.includes(displayRank);
 
         if (isOnline) onlineCount++;
         if (isStaff) staffCount++;
@@ -417,6 +534,7 @@
         allList.push({
           uid: uid,
           ...u,
+          displayRank,
           isOnline,
           isStaff
         });
@@ -441,7 +559,7 @@
         if (!query) return true;
         const name = (u.name || "").toLowerCase();
         const city = (u.city || "").toLowerCase();
-        const rank = (u.uid === SodfaLayout.ADMIN_UID ? "مدير الموقع" : (u.rank || "عضو")).toLowerCase();
+        const rank = (u.displayRank || "").toLowerCase();
         return name.includes(query) || city.includes(query) || rank.includes(query);
       });
 
@@ -457,7 +575,7 @@
         const isFriend = !!myFriendsMap[u.uid];
         const defaultPic = u.gender === "أنثى" ? "female.jpg" : "male.jpg";
         const avatar = u.avatar || defaultPic;
-        const displayRank = u.uid === SodfaLayout.ADMIN_UID ? "مدير الموقع" : (u.rank || "عضو");
+        const rankCls = getMemberRankClass(u.displayRank);
 
         html += `
           <div class="m3d-member-card ${u.isOnline ? '' : 'offline-card'}">
@@ -472,37 +590,44 @@
               </a>
 
               <div class="m3d-member-info">
-                <a href="profile.html?uid=${u.uid}" class="m3d-member-name">${u.name || "مشترك"}</a>
-                <span class="m3d-rank-badge">${displayRank}</span>
+                <div>
+                  <span class="m3d-rank-badge ${rankCls}">${escapeHtmlSafe(u.displayRank)}</span>
+                  <a href="profile.html?uid=${u.uid}" class="m3d-member-name">${escapeHtmlSafe(u.name || "مشترك")}</a>
+                </div>
                 <div class="m3d-meta-line">
-                  <i class="fa-solid fa-location-dot" style="color:#3498db; margin-left:3px;"></i> ${u.city || "العراق"}
+                  <i class="fa-solid fa-location-dot" style="color:#3498db; margin-left:3px;"></i> ${escapeHtmlSafe(u.city || "العراق")}
                   &nbsp;•&nbsp;
-                  <i class="fa-solid ${u.gender === 'أنثى' ? 'fa-venus' : 'fa-mars'}" style="color:#3498db;"></i> ${u.gender || "ذكر"}
+                  <i class="fa-solid ${u.gender === 'أنثى' ? 'fa-venus' : 'fa-mars'}" style="color:#3498db;"></i> ${escapeHtmlSafe(u.gender || "ذكر")}
                 </div>
               </div>
               <div class="clear"></div>
             </div>
 
             <div class="m3d-bio-well">
-              <i class="fa-solid fa-quote-right" style="color:#3498db; margin-left:4px;"></i>
-              ${u.bio || "مرحباً بكم في ملفي الشخصي على موقع صدفة حلوة"}
+              <i class="fa-solid fa-quote-right" style="color:#3498db; margin-left:4px; font-size:10px;"></i>
+              ${escapeHtmlSafe(u.bio || "مرحباً بكم في ملفي الشخصي على موقع صدفة حلوة")}
             </div>
 
             ${isMe ? `
               <div class="m3d-actions-table">
                 <div class="m3d-action-cell">
-                  <a href="profile.html" class="m3d-pill-btn primary">
-                    <i class="fa-solid fa-user"></i> عرض ملفي الشخصي
+                  <a href="edit-profile.html" class="m3d-pill-btn ice">
+                    <i class="fa-solid fa-user-pen"></i> تعديل بياناتي
                   </a>
                 </div>
                 <div class="m3d-action-cell">
-                  <a href="edit-profile.html" class="m3d-pill-btn ice">
-                    <i class="fa-solid fa-user-pen"></i> تعديل بياناتي
+                  <a href="profile.html" class="m3d-pill-btn primary">
+                    <i class="fa-solid fa-user"></i> عرض ملفي الشخصي
                   </a>
                 </div>
               </div>
             ` : `
               <div class="m3d-actions-table">
+                <div class="m3d-action-cell">
+                  <button type="button" class="m3d-pill-btn ${isFriend ? 'friend-active' : ''}" onclick="toggleMemberFriend('${u.uid}')">
+                    <i class="fa-solid ${isFriend ? 'fa-user-check' : 'fa-user-plus'}"></i> ${isFriend ? "أصدقاء ✓" : "صداقة"}
+                  </button>
+                </div>
                 <div class="m3d-action-cell">
                   <a href="profile.html?uid=${u.uid}" class="m3d-pill-btn ice">
                     <i class="fa-solid fa-user"></i> الملف
@@ -512,11 +637,6 @@
                   <a href="messages.html?uid=${u.uid}" class="m3d-pill-btn primary">
                     <i class="fa-solid fa-envelope"></i> مراسلة
                   </a>
-                </div>
-                <div class="m3d-action-cell">
-                  <button type="button" class="m3d-pill-btn ${isFriend ? 'ice' : ''}" onclick="toggleMemberFriend('${u.uid}')">
-                    <i class="fa-solid ${isFriend ? 'fa-user-check' : 'fa-user-plus'}"></i> ${isFriend ? "أصدقاء ✓" : "صداقة"}
-                  </button>
                 </div>
               </div>
             `}
