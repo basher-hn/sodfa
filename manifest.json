@@ -1,0 +1,26 @@
+{
+  "name": "صدفة حلوة - مجتمع التواصل والدردشة",
+  "short_name": "صدفة حلوة",
+  "description": "تطبيق صدفة حلوة للدردشة والتواصل الاجتماعي والمنتديات",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef2f7",
+  "theme_color": "#3498db",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "male.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "male.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
