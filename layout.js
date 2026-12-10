@@ -9,7 +9,8 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   onAuthStateChanged,
-  signOut
+  signOut,
+  sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   getDatabase,
@@ -63,6 +64,7 @@ const SodfaLayout = {
   db,
   ADMIN_UID,
   dbRefs: { ref, set, get, push, update, remove, onValue },
+  authHelpers: { sendPasswordResetEmail },
   currentUser: null,
   userProfile: null,
   activePage: "home",
@@ -946,6 +948,31 @@ const SodfaLayout = {
           color: #3498db;
         }
 
+        .site-pinned-banner {
+          background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
+          color: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.45);
+          border-radius: 6px;
+          padding: 8px 10px;
+          margin: 6px;
+          font-size: 12px;
+          font-weight: bold;
+          box-shadow: 0 4px 12px rgba(41, 128, 185, 0.3);
+          text-align: right;
+          line-height: 1.5;
+        }
+
+        .site-pinned-badge {
+          display: inline-block;
+          background: rgba(255, 255, 255, 0.22);
+          color: #ffffff;
+          border-radius: 6px;
+          padding: 2px 7px;
+          font-size: 10px;
+          margin-left: 6px;
+          border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
         .footer-box {
           text-align: center;
           font-size: 11px;
@@ -1069,6 +1096,12 @@ const SodfaLayout = {
     return !!(this.currentUser && this.currentUser.uid === ADMIN_UID);
   },
 
+  isStaff: function () {
+    if (this.isAdmin()) return true;
+    const r = (this.userProfile && this.userProfile.rank) ? String(this.userProfile.rank).trim() : "";
+    return ["المدير", "مدير الموقع", "أداري", "أدارية", "مشرف", "مشرفة"].includes(r);
+  },
+
   formatTime: function (timestamp) {
     if (!timestamp) return "الآن";
     return new Date(timestamp).toLocaleString("ar-IQ", {
@@ -1141,14 +1174,12 @@ const SodfaLayout = {
         if (p.authorUid === uid) {
           updates[`posts/${pId}/authorName`] = newName;
           updates[`posts/${pId}/authorAvatar`] = newAvatar;
-          if (uid === ADMIN_UID) {
-            updates[`posts/${pId}/authorRank`] = "مدير الموقع";
-          }
         }
         if (p.comments) {
           Object.keys(p.comments).forEach((cId) => {
             if (p.comments[cId].authorUid === uid) {
               updates[`posts/${pId}/comments/${cId}/authorName`] = newName;
+              updates[`posts/${pId}/comments/${cId}/authorAvatar`] = newAvatar;
             }
           });
         }
@@ -1229,6 +1260,76 @@ const SodfaLayout = {
     await update(ref(db), updates);
   },
 
+  syncUserRankEverywhere: async function (uid, newRank) {
+    const updates = {};
+    updates[`users/${uid}/rank`] = newRank;
+
+    const onlineSnap = await get(ref(db, `online/${uid}`));
+    if (onlineSnap.exists()) {
+      updates[`online/${uid}/rank`] = newRank;
+    }
+
+    const postsSnap = await get(ref(db, "posts"));
+    if (postsSnap.exists()) {
+      postsSnap.forEach((postChild) => {
+        const pId = postChild.key;
+        const p = postChild.val();
+        if (p.authorUid === uid) {
+          updates[`posts/${pId}/authorRank`] = newRank;
+        }
+        if (p.comments) {
+          Object.keys(p.comments).forEach((cId) => {
+            if (p.comments[cId].authorUid === uid) {
+              updates[`posts/${pId}/comments/${cId}/authorRank`] = newRank;
+            }
+          });
+        }
+      });
+    }
+
+    const topicsSnap = await get(ref(db, "topics"));
+    if (topicsSnap.exists()) {
+      topicsSnap.forEach((topicChild) => {
+        const tId = topicChild.key;
+        const t = topicChild.val();
+        if (t.authorUid === uid) {
+          updates[`topics/${tId}/authorRank`] = newRank;
+        }
+        if (t.replies) {
+          Object.keys(t.replies).forEach((rId) => {
+            if (t.replies[rId].authorUid === uid) {
+              updates[`topics/${tId}/replies/${rId}/authorRank`] = newRank;
+            }
+          });
+        }
+      });
+    }
+
+    const chatSnap = await get(ref(db, "publicChat"));
+    if (chatSnap.exists()) {
+      chatSnap.forEach((msgChild) => {
+        const mId = msgChild.key;
+        const m = msgChild.val();
+        if (m.authorUid === uid) {
+          updates[`publicChat/${mId}/authorRank`] = newRank;
+        }
+      });
+    }
+
+    const friendsSnap = await get(ref(db, "friends"));
+    if (friendsSnap.exists()) {
+      friendsSnap.forEach((ownerChild) => {
+        const ownerUid = ownerChild.key;
+        const ownerFriends = ownerChild.val();
+        if (ownerFriends && ownerFriends[uid]) {
+          updates[`friends/${ownerUid}/${uid}/rank`] = newRank;
+        }
+      });
+    }
+
+    await update(ref(db), updates);
+  },
+
   renderHeader: function (pageType) {
     const headerTarget = document.getElementById("layout-header");
     if (!headerTarget) return;
@@ -1300,6 +1401,8 @@ const SodfaLayout = {
           ${navStripHtml}
         </div>
       </div>
+
+      <div id="sitePinnedAnnouncementHost" class="hidden"></div>
 
       <!-- القائمة الجانبية (Drawer) -->
       <div class="drawer-overlay" id="sideDrawerOverlay">
@@ -1414,6 +1517,7 @@ const SodfaLayout = {
     if (this.currentUser) {
       this.listenToUnreadNotifications();
       this.listenToUnreadMessages();
+      this.listenToPinnedAnnouncement();
     }
 
     SodfaLayout.applyColorReplacementsToPage();
@@ -1495,6 +1599,9 @@ const SodfaLayout = {
     } else if (type === "message") {
       icon = "fa-envelope";
       color = "#3498db";
+    } else if (type === "system") {
+      icon = "fa-award";
+      color = "#f39c12";
     }
 
     const notifRef = push(ref(db, "notifications/" + targetUid));
@@ -1506,6 +1613,32 @@ const SodfaLayout = {
       linkUrl: linkUrl || "index.html",
       read: false,
       timestamp: Date.now()
+    });
+  },
+
+  listenToPinnedAnnouncement: function () {
+    if (!this.currentUser) return;
+    onValue(ref(db, "siteSettings/announcement"), (snap) => {
+      const host = document.getElementById("sitePinnedAnnouncementHost");
+      if (!host) return;
+      if (!snap.exists()) {
+        host.classList.add("hidden");
+        host.innerHTML = "";
+        return;
+      }
+      const data = snap.val();
+      if (!data || !data.active || !data.text) {
+        host.classList.add("hidden");
+        host.innerHTML = "";
+        return;
+      }
+      host.classList.remove("hidden");
+      host.innerHTML = `
+        <div class="site-pinned-banner">
+          <span class="site-pinned-badge"><i class="fa-solid fa-thumbtack"></i> إعلان الإدارة</span>
+          <span>${data.text}</span>
+        </div>
+      `;
     });
   },
 
