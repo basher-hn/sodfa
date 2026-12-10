@@ -81,18 +81,16 @@
       box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
     }
 
-    .share-feed-check-box {
-      display: block;
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+    .gallery-exclusive-note {
+      background: rgba(52, 152, 219, 0.09);
+      border: 1px solid rgba(52, 152, 219, 0.25);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: bold;
-      color: #3498db;
-      cursor: pointer;
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      color: #2980b9;
+      text-align: center;
     }
 
     .uploaded-server-stage {
@@ -224,7 +222,7 @@
           <i class="fa-solid fa-server"></i> مركز رفع واستضافة الصور السريع
         </div>
         <div style="font-size: 10px; color: #eef2f7; margin-top: 3px;">
-          ارفع صورك واحصل على روابط مباشرة وأكواد مشاركة للمنتديات فوراً
+          ارفع صورك إلى معرض الصور واحصل على روابط مباشرة وأكواد مشاركة فوراً
         </div>
       </div>
 
@@ -273,10 +271,9 @@
           <span class="quick-emoji-btn" onclick="appendPhotoEmoji('🌟')">🌟</span>
         </div>
 
-        <label class="share-feed-check-box">
-          <input type="checkbox" id="alsoShareToFeed" checked style="vertical-align: middle; margin-left: 6px;">
-          نشر الصورة في الصفحة الرئيسية للموقع أيضاً
-        </label>
+        <div class="gallery-exclusive-note">
+          <i class="fa-solid fa-images" style="margin-left: 4px;"></i> يتم حفظ الصور المرفوعة هنا حصراً داخل قسم معرض الصور وألبومك الشخصي
+        </div>
 
         <div id="uploadStatusBanner" class="status-banner hidden"></div>
 
@@ -287,7 +284,7 @@
 
       <div id="uploadedResultSection" class="glass-box hidden">
         <div class="section-heading">
-          <i class="fa-solid fa-circle-check"></i> تم رفع الصورة بنجاح على السيرفر
+          <i class="fa-solid fa-circle-check"></i> تم رفع الصورة بنجاح في المعرض
         </div>
 
         <div class="uploaded-server-stage">
@@ -429,10 +426,9 @@
       }
 
       const title = document.getElementById("photoTitleInput").value.trim() || "صورة مرفوعة";
-      const shareToFeed = document.getElementById("alsoShareToFeed").checked;
 
       btn.disabled = true;
-      statusEl.innerText = "جاري رفع الصورة وتوليد الروابط العالمية...";
+      statusEl.innerText = "جاري رفع الصورة إلى المعرض وتوليد الروابط...";
       statusEl.classList.remove("hidden");
 
       try {
@@ -441,8 +437,9 @@
         const myUid = SodfaLayout.currentUser.uid;
         const myName = SodfaLayout.userProfile.name;
         const myAvatar = SodfaLayout.userProfile.avatar || "male.jpg";
-        const myRank = SodfaLayout.isAdmin() ? "مدير الموقع" : (SodfaLayout.userProfile.rank || "عضو");
+        const myRank = SodfaLayout.isAdmin() ? (SodfaLayout.userProfile.rank || "مدير الموقع") : (SodfaLayout.userProfile.rank || "عضو");
 
+        // الحفظ حصراً في معرض الصور (gallery) دون النشر في المنشورات العامة
         const galRef = push(ref(SodfaLayout.db, "gallery"));
         const photoId = galRef.key;
 
@@ -456,21 +453,6 @@
           authorRank: myRank,
           timestamp: now
         });
-
-        if (shareToFeed) {
-          const postRef = push(ref(SodfaLayout.db, "posts"));
-          await set(postRef, {
-            id: postRef.key,
-            text: title,
-            textColor: "#2c3e50",
-            imageUrl: imageUrl,
-            authorUid: myUid,
-            authorName: myName,
-            authorAvatar: myAvatar,
-            authorRank: myRank,
-            timestamp: now
-          });
-        }
 
         const detailsPageUrl = new URL(`upload-photo.html?id=${photoId}`, window.location.href).href;
 
