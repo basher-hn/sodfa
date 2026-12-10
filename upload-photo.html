@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>صدفة حلوة - تفاصيل وتنزيل الصور</title>
+  <title>صدفة حلوة - معرض وتنزيل الصور</title>
   <style>
     .server-photo-showcase {
       position: relative;
@@ -26,6 +26,23 @@
       background: #ffffff;
       border: 3px solid #ffffff;
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+    }
+
+    .zoom-overlay-img {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      background: rgba(44, 62, 80, 0.94) !important;
+      z-index: 99999 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
     }
 
     .meta-info-card {
@@ -241,6 +258,20 @@
       color: #ffffff;
     }
 
+    .gal-likes-corner {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      color: #e74c3c;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: 800;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+    }
+
     .gal-photo-caption {
       font-size: 11px;
       font-weight: bold;
@@ -296,7 +327,7 @@
         </div>
 
         <div class="server-photo-showcase">
-          <img id="detailFullImage" src="" alt="صورة" class="server-full-image" onload="updateImageDimensions(this)">
+          <img id="detailFullImage" src="" alt="صورة" class="server-full-image" onclick="toggleDetailZoom(this)" onload="updateImageDimensions(this)">
         </div>
 
         <div class="detail-actions-table">
@@ -399,6 +430,8 @@
             </a>
           </div>
 
+          <input type="text" id="gallerySearchInput" class="glass-input" style="margin: 6px 0 4px 0; padding: 7px 10px; font-size: 12px;" placeholder="ابحث عن صورة بالعنوان أو اسم العضو..." oninput="renderGalleryGrid()">
+
           <div class="gallery-filter-table">
             <div class="gallery-filter-cell">
               <button type="button" class="gal-filter-btn active" id="filterAllBtn" onclick="setGalleryFilter('all')">
@@ -426,6 +459,7 @@
     const { ref, set, get, remove, onValue } = SodfaLayout.dbRefs;
 
     let allPhotosCache = [];
+    let usersLiveMap = {};
     let currentFilter = "all";
     let activeDetailPhotoId = null;
 
@@ -440,6 +474,11 @@
       }
     });
 
+    window.toggleDetailZoom = (imgEl) => {
+      imgEl.classList.toggle("zoom-overlay-img");
+      document.body.style.overflow = imgEl.classList.contains("zoom-overlay-img") ? "hidden" : "auto";
+    };
+
     window.setGalleryFilter = (mode) => {
       currentFilter = mode;
       document.getElementById("filterAllBtn").classList.toggle("active", mode === "all");
@@ -448,14 +487,26 @@
     };
 
     function listenToGallery() {
+      onValue(ref(SodfaLayout.db, "users"), (snap) => {
+        usersLiveMap = snap.val() || {};
+        if (activeDetailPhotoId) {
+          openPhotoDetails(activeDetailPhotoId);
+        } else if (allPhotosCache.length) {
+          renderGalleryGrid();
+        }
+      });
+
       onValue(ref(SodfaLayout.db, "gallery"), (snap) => {
         allPhotosCache = [];
         if (snap.exists()) {
           snap.forEach((child) => {
-            allPhotosCache.push(child.val());
+            const val = child.val();
+            if (val && typeof val === "object") {
+              allPhotosCache.push({ id: child.key, ...val });
+            }
           });
         }
-        allPhotosCache.sort((a, b) => b.timestamp - a.timestamp);
+        allPhotosCache.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         document.getElementById("totalGalleryCount").innerText = allPhotosCache.length;
 
         if (activeDetailPhotoId) {
@@ -467,18 +518,23 @@
     }
 
     function buildPhotoCardHtml(g) {
+      const liveU = (g.authorUid && usersLiveMap[g.authorUid]) || {};
+      const ownerName = liveU.name || g.authorName || "عضو";
+      const likesCount = g.likes ? Object.keys(g.likes).length : 0;
+
       return `
         <div class="gallery-card-3d">
           <div class="gal-photo-frame" onclick="openPhotoDetails('${g.id}')">
             <span class="gal-corner-info-icon" title="تفاصيل وتنزيل الصورة">
               <i class="fa-solid fa-circle-info"></i>
             </span>
+            ${likesCount > 0 ? `<span class="gal-likes-corner"><i class="fa-solid fa-heart"></i> ${likesCount}</span>` : ""}
             <img src="${g.imageUrl}" class="gal-photo-img" alt="${g.title || 'صورة'}">
           </div>
 
           <div class="gal-photo-caption">${g.title || "صورة"}</div>
           <div class="gal-owner-sub">
-            <i class="fa-solid fa-user" style="color:#3498db;"></i> ${g.authorName || "عضو"}
+            <i class="fa-solid fa-user" style="color:#3498db;"></i> ${ownerName}
           </div>
 
           <button type="button" class="gal-mini-btn" onclick="openPhotoDetails('${g.id}')">
@@ -488,17 +544,28 @@
       `;
     }
 
-    function renderGalleryGrid() {
+    window.renderGalleryGrid = () => {
       document.getElementById("singlePhotoDetailView").classList.add("hidden");
       document.getElementById("galleryListView").classList.remove("hidden");
 
       const container = document.getElementById("galleryGridContainer");
-      const filtered = currentFilter === "mine"
-        ? allPhotosCache.filter((item) => item.authorUid === SodfaLayout.currentUser.uid)
-        : allPhotosCache;
+      const q = (document.getElementById("gallerySearchInput").value || "").trim().toLowerCase();
+
+      const filtered = allPhotosCache.filter((item) => {
+        if (currentFilter === "mine" && item.authorUid !== SodfaLayout.currentUser.uid) {
+          return false;
+        }
+        if (q) {
+          const liveU = (item.authorUid && usersLiveMap[item.authorUid]) || {};
+          const ownerName = (liveU.name || item.authorName || "").toLowerCase();
+          const titleText = (item.title || "").toLowerCase();
+          return titleText.includes(q) || ownerName.includes(q);
+        }
+        return true;
+      });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="status-banner">لا توجد صور في هذا القسم حالياً</div>`;
+        container.innerHTML = `<div class="status-banner">لا توجد صور مطابقة في هذا القسم حالياً</div>`;
         return;
       }
 
@@ -516,7 +583,7 @@
       }
       html += `</div>`;
       container.innerHTML = html;
-    }
+    };
 
     window.openPhotoDetails = (photoId) => {
       const g = allPhotosCache.find((item) => item.id === photoId);
@@ -531,7 +598,8 @@
       const likes = g.likes || {};
       const likesCount = Object.keys(likes).length;
       const isLiked = !!likes[myUid];
-      const canDelete = (g.authorUid === myUid) || SodfaLayout.isAdmin();
+      const canDelete = (g.authorUid === myUid) || SodfaLayout.isStaff();
+      const liveU = (g.authorUid && usersLiveMap[g.authorUid]) || {};
 
       document.getElementById("galleryListView").classList.add("hidden");
       document.getElementById("singlePhotoDetailView").classList.remove("hidden");
@@ -539,8 +607,8 @@
       document.getElementById("detailDimensions").innerText = "جاري الحساب...";
       document.getElementById("detailFullImage").src = g.imageUrl;
 
-      document.getElementById("detailOwnerAvatar").src = g.authorAvatar || "male.jpg";
-      document.getElementById("detailOwnerName").innerText = g.authorName || "عضو";
+      document.getElementById("detailOwnerAvatar").src = liveU.avatar || g.authorAvatar || "male.jpg";
+      document.getElementById("detailOwnerName").innerText = liveU.name || g.authorName || "عضو";
       document.getElementById("detailOwnerLink").href = `profile.html?uid=${g.authorUid}`;
       document.getElementById("detailPhotoTitle").innerText = g.title || "صورة";
       document.getElementById("detailUploadDate").innerText = SodfaLayout.formatTime(g.timestamp);
