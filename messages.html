@@ -1049,12 +1049,7 @@
         input.value = "";
         cancelPmImage();
 
-        await SodfaLayout.sendNotification(
-          currentPartnerUid,
-          "message",
-          `أرسل لك ${SodfaLayout.userProfile.name} رسالة خاصة`,
-          "messages.html?uid=" + myUid
-        );
+
       } catch (e) {
         alert("تعذر إرسال الرسالة: " + e.message);
       } finally {
