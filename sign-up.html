@@ -5,38 +5,345 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>صدفة حلوة - إنشاء حساب جديد</title>
   <style>
+    .auth-shell-3d {
+      background: linear-gradient(145deg, rgba(246, 249, 252, 0.96), rgba(232, 238, 246, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+      text-align: right;
+    }
+
+    /* شريط التبديل العلوي بين الدخول والتسجيل مثل التطبيقات */
+    .auth-switch-track {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      background: rgba(209, 217, 230, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 6px;
+      padding: 4px;
+      margin-bottom: 10px;
+      box-shadow: inset 2px 2px 5px rgba(185, 196, 212, 0.6), inset -2px -2px 5px rgba(255, 255, 255, 0.85);
+    }
+
+    .auth-switch-cell {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .auth-switch-tab {
+      display: block;
+      padding: 8px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #5d6d7e;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .auth-switch-tab.active {
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(52, 152, 219, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .auth-switch-tab i {
+      margin-left: 4px;
+    }
+
+    /* بطاقة اختيار الصورة الشخصية الأفقية المدمجة */
+    .reg-avatar-card {
+      display: table;
+      width: 100%;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0 10px 0;
+      box-shadow: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
+    }
+
+    .reg-avatar-info-cell {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: right;
+      padding-left: 8px;
+    }
+
+    .reg-avatar-img-cell {
+      display: table-cell;
+      width: 68px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .reg-avatar-frame {
+      position: relative;
+      display: inline-block;
+      width: 62px;
+      height: 62px;
+      padding: 2px;
+      border-radius: 6px;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 3px 3px 7px #d1d9e6, -3px -3px 7px #ffffff;
+      cursor: pointer;
+    }
+
+    .reg-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 5px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reg-avatar-cam-dot {
+      position: absolute;
+      bottom: -3px;
+      left: -3px;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: #ffffff;
+      font-size: 9.5px;
+      text-align: center;
+      border: 1.5px solid #ffffff;
+    }
+
+    .reg-photo-pick-btn {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #f5f8fc, #e6ecf4);
+      color: #2980b9;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #3498db;
+      margin: 7px 2px 3px 2px;
+      text-align: right;
+    }
+
+    /* حقول الإدخال الزجاجية ثلاثية الأبعاد (متطابقة تماماً مع صفحة الدخول) */
+    .auth-input-box {
+      display: table;
+      width: 100%;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 6px;
+      margin: 4px 0 6px 0;
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+    }
+
+    .auth-input-box:focus-within {
+      border-color: rgba(52, 152, 219, 0.55);
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff, 0 0 0 2px rgba(52, 152, 219, 0.14);
+    }
+
+    .auth-eye-cell {
+      display: table-cell;
+      width: 38px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .auth-eye-btn {
+      background: transparent;
+      border: none;
+      color: #7f8c8d;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 6px;
+      outline: none;
+    }
+
+    .auth-field-cell {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    .auth-clean-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2c3e50;
+      text-align: right;
+      outline: none;
+    }
+
+    .auth-clean-input::placeholder {
+      color: #8b9bb0;
+      font-weight: 600;
+    }
+
+    .auth-icon-cell {
+      display: table-cell;
+      width: 40px;
+      vertical-align: middle;
+      text-align: center;
+      border-right: 1px solid rgba(209, 217, 230, 0.75);
+    }
+
+    .auth-icon-badge {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      border-radius: 6px;
+      background: rgba(52, 152, 219, 0.12);
+      color: #3498db;
+      font-size: 12.5px;
+    }
+
+    /* اختيار الجنس بشكل زجاجي متوازن */
     .gender-choice-table {
       display: table;
       width: 100%;
       table-layout: fixed;
-      margin: 6px 0;
+      margin: 4px 0 8px 0;
     }
 
     .gender-choice-cell {
       display: table-cell;
-      padding: 4px;
+      padding: 3px;
     }
 
     .gender-option-card {
       display: block;
       background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 6px;
-      padding: 8px;
-      margin: 6px 2px;
+      padding: 9px 6px;
       text-align: center;
       cursor: pointer;
       font-size: 13px;
-      font-weight: bold;
+      font-weight: 800;
       color: #2c3e50;
       box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
+      transition: all 0.2s ease;
     }
 
     .gender-option-card.selected {
       background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
       color: #ffffff;
       border: none;
-      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.36);
+    }
+
+    .gender-option-card i {
+      margin-left: 5px;
+    }
+
+    .auth-submit-btn {
+      display: block;
+      width: 100%;
+      padding: 11px 8px;
+      margin: 6px 0;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(52, 152, 219, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      text-align: center;
+    }
+
+    .auth-submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .auth-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* زر جوجل المنظم بجدول لمنع تداخل النص العربي والإنجليزي */
+    .google-card-btn {
+      display: table;
+      width: 100%;
+      padding: 6px 8px;
+      margin: 6px 0;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #f5f8fc, #e6ecf4);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
+      cursor: pointer;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    .google-card-btn:active {
+      box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+    }
+
+    .google-text-cell {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #2c3e50;
+    }
+
+    .google-logo-cell {
+      display: table-cell;
+      width: 36px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .google-logo-pill {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #ea4335;
+      font-size: 15px;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    .auth-bottom-note {
+      margin-top: 10px;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #5d6d7e;
+    }
+
+    .auth-bottom-note a {
+      color: #2980b9;
+      font-weight: 900;
+      text-decoration: none;
+      margin-right: 4px;
     }
   </style>
 </head>
@@ -45,72 +352,113 @@
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
-    <div class="glass-box auth-card">
-      <div class="auth-welcome-icon">
-        <i class="fa-solid fa-user-plus"></i>
-      </div>
-      <div style="font-size: 16px; font-weight: bold; color: #3498db; margin: 6px;">
-        إنشاء حساب جديد في صدفة حلوة
+    <div class="auth-shell-3d">
+      <!-- شريط التبديل السريع بين إنشاء حساب وتسجيل الدخول -->
+      <div class="auth-switch-track">
+        <div class="auth-switch-cell">
+          <span class="auth-switch-tab active">
+            إنشاء حساب جديد <i class="fa-solid fa-user-plus"></i>
+          </span>
+        </div>
+        <div class="auth-switch-cell">
+          <a href="sign-in.html" class="auth-switch-tab">
+            تسجيل الدخول <i class="fa-solid fa-right-to-bracket"></i>
+          </a>
+        </div>
       </div>
 
-      <div style="margin: 6px; text-align: center;">
-        <img id="registerAvatarPreview" src="male.jpg" alt="صورة" style="width:82px; height:82px; border-radius:6px; object-fit:cover; border:3px solid #ffffff; box-shadow:4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff; background:#eef2f7;">
-        <div style="margin-top: 6px;">
+      <!-- بطاقة الصورة الشخصية المدمجة -->
+      <div class="reg-avatar-card">
+        <div class="reg-avatar-info-cell">
+          <div style="font-size: 13px; font-weight: 900; color: #2c3e50;">
+            الصورة الشخصية <span style="font-size: 10.5px; color: #5d6d7e; font-weight: 600;">(اختياري)</span>
+          </div>
+          <div style="font-size: 10.5px; color: #5d6d7e; margin-top: 2px;">
+            تُعيّن صورة افتراضية تلقائياً حسب الجنس
+          </div>
           <input type="file" id="regAvatarFile" accept="image/*" class="hidden" onchange="previewCustomRegAvatar()">
-          <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('regAvatarFile').click()">
-            <i class="fa-solid fa-camera"></i> اختيار صورة من الأستوديو (اختياري)
+          <button type="button" class="reg-photo-pick-btn" onclick="document.getElementById('regAvatarFile').click()">
+            <i class="fa-solid fa-camera" style="margin-left: 4px;"></i> اختيار صورة من الأستوديو
           </button>
         </div>
-      </div>
 
-      <div class="input-group-table">
-        <div class="input-icon-cell"><i class="fa-solid fa-user"></i></div>
-        <div class="input-field-cell">
-          <input type="text" id="regName" class="clean-input" placeholder="الاسم المستعار">
-        </div>
-      </div>
-
-      <div class="input-group-table">
-        <div class="input-icon-cell"><i class="fa-solid fa-envelope"></i></div>
-        <div class="input-field-cell">
-          <input type="email" id="regEmail" class="clean-input" placeholder="البريد الإلكتروني">
-        </div>
-      </div>
-
-      <div class="input-group-table">
-        <div class="input-icon-cell"><i class="fa-solid fa-lock"></i></div>
-        <div class="input-field-cell">
-          <input type="password" id="regPassword" class="clean-input" placeholder="كلمة المرور (6 أحرف أو أكثر)">
-        </div>
-      </div>
-
-      <div class="gender-choice-table">
-        <div class="gender-choice-cell">
-          <div id="genderMaleBtn" class="gender-option-card selected" onclick="selectGender('ذكر')">
-            <i class="fa-solid fa-mars"></i> ذكر
+        <div class="reg-avatar-img-cell">
+          <div class="reg-avatar-frame" onclick="document.getElementById('regAvatarFile').click()" title="اضغط لتغيير الصورة">
+            <img id="registerAvatarPreview" src="male.jpg" alt="صورة" class="reg-avatar-img">
+            <span class="reg-avatar-cam-dot"><i class="fa-solid fa-camera"></i></span>
           </div>
         </div>
+      </div>
+
+      <label class="auth-field-label" for="regName">الاسم المستعار</label>
+      <div class="auth-input-box">
+        <div class="auth-field-cell">
+          <input type="text" id="regName" class="auth-clean-input" placeholder="اكتب اسمك المستعار الذي سيظهر للأعضاء...">
+        </div>
+        <div class="auth-icon-cell">
+          <span class="auth-icon-badge"><i class="fa-solid fa-user"></i></span>
+        </div>
+      </div>
+
+      <label class="auth-field-label" for="regEmail">البريد الإلكتروني</label>
+      <div class="auth-input-box">
+        <div class="auth-field-cell">
+          <input type="email" id="regEmail" class="auth-clean-input" placeholder="أدخل بريدك الإلكتروني...">
+        </div>
+        <div class="auth-icon-cell">
+          <span class="auth-icon-badge"><i class="fa-solid fa-envelope"></i></span>
+        </div>
+      </div>
+
+      <label class="auth-field-label" for="regPassword">كلمة المرور</label>
+      <div class="auth-input-box">
+        <div class="auth-eye-cell">
+          <button type="button" class="auth-eye-btn" onclick="toggleRegPassView()" title="إظهار / إخفاء كلمة المرور">
+            <i class="fa-regular fa-eye" id="regEyeIcon"></i>
+          </button>
+        </div>
+        <div class="auth-field-cell">
+          <input type="password" id="regPassword" class="auth-clean-input" placeholder="6 أحرف أو أكثر..." onkeydown="if(event.key==='Enter'){handleRegister();}">
+        </div>
+        <div class="auth-icon-cell">
+          <span class="auth-icon-badge"><i class="fa-solid fa-lock"></i></span>
+        </div>
+      </div>
+
+      <label class="auth-field-label">الجنس</label>
+      <div class="gender-choice-table">
         <div class="gender-choice-cell">
           <div id="genderFemaleBtn" class="gender-option-card" onclick="selectGender('أنثى')">
             <i class="fa-solid fa-venus"></i> أنثى
+          </div>
+        </div>
+        <div class="gender-choice-cell">
+          <div id="genderMaleBtn" class="gender-option-card selected" onclick="selectGender('ذكر')">
+            <i class="fa-solid fa-mars"></i> ذكر
           </div>
         </div>
       </div>
 
       <div id="regStatusBanner" class="status-banner hidden"></div>
 
-      <button type="button" id="registerBtn" class="btn-3d btn-full" onclick="handleRegister()">
-        <i class="fa-solid fa-check"></i> إتمام التسجيل والدخول
+      <button type="button" id="registerBtn" class="auth-submit-btn" onclick="handleRegister()">
+        <i class="fa-solid fa-circle-check" style="margin-left: 5px;"></i> إتمام التسجيل والدخول
       </button>
 
-      <div class="auth-divider"><span>أو التسجيل السريع</span></div>
+      <div class="auth-divider">
+        <span>أو التسجيل السريع بضغطة واحدة</span>
+      </div>
 
-      <button type="button" class="btn-google-3d" onclick="handleGoogleRegister()">
-        <i class="fa-brands fa-google google-icon-badge"></i> المتابعة عبر حساب Google
+      <button type="button" class="google-card-btn" onclick="handleGoogleRegister()">
+        <span class="google-text-cell">المتابعة عبر حساب Google</span>
+        <span class="google-logo-cell">
+          <span class="google-logo-pill"><i class="fa-brands fa-google"></i></span>
+        </span>
       </button>
 
-      <div style="margin-top: 10px; font-size: 12px; color: #5d6d7e;">
-        لديك حساب بالفعل؟ <a href="sign-in.html" style="color: #3498db; font-weight: bold; text-decoration: none;">تسجيل الدخول</a>
+      <div class="auth-bottom-note">
+        لديك حساب بالفعل؟
+        <a href="sign-in.html">تسجيل الدخول الآن ←</a>
       </div>
     </div>
 
@@ -125,6 +473,18 @@
     SodfaLayout.init({
       pageType: "auth"
     });
+
+    window.toggleRegPassView = () => {
+      const input = document.getElementById("regPassword");
+      const icon = document.getElementById("regEyeIcon");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.className = "fa-regular fa-eye-slash";
+      } else {
+        input.type = "password";
+        icon.className = "fa-regular fa-eye";
+      }
+    };
 
     window.selectGender = (gender) => {
       selectedGender = gender;
