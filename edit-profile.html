@@ -26,7 +26,7 @@
 
     .change-cover-overlay-btn {
       position: absolute;
-      top: 38px;
+      top: 34px;
       left: 0;
       right: 0;
       width: 175px;
@@ -41,6 +41,21 @@
       font-weight: bold;
       cursor: pointer;
       box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .remove-cover-corner-btn {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(231, 76, 60, 0.92);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     .edit-avatar-center-wrap {
@@ -108,6 +123,23 @@
       border: none;
       box-shadow: 0 4px 12px rgba(52, 152, 219, 0.35);
     }
+
+    .bio-emoji-strip {
+      margin: 4px 0;
+      text-align: right;
+    }
+
+    .bio-emoji-chip {
+      display: inline-block;
+      padding: 3px 7px;
+      margin: 2px;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -115,73 +147,105 @@
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
-    <div id="editProfileWrapper" class="glass-box hidden">
-      <div class="section-heading">
-        <i class="fa-solid fa-pen-to-square"></i> تعديل الملف الشخصي
-      </div>
-
-      <div class="edit-cover-box">
-        <img id="editCoverPreview" src="" alt="غلاف" class="edit-cover-preview hidden">
-        <input type="file" id="coverFileInput" accept="image/*" class="hidden" onchange="previewSelectedCover()">
-        <button type="button" class="change-cover-overlay-btn" onclick="document.getElementById('coverFileInput').click()">
-          <i class="fa-solid fa-camera"></i> تغيير صورة الغلاف
-        </button>
-      </div>
-
-      <div class="edit-avatar-center-wrap">
-        <div class="edit-avatar-frame">
-          <img id="editAvatarPreview" src="male.jpg" alt="صورة شخصية" class="edit-avatar-img">
+    <div id="editProfileWrapper" class="hidden">
+      <div class="glass-box">
+        <div class="section-heading">
+          <i class="fa-solid fa-pen-to-square"></i> تعديل الملف الشخصي
         </div>
-        <div style="margin-top: 6px;">
-          <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="previewSelectedAvatar()">
-          <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('avatarFileInput').click()">
-            <i class="fa-solid fa-camera"></i> تغيير الصورة الشخصية
+
+        <div class="edit-cover-box">
+          <img id="editCoverPreview" src="" alt="غلاف" class="edit-cover-preview hidden">
+          <button type="button" id="removeCoverBtn" class="remove-cover-corner-btn hidden" onclick="removeCoverPhoto()">
+            <i class="fa-solid fa-trash"></i> إزالة الغلاف
+          </button>
+          <input type="file" id="coverFileInput" accept="image/*" class="hidden" onchange="previewSelectedCover()">
+          <button type="button" class="change-cover-overlay-btn" onclick="document.getElementById('coverFileInput').click()">
+            <i class="fa-solid fa-camera"></i> تغيير صورة الغلاف
           </button>
         </div>
-      </div>
 
-      <div class="field-label-title">الاسم المستعار</div>
-      <div class="input-group-table">
-        <div class="input-icon-cell"><i class="fa-solid fa-user-pen"></i></div>
-        <div class="input-field-cell">
-          <input type="text" id="editNameInput" class="clean-input" placeholder="اكتب اسمك المستعار">
-        </div>
-      </div>
-
-      <div class="field-label-title">المدينة</div>
-      <div class="input-group-table">
-        <div class="input-icon-cell"><i class="fa-solid fa-location-dot"></i></div>
-        <div class="input-field-cell">
-          <input type="text" id="editCityInput" class="clean-input" placeholder="اكتب اسم مدينتك">
-        </div>
-      </div>
-
-      <div class="field-label-title">الجنس</div>
-      <div class="gender-row-table">
-        <div class="gender-row-cell">
-          <div id="editGenderMale" class="gender-toggle-pill active" onclick="setEditGender('ذكر')">
-            <i class="fa-solid fa-mars"></i> ذكر
+        <div class="edit-avatar-center-wrap">
+          <div class="edit-avatar-frame">
+            <img id="editAvatarPreview" src="male.jpg" alt="صورة شخصية" class="edit-avatar-img">
+          </div>
+          <div style="margin-top: 6px;">
+            <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="previewSelectedAvatar()">
+            <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('avatarFileInput').click()">
+              <i class="fa-solid fa-camera"></i> تغيير الصورة الشخصية
+            </button>
           </div>
         </div>
-        <div class="gender-row-cell">
-          <div id="editGenderFemale" class="gender-toggle-pill" onclick="setEditGender('أنثى')">
-            <i class="fa-solid fa-venus"></i> أنثى
+
+        <div class="field-label-title">الاسم المستعار</div>
+        <div class="input-group-table">
+          <div class="input-icon-cell"><i class="fa-solid fa-user-pen"></i></div>
+          <div class="input-field-cell">
+            <input type="text" id="editNameInput" class="clean-input" placeholder="اكتب اسمك المستعار">
           </div>
+        </div>
+
+        <div class="field-label-title">المدينة</div>
+        <div class="input-group-table">
+          <div class="input-icon-cell"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="input-field-cell">
+            <input type="text" id="editCityInput" class="clean-input" placeholder="اكتب اسم مدينتك">
+          </div>
+        </div>
+
+        <div class="field-label-title">الجنس</div>
+        <div class="gender-row-table">
+          <div class="gender-row-cell">
+            <div id="editGenderMale" class="gender-toggle-pill active" onclick="setEditGender('ذكر')">
+              <i class="fa-solid fa-mars"></i> ذكر
+            </div>
+          </div>
+          <div class="gender-row-cell">
+            <div id="editGenderFemale" class="gender-toggle-pill" onclick="setEditGender('أنثى')">
+              <i class="fa-solid fa-venus"></i> أنثى
+            </div>
+          </div>
+        </div>
+
+        <div class="field-label-title">نبذة عني</div>
+        <textarea id="editBioInput" class="glass-textarea" placeholder="اكتب نبذة قصيرة عنك..."></textarea>
+        <div class="bio-emoji-strip">
+          <span class="bio-emoji-chip" onclick="appendBioEmoji('🌹')">🌹</span>
+          <span class="bio-emoji-chip" onclick="appendBioEmoji('✨')">✨</span>
+          <span class="bio-emoji-chip" onclick="appendBioEmoji('❤️')">❤️</span>
+          <span class="bio-emoji-chip" onclick="appendBioEmoji('🕊️')">🕊️</span>
+          <span class="bio-emoji-chip" onclick="appendBioEmoji('🌸')">🌸</span>
+          <span class="bio-emoji-chip" onclick="appendBioEmoji('😊')">😊</span>
+        </div>
+
+        <div id="editStatusBanner" class="status-banner hidden"></div>
+
+        <div style="text-align: center; margin-top: 8px;">
+          <button type="button" id="saveProfileBtn" class="btn-3d" style="padding: 10px 22px; font-size: 13px;" onclick="saveProfileChanges()">
+            <i class="fa-solid fa-circle-check"></i> حفظ التغييرات
+          </button>
+          <a href="profile.html" class="btn-3d btn-soft" style="padding: 10px 16px;">
+            <i class="fa-solid fa-arrow-left"></i> رجوع للملف
+          </a>
         </div>
       </div>
 
-      <div class="field-label-title">نبذة عني</div>
-      <textarea id="editBioInput" class="glass-textarea" placeholder="اكتب نبذة قصيرة عنك..."></textarea>
-
-      <div id="editStatusBanner" class="status-banner hidden"></div>
-
-      <div style="text-align: center; margin-top: 8px;">
-        <button type="button" id="saveProfileBtn" class="btn-3d" style="padding: 10px 22px; font-size: 13px;" onclick="saveProfileChanges()">
-          <i class="fa-solid fa-circle-check"></i> حفظ التغييرات
-        </button>
-        <a href="profile.html" class="btn-3d btn-soft" style="padding: 10px 16px;">
-          <i class="fa-solid fa-arrow-left"></i> رجوع للملف
-        </a>
+      <!-- قسم الحساب والأمان -->
+      <div class="glass-box">
+        <div class="section-heading">
+          <i class="fa-solid fa-shield-halved"></i> بيانات الحساب والأمان
+        </div>
+        <div class="field-label-title">البريد الإلكتروني المسجل</div>
+        <div class="input-group-table">
+          <div class="input-icon-cell"><i class="fa-solid fa-envelope"></i></div>
+          <div class="input-field-cell">
+            <input type="text" id="accountEmailReadonly" class="clean-input" readonly style="color: #5d6d7e;">
+          </div>
+        </div>
+        <div style="text-align: left; margin-top: 6px;">
+          <button type="button" id="resetPassBtn" class="btn-3d btn-soft" onclick="sendAccountPasswordReset()">
+            <i class="fa-solid fa-key"></i> إرسال رابط تغيير كلمة المرور
+          </button>
+        </div>
       </div>
     </div>
 
@@ -211,17 +275,31 @@
       existingCoverUrl = p.coverUrl || "";
 
       document.getElementById("editAvatarPreview").src = existingAvatarUrl;
+      const covImg = document.getElementById("editCoverPreview");
+      const remBtn = document.getElementById("removeCoverBtn");
       if (existingCoverUrl) {
-        const covImg = document.getElementById("editCoverPreview");
         covImg.src = existingCoverUrl;
         covImg.classList.remove("hidden");
+        remBtn.classList.remove("hidden");
+      } else {
+        covImg.classList.add("hidden");
+        remBtn.classList.add("hidden");
       }
 
       document.getElementById("editNameInput").value = p.name || "";
       document.getElementById("editCityInput").value = p.city || "العراق";
       document.getElementById("editBioInput").value = p.bio || "";
+      document.getElementById("accountEmailReadonly").value = p.email || (SodfaLayout.currentUser && SodfaLayout.currentUser.email) || "";
       setEditGender(currentGender);
     }
+
+    window.appendBioEmoji = (emoji) => {
+      const bioEl = document.getElementById("editBioInput");
+      if (bioEl) {
+        bioEl.value += emoji;
+        bioEl.focus();
+      }
+    };
 
     window.setEditGender = (gender) => {
       currentGender = gender;
@@ -255,9 +333,18 @@
           const covImg = document.getElementById("editCoverPreview");
           covImg.src = e.target.result;
           covImg.classList.remove("hidden");
+          document.getElementById("removeCoverBtn").classList.remove("hidden");
         };
         reader.readAsDataURL(file);
       }
+    };
+
+    window.removeCoverPhoto = () => {
+      newCoverFile = null;
+      existingCoverUrl = "";
+      document.getElementById("coverFileInput").value = "";
+      document.getElementById("editCoverPreview").classList.add("hidden");
+      document.getElementById("removeCoverBtn").classList.add("hidden");
     };
 
     window.saveProfileChanges = async () => {
@@ -303,6 +390,21 @@
       } catch (err) {
         saveBtn.disabled = false;
         statusEl.innerText = "حدث خطأ أثناء الحفظ: " + err.message;
+      }
+    };
+
+    window.sendAccountPasswordReset = async () => {
+      const email = (SodfaLayout.currentUser && SodfaLayout.currentUser.email) || "";
+      if (!email) return;
+      const btn = document.getElementById("resetPassBtn");
+      btn.disabled = true;
+      try {
+        await SodfaLayout.authHelpers.sendPasswordResetEmail(SodfaLayout.auth, email);
+        alert("تم إرسال رابط تغيير كلمة المرور إلى بريدك الإلكتروني: " + email);
+      } catch (e) {
+        alert("تعذر إرسال الرابط: " + e.message);
+      } finally {
+        btn.disabled = false;
       }
     };
   </script>
