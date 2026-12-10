@@ -33,13 +33,13 @@
       display: table;
       width: 100%;
       table-layout: fixed;
-      margin: 6px 0 2px 0;
+      margin: 4px 0 2px 0;
       text-align: center;
     }
 
     .admin-stat-cell {
       display: table-cell;
-      padding: 3px;
+      padding: 2px;
       vertical-align: top;
     }
 
@@ -47,31 +47,31 @@
       background: linear-gradient(145deg, #f3f6fa, #e5eaf1);
       border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 6px;
-      padding: 8px 4px;
+      padding: 7px 2px;
       box-shadow: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
     }
 
     .admin-stat-icon {
       display: inline-block;
-      width: 26px;
-      height: 26px;
-      line-height: 26px;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
       border-radius: 6px;
       background: rgba(52, 152, 219, 0.14);
       color: #3498db;
-      font-size: 12px;
-      margin-bottom: 3px;
+      font-size: 11px;
+      margin-bottom: 2px;
     }
 
     .admin-stat-num {
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 900;
       color: #2c3e50;
       line-height: 1.2;
     }
 
     .admin-stat-lbl {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       color: #5d6d7e;
       margin-top: 2px;
@@ -93,10 +93,10 @@
     .admin-tab-btn {
       display: block;
       width: 100%;
-      padding: 8px 2px;
+      padding: 8px 1px;
       border-radius: 6px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
       background: #eef2f7;
@@ -292,7 +292,7 @@
       vertical-align: middle;
     }
 
-    /* ===== لوحة التحكم بالعضو (ترقية + حظر + حذف) ===== */
+    /* ===== لوحة التحكم بالعضو (ترقية + مراسلة + حظر + حذف) ===== */
     .member-controls-panel {
       margin-top: 8px;
       padding-top: 8px;
@@ -357,13 +357,14 @@
     .admin-ctrl-btn {
       display: block;
       width: 100%;
-      padding: 7px 6px;
+      padding: 7px 4px;
       border-radius: 6px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
+      text-decoration: none;
       border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
       transition: all 0.2s ease;
@@ -378,6 +379,12 @@
       color: #ffffff;
       border: none;
       box-shadow: 0 3px 8px rgba(52, 152, 219, 0.35);
+    }
+
+    .ctrl-msg {
+      background: #eef2f7;
+      color: #2980b9;
+      border: 1px solid rgba(52, 152, 219, 0.3);
     }
 
     .ctrl-ban {
@@ -401,7 +408,7 @@
       box-shadow: 0 3px 8px rgba(231, 76, 60, 0.32);
     }
 
-    /* جداول تبويبات المنشورات والمواضيع والصور */
+    /* جداول تبويبات المنشورات والمواضيع والصور والدردشة */
     .content-row-table {
       display: table;
       width: 100%;
@@ -459,7 +466,7 @@
           <i class="fa-solid fa-shield-halved" style="margin-left: 6px;"></i> لوحة الإدارة والسيطرة الكاملة
         </div>
         <div class="admin-hero-sub">
-          إدارة المشتركين، الترقيات، الحظر، المحتوى، والتنبيهات العامة
+          إدارة المشتركين، الترقيات، الحظر، المحتوى، الدردشة، والتنبيهات العامة
         </div>
       </div>
 
@@ -494,6 +501,29 @@
               <div class="admin-stat-lbl">الصور</div>
             </div>
           </div>
+          <div class="admin-stat-cell">
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon"><i class="fa-solid fa-comment-dots"></i></div>
+              <div class="admin-stat-num" id="statChat">0</div>
+              <div class="admin-stat-lbl">الدردشة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- إعلان إداري مثبت أعلى الموقع -->
+      <div class="glass-box clearfix">
+        <div class="section-heading" style="display: block;">
+          <i class="fa-solid fa-thumbtack"></i> إعلان إداري مثبت أعلى صفحات الموقع
+        </div>
+        <input type="text" id="pinnedAnnouncementInput" class="glass-input" placeholder="اكتب نص الإعلان المثبت (مثال: أهلاً بكم في صدفة حلوة 🌹)...">
+        <div class="clearfix" style="margin-top: 4px;">
+          <button type="button" class="btn-3d" style="float: right; margin: 2px 0;" onclick="savePinnedAnnouncement()">
+            <i class="fa-solid fa-check"></i> تثبيت الإعلان
+          </button>
+          <button type="button" class="btn-3d btn-danger" style="float: left; margin: 2px 0;" onclick="removePinnedAnnouncement()">
+            <i class="fa-solid fa-eye-slash"></i> إخفاء الإعلان
+          </button>
         </div>
       </div>
 
@@ -502,7 +532,7 @@
         <div class="section-heading" style="display: block;">
           <i class="fa-solid fa-bullhorn"></i> إرسال تنبيه إداري لجميع الأعضاء
         </div>
-        <input type="text" id="broadcastText" class="glass-input" placeholder="اكتب نص الإشعار العام ليصل للجميع...">
+        <input type="text" id="broadcastText" class="glass-input" placeholder="اكتب نص الإشعار العام ليصل لجرس إشعارات الجميع...">
         <div style="text-align: left;">
           <button type="button" id="broadcastSendBtn" class="btn-3d" style="margin: 2px 0;" onclick="sendBroadcastNotification()">
             <i class="fa-solid fa-paper-plane"></i> إرسال للجميع
@@ -531,6 +561,11 @@
           <div class="admin-tab-cell">
             <button type="button" class="admin-tab-btn" id="tabBtnPhotos" onclick="switchAdminTab('photos')">
               <i class="fa-solid fa-images"></i> الصور
+            </button>
+          </div>
+          <div class="admin-tab-cell">
+            <button type="button" class="admin-tab-btn" id="tabBtnChat" onclick="switchAdminTab('chat')">
+              <i class="fa-solid fa-comment-dots"></i> الدردشة
             </button>
           </div>
         </div>
@@ -563,6 +598,16 @@
         <!-- تبويب الصور -->
         <div id="adminTabPhotos" class="hidden">
           <div id="adminPhotosList"></div>
+        </div>
+
+        <!-- تبويب الدردشة العامة -->
+        <div id="adminTabChat" class="hidden">
+          <div class="clearfix" style="margin-bottom: 6px;">
+            <button type="button" class="admin-ctrl-btn ctrl-delete" style="padding: 8px;" onclick="adminClearAllChat()">
+              <i class="fa-solid fa-broom"></i> تنظيف جميع رسائل الدردشة العامة
+            </button>
+          </div>
+          <div id="adminChatList"></div>
         </div>
       </div>
     </div>
@@ -622,15 +667,11 @@
     }
 
     window.switchAdminTab = (tabName) => {
-      document.getElementById("tabBtnUsers").classList.toggle("active", tabName === "users");
-      document.getElementById("tabBtnPosts").classList.toggle("active", tabName === "posts");
-      document.getElementById("tabBtnTopics").classList.toggle("active", tabName === "topics");
-      document.getElementById("tabBtnPhotos").classList.toggle("active", tabName === "photos");
-
-      document.getElementById("adminTabUsers").classList.toggle("hidden", tabName !== "users");
-      document.getElementById("adminTabPosts").classList.toggle("hidden", tabName !== "posts");
-      document.getElementById("adminTabTopics").classList.toggle("hidden", tabName !== "topics");
-      document.getElementById("adminTabPhotos").classList.toggle("hidden", tabName !== "photos");
+      ["users", "posts", "topics", "photos", "chat"].forEach((t) => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById("tabBtn" + cap).classList.toggle("active", tabName === t);
+        document.getElementById("adminTab" + cap).classList.toggle("hidden", tabName !== t);
+      });
     };
 
     window.setMemberFilter = (filterKey) => {
@@ -736,16 +777,21 @@
                   </div>
                 </div>
 
-                <!-- حظر المشترك + حذف المشترك -->
+                <!-- مراسلة + حظر المشترك + حذف المشترك -->
                 <div class="member-actions-table">
                   <div class="member-action-cell">
+                    <a href="messages.html?uid=${u.uid}" class="admin-ctrl-btn ctrl-msg">
+                      <i class="fa-solid fa-envelope"></i> مراسلة
+                    </a>
+                  </div>
+                  <div class="member-action-cell">
                     <button type="button" class="admin-ctrl-btn ${isBanned ? "ctrl-unban" : "ctrl-ban"}" onclick="adminToggleBan('${u.uid}', '${safeName}', ${!isBanned})">
-                      <i class="fa-solid ${isBanned ? "fa-unlock" : "fa-ban"}"></i> ${isBanned ? "فك الحظر" : "حظر المشترك"}
+                      <i class="fa-solid ${isBanned ? "fa-unlock" : "fa-ban"}"></i> ${isBanned ? "فك الحظر" : "حظر"}
                     </button>
                   </div>
                   <div class="member-action-cell">
                     <button type="button" class="admin-ctrl-btn ctrl-delete" onclick="adminDeleteUser('${u.uid}', '${safeName}')">
-                      <i class="fa-solid fa-trash"></i> حذف المشترك
+                      <i class="fa-solid fa-trash"></i> حذف
                     </button>
                   </div>
                 </div>
@@ -762,6 +808,13 @@
     };
 
     function loadAllAdminControls() {
+      onValue(ref(SodfaLayout.db, "siteSettings/announcement"), (snap) => {
+        const input = document.getElementById("pinnedAnnouncementInput");
+        if (input && snap.exists() && snap.val().text) {
+          input.value = snap.val().text;
+        }
+      });
+
       onValue(ref(SodfaLayout.db, "online"), (snap) => {
         onlineUids = new Set();
         if (snap.exists()) {
@@ -787,7 +840,6 @@
           });
         }
 
-        // ترتيب: المدير أولاً ثم الأحدث تسجيلاً
         cachedUsers.sort((a, b) => {
           if (a.uid === SodfaLayout.ADMIN_UID) return -1;
           if (b.uid === SodfaLayout.ADMIN_UID) return 1;
@@ -903,7 +955,61 @@
         }
         document.getElementById("adminPhotosList").innerHTML = html || `<div class="status-banner">لا توجد صور</div>`;
       });
+
+      onValue(ref(SodfaLayout.db, "publicChat"), (snap) => {
+        const list = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && typeof val === "object") list.push({ id: child.key, ...val });
+          });
+        }
+        list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        document.getElementById("statChat").innerText = list.length;
+
+        let html = "";
+        for (let i = 0; i < list.length; i++) {
+          const m = list[i];
+          html += `
+            <div class="admin-item-card">
+              <div class="content-row-table">
+                <div class="content-info-cell">
+                  <strong style="font-size:12px; color:#2980b9;">${m.authorName || "مشترك"}</strong>
+                  <span style="font-size:10px; color:#5d6d7e;"> (${SodfaLayout.formatTime(m.timestamp)})</span>
+                  <div style="font-size:12px; color:#2c3e50; margin-top:4px; line-height:1.5;">${(m.text || "رسالة مصورة").substring(0, 85)}</div>
+                </div>
+                <div class="content-del-cell">
+                  <button type="button" class="admin-ctrl-btn ctrl-delete" onclick="adminDeleteChatMsg('${m.id}')">
+                    <i class="fa-solid fa-trash"></i> حذف
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        document.getElementById("adminChatList").innerHTML = html || `<div class="status-banner">لا توجد رسائل في الدردشة</div>`;
+      });
     }
+
+    window.savePinnedAnnouncement = async () => {
+      const text = (document.getElementById("pinnedAnnouncementInput").value || "").trim();
+      if (!text) {
+        alert("يرجى كتابة نص الإعلان المثبت أولاً");
+        return;
+      }
+      await set(ref(SodfaLayout.db, "siteSettings/announcement"), {
+        text: text,
+        active: true,
+        updatedAt: Date.now()
+      });
+      showToast("تم تثبيت الإعلان أعلى جميع صفحات الموقع!");
+    };
+
+    window.removePinnedAnnouncement = async () => {
+      await remove(ref(SodfaLayout.db, "siteSettings/announcement"));
+      document.getElementById("pinnedAnnouncementInput").value = "";
+      showToast("تم إخفاء الإعلان المثبت");
+    };
 
     window.adminPromoteUser = async (uid, name) => {
       const selectEl = document.getElementById(`rankSelect_${uid}`);
@@ -911,17 +1017,14 @@
       const newRank = selectEl.value;
 
       try {
-        await update(ref(SodfaLayout.db, "users/" + uid), { rank: newRank });
-        if (onlineUids.has(uid)) {
-          await update(ref(SodfaLayout.db, "online/" + uid), { rank: newRank });
-        }
+        await SodfaLayout.syncUserRankEverywhere(uid, newRank);
         await SodfaLayout.sendNotification(
           uid,
           "system",
           `مبارك! تمت ترقيتك من قبل الإدارة إلى رتبة (${newRank})`,
           "profile.html"
         );
-        showToast(`تمت ترقية (${name}) إلى رتبة "${newRank}"`);
+        showToast(`تمت ترقية (${name}) إلى رتبة "${newRank}" وتحديثها بكل الموقع`);
       } catch (e) {
         alert("تعذر تحديث الرتبة: " + e.message);
       }
@@ -978,6 +1081,18 @@
       showToast("تم حذف الصورة");
     };
 
+    window.adminDeleteChatMsg = async (msgId) => {
+      if (!confirm("حذف هذه الرسالة من الدردشة؟")) return;
+      await remove(ref(SodfaLayout.db, "publicChat/" + msgId));
+      showToast("تم حذف الرسالة");
+    };
+
+    window.adminClearAllChat = async () => {
+      if (!confirm("هل أنت متأكد من مسح جميع رسائل الدردشة العامة نهائياً؟")) return;
+      await remove(ref(SodfaLayout.db, "publicChat"));
+      showToast("تم تنظيف غرفة الدردشة بالكامل");
+    };
+
     window.sendBroadcastNotification = async () => {
       const input = document.getElementById("broadcastText");
       const text = input.value.trim();
@@ -990,19 +1105,23 @@
       }
 
       try {
+        const updates = {};
+        const now = Date.now();
         for (let i = 0; i < cachedUsers.length; i++) {
           const u = cachedUsers[i];
-          const notifRef = push(ref(SodfaLayout.db, "notifications/" + u.uid));
-          await set(notifRef, {
-            id: notifRef.key,
+          if (!u.uid) continue;
+          const newNotifKey = push(ref(SodfaLayout.db, "notifications/" + u.uid)).key;
+          updates[`notifications/${u.uid}/${newNotifKey}`] = {
+            id: newNotifKey,
             icon: "fa-bullhorn",
             color: "#3498db",
             text: "تنبيه من الإدارة: " + text,
             linkUrl: "index.html",
             read: false,
-            timestamp: Date.now()
-          });
+            timestamp: now
+          };
         }
+        await update(ref(SodfaLayout.db), updates);
         input.value = "";
         showToast("تم إرسال التنبيه الإداري لجميع الأعضاء!");
       } catch (e) {
