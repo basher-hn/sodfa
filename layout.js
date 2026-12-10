@@ -1,5 +1,5 @@
 /* layout.js - المحرك المركزي لموقع صدفة حلوة */
-/* ستايل Neumorphism 3D الزجاجي اللامع (هوية Sodfa.json الموحدة) */
+/* ستايل Neumorphism 3D الزجاجي اللامع بهوية تطبيقات الهواتف الذكية */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -168,7 +168,9 @@ const SodfaLayout = {
         color: ${c8A} !important;
       }
 
-      .mobile-brand-row,
+      .app-brand-emblem,
+      .app-nav-pill.active,
+      .app-admin-quick-btn,
       .btn-3d,
       .f3d-gloss-header,
       .f3d-create-btn,
@@ -199,7 +201,8 @@ const SodfaLayout = {
       }
 
       .glass-box,
-      .mobile-header-3d,
+      .app-header-shell,
+      .app-user-strip,
       .mobile-bottom-bar,
       .f3d-glass-panel,
       .f3d-topic-row,
@@ -244,6 +247,7 @@ const SodfaLayout = {
       }
 
       .rank-badge,
+      .app-user-rank-tag,
       .f3d-rank-tag,
       .t3d-rank-pill,
       .m3d-rank-badge,
@@ -296,7 +300,7 @@ const SodfaLayout = {
 
         body {
           margin: 0;
-          padding: 6px 6px 74px 6px;
+          padding: 4px 6px 76px 6px;
           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
           background: #eef2f7;
           color: #2c3e50;
@@ -328,171 +332,350 @@ const SodfaLayout = {
           box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
         }
 
-        /* الهيدر 3D المحمول */
-        .mobile-header-3d {
-          background: #eef2f7;
+        /* =========================================================
+           هيدر التطبيق الذكي 3D الزجاجي (Native App Bar Look)
+           ========================================================= */
+        .app-header-shell {
+          position: relative;
+          background: linear-gradient(145deg, rgba(246, 249, 252, 0.94), rgba(232, 238, 246, 0.92));
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
           border-radius: 6px;
           padding: 8px;
           margin: 6px;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
-        }
-
-        .mobile-brand-row {
-          text-align: center;
-          padding: 8px;
-          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-          border-radius: 6px;
-          box-shadow: 0 4px 12px rgba(52, 152, 219, 0.32);
-          margin-bottom: 8px;
-        }
-
-        .mobile-brand-title {
-          font-size: 19px;
-          font-weight: 900;
-          color: #ffffff;
-          text-decoration: none;
-          letter-spacing: 0.5px;
-        }
-
-        .mobile-brand-title i {
-          color: #ffffff;
-          margin-left: 5px;
-        }
-
-        .mobile-user-bar {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 2px 4px;
-        }
-
-        .mobile-user-pill {
-          display: flex;
-          align-items: center;
-          background: #eef2f7;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          border-radius: 6px;
-          padding: 4px 8px;
-          text-decoration: none;
-          color: #2c3e50;
-          box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
-        }
-
-        .mobile-user-avatar {
-          width: 32px;
-          height: 32px;
-          border-radius: 6px;
-          object-fit: cover;
-          border: 1.5px solid #3498db;
-          margin-left: 6px;
-        }
-
-        .mobile-user-info {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-        }
-
-        .mobile-user-name {
-          font-size: 11px;
-          font-weight: bold;
-          color: #2c3e50;
-          max-width: 90px;
-          white-space: nowrap;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          box-shadow: 0 10px 24px rgba(44, 62, 80, 0.08), 6px 6px 14px #d1d9e6, -6px -6px 14px #ffffff;
           overflow: hidden;
-          text-overflow: ellipsis;
         }
 
-        .mobile-user-rank {
-          font-size: 8.5px;
-          color: #5d6d7e;
-        }
-
-        .mobile-header-actions {
-          display: flex;
-          gap: 6px;
-        }
-
-        .mob-icon-btn {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          position: relative;
-          width: 36px;
-          height: 36px;
-          background: #eef2f7;
-          color: #3498db;
-          border: 1px solid rgba(255, 255, 255, 0.85);
+        /* لمعة زجاجية علوية ناعمة */
+        .app-header-gloss-line {
+          position: absolute;
+          top: 0;
+          left: 8px;
+          right: 8px;
+          height: 2px;
+          background: linear-gradient(90deg, rgba(52,152,219,0.1), rgba(52,152,219,0.65), rgba(52,152,219,0.1));
           border-radius: 6px;
-          cursor: pointer;
-          text-decoration: none;
-          box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
-          font-size: 14px;
         }
 
-        .mob-icon-btn:active {
+        .app-top-table {
+          display: table;
+          width: 100%;
+          table-layout: fixed;
+        }
+
+        .app-actions-cell {
+          display: table-cell;
+          width: 132px;
+          vertical-align: middle;
+          text-align: left;
+          white-space: nowrap;
+        }
+
+        .app-brand-cell {
+          display: table-cell;
+          vertical-align: middle;
+          text-align: right;
+        }
+
+        .app-brand-link {
+          display: inline-block;
+          text-decoration: none;
+          vertical-align: middle;
+        }
+
+        .app-brand-texts {
+          display: inline-block;
+          vertical-align: middle;
+          text-align: right;
+          margin-left: 8px;
+        }
+
+        .app-brand-name {
+          display: block;
+          font-size: 16.5px;
+          font-weight: 900;
+          color: #1e293b;
+          line-height: 1.15;
+          letter-spacing: 0.2px;
+        }
+
+        .app-brand-tagline {
+          display: block;
+          font-size: 9.5px;
+          font-weight: 700;
+          color: #5d6d7e;
+          margin-top: 2px;
+        }
+
+        .app-live-pulse {
+          display: inline-block;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #2ecc71;
+          margin-left: 3px;
+          vertical-align: middle;
+          box-shadow: 0 0 6px #2ecc71;
+        }
+
+        .app-brand-emblem {
+          display: inline-block;
+          width: 38px;
+          height: 38px;
+          line-height: 38px;
+          text-align: center;
+          border-radius: 6px;
+          background: linear-gradient(135deg, #3498db 0%, #2471a3 100%);
+          color: #ffffff;
+          font-size: 16px;
+          vertical-align: middle;
+          border: 1px solid rgba(255, 255, 255, 0.65);
+          box-shadow: 0 5px 12px rgba(52, 152, 219, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        .app-action-dock {
+          display: inline-block;
+          background: rgba(238, 242, 247, 0.85);
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          border-radius: 6px;
+          padding: 3px;
           box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
         }
 
-        .mob-notif-badge {
-          position: absolute;
-          top: -4px;
-          left: -4px;
-          background: #e74c3c;
-          color: #ffffff;
-          font-size: 9px;
-          font-weight: bold;
-          padding: 1px 4px;
+        .app-icon-btn {
+          display: inline-block;
+          position: relative;
+          width: 34px;
+          height: 34px;
+          line-height: 34px;
+          text-align: center;
+          background: linear-gradient(145deg, #f4f7fb, #e5ebf3);
+          color: #2980b9;
+          border: 1px solid rgba(255, 255, 255, 0.9);
           border-radius: 6px;
-          border: 1px solid #ffffff;
+          cursor: pointer;
+          text-decoration: none;
+          box-shadow: 2px 2px 5px #cfd8e5, -2px -2px 5px #ffffff;
+          font-size: 13.5px;
+          margin: 0 1px;
+          padding: 0;
+          vertical-align: middle;
+          transition: all 0.2s ease;
         }
 
-        /* شريط التمرير الأفقي العلوي */
-        .mob-nav-strip {
-          display: flex;
-          gap: 6px;
-          overflow-x: auto;
-          padding: 6px 2px;
-          margin-top: 6px;
-          scrollbar-width: none;
+        .app-icon-btn:active {
+          box-shadow: inset 2px 2px 4px #cbd5e1, inset -2px -2px 4px #ffffff;
+          transform: scale(0.96);
         }
-        .mob-nav-strip::-webkit-scrollbar {
+
+        .app-menu-btn {
+          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+          color: #ffffff !important;
+          border: none;
+          box-shadow: 0 3px 8px rgba(52, 152, 219, 0.35);
+        }
+
+        .app-badge-counter {
+          position: absolute;
+          top: -4px;
+          left: -3px;
+          min-width: 15px;
+          height: 15px;
+          line-height: 14px;
+          background: linear-gradient(135deg, #ff5e62, #e74c3c);
+          color: #ffffff;
+          font-size: 9px;
+          font-weight: 900;
+          padding: 0 3px;
+          border-radius: 6px;
+          border: 1.5px solid #ffffff;
+          box-shadow: 0 2px 4px rgba(231, 76, 60, 0.4);
+          text-align: center;
+        }
+
+        /* شريط ملف العضو المصغر داخل الهيدر */
+        .app-user-strip {
+          margin-top: 8px;
+          background: rgba(255, 255, 255, 0.62);
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          border-radius: 6px;
+          padding: 6px 8px;
+          box-shadow: inset 2px 2px 5px rgba(209, 217, 230, 0.65), inset -2px -2px 5px #ffffff;
+        }
+
+        .app-user-table {
+          display: table;
+          width: 100%;
+        }
+
+        .app-user-tools-cell {
+          display: table-cell;
+          vertical-align: middle;
+          text-align: left;
+          white-space: nowrap;
+        }
+
+        .app-user-profile-cell {
+          display: table-cell;
+          vertical-align: middle;
+          text-align: right;
+        }
+
+        .app-user-link {
+          display: inline-block;
+          text-decoration: none;
+          vertical-align: middle;
+        }
+
+        .app-user-meta {
+          display: inline-block;
+          vertical-align: middle;
+          text-align: right;
+          margin-left: 8px;
+        }
+
+        .app-user-title {
+          display: block;
+          font-size: 12.5px;
+          font-weight: 900;
+          color: #2c3e50;
+          max-width: 135px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          line-height: 1.25;
+        }
+
+        .app-user-rank-tag {
+          display: inline-block;
+          background: rgba(52, 152, 219, 0.13);
+          color: #2980b9;
+          border: 1px solid rgba(52, 152, 219, 0.25);
+          border-radius: 6px;
+          padding: 1px 6px;
+          font-size: 9.5px;
+          font-weight: 800;
+          margin-top: 2px;
+        }
+
+        .app-avatar-wrap {
+          position: relative;
+          display: inline-block;
+          width: 38px;
+          height: 38px;
+          padding: 2px;
+          border-radius: 6px;
+          background: #eef2f7;
+          box-shadow: 2px 2px 5px #cfd8e5, -2px -2px 5px #ffffff;
+          vertical-align: middle;
+        }
+
+        .app-avatar-img {
+          width: 100%;
+          height: 100%;
+          border-radius: 5px;
+          object-fit: cover;
+          border: 1.5px solid #ffffff;
+          display: block;
+        }
+
+        .app-avatar-dot {
+          position: absolute;
+          bottom: -2px;
+          left: -2px;
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: #2ecc71;
+          border: 2px solid #ffffff;
+        }
+
+        .app-mini-pill-link {
+          display: inline-block;
+          background: #eef2f7;
+          color: #3498db;
+          border: 1px solid rgba(255, 255, 255, 0.9);
+          border-radius: 6px;
+          padding: 5px 8px;
+          font-size: 10.5px;
+          font-weight: 800;
+          text-decoration: none;
+          box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
+          margin-right: 3px;
+          vertical-align: middle;
+        }
+
+        .app-admin-quick-btn {
+          display: inline-block;
+          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+          color: #ffffff !important;
+          border-radius: 6px;
+          padding: 5px 8px;
+          font-size: 10.5px;
+          font-weight: 800;
+          text-decoration: none;
+          box-shadow: 0 3px 8px rgba(52, 152, 219, 0.32);
+          vertical-align: middle;
+        }
+
+        /* شريط التبويبات المدمج كشريط تطبيقات */
+        .app-nav-track {
+          margin-top: 8px;
+          background: rgba(209, 217, 230, 0.36);
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          border-radius: 6px;
+          padding: 4px;
+          white-space: nowrap;
+          overflow-x: auto;
+          scrollbar-width: none;
+          box-shadow: inset 2px 2px 4px rgba(185, 196, 212, 0.55), inset -2px -2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .app-nav-track::-webkit-scrollbar {
           display: none;
         }
 
-        .mob-nav-pill {
-          display: flex;
-          align-items: center;
-          gap: 4px;
-          flex-shrink: 0;
-          background: #eef2f7;
-          color: #2c3e50;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          border-radius: 6px;
+        .app-nav-pill {
+          display: inline-block;
           padding: 6px 10px;
+          margin: 0 2px;
+          border-radius: 6px;
           font-size: 11px;
-          font-weight: bold;
+          font-weight: 800;
+          color: #4a607a;
           text-decoration: none;
-          box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
+          vertical-align: middle;
+          transition: all 0.2s ease;
         }
 
-        .mob-nav-pill.active {
+        .app-nav-pill i {
+          margin-left: 4px;
+          font-size: 11px;
+          color: #3498db;
+        }
+
+        .app-nav-pill.active {
           background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
           color: #ffffff;
-          border: none;
-          box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
+          box-shadow: 0 3px 10px rgba(52, 152, 219, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
         }
 
-        /* القائمة الجانبية 3D المتنقلة (Drawer) */
+        .app-nav-pill.active i {
+          color: #ffffff;
+        }
+
+        /* القائمة الجانبية 3D المتنقلة (Drawer) بدون flex */
         .drawer-overlay {
           position: fixed;
           top: 0;
           left: 0;
           width: 100%;
           height: 100%;
-          background: rgba(44, 62, 80, 0.45);
+          background: rgba(30, 41, 59, 0.48);
           backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
           z-index: 1000;
           opacity: 0;
           visibility: hidden;
@@ -507,37 +690,42 @@ const SodfaLayout = {
         .drawer-sidebar {
           position: fixed;
           top: 0;
-          right: -280px;
-          width: 270px;
+          right: -285px;
+          width: 272px;
           height: 100%;
           background: rgba(238, 242, 247, 0.98);
-          backdrop-filter: blur(15px);
-          box-shadow: -8px 0 24px rgba(163, 177, 198, 0.35);
+          backdrop-filter: blur(16px);
+          box-shadow: -8px 0 26px rgba(30, 41, 59, 0.25);
           z-index: 1001;
           transition: right 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
-          padding: 14px;
-          border-left: 1px solid rgba(255, 255, 255, 0.85);
-          display: flex;
-          flex-direction: column;
+          padding: 12px;
+          border-left: 1px solid rgba(255, 255, 255, 0.9);
+          overflow-y: auto;
         }
 
         .drawer-overlay.open .drawer-sidebar {
           right: 0;
         }
 
-        .drawer-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding-bottom: 12px;
+        .drawer-header-table {
+          display: table;
+          width: 100%;
+          padding-bottom: 10px;
           border-bottom: 1px solid #d1d9e6;
-          margin-bottom: 12px;
+          margin-bottom: 10px;
         }
 
-        .drawer-user-info {
-          display: flex;
-          align-items: center;
-          gap: 8px;
+        .drawer-close-cell {
+          display: table-cell;
+          width: 36px;
+          vertical-align: middle;
+          text-align: left;
+        }
+
+        .drawer-user-cell {
+          display: table-cell;
+          vertical-align: middle;
+          text-align: right;
         }
 
         .drawer-avatar {
@@ -546,40 +734,36 @@ const SodfaLayout = {
           border-radius: 6px;
           object-fit: cover;
           border: 2px solid #3498db;
+          vertical-align: middle;
+          margin-left: 8px;
         }
 
         .drawer-close {
+          display: inline-block;
           width: 32px;
           height: 32px;
+          line-height: 30px;
+          text-align: center;
           border-radius: 6px;
           background: #eef2f7;
           color: #e74c3c;
           border: 1px solid rgba(255, 255, 255, 0.85);
           box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
-          display: flex;
-          align-items: center;
-          justify-content: center;
           cursor: pointer;
-        }
-
-        .drawer-menu-list {
-          flex: 1;
-          overflow-y: auto;
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
+          padding: 0;
         }
 
         .drawer-item {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          padding: 10px 12px;
+          display: block;
+          width: 100%;
+          padding: 9px 12px;
+          margin: 6px 0;
           border-radius: 6px;
           text-decoration: none;
+          text-align: right;
           color: #2c3e50;
           font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-          font-size: 13px;
+          font-size: 12.5px;
           font-weight: bold;
           background: #eef2f7;
           border: 1px solid rgba(255, 255, 255, 0.85);
@@ -600,10 +784,12 @@ const SodfaLayout = {
         }
 
         .drawer-item i {
-          width: 18px;
+          display: inline-block;
+          width: 20px;
           text-align: center;
-          font-size: 14px;
+          font-size: 13.5px;
           color: #3498db;
+          margin-left: 6px;
         }
 
         .drawer-item.active i {
@@ -686,7 +872,7 @@ const SodfaLayout = {
           box-shadow: 0 0 0 2px #3498db;
         }
 
-        /* شريط التنقل السفلي الثابت للجوال */
+        /* شريط التنقل السفلي الثابت للجوال (بدون flex) */
         .mobile-bottom-bar {
           position: fixed;
           bottom: 0;
@@ -697,29 +883,43 @@ const SodfaLayout = {
           -webkit-backdrop-filter: blur(15px);
           border-top: 1px solid rgba(255, 255, 255, 0.9);
           box-shadow: 0 -6px 16px rgba(163, 177, 198, 0.25);
-          display: flex;
-          justify-content: space-around;
-          padding: 6px 0;
+          padding: 5px 0;
           z-index: 999;
         }
 
+        .bottom-bar-table {
+          display: table;
+          width: 100%;
+          max-width: 500px;
+          margin: 0 auto;
+          table-layout: fixed;
+          text-align: center;
+        }
+
+        .bottom-tab-cell {
+          display: table-cell;
+          vertical-align: middle;
+        }
+
         .bottom-tab-item {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 2px;
+          display: block;
           text-decoration: none;
           color: #5d6d7e;
           font-size: 10px;
           font-weight: bold;
-          flex: 1;
         }
 
         .bottom-tab-item i {
-          font-size: 16px;
+          display: inline-block;
+          font-size: 15px;
           padding: 5px 12px;
           border-radius: 6px;
+          margin-bottom: 2px;
           transition: all 0.2s;
+        }
+
+        .bottom-tab-item span {
+          display: block;
         }
 
         .bottom-tab-item.active {
@@ -933,19 +1133,18 @@ const SodfaLayout = {
         }
 
         .section-heading {
+          display: block;
           font-size: 14px;
           font-weight: bold;
           color: #2c3e50;
           padding: 6px 2px;
           margin: 4px;
           border-bottom: 2px dashed rgba(52, 152, 219, 0.25);
-          display: flex;
-          align-items: center;
-          gap: 6px;
         }
 
         .section-heading i {
           color: #3498db;
+          margin-left: 5px;
         }
 
         .site-pinned-banner {
@@ -1336,11 +1535,14 @@ const SodfaLayout = {
 
     if (pageType === "auth") {
       headerTarget.innerHTML = `
-        <div class="mobile-header-3d">
-          <div class="mobile-brand-row">
-            <span class="mobile-brand-title">
-              <i class="fa-solid fa-feather-pointed"></i> صدفة حلوة
-            </span>
+        <div class="app-header-shell" style="text-align: center; padding: 12px 8px;">
+          <div class="app-header-gloss-line"></div>
+          <div class="app-brand-emblem" style="width: 44px; height: 44px; line-height: 44px; font-size: 19px; margin-bottom: 6px;">
+            <i class="fa-solid fa-feather-pointed"></i>
+          </div>
+          <div style="font-size: 19px; font-weight: 900; color: #1e293b;">صدفة حلوة</div>
+          <div style="font-size: 11px; font-weight: 700; color: #5d6d7e; margin-top: 2px;">
+            مجتمع التواصل والدردشة الراقية
           </div>
         </div>
       `;
@@ -1359,45 +1561,86 @@ const SodfaLayout = {
       const item = this.navItems[i];
       const isActive = item.key === this.activePage ? "active" : "";
       navStripHtml += `
-        <a href="${item.url}" class="mob-nav-pill ${isActive}">
-          <i class="fa-solid ${item.icon}"></i> ${item.label}
+        <a href="${item.url}" class="app-nav-pill ${isActive}" ${isActive ? 'id="activeAppNavPill"' : ''}>
+          ${item.label} <i class="fa-solid ${item.icon}"></i>
         </a>
       `;
     }
 
     headerTarget.innerHTML = `
-      <div class="mobile-header-3d">
-        <div class="mobile-brand-row">
-          <a href="index.html" class="mobile-brand-title">
-            <i class="fa-solid fa-feather-pointed"></i> صدفة حلوة
-          </a>
-        </div>
+      <div class="app-header-shell">
+        <div class="app-header-gloss-line"></div>
 
-        <div class="mobile-user-bar">
-          <a href="profile.html" class="mobile-user-pill">
-            <img src="${userAvatar}" class="mobile-user-avatar" alt="avatar">
-            <div class="mobile-user-info">
-              <span class="mobile-user-name">${userName}</span>
-              <span class="mobile-user-rank"><i class="fa-solid fa-award" style="color:#3498db;"></i> ${userRank}</span>
+        <!-- الصف الأول: أيقونات التحكم السريعة يساراً + شعار وهوية التطبيق يميناً -->
+        <div class="app-top-table">
+          <div class="app-actions-cell">
+            <div class="app-action-dock">
+              <button type="button" class="app-icon-btn app-menu-btn" id="drawerToggleBtn" title="القائمة الرئيسية">
+                <i class="fa-solid fa-bars"></i>
+              </button>
+              <a href="messages.html" class="app-icon-btn" title="الرسائل الخاصة">
+                <i class="fa-solid fa-envelope"></i>
+                <span class="app-badge-counter" id="msgCountBadge">0</span>
+              </a>
+              <a href="notifications.html" class="app-icon-btn" title="الإشعارات">
+                <i class="fa-solid fa-bell"></i>
+                <span class="app-badge-counter" id="notifCountBadge">0</span>
+              </a>
             </div>
-          </a>
+          </div>
 
-          <div class="mobile-header-actions">
-            <a href="notifications.html" class="mob-icon-btn" title="الإشعارات">
-              <i class="fa-solid fa-bell"></i>
-              <span class="mob-notif-badge" id="notifCountBadge">0</span>
+          <div class="app-brand-cell">
+            <a href="index.html" class="app-brand-link">
+              <div class="app-brand-texts">
+                <span class="app-brand-name">صدفة حلوة</span>
+                <span class="app-brand-tagline">
+                  مجتمع التواصل <span class="app-live-pulse"></span>
+                </span>
+              </div>
+              <div class="app-brand-emblem">
+                <i class="fa-solid fa-feather-pointed"></i>
+              </div>
             </a>
-            <a href="messages.html" class="mob-icon-btn" title="الرسائل الخاصة">
-              <i class="fa-solid fa-envelope"></i>
-              <span class="mob-notif-badge" id="msgCountBadge">0</span>
-            </a>
-            <button type="button" class="mob-icon-btn" id="drawerToggleBtn" title="القائمة">
-              <i class="fa-solid fa-bars"></i>
-            </button>
           </div>
         </div>
 
-        <div class="mob-nav-strip">
+        <!-- الصف الثاني: كبسولة العضو الشخصية على اليمين + أزرار سريعة على اليسار -->
+        <div class="app-user-strip">
+          <div class="app-user-table">
+            <div class="app-user-tools-cell">
+              ${this.isAdmin() ? `
+                <a href="admin.html" class="app-admin-quick-btn" title="لوحة الإدارة">
+                  <i class="fa-solid fa-shield-halved"></i> الإدارة
+                </a>
+              ` : `
+                <a href="edit-profile.html" class="app-mini-pill-link" title="تعديل الملف">
+                  <i class="fa-solid fa-pen"></i> تعديل
+                </a>
+              `}
+              <a href="photos.html" class="app-mini-pill-link" title="رفع صورة">
+                <i class="fa-solid fa-camera"></i>
+              </a>
+            </div>
+
+            <div class="app-user-profile-cell">
+              <a href="profile.html" class="app-user-link">
+                <div class="app-user-meta">
+                  <span class="app-user-title">${userName}</span>
+                  <span class="app-user-rank-tag">
+                    ${userRank} <i class="fa-solid fa-crown" style="font-size: 8.5px;"></i>
+                  </span>
+                </div>
+                <div class="app-avatar-wrap">
+                  <img src="${userAvatar}" class="app-avatar-img" alt="avatar">
+                  <span class="app-avatar-dot"></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- الصف الثالث: شريط تنقل التطبيق المدمج -->
+        <div class="app-nav-track" id="appNavTrackContainer">
           ${navStripHtml}
         </div>
       </div>
@@ -1407,20 +1650,22 @@ const SodfaLayout = {
       <!-- القائمة الجانبية (Drawer) -->
       <div class="drawer-overlay" id="sideDrawerOverlay">
         <div class="drawer-sidebar">
-          <div class="drawer-header">
-            <div class="drawer-user-info">
-              <img src="${userAvatar}" class="drawer-avatar" alt="avatar">
-              <div>
-                <strong style="font-size:13px; color:#2c3e50;">${userName}</strong>
-                <div style="font-size:10px; color:#5d6d7e;">${userRank}</div>
-              </div>
+          <div class="drawer-header-table">
+            <div class="drawer-close-cell">
+              <button type="button" class="drawer-close" id="drawerCloseBtn" title="إغلاق">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
             </div>
-            <button type="button" class="drawer-close" id="drawerCloseBtn">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
+            <div class="drawer-user-cell">
+              <div style="display: inline-block; vertical-align: middle; text-align: right; margin-left: 8px;">
+                <strong style="font-size: 13px; color: #2c3e50; display: block;">${userName}</strong>
+                <span style="font-size: 10px; color: #3498db; font-weight: bold;">${userRank}</span>
+              </div>
+              <img src="${userAvatar}" class="drawer-avatar" alt="avatar">
+            </div>
           </div>
 
-          <div class="drawer-menu-list">
+          <div>
             ${this.isAdmin() ? `
               <a href="admin.html" class="drawer-item admin-only ${this.activePage === 'admin' ? 'active' : ''}">
                 <i class="fa-solid fa-shield-halved"></i> لوحة الإدارة الخاصة
@@ -1474,15 +1719,23 @@ const SodfaLayout = {
               ${SodfaLayout.renderSevenColorStudioHtml()}
             </div>
 
-            <div style="margin-top:auto; padding-top:10px; border-top:1px solid #d1d9e6;">
-              <button type="button" class="drawer-item" style="width:100%; text-align:right; color:#e74c3c;" id="drawerLogoutBtn">
-                <i class="fa-solid fa-right-from-bracket" style="color:#e74c3c;"></i> تسجيل الخروج
+            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid #d1d9e6;">
+              <button type="button" class="drawer-item" style="color: #e74c3c;" id="drawerLogoutBtn">
+                <i class="fa-solid fa-right-from-bracket" style="color: #e74c3c;"></i> تسجيل الخروج
               </button>
             </div>
           </div>
         </div>
       </div>
     `;
+
+    // تمرير شريط الأقسام تلقائياً لإظهار القسم النشط
+    const activePill = document.getElementById("activeAppNavPill");
+    if (activePill && activePill.scrollIntoView) {
+      try {
+        activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      } catch (e) {}
+    }
 
     const overlay = document.getElementById("sideDrawerOverlay");
     const toggleBtn = document.getElementById("drawerToggleBtn");
@@ -1551,17 +1804,20 @@ const SodfaLayout = {
       { key: "profile", label: "الملف", icon: "fa-user", url: "profile.html" }
     ];
 
-    let html = "";
+    let html = `<div class="bottom-bar-table">`;
     for (let i = 0; i < tabs.length; i++) {
       const t = tabs[i];
       const activeCls = this.activePage === t.key ? "active" : "";
       html += `
-        <a href="${t.url}" class="bottom-tab-item ${activeCls}">
-          <i class="fa-solid ${t.icon}"></i>
-          <span>${t.label}</span>
-        </a>
+        <div class="bottom-tab-cell">
+          <a href="${t.url}" class="bottom-tab-item ${activeCls}">
+            <i class="fa-solid ${t.icon}"></i>
+            <span>${t.label}</span>
+          </a>
+        </div>
       `;
     }
+    html += `</div>`;
 
     bottomBar.innerHTML = html;
     document.body.appendChild(bottomBar);
