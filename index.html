@@ -438,6 +438,97 @@
       cursor: pointer;
     }
 
+    /* ===== شبكة الصور المتعددة مثل الفيس بوك (بدون flex) ===== */
+    .post-gallery-grid {
+      margin: 6px 0;
+      width: 100%;
+    }
+
+    .post-gallery-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 3px;
+    }
+
+    .post-gallery-row {
+      display: table-row;
+    }
+
+    .post-gallery-cell {
+      display: table-cell;
+      width: 50%;
+      vertical-align: top;
+      position: relative;
+    }
+
+    .post-gallery-thumb {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      display: block;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .post-gallery-thumb.tall-single {
+      height: 220px;
+    }
+
+    /* شريط معاينة الصور المتعددة في الناشر ونافذة التعديل */
+    .multi-preview-wrap {
+      margin: 6px 0;
+      padding: 6px;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 6px;
+      box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+      text-align: right;
+    }
+
+    .multi-preview-item {
+      display: inline-block;
+      position: relative;
+      width: 72px;
+      height: 72px;
+      margin: 3px;
+      border-radius: 6px;
+      vertical-align: top;
+      background: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 2px 2px 6px #cfd8e5;
+    }
+
+    .multi-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .multi-preview-del {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 20px;
+      height: 20px;
+      line-height: 18px;
+      text-align: center;
+      border-radius: 50%;
+      background: #e74c3c;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      font-size: 10px;
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
     .zoom-overlay-img {
       position: fixed !important;
       top: 0 !important;
@@ -940,12 +1031,7 @@
       <div class="publisher-body-box hidden" id="publisherBody">
         <textarea id="postTextInput" class="glass-textarea" style="margin:0; width:100%;" placeholder="ماذا يخطر في بالك؟..."></textarea>
 
-        <div id="postImagePreviewContainer" class="hidden" style="margin:6px 0; position:relative; text-align:center;">
-          <img id="postImagePreview" src="" alt="معاينة" style="max-width:100%; max-height:170px; border-radius:6px; border:2px solid #ffffff;">
-          <button type="button" class="btn-3d btn-danger" style="position:absolute; top:4px; left:4px; padding:4px 8px; font-size:10px; margin:0;" onclick="cancelPostImage()">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
+        <div id="postImagePreviewContainer" class="multi-preview-wrap hidden"></div>
 
         <div class="tool-icon-row clearfix">
           <div style="float:right;">
@@ -983,9 +1069,9 @@
               </div>
             </div>
 
-            <input type="file" id="postImageFile" accept="image/*" class="hidden" onchange="previewPostImage()">
-            <button type="button" class="tool-btn" onclick="document.getElementById('postImageFile').click()" title="إرفاق صورة للمنشور">
-              <i class="fa-solid fa-camera"></i>
+            <input type="file" id="postImageFile" accept="image/*" multiple class="hidden" onchange="previewPostImage()">
+            <button type="button" class="tool-btn" onclick="document.getElementById('postImageFile').click()" title="إرفاق صور للمنشور (يمكن اختيار أكثر من صورة)">
+              <i class="fa-solid fa-images"></i>
             </button>
           </div>
 
@@ -1037,14 +1123,24 @@
       </div>
     </div>
 
-    <!-- نافذة تعديل المنشور 3D -->
+    <!-- نافذة تعديل المنشور 3D (النص + الصور) -->
     <div id="editPostOverlay" class="post-edit-overlay hidden" onclick="closeEditPostModal()">
       <div class="post-edit-modal" onclick="event.stopPropagation()">
         <div class="feed-divider-bar" style="margin:0 0 8px 0; padding:7px 10px; font-size:12.5px;">
           <i class="fa-solid fa-pen-to-square"></i> تعديل المنشور
         </div>
-        <textarea id="editPostTextarea" class="glass-textarea" style="margin:6px 0; min-height:95px;" placeholder="عدّل نص المنشور هنا..."></textarea>
-        <div class="clearfix" style="margin-top:6px;">
+        <textarea id="editPostTextarea" class="glass-textarea" style="margin:6px 0; min-height:85px;" placeholder="عدّل نص المنشور هنا..."></textarea>
+
+        <div id="editPostImagesPreview" class="multi-preview-wrap hidden"></div>
+
+        <div style="margin:6px 0; text-align:right;">
+          <input type="file" id="editPostImageFile" accept="image/*" multiple class="hidden" onchange="addEditPostImages()">
+          <button type="button" class="btn-3d btn-soft" style="margin:0; padding:6px 12px; font-size:11.5px;" onclick="document.getElementById('editPostImageFile').click()">
+            <i class="fa-solid fa-images"></i> إضافة أو تغيير صور
+          </button>
+        </div>
+
+        <div class="clearfix" style="margin-top:8px; padding-top:6px; border-top:1px dashed #d1d9e6;">
           <button type="button" id="saveEditPostBtn" class="btn-3d" style="float:right; margin:0; padding:8px 16px;" onclick="saveEditedPost()">
             <i class="fa-solid fa-check"></i> حفظ التعديل
           </button>
@@ -1063,11 +1159,13 @@
     const { ref, set, push, get, update, remove, onValue } = SodfaLayout.dbRefs;
 
     let selectedColor = "#2c3e50";
-    let chosenImageFile = null;
+    let chosenImageFiles = [];
     let postsCache = [];
     let currentPostsPage = 1;
     const POSTS_PER_PAGE = 5;
     let editingPostId = null;
+    let editExistingImages = [];
+    let editNewImageFiles = [];
 
     let onlineUidsSet = new Set();
     const commentUsersCache = {};
@@ -1139,6 +1237,78 @@
       if (target) target.classList.toggle("hidden");
     };
 
+    function getPostImagesList(p) {
+      if (!p) return [];
+      if (Array.isArray(p.images) && p.images.length > 0) {
+        return p.images.filter((url) => typeof url === "string" && url.trim());
+      }
+      if (p.imageUrl && String(p.imageUrl).trim()) {
+        return [String(p.imageUrl).trim()];
+      }
+      return [];
+    }
+
+    function renderEditImagesPreview() {
+      const box = document.getElementById("editPostImagesPreview");
+      if (!editExistingImages.length && !editNewImageFiles.length) {
+        box.innerHTML = "";
+        box.classList.add("hidden");
+        return;
+      }
+
+      box.classList.remove("hidden");
+      let html = "";
+
+      editExistingImages.forEach((url, idx) => {
+        html += `
+          <div class="multi-preview-item">
+            <img src="${url}" alt="صورة">
+            <button type="button" class="multi-preview-del" onclick="removeEditExistingImg(${idx})" title="حذف الصورة">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        `;
+      });
+
+      editNewImageFiles.forEach((item, idx) => {
+        html += `
+          <div class="multi-preview-item">
+            <img src="${item.preview}" alt="صورة جديدة">
+            <button type="button" class="multi-preview-del" onclick="removeEditNewImg(${idx})" title="إزالة الصورة">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        `;
+      });
+
+      box.innerHTML = html;
+    }
+
+    window.removeEditExistingImg = (idx) => {
+      editExistingImages.splice(idx, 1);
+      renderEditImagesPreview();
+    };
+
+    window.removeEditNewImg = (idx) => {
+      editNewImageFiles.splice(idx, 1);
+      renderEditImagesPreview();
+    };
+
+    window.addEditPostImages = () => {
+      const files = Array.from(document.getElementById("editPostImageFile").files || []);
+      if (!files.length) return;
+
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          editNewImageFiles.push({ file, preview: e.target.result });
+          renderEditImagesPreview();
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById("editPostImageFile").value = "";
+    };
+
     window.openEditPostModal = (postId) => {
       const menu = document.getElementById(`postMoreMenu_${postId}`);
       if (menu) menu.classList.add("hidden");
@@ -1146,24 +1316,30 @@
       if (!p) return;
 
       editingPostId = postId;
+      editExistingImages = [...getPostImagesList(p)];
+      editNewImageFiles = [];
+      document.getElementById("editPostImageFile").value = "";
+
       const area = document.getElementById("editPostTextarea");
       area.value = p.text || "";
+      renderEditImagesPreview();
       document.getElementById("editPostOverlay").classList.remove("hidden");
       area.focus();
     };
 
     window.closeEditPostModal = () => {
       editingPostId = null;
+      editExistingImages = [];
+      editNewImageFiles = [];
       document.getElementById("editPostOverlay").classList.add("hidden");
     };
 
     window.saveEditedPost = async () => {
       if (!editingPostId) return;
-      const p = postsCache.find((item) => item.id === editingPostId);
       const newText = document.getElementById("editPostTextarea").value.trim();
 
-      if (!newText && (!p || !p.imageUrl)) {
-        alert("لا يمكن ترك المنشور فارغاً!");
+      if (!newText && editExistingImages.length === 0 && editNewImageFiles.length === 0) {
+        alert("لا يمكن ترك المنشور فارغاً بدون نص أو صور!");
         return;
       }
 
@@ -1172,10 +1348,21 @@
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...`;
 
       try {
+        const uploadedUrls = [];
+        for (let i = 0; i < editNewImageFiles.length; i++) {
+          const url = await SodfaLayout.uploadToImgBB(editNewImageFiles[i].file);
+          uploadedUrls.push(url);
+        }
+
+        const finalImages = [...editExistingImages, ...uploadedUrls];
+
         await update(ref(SodfaLayout.db, `posts/${editingPostId}`), {
           text: newText,
+          images: finalImages,
+          imageUrl: finalImages.length > 0 ? finalImages[0] : "",
           edited: true
         });
+
         if (SodfaLayout.showToast) {
           SodfaLayout.showToast("تم تعديل المنشور بنجاح ✓");
         }
@@ -1207,43 +1394,71 @@
       document.getElementById("emojiDropdown").classList.add("hidden");
     };
 
+    function renderPublisherImagesPreview() {
+      const box = document.getElementById("postImagePreviewContainer");
+      if (!chosenImageFiles.length) {
+        box.innerHTML = "";
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      let html = "";
+      chosenImageFiles.forEach((item, idx) => {
+        html += `
+          <div class="multi-preview-item">
+            <img src="${item.preview}" alt="معاينة">
+            <button type="button" class="multi-preview-del" onclick="removePublisherImage(${idx})" title="إزالة الصورة">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        `;
+      });
+      box.innerHTML = html;
+    }
+
+    window.removePublisherImage = (idx) => {
+      chosenImageFiles.splice(idx, 1);
+      renderPublisherImagesPreview();
+    };
+
     window.previewPostImage = () => {
-      const file = document.getElementById("postImageFile").files[0];
-      if (file) {
-        chosenImageFile = file;
+      const files = Array.from(document.getElementById("postImageFile").files || []);
+      if (!files.length) return;
+      files.forEach((file) => {
         const reader = new FileReader();
         reader.onload = (e) => {
-          document.getElementById("postImagePreview").src = e.target.result;
-          document.getElementById("postImagePreviewContainer").classList.remove("hidden");
+          chosenImageFiles.push({ file, preview: e.target.result });
+          renderPublisherImagesPreview();
         };
         reader.readAsDataURL(file);
-      }
+      });
+      document.getElementById("postImageFile").value = "";
     };
 
     window.cancelPostImage = () => {
-      chosenImageFile = null;
+      chosenImageFiles = [];
       document.getElementById("postImageFile").value = "";
-      document.getElementById("postImagePreviewContainer").classList.add("hidden");
+      renderPublisherImagesPreview();
     };
 
     window.submitNewPost = async () => {
       const area = document.getElementById("postTextInput");
       const text = area.value.trim();
 
-      if (!text && !chosenImageFile) {
+      if (!text && chosenImageFiles.length === 0) {
         alert("يرجى كتابة نص أو إرفاق صورة للنشر");
         return;
       }
 
       const btn = document.getElementById("submitPostBtn");
       btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري النشر...`;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري رفع الصور والنشر...`;
 
       try {
-        let imageUrl = "";
-        if (chosenImageFile) {
-          // رفع الصورة حصراً للمنشور دون إرسالها لمعرض الصور العام
-          imageUrl = await SodfaLayout.uploadToImgBB(chosenImageFile);
+        const uploadedUrls = [];
+        for (let i = 0; i < chosenImageFiles.length; i++) {
+          const url = await SodfaLayout.uploadToImgBB(chosenImageFiles[i].file);
+          uploadedUrls.push(url);
         }
 
         const postRef = push(ref(SodfaLayout.db, "posts"));
@@ -1251,7 +1466,8 @@
           id: postRef.key,
           text: text,
           textColor: selectedColor,
-          imageUrl: imageUrl,
+          images: uploadedUrls,
+          imageUrl: uploadedUrls.length > 0 ? uploadedUrls[0] : "",
           authorUid: SodfaLayout.currentUser.uid,
           authorName: SodfaLayout.userProfile.name,
           authorAvatar: SodfaLayout.userProfile.avatar,
@@ -1266,6 +1482,9 @@
         document.getElementById("postColorActiveIcon").style.color = "#3498db";
         cancelPostImage();
         document.getElementById("publisherBody").classList.add("hidden");
+        if (SodfaLayout.showToast) {
+          SodfaLayout.showToast("تم نشر المنشور بنجاح ✓");
+        }
       } catch (e) {
         alert("تعذر النشر: " + e.message);
       } finally {
@@ -1373,6 +1592,40 @@
       }
     };
 
+    function buildPostImagesGridHtml(p) {
+      const imgs = getPostImagesList(p);
+      if (!imgs.length) return "";
+      if (imgs.length === 1) {
+        return `<img src="${imgs[0]}" class="post-media-img" onclick="togglePostImgZoom(this)" alt="صورة المنشور">`;
+      }
+
+      let html = `<div class="post-gallery-grid">`;
+      // إذا كان العدد فردي (مثل 3 صور)، نعرض الأولى بعرض كامل وتحتها الباقي ثنائي مثل الفيس بوك
+      let startIndex = 0;
+      if (imgs.length % 2 === 1) {
+        html += `<img src="${imgs[0]}" class="post-media-img" style="margin-bottom:3px;" onclick="togglePostImgZoom(this)" alt="صورة">`;
+        startIndex = 1;
+      }
+
+      html += `<div class="post-gallery-table">`;
+      for (let i = startIndex; i < imgs.length; i += 2) {
+        const first = imgs[i];
+        const second = imgs[i + 1];
+        html += `
+          <div class="post-gallery-row">
+            <div class="post-gallery-cell">
+              ${second ? `<img src="${second}" class="post-gallery-thumb" onclick="togglePostImgZoom(this)" alt="صورة">` : ""}
+            </div>
+            <div class="post-gallery-cell">
+              <img src="${first}" class="post-gallery-thumb" onclick="togglePostImgZoom(this)" alt="صورة">
+            </div>
+          </div>
+        `;
+      }
+      html += `</div></div>`;
+      return html;
+    }
+
     function renderPostsPage() {
       const container = document.getElementById("postsFeedContainer");
       const paginationBar = document.getElementById("postsPaginationBar");
@@ -1443,7 +1696,7 @@
             </div>
 
             ${p.text ? `<div class="post-text-body" style="color:${p.textColor || '#2c3e50'};">${p.text}</div>` : ""}
-            ${p.imageUrl ? `<img src="${p.imageUrl}" class="post-media-img" onclick="togglePostImgZoom(this)" alt="صورة المنشور">` : ""}
+            ${buildPostImagesGridHtml(p)}
 
             <div class="post-actions-table">
               <div class="post-action-cell">
@@ -1546,7 +1799,8 @@
         id: postRef.key,
         text: `مشاركة من (${p.authorName}): ${p.text || ""}`,
         textColor: p.textColor || "#2c3e50",
-        imageUrl: p.imageUrl || "",
+        images: getPostImagesList(p),
+        imageUrl: getPostImagesList(p)[0] || "",
         authorUid: SodfaLayout.currentUser.uid,
         authorName: SodfaLayout.userProfile.name,
         authorAvatar: SodfaLayout.userProfile.avatar,
