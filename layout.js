@@ -789,7 +789,8 @@ const SodfaLayout = {
           text-align: center;
           font-size: 13.5px;
           color: #3498db;
-          margin-left: 6px;
+          margin-right: 8px;
+          vertical-align: middle;
         }
 
         .drawer-item.active i {
@@ -1668,52 +1669,52 @@ const SodfaLayout = {
           <div>
             ${this.isAdmin() ? `
               <a href="admin.html" class="drawer-item admin-only ${this.activePage === 'admin' ? 'active' : ''}">
-                <i class="fa-solid fa-shield-halved"></i> لوحة الإدارة الخاصة
+                لوحة الإدارة الخاصة <i class="fa-solid fa-shield-halved"></i>
               </a>
             ` : ''}
             <a href="index.html" class="drawer-item ${this.activePage === 'home' ? 'active' : ''}">
-              <i class="fa-solid fa-house"></i> الرئيسية
+              الرئيسية <i class="fa-solid fa-house"></i>
             </a>
             <a href="profile.html" class="drawer-item ${this.activePage === 'profile' ? 'active' : ''}">
-              <i class="fa-solid fa-user"></i> الملف الشخصي
+              الملف الشخصي <i class="fa-solid fa-user"></i>
             </a>
             <a href="edit-profile.html" class="drawer-item">
-              <i class="fa-solid fa-user-pen"></i> تعديل الملف الشخصي
+              تعديل الملف الشخصي <i class="fa-solid fa-user-pen"></i>
             </a>
             <a href="online.html" class="drawer-item ${this.activePage === 'online' ? 'active' : ''}">
-              <i class="fa-solid fa-circle-dot"></i> المتواجدون الآن
+              المتواجدون الآن <i class="fa-solid fa-circle-dot"></i>
             </a>
             <a href="members.html" class="drawer-item ${this.activePage === 'members' ? 'active' : ''}">
-              <i class="fa-solid fa-users"></i> جميع المسجلين
+              جميع المسجلين <i class="fa-solid fa-users"></i>
             </a>
             <a href="chat.html" class="drawer-item ${this.activePage === 'chat' ? 'active' : ''}">
-              <i class="fa-solid fa-comments"></i> غرفة الدردشة العامة
+              غرفة الدردشة العامة <i class="fa-solid fa-comments"></i>
             </a>
             <a href="messages.html" class="drawer-item ${this.activePage === 'messages' ? 'active' : ''}">
-              <i class="fa-solid fa-envelope"></i> الرسائل الخاصة
+              الرسائل الخاصة <i class="fa-solid fa-envelope"></i>
             </a>
             <a href="forum.html" class="drawer-item ${this.activePage === 'forums' || this.activePage === 'forum' ? 'active' : ''}">
-              <i class="fa-solid fa-newspaper"></i> منتدى صدفة حلوة
+              منتدى صدفة حلوة <i class="fa-solid fa-newspaper"></i>
             </a>
             <a href="user-friends.html" class="drawer-item ${this.activePage === 'friends' ? 'active' : ''}">
-              <i class="fa-solid fa-user-group"></i> أصدقائي
+              أصدقائي <i class="fa-solid fa-user-group"></i>
             </a>
             <a href="user-photos.html" class="drawer-item">
-              <i class="fa-solid fa-images"></i> ألبوم صوري
+              ألبوم صوري <i class="fa-solid fa-images"></i>
             </a>
             <a href="upload-photo.html" class="drawer-item ${this.activePage === 'photos' ? 'active' : ''}">
-              <i class="fa-solid fa-cloud-arrow-up"></i> معرض وتنزيل الصور
+              معرض وتنزيل الصور <i class="fa-solid fa-cloud-arrow-up"></i>
             </a>
             <a href="photos.html" class="drawer-item">
-              <i class="fa-solid fa-camera"></i> رفع صورة جديدة
+              رفع صورة جديدة <i class="fa-solid fa-camera"></i>
             </a>
             <a href="notifications.html" class="drawer-item ${this.activePage === 'notifications' ? 'active' : ''}">
-              <i class="fa-solid fa-bell"></i> الإشعارات
+              الإشعارات <i class="fa-solid fa-bell"></i>
             </a>
 
             <!-- زر فتح/إغلاق لوحة التحكم بالألوان السبعة -->
             <button type="button" class="drawer-item" id="toggleSevenColorStudioBtn">
-              <i class="fa-solid fa-palette"></i> تغيير ألوان الموقع (7 ألوان)
+              تغيير ألوان الموقع (7 ألوان) <i class="fa-solid fa-palette"></i>
             </button>
             <div id="sevenColorStudioHost" class="hidden">
               ${SodfaLayout.renderSevenColorStudioHtml()}
@@ -1721,7 +1722,7 @@ const SodfaLayout = {
 
             <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid #d1d9e6;">
               <button type="button" class="drawer-item" style="color: #e74c3c;" id="drawerLogoutBtn">
-                <i class="fa-solid fa-right-from-bracket" style="color: #e74c3c;"></i> تسجيل الخروج
+                تسجيل الخروج <i class="fa-solid fa-right-from-bracket" style="color: #e74c3c;"></i>
               </button>
             </div>
           </div>
