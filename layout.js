@@ -499,42 +499,38 @@ const SodfaLayout = {
           box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
         }
 
-        /* =========================================================
-           هيدر التطبيق الذكي 3D الزجاجي (Native App Bar Look)
-           ========================================================= */
+        /* ===== هيدر التطبيق 3D الزجاجي اللامع المرتب (بدون flex أو direction: rtl) ===== */
         .app-header-shell {
           position: relative;
-          background: linear-gradient(145deg, rgba(246, 249, 252, 0.94), rgba(232, 238, 246, 0.92));
-          backdrop-filter: blur(18px);
-          -webkit-backdrop-filter: blur(18px);
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 242, 250, 0.92) 52%, rgba(224, 234, 245, 0.9) 100%);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
           border-radius: 6px;
           padding: 8px;
           margin: 6px;
-          border: 1px solid rgba(255, 255, 255, 0.95);
-          box-shadow: 0 10px 24px rgba(44, 62, 80, 0.08), 6px 6px 14px #d1d9e6, -6px -6px 14px #ffffff;
+          border-top: 1px solid #ffffff;
+          border-left: 1px solid rgba(255, 255, 255, 0.9);
+          border-right: 1px solid rgba(255, 255, 255, 0.9);
+          border-bottom: 3px solid rgba(52, 152, 219, 0.28);
+          box-shadow:
+            0 8px 18px rgba(44, 62, 80, 0.12),
+            6px 6px 14px #d1d9e6,
+            -5px -5px 12px #ffffff,
+            inset 0 1px 1px #ffffff;
           overflow: hidden;
-        }
-
-        /* لمعة زجاجية علوية ناعمة */
-        .app-header-gloss-line {
-          position: absolute;
-          top: 0;
-          left: 8px;
-          right: 8px;
-          height: 2px;
-          background: linear-gradient(90deg, rgba(52,152,219,0.1), rgba(52,152,219,0.65), rgba(52,152,219,0.1));
-          border-radius: 6px;
         }
 
         .app-top-table {
           display: table;
           width: 100%;
           table-layout: fixed;
+          padding: 8px;
+          margin: 6px;
+          width: auto;
         }
 
         .app-actions-cell {
           display: table-cell;
-          width: 132px;
           vertical-align: middle;
           text-align: left;
           white-space: nowrap;
@@ -556,120 +552,109 @@ const SodfaLayout = {
           display: inline-block;
           vertical-align: middle;
           text-align: right;
-          margin-left: 8px;
+          margin-left: 6px;
         }
 
         .app-brand-name {
-          display: block;
-          font-size: 16.5px;
+          display: inline-block;
+          font-size: 16px;
           font-weight: 900;
           color: #1e293b;
-          line-height: 1.15;
-          letter-spacing: 0.2px;
-        }
-
-        .app-brand-tagline {
-          display: block;
-          font-size: 9.5px;
-          font-weight: 700;
-          color: #5d6d7e;
-          margin-top: 2px;
+          vertical-align: middle;
         }
 
         .app-live-pulse {
           display: inline-block;
-          width: 6px;
-          height: 6px;
+          width: 7px;
+          height: 7px;
           border-radius: 50%;
           background: #2ecc71;
-          margin-left: 3px;
+          margin-right: 4px;
           vertical-align: middle;
           box-shadow: 0 0 6px #2ecc71;
         }
 
         .app-brand-emblem {
           display: inline-block;
-          width: 38px;
-          height: 38px;
-          line-height: 38px;
+          width: 34px;
+          height: 34px;
+          line-height: 34px;
           text-align: center;
           border-radius: 6px;
-          background: linear-gradient(135deg, #3498db 0%, #2471a3 100%);
+          padding: 8px;
+          margin: 6px;
+          box-sizing: content-box;
+          background: linear-gradient(180deg, #56b2f0 0%, #3498db 50%, #2471a3 100%);
           color: #ffffff;
-          font-size: 16px;
+          font-size: 15px;
           vertical-align: middle;
-          border: 1px solid rgba(255, 255, 255, 0.65);
-          box-shadow: 0 5px 12px rgba(52, 152, 219, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-        }
-
-        .app-action-dock {
-          display: inline-block;
-          background: rgba(238, 242, 247, 0.85);
-          border: 1px solid rgba(255, 255, 255, 0.95);
-          border-radius: 6px;
-          padding: 3px;
-          box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+          border-top: 1px solid rgba(255, 255, 255, 0.75);
+          border-bottom: 2px solid rgba(0, 0, 0, 0.25);
+          box-shadow: 0 5px 12px rgba(52, 152, 219, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.65);
         }
 
         .app-icon-btn {
           display: inline-block;
           position: relative;
-          width: 34px;
-          height: 34px;
-          line-height: 34px;
+          width: 20px;
+          height: 20px;
+          line-height: 20px;
           text-align: center;
-          background: linear-gradient(145deg, #f4f7fb, #e5ebf3);
+          padding: 8px;
+          margin: 6px;
+          box-sizing: content-box;
+          background: linear-gradient(180deg, #ffffff 0%, #e5ecf5 100%);
           color: #2980b9;
-          border: 1px solid rgba(255, 255, 255, 0.9);
+          border-top: 1px solid #ffffff;
+          border-left: 1px solid rgba(255, 255, 255, 0.85);
+          border-right: 1px solid rgba(255, 255, 255, 0.85);
+          border-bottom: 2px solid rgba(52, 152, 219, 0.25);
           border-radius: 6px;
           cursor: pointer;
           text-decoration: none;
-          box-shadow: 2px 2px 5px #cfd8e5, -2px -2px 5px #ffffff;
-          font-size: 13.5px;
-          margin: 0 1px;
-          padding: 0;
+          box-shadow: 0 4px 10px rgba(44, 62, 80, 0.12), inset 0 1px 1px #ffffff;
+          font-size: 13px;
           vertical-align: middle;
-          transition: all 0.2s ease;
         }
 
         .app-icon-btn:active {
-          box-shadow: inset 2px 2px 4px #cbd5e1, inset -2px -2px 4px #ffffff;
-          transform: scale(0.96);
+          box-shadow: inset 0 2px 5px rgba(44, 62, 80, 0.2);
         }
 
         .app-menu-btn {
-          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+          background: linear-gradient(180deg, #56b2f0 0%, #3498db 50%, #2980b9 100%);
           color: #ffffff !important;
-          border: none;
-          box-shadow: 0 3px 8px rgba(52, 152, 219, 0.35);
+          border-top: 1px solid rgba(255, 255, 255, 0.75);
+          border-bottom: 2px solid rgba(0, 0, 0, 0.25);
+          box-shadow: 0 4px 10px rgba(52, 152, 219, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
         }
 
         .app-badge-counter {
           position: absolute;
-          top: -4px;
+          top: -3px;
           left: -3px;
           min-width: 15px;
           height: 15px;
-          line-height: 14px;
-          background: linear-gradient(135deg, #ff5e62, #e74c3c);
+          line-height: 15px;
+          background: linear-gradient(180deg, #ff7679, #e74c3c);
           color: #ffffff;
           font-size: 9px;
           font-weight: 900;
           padding: 0 3px;
           border-radius: 6px;
-          border: 1.5px solid #ffffff;
-          box-shadow: 0 2px 4px rgba(231, 76, 60, 0.4);
+          border: 1px solid #ffffff;
+          box-shadow: 0 2px 5px rgba(231, 76, 60, 0.4);
           text-align: center;
         }
 
-        /* شريط ملف العضو المصغر داخل الهيدر */
         .app-user-strip {
-          margin-top: 8px;
-          background: rgba(255, 255, 255, 0.62);
-          border: 1px solid rgba(255, 255, 255, 0.95);
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(236, 243, 250, 0.68));
+          border-top: 1px solid #ffffff;
+          border-bottom: 2px solid rgba(52, 152, 219, 0.2);
           border-radius: 6px;
-          padding: 6px 8px;
-          box-shadow: inset 2px 2px 5px rgba(209, 217, 230, 0.65), inset -2px -2px 5px #ffffff;
+          padding: 8px;
+          margin: 6px;
+          box-shadow: 0 4px 10px rgba(44, 62, 80, 0.08), inset 0 1px 1px #ffffff;
         }
 
         .app-user-table {
@@ -700,7 +685,7 @@ const SodfaLayout = {
           display: inline-block;
           vertical-align: middle;
           text-align: right;
-          margin-left: 8px;
+          margin: 6px;
         }
 
         .app-user-title {
@@ -708,96 +693,98 @@ const SodfaLayout = {
           font-size: 12.5px;
           font-weight: 900;
           color: #2c3e50;
-          max-width: 135px;
+          max-width: 130px;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
-          line-height: 1.25;
         }
 
         .app-user-rank-tag {
           display: inline-block;
-          background: rgba(52, 152, 219, 0.13);
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(52, 152, 219, 0.16));
           color: #2980b9;
-          border: 1px solid rgba(52, 152, 219, 0.25);
+          border: 1px solid rgba(52, 152, 219, 0.28);
           border-radius: 6px;
-          padding: 1px 6px;
+          padding: 2px 6px;
+          margin-top: 2px;
           font-size: 9.5px;
           font-weight: 800;
-          margin-top: 2px;
         }
 
         .app-avatar-wrap {
           position: relative;
           display: inline-block;
-          width: 38px;
-          height: 38px;
-          padding: 2px;
+          width: 34px;
+          height: 34px;
+          padding: 8px;
+          margin: 6px;
+          box-sizing: content-box;
           border-radius: 6px;
-          background: #eef2f7;
-          box-shadow: 2px 2px 5px #cfd8e5, -2px -2px 5px #ffffff;
+          background: linear-gradient(180deg, #ffffff, #e4ecf5);
+          border-top: 1px solid #ffffff;
+          border-bottom: 2px solid rgba(52, 152, 219, 0.25);
+          box-shadow: 0 4px 10px rgba(44, 62, 80, 0.14), inset 0 1px 1px #ffffff;
           vertical-align: middle;
         }
 
         .app-avatar-img {
-          width: 100%;
-          height: 100%;
-          border-radius: 5px;
+          width: 34px;
+          height: 34px;
+          border-radius: 6px;
           object-fit: cover;
-          border: 1.5px solid #ffffff;
           display: block;
         }
 
         .app-avatar-dot {
           position: absolute;
-          bottom: -2px;
-          left: -2px;
-          width: 10px;
-          height: 10px;
+          bottom: 4px;
+          left: 4px;
+          width: 9px;
+          height: 9px;
           border-radius: 50%;
           background: #2ecc71;
           border: 2px solid #ffffff;
         }
 
-        .app-mini-pill-link {
+        .app-mini-pill-link,
+        .app-admin-quick-btn {
           display: inline-block;
-          background: #eef2f7;
-          color: #3498db;
-          border: 1px solid rgba(255, 255, 255, 0.9);
           border-radius: 6px;
-          padding: 5px 8px;
-          font-size: 10.5px;
+          padding: 8px;
+          margin: 6px;
+          font-size: 11px;
           font-weight: 800;
           text-decoration: none;
-          box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
-          margin-right: 3px;
           vertical-align: middle;
+        }
+
+        .app-mini-pill-link {
+          background: linear-gradient(180deg, #ffffff 0%, #e7eef6 100%);
+          color: #2980b9;
+          border-top: 1px solid #ffffff;
+          border-bottom: 2px solid rgba(52, 152, 219, 0.25);
+          box-shadow: 0 3px 8px rgba(44, 62, 80, 0.12), inset 0 1px 1px #ffffff;
         }
 
         .app-admin-quick-btn {
-          display: inline-block;
-          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+          background: linear-gradient(180deg, #56b2f0 0%, #3498db 50%, #2471a3 100%);
           color: #ffffff !important;
-          border-radius: 6px;
-          padding: 5px 8px;
-          font-size: 10.5px;
-          font-weight: 800;
-          text-decoration: none;
-          box-shadow: 0 3px 8px rgba(52, 152, 219, 0.32);
-          vertical-align: middle;
+          border-top: 1px solid rgba(255, 255, 255, 0.75);
+          border-bottom: 2px solid rgba(0, 0, 0, 0.25);
+          box-shadow: 0 4px 10px rgba(52, 152, 219, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
         }
 
-        /* شريط التبويبات المدمج كشريط تطبيقات */
         .app-nav-track {
-          margin-top: 8px;
-          background: rgba(209, 217, 230, 0.36);
-          border: 1px solid rgba(255, 255, 255, 0.85);
+          background: linear-gradient(180deg, rgba(226, 234, 244, 0.72), rgba(242, 246, 251, 0.85));
+          border-top: 1px solid rgba(52, 152, 219, 0.16);
+          border-bottom: 1px solid #ffffff;
           border-radius: 6px;
-          padding: 4px;
+          padding: 8px;
+          margin: 6px;
           white-space: nowrap;
           overflow-x: auto;
           scrollbar-width: none;
-          box-shadow: inset 2px 2px 4px rgba(185, 196, 212, 0.55), inset -2px -2px 4px rgba(255, 255, 255, 0.8);
+          box-shadow: inset 0 2px 5px rgba(44, 62, 80, 0.1);
         }
 
         .app-nav-track::-webkit-scrollbar {
@@ -806,27 +793,32 @@ const SodfaLayout = {
 
         .app-nav-pill {
           display: inline-block;
-          padding: 6px 10px;
-          margin: 0 2px;
+          padding: 8px;
+          margin: 6px;
           border-radius: 6px;
           font-size: 11px;
           font-weight: 800;
-          color: #4a607a;
+          color: #3f556e;
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(232, 239, 248, 0.8));
+          border-top: 1px solid #ffffff;
+          border-bottom: 2px solid rgba(52, 152, 219, 0.2);
           text-decoration: none;
           vertical-align: middle;
-          transition: all 0.2s ease;
+          box-shadow: 0 3px 7px rgba(44, 62, 80, 0.1), inset 0 1px 0 #ffffff;
         }
 
         .app-nav-pill i {
-          margin-left: 4px;
+          margin-right: 4px;
           font-size: 11px;
           color: #3498db;
         }
 
         .app-nav-pill.active {
-          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+          background: linear-gradient(180deg, #56b2f0 0%, #3498db 50%, #2471a3 100%);
           color: #ffffff;
-          box-shadow: 0 3px 10px rgba(52, 152, 219, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+          border-top: 1px solid rgba(255, 255, 255, 0.75);
+          border-bottom: 2px solid rgba(0, 0, 0, 0.25);
+          box-shadow: 0 4px 10px rgba(52, 152, 219, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.6);
         }
 
         .app-nav-pill.active i {
@@ -1340,7 +1332,6 @@ const SodfaLayout = {
           border: 1px solid rgba(255, 255, 255, 0.35);
         }
 
-
         .footer-box {
           text-align: center;
           font-size: 11px;
@@ -1753,9 +1744,7 @@ const SodfaLayout = {
             <a href="index.html" class="app-brand-link">
               <div class="app-brand-texts">
                 <span class="app-brand-name">صدفة حلوة</span>
-                <span class="app-brand-tagline">
-                  مجتمع التواصل <span class="app-live-pulse"></span>
-                </span>
+                <span class="app-live-pulse"></span>
               </div>
               <div class="app-brand-emblem">
                 <i class="fa-solid fa-feather-pointed"></i>
@@ -2194,7 +2183,6 @@ const SodfaLayout = {
     await signOut(auth);
     window.location.replace("sign-in.html");
   },
-
 
   init: function (options) {
     const pageType = (options && options.pageType) ? options.pageType : "app";
