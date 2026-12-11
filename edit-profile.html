@@ -91,6 +91,21 @@
       text-align: right;
     }
 
+    .auto-detect-mini-btn {
+      display: inline-block;
+      padding: 4px 8px;
+      margin: 4px 0;
+      border-radius: 6px;
+      background: #eef2f7;
+      color: #2980b9;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
     .gender-row-table {
       display: table;
       width: 100%;
@@ -184,11 +199,16 @@
           </div>
         </div>
 
-        <div class="field-label-title">المدينة</div>
+        <div class="field-label-title clearfix">
+          <span style="float: right;">الدولة (تلقائية أو قابلة للتعديل)</span>
+          <button type="button" class="auto-detect-mini-btn" style="float: left;" onclick="detectUserCountryAuto(true)">
+            <i class="fa-solid fa-location-crosshairs"></i> كشف تلقائي
+          </button>
+        </div>
         <div class="input-group-table">
-          <div class="input-icon-cell"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="input-icon-cell" id="editCityFlagIcon">🇮🇶</div>
           <div class="input-field-cell">
-            <input type="text" id="editCityInput" class="clean-input" placeholder="اكتب اسم مدينتك">
+            <input type="text" id="editCityInput" class="clean-input" placeholder="يتم تحديد الدولة تلقائياً..." oninput="updateLiveFlagPreview()">
           </div>
         </div>
 
@@ -260,12 +280,108 @@
     let existingAvatarUrl = "male.jpg";
     let existingCoverUrl = "";
 
+    const COUNTRY_BY_CODE = {
+      "IQ": { name: "العراق", flag: "🇮🇶" },
+      "EG": { name: "مصر", flag: "🇪🇬" },
+      "SA": { name: "السعودية", flag: "🇸🇦" },
+      "JO": { name: "الأردن", flag: "🇯🇴" },
+      "AE": { name: "الإمارات", flag: "🇦🇪" },
+      "KW": { name: "الكويت", flag: "🇰🇼" },
+      "LB": { name: "لبنان", flag: "🇱🇧" },
+      "PS": { name: "فلسطين", flag: "🇵🇸" },
+      "QA": { name: "قطر", flag: "🇶🇦" },
+      "BH": { name: "البحرين", flag: "🇧🇭" },
+      "OM": { name: "عمان", flag: "🇴🇲" },
+      "YE": { name: "اليمن", flag: "🇾🇪" },
+      "SY": { name: "سوريا", flag: "🇸🇾" },
+      "MA": { name: "المغرب", flag: "🇲🇦" },
+      "DZ": { name: "الجزائر", flag: "🇩🇿" },
+      "TN": { name: "تونس", flag: "🇹🇳" },
+      "LY": { name: "ليبيا", flag: "🇱🇾" },
+      "SD": { name: "السودان", flag: "🇸🇩" },
+      "TR": { name: "تركيا", flag: "🇹🇷" },
+      "US": { name: "أمريكا", flag: "🇺🇸" },
+      "GB": { name: "بريطانيا", flag: "🇬🇧" },
+      "DE": { name: "ألمانيا", flag: "🇩🇪" },
+      "FR": { name: "فرنسا", flag: "🇫🇷" },
+      "CA": { name: "كندا", flag: "🇨🇦" }
+    };
+
+    function codeToFlag(code) {
+      const cc = String(code || "").toUpperCase().trim();
+      if (cc.length !== 2) return "🌍";
+      return String.fromCodePoint(127397 + cc.charCodeAt(0)) + String.fromCodePoint(127397 + cc.charCodeAt(1));
+    }
+
+    function detectFlagForCountryName(text) {
+      const clean = String(text || "").trim();
+      for (const code in COUNTRY_BY_CODE) {
+        const item = COUNTRY_BY_CODE[code];
+        if (clean.indexOf(item.name) !== -1 || clean.toUpperCase() === code) {
+          return item.flag;
+        }
+      }
+      return "🌍";
+    }
+
+    window.updateLiveFlagPreview = () => {
+      const val = document.getElementById("editCityInput").value;
+      document.getElementById("editCityFlagIcon").innerText = detectFlagForCountryName(val);
+    };
+
+    window.detectUserCountryAuto = async (forceRefresh) => {
+      const cityInput = document.getElementById("editCityInput");
+      const flagEl = document.getElementById("editCityFlagIcon");
+      const cacheKey = "sodfa_auto_country_v1";
+
+      if (!forceRefresh) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+          if (cached && cached.name && (Date.now() - (cached.ts || 0) < 86400000)) {
+            cityInput.value = cached.name;
+            flagEl.innerText = cached.flag || "🌍";
+            return;
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const res = await fetch("https://ipwho.is/");
+        const data = await res.json();
+        if (data && data.success && data.country_code) {
+          const code = String(data.country_code).toUpperCase();
+          const mapped = COUNTRY_BY_CODE[code];
+          const countryName = mapped ? mapped.name : (data.country || "العراق");
+          const countryFlag = mapped ? mapped.flag : codeToFlag(code);
+
+          cityInput.value = countryName;
+          flagEl.innerText = countryFlag;
+
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify({
+              name: countryName,
+              flag: countryFlag,
+              ts: Date.now()
+            }));
+          } catch (e) {}
+        }
+      } catch (e) {
+        if (!cityInput.value.trim()) {
+          cityInput.value = "العراق";
+          flagEl.innerText = "🇮🇶";
+        }
+      }
+    };
+
     SodfaLayout.init({
       pageType: "app",
       activePage: "profile",
       onReady: (profile) => {
         document.getElementById("editProfileWrapper").classList.remove("hidden");
         populateCurrentProfile(profile || {});
+        if (!profile || !profile.city) {
+          detectUserCountryAuto(false);
+        }
       }
     });
 
@@ -298,8 +414,10 @@
         remBtn.classList.add("hidden");
       }
 
+      const cityVal = p.city || "";
       document.getElementById("editNameInput").value = p.name || "";
-      document.getElementById("editCityInput").value = p.city || "العراق";
+      document.getElementById("editCityInput").value = cityVal;
+      document.getElementById("editCityFlagIcon").innerText = cityVal ? detectFlagForCountryName(cityVal) : "🇮🇶";
       document.getElementById("editBioInput").value = p.bio || "";
       document.getElementById("accountEmailReadonly").value = p.email || (SodfaLayout.currentUser && SodfaLayout.currentUser.email) || "";
       setEditGender(currentGender);
@@ -360,7 +478,11 @@
 
     window.saveProfileChanges = async () => {
       const newName = document.getElementById("editNameInput").value.trim();
-      const newCity = document.getElementById("editCityInput").value.trim() || "العراق";
+      let newCity = document.getElementById("editCityInput").value.trim();
+      if (!newCity) {
+        await detectUserCountryAuto(false);
+        newCity = document.getElementById("editCityInput").value.trim() || "العراق";
+      }
       const newBio = document.getElementById("editBioInput").value.trim();
       const statusEl = document.getElementById("editStatusBanner");
       const saveBtn = document.getElementById("saveProfileBtn");
