@@ -397,8 +397,8 @@ const SodfaLayout = {
           margin: 0;
           padding: 4px 6px 76px 6px;
           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-          background: #eef2f7;
-          color: #2c3e50;
+          background: linear-gradient(135deg, #e8f1fb 0%, #f4f8fd 50%, #e1eef9 100%);
+          color: #0f172a;
           text-align: right;
         }
 
@@ -489,14 +489,19 @@ const SodfaLayout = {
           display: none !important;
         }
 
-        /* التصميم الزجاجي المجسم 3D (Neumorphism) */
+        /* التصميم الزجاجي المجسم 3D العصري */
         .glass-box {
-          background: #eef2f7;
-          border-radius: 6px;
-          padding: 8px;
-          margin: 6px;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+          background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          border-radius: 16px;
+          padding: 12px;
+          margin: 8px 6px 12px 6px;
+          border: 1px solid rgba(255, 255, 255, 0.96);
+          box-shadow:
+            0 14px 30px rgba(15, 23, 42, 0.08),
+            0 4px 10px rgba(2, 132, 199, 0.12),
+            inset 0 2px 2px #ffffff;
         }
 
         /* ===== هيدر زجاجي فاخر ثلاثي الأبعاد بهوية تطبيق عصري ===== */
@@ -514,6 +519,7 @@ const SodfaLayout = {
             0 4px 10px rgba(52, 152, 219, 0.12),
             inset 0 2px 3px rgba(255, 255, 255, 1);
           overflow: hidden;
+          overflow: clip;
         }
 
         .app-header-shell::before {
@@ -1835,7 +1841,7 @@ const SodfaLayout = {
             </div>
           </div>
 
-          <div>
+          <div dir="rtl">
             ${this.isAdmin() ? `
               <a href="admin.html" class="drawer-item admin-only ${this.activePage === 'admin' ? 'active' : ''}">
                 لوحة الإدارة الخاصة <i class="fa-solid fa-shield-halved"></i>
@@ -1904,11 +1910,15 @@ const SodfaLayout = {
       </div>
     `;
 
-    // تمرير شريط الأقسام تلقائياً لإظهار القسم النشط
+    // تمرير شريط الأقسام فقط بدون التأثير على الهيدر
+    const navTrack = document.getElementById("appNavTrackContainer");
     const activePill = document.getElementById("activeAppNavPill");
-    if (activePill && activePill.scrollIntoView) {
+    if (navTrack && activePill) {
       try {
-        activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        const trackRect = navTrack.getBoundingClientRect();
+        const pillRect = activePill.getBoundingClientRect();
+        const delta = (pillRect.left + pillRect.width / 2) - (trackRect.left + trackRect.width / 2);
+        navTrack.scrollLeft += delta;
       } catch (e) {}
     }
 
