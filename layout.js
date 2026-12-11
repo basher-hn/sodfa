@@ -1340,6 +1340,162 @@ const SodfaLayout = {
           border: 1px solid rgba(255, 255, 255, 0.35);
         }
 
+
+        /* ===== نافذة الرسائل الخاصة السريعة من الهيدر (3D زجاجي لامع بدون flex) ===== */
+        .sodfa-pm-modal-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(30, 41, 59, 0.46);
+          backdrop-filter: blur(7px);
+          -webkit-backdrop-filter: blur(7px);
+          z-index: 99992;
+          padding: 8px;
+          overflow-y: auto;
+        }
+
+        .sodfa-pm-modal-card {
+          max-width: 480px;
+          margin: 16px auto;
+          padding: 8px;
+          border-radius: 6px;
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(232, 240, 248, 0.92));
+          border-top: 1px solid #ffffff;
+          border-left: 1px solid rgba(255, 255, 255, 0.9);
+          border-right: 1px solid rgba(255, 255, 255, 0.9);
+          border-bottom: 3px solid rgba(52, 152, 219, 0.35);
+          box-shadow: 0 14px 30px rgba(30, 41, 59, 0.25), inset 0 1px 2px #ffffff;
+          text-align: right;
+        }
+
+        .sodfa-pm-modal-head {
+          background: linear-gradient(180deg, #4aa8e8 0%, #3498db 49%, #2471a3 51%, #1f618d 100%);
+          color: #ffffff;
+          border-top: 1px solid rgba(255, 255, 255, 0.7);
+          border-bottom: 2px solid rgba(0, 0, 0, 0.28);
+          border-radius: 6px;
+          padding: 8px;
+          margin: 6px;
+          font-size: 13.5px;
+          font-weight: 900;
+          box-shadow: 0 5px 12px rgba(52, 152, 219, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+        }
+
+        .sodfa-pm-thread-item {
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(236, 243, 250, 0.88));
+          border-top: 1px solid #ffffff;
+          border-left: 1px solid rgba(255, 255, 255, 0.85);
+          border-right: 4px solid #3498db;
+          border-bottom: 2px solid rgba(52, 152, 219, 0.22);
+          border-radius: 6px;
+          padding: 8px;
+          margin: 6px;
+          cursor: pointer;
+          box-shadow: 0 5px 12px rgba(52, 152, 219, 0.14), inset 0 1px 1px #ffffff;
+        }
+
+        .sodfa-pm-thread-item.has-unread {
+          background: linear-gradient(180deg, #f3f9ff 0%, #dfeefb 100%);
+          border-right-color: #27ae60;
+        }
+
+        .sodfa-pm-ava-box {
+          position: relative;
+          float: right;
+          width: 46px;
+          height: 46px;
+          padding: 8px;
+          margin: 6px;
+          border-radius: 6px;
+          background: linear-gradient(180deg, #ffffff, #e6eef7);
+          border-top: 1px solid #ffffff;
+          border-bottom: 2px solid rgba(52, 152, 219, 0.25);
+          box-shadow: 0 4px 10px rgba(52, 152, 219, 0.16), inset 0 1px 1px #ffffff;
+          box-sizing: content-box;
+        }
+
+        .sodfa-pm-ava-box img {
+          width: 46px;
+          height: 46px;
+          border-radius: 6px;
+          object-fit: cover;
+          display: block;
+        }
+
+        .sodfa-pm-online-dot {
+          position: absolute;
+          bottom: 4px;
+          left: 4px;
+          width: 11px;
+          height: 11px;
+          border-radius: 50%;
+          background: #2ecc71;
+          border: 2px solid #ffffff;
+          box-shadow: 0 0 6px rgba(46, 204, 113, 0.8);
+        }
+
+        .sodfa-pm-left-meta {
+          float: left;
+          text-align: left;
+          padding: 8px;
+          margin: 6px;
+        }
+
+        .sodfa-pm-unread-num {
+          display: inline-block;
+          background: linear-gradient(180deg, #32e074 0%, #25d366 50%, #16a085 100%);
+          color: #ffffff;
+          font-size: 11px;
+          font-weight: 900;
+          padding: 8px;
+          margin: 6px;
+          border-radius: 6px;
+          border-top: 1px solid rgba(255, 255, 255, 0.75);
+          border-bottom: 2px solid rgba(0, 0, 0, 0.25);
+          box-shadow: 0 3px 8px rgba(37, 211, 102, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+
+        .sodfa-pm-seen-ticks {
+          color: #0284c7;
+          font-weight: 900;
+          margin-left: 4px;
+        }
+
+        .sodfa-pm-quick-msg {
+          padding: 8px;
+          margin: 6px;
+          border-radius: 6px;
+          font-size: 12.5px;
+          font-weight: 600;
+          line-height: 1.5;
+          -webkit-user-select: none;
+          user-select: none;
+          -webkit-touch-callout: none;
+          cursor: pointer;
+        }
+
+        .sodfa-pm-quick-msg.mine {
+          float: right;
+          max-width: 82%;
+          background: linear-gradient(180deg, #5ab4f0 0%, #3498db 50%, #2471a3 100%);
+          color: #ffffff;
+          border-top: 1px solid rgba(255, 255, 255, 0.7);
+          border-bottom: 2px solid rgba(0, 0, 0, 0.28);
+          box-shadow: 0 5px 12px rgba(52, 152, 219, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+
+        .sodfa-pm-quick-msg.theirs {
+          float: left;
+          max-width: 82%;
+          background: linear-gradient(180deg, #ffffff 0%, #eef3f8 100%);
+          color: #2c3e50;
+          border-top: 1px solid #ffffff;
+          border-bottom: 2px solid rgba(52, 152, 219, 0.22);
+          box-shadow: 0 4px 10px rgba(44, 62, 80, 0.12), inset 0 1px 1px #ffffff;
+        }
+
         .footer-box {
           text-align: center;
           font-size: 11px;
@@ -1737,10 +1893,10 @@ const SodfaLayout = {
               <button type="button" class="app-icon-btn app-menu-btn" id="drawerToggleBtn" title="القائمة الرئيسية">
                 <i class="fa-solid fa-bars"></i>
               </button>
-              <a href="messages.html" class="app-icon-btn" title="الرسائل الخاصة">
+              <button type="button" id="headerQuickMsgBtn" class="app-icon-btn" title="الرسائل الخاصة">
                 <i class="fa-solid fa-envelope"></i>
                 <span class="app-badge-counter" id="msgCountBadge">0</span>
-              </a>
+              </button>
               <a href="notifications.html" class="app-icon-btn" title="الإشعارات">
                 <i class="fa-solid fa-bell"></i>
                 <span class="app-badge-counter" id="notifCountBadge">0</span>
@@ -1925,6 +2081,11 @@ const SodfaLayout = {
         SodfaLayout.refreshColorStudioUi();
       };
     }
+    const quickMsgBtn = document.getElementById("headerQuickMsgBtn");
+    if (quickMsgBtn) {
+      quickMsgBtn.onclick = () => this.openQuickMessagesModal();
+    }
+
     if (logoutBtn) {
       logoutBtn.onclick = () => {
         if (confirm("هل تريد تسجيل الخروج؟")) this.logout();
@@ -2192,6 +2353,339 @@ const SodfaLayout = {
     }
     await signOut(auth);
     window.location.replace("sign-in.html");
+  },
+
+
+  _quickPmUnsub: null,
+  _quickPmOnline: {},
+  _quickPmUsers: {},
+  _quickPmThreadList: [],
+  _quickPmActivePartner: null,
+  _quickPmActiveRoomUnsub: null,
+  _quickPmActiveMsgs: {},
+  _quickPmSelectedKey: null,
+  _quickPmPressTimer: null,
+
+  openQuickMessagesModal: async function () {
+    if (!this.currentUser) {
+      window.location.href = "messages.html";
+      return;
+    }
+
+    let overlay = document.getElementById("sodfaQuickPmOverlay");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "sodfaQuickPmOverlay";
+      overlay.className = "sodfa-pm-modal-overlay";
+      overlay.onclick = (e) => {
+        if (e.target === overlay) SodfaLayout.closeQuickMessagesModal();
+      };
+      overlay.innerHTML = `
+        <div class="sodfa-pm-modal-card" onclick="event.stopPropagation()">
+          <div class="sodfa-pm-modal-head clearfix">
+            <button type="button" class="btn-3d btn-soft" style="float:left; margin:0; padding:8px;" onclick="SodfaLayout.closeQuickMessagesModal()">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div style="padding:8px; margin:0; display:inline-block;">
+              <i class="fa-solid fa-envelope"></i> الرسائل الخاصة
+            </div>
+          </div>
+
+          <div id="sodfaQuickPmThreadsPane">
+            <div class="status-banner">جاري تحميل المحادثات...</div>
+          </div>
+
+          <div id="sodfaQuickPmRoomPane" class="hidden">
+            <div class="glass-box clearfix" style="padding:8px; margin:6px;">
+              <button type="button" class="btn-3d btn-soft" style="float:left; padding:8px; margin:6px;" onclick="SodfaLayout.backQuickPmThreads()">
+                <i class="fa-solid fa-arrow-left"></i> المحادثات
+              </button>
+              <div id="sodfaQuickPmPartnerTitle" style="font-size:13.5px; font-weight:900; color:#2980b9; padding:8px; margin:6px;">المحادثة</div>
+              <div id="sodfaQuickPmPartnerSub" style="font-size:11px; font-weight:700; color:#5d6d7e; padding:8px; margin:6px;"></div>
+            </div>
+
+            <div id="sodfaQuickPmStage" class="glass-box" style="height:250px; overflow-y:auto; padding:8px; margin:6px;"></div>
+
+            <div class="glass-box" style="padding:8px; margin:6px;">
+              <input type="text" id="sodfaQuickPmInput" class="glass-input" style="padding:8px; margin:6px; width:auto; display:block;" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter') SodfaLayout.sendQuickPmMessage()">
+              <div style="text-align:left; padding:8px; margin:6px;">
+                <button type="button" class="btn-3d" style="padding:8px; margin:6px;" onclick="SodfaLayout.sendQuickPmMessage()">
+                  <i class="fa-solid fa-paper-plane"></i> إرسال
+                </button>
+                <a id="sodfaQuickPmFullPageLink" href="messages.html" class="btn-3d btn-soft" style="padding:8px; margin:6px;">
+                  فتح الصفحة الكاملة
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+    }
+
+    overlay.classList.remove("hidden");
+    SodfaLayout.backQuickPmThreads();
+
+    try {
+      const uSnap = await get(ref(db, "users"));
+      SodfaLayout._quickPmUsers = {};
+      if (uSnap.exists()) {
+        uSnap.forEach((c) => {
+          const val = c.val() || {};
+          SodfaLayout._quickPmUsers[val.uid || c.key] = { uid: val.uid || c.key, ...val };
+        });
+      }
+    } catch (e) {}
+
+    onValue(ref(db, "online"), (oSnap) => {
+      SodfaLayout._quickPmOnline = oSnap.val() || {};
+      SodfaLayout.renderQuickPmThreads();
+    });
+
+    const myUid = SodfaLayout.currentUser.uid;
+    if (SodfaLayout._quickPmUnsub) {
+      SodfaLayout._quickPmUnsub();
+    }
+    SodfaLayout._quickPmUnsub = onValue(ref(db, "privateMessages"), (snap) => {
+      const threads = [];
+      if (snap.exists()) {
+        snap.forEach((roomChild) => {
+          const roomId = roomChild.key || "";
+          const parts = roomId.split("_");
+          if (parts.includes(myUid)) {
+            const partnerUid = parts[0] === myUid ? parts[1] : parts[0];
+            let lastMsg = null;
+            let unreadCount = 0;
+            roomChild.forEach((mChild) => {
+              const m = mChild.val();
+              if (!m || typeof m !== "object") return;
+              if (!lastMsg || (m.timestamp || 0) > (lastMsg.timestamp || 0)) {
+                lastMsg = m;
+              }
+              if (m.senderUid !== myUid && !m.read) {
+                unreadCount++;
+              }
+            });
+            if (lastMsg) {
+              threads.push({ partnerUid, lastMsg, unreadCount });
+            }
+          }
+        });
+      }
+      threads.sort((a, b) => (b.lastMsg.timestamp || 0) - (a.lastMsg.timestamp || 0));
+      SodfaLayout._quickPmThreadList = threads;
+      SodfaLayout.renderQuickPmThreads();
+    });
+  },
+
+  renderQuickPmThreads: function () {
+    const pane = document.getElementById("sodfaQuickPmThreadsPane");
+    if (!pane || !this.currentUser) return;
+    const myUid = this.currentUser.uid;
+    const list = SodfaLayout._quickPmThreadList || [];
+
+    if (list.length === 0) {
+      pane.innerHTML = `
+        <div class="status-banner" style="padding:8px; margin:6px;">لا توجد رسائل خاصة حالياً</div>
+        <div style="text-align:center; padding:8px; margin:6px;">
+          <a href="messages.html" class="btn-3d" style="padding:8px; margin:6px;">الانتقال إلى الرسائل الخاصة</a>
+        </div>
+      `;
+      return;
+    }
+
+    let html = "";
+    for (let i = 0; i < list.length; i++) {
+      const t = list[i];
+      const u = SodfaLayout._quickPmUsers[t.partnerUid] || {};
+      const name = u.name || t.lastMsg.senderName || "مشترك";
+      const avatar = u.avatar || t.lastMsg.senderAvatar || (u.gender === "أنثى" ? "female.jpg" : "male.jpg");
+      const isOnline = !!SodfaLayout._quickPmOnline[t.partnerUid];
+      const isReadByPartner = t.lastMsg.senderUid === myUid && !!t.lastMsg.read && !isOnline && t.unreadCount === 0;
+      const preview = t.lastMsg.text ? t.lastMsg.text : (t.lastMsg.imageUrl ? "📷 صورة مرفقة" : "رسالة");
+
+      html += `
+        <div class="sodfa-pm-thread-item clearfix ${t.unreadCount > 0 ? "has-unread" : ""}" onclick="SodfaLayout.openQuickPmConversation('${t.partnerUid}')">
+          <div class="sodfa-pm-left-meta">
+            <div style="font-size:10px; font-weight:700; color:#667781;">${SodfaLayout.formatTime(t.lastMsg.timestamp)}</div>
+            ${t.unreadCount > 0 ? `<span class="sodfa-pm-unread-num">${t.unreadCount}</span>` : ""}
+          </div>
+          <div class="sodfa-pm-ava-box">
+            <img src="${avatar}" alt="صورة">
+            ${isOnline ? `<span class="sodfa-pm-online-dot"></span>` : ""}
+          </div>
+          <div style="overflow:hidden; padding:8px; margin:6px;">
+            <div style="font-size:13.5px; font-weight:900; color:#2980b9;">${name}</div>
+            <div style="font-size:11.5px; font-weight:600; color:#5d6d7e; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              ${isReadByPartner ? `<span class="sodfa-pm-seen-ticks">✓✓</span>` : ""}${preview}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    html += `
+      <div style="text-align:center; padding:8px; margin:6px;">
+        <a href="messages.html" class="btn-3d btn-soft" style="padding:8px; margin:6px;">إدارة كافة المحادثات والتعديل</a>
+      </div>
+    `;
+    pane.innerHTML = html;
+  },
+
+  backQuickPmThreads: function () {
+    if (SodfaLayout._quickPmActiveRoomUnsub) {
+      SodfaLayout._quickPmActiveRoomUnsub();
+      SodfaLayout._quickPmActiveRoomUnsub = null;
+    }
+    SodfaLayout._quickPmActivePartner = null;
+    const threadsPane = document.getElementById("sodfaQuickPmThreadsPane");
+    const roomPane = document.getElementById("sodfaQuickPmRoomPane");
+    if (threadsPane) threadsPane.classList.remove("hidden");
+    if (roomPane) roomPane.classList.add("hidden");
+  },
+
+  openQuickPmConversation: function (partnerUid) {
+    if (!this.currentUser) return;
+    if (SodfaLayout._quickPmActiveRoomUnsub) {
+      SodfaLayout._quickPmActiveRoomUnsub();
+      SodfaLayout._quickPmActiveRoomUnsub = null;
+    }
+    SodfaLayout._quickPmActivePartner = partnerUid;
+    const myUid = this.currentUser.uid;
+    const roomId = [myUid, partnerUid].sort().join("_");
+    const u = SodfaLayout._quickPmUsers[partnerUid] || {};
+    const name = u.name || "مشترك";
+    const isOnline = !!SodfaLayout._quickPmOnline[partnerUid];
+
+    document.getElementById("sodfaQuickPmThreadsPane").classList.add("hidden");
+    document.getElementById("sodfaQuickPmRoomPane").classList.remove("hidden");
+    document.getElementById("sodfaQuickPmPartnerTitle").innerText = name;
+    document.getElementById("sodfaQuickPmPartnerSub").innerHTML = isOnline
+      ? `<span style="color:#27ae60;"><i class="fa-solid fa-circle-dot"></i> متصل الآن</span> — اضغط مطولاً على رسالتك لحذفها`
+      : `غير متصل حالياً — اضغط مطولاً على رسالتك لحذفها`;
+    document.getElementById("sodfaQuickPmFullPageLink").href = "messages.html?uid=" + partnerUid;
+
+    SodfaLayout._quickPmActiveRoomUnsub = onValue(ref(db, "privateMessages/" + roomId), async (snap) => {
+      const stage = document.getElementById("sodfaQuickPmStage");
+      if (!stage) return;
+      SodfaLayout._quickPmActiveMsgs = {};
+      const readUpdates = {};
+      const arr = [];
+
+      if (snap.exists()) {
+        snap.forEach((child) => {
+          const m = child.val();
+          if (!m || typeof m !== "object") return;
+          const obj = { key: child.key, ...m };
+          SodfaLayout._quickPmActiveMsgs[child.key] = obj;
+          arr.push(obj);
+          if (m.senderUid !== myUid && !m.read) {
+            readUpdates[`privateMessages/${roomId}/${child.key}/read`] = true;
+          }
+        });
+      }
+
+      if (Object.keys(readUpdates).length > 0) {
+        try { await update(ref(db), readUpdates); } catch (e) {}
+      }
+
+      arr.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+      if (arr.length === 0) {
+        stage.innerHTML = `<div class="status-banner" style="padding:8px; margin:6px;">لا توجد رسائل في هذه المحادثة</div>`;
+        return;
+      }
+
+      let html = "";
+      for (let i = 0; i < arr.length; i++) {
+        const m = arr[i];
+        const mine = m.senderUid === myUid;
+        html += `
+          <div class="clearfix" style="padding:8px; margin:6px;">
+            <div class="sodfa-pm-quick-msg ${mine ? "mine" : "theirs"}"
+              ontouchstart="SodfaLayout.beginQuickMsgPress('${m.key}')"
+              ontouchend="SodfaLayout.cancelQuickMsgPress()"
+              ontouchmove="SodfaLayout.cancelQuickMsgPress()"
+              onmousedown="SodfaLayout.beginQuickMsgPress('${m.key}')"
+              onmouseup="SodfaLayout.cancelQuickMsgPress()"
+              onmouseleave="SodfaLayout.cancelQuickMsgPress()"
+              oncontextmenu="event.preventDefault(); SodfaLayout.promptDeleteQuickMsg('${m.key}')">
+              <div>${m.text || (m.imageUrl ? "📷 صورة مرفقة" : "")}</div>
+              <div style="font-size:9.5px; opacity:0.85; margin-top:4px; text-align:left;">
+                ${SodfaLayout.formatTime(m.timestamp)} ${mine ? (m.read ? "✓✓" : "✓") : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      stage.innerHTML = html;
+      stage.scrollTop = stage.scrollHeight;
+    });
+  },
+
+  beginQuickMsgPress: function (msgKey) {
+    clearTimeout(SodfaLayout._quickPmPressTimer);
+    SodfaLayout._quickPmPressTimer = setTimeout(() => {
+      SodfaLayout.promptDeleteQuickMsg(msgKey);
+    }, 480);
+  },
+
+  cancelQuickMsgPress: function () {
+    clearTimeout(SodfaLayout._quickPmPressTimer);
+  },
+
+  promptDeleteQuickMsg: async function (msgKey) {
+    clearTimeout(SodfaLayout._quickPmPressTimer);
+    if (!this.currentUser || !SodfaLayout._quickPmActivePartner) return;
+    const m = SodfaLayout._quickPmActiveMsgs[msgKey];
+    if (!m) return;
+    const canDel = m.senderUid === this.currentUser.uid || this.isAdmin();
+    if (!canDel) {
+      SodfaLayout.showToast("يمكنك حذف رسائلك الخاصة فقط");
+      return;
+    }
+    if (!confirm("هل تريد حذف هذه الرسالة؟")) return;
+    const roomId = [this.currentUser.uid, SodfaLayout._quickPmActivePartner].sort().join("_");
+    try {
+      await remove(ref(db, `privateMessages/${roomId}/${msgKey}`));
+      SodfaLayout.showToast("تم حذف الرسالة ✓");
+    } catch (e) {
+      SodfaLayout.showToast("تعذر حذف الرسالة");
+    }
+  },
+
+  sendQuickPmMessage: async function () {
+    if (!this.currentUser || !SodfaLayout._quickPmActivePartner) return;
+    const inp = document.getElementById("sodfaQuickPmInput");
+    const txt = (inp ? inp.value : "").trim();
+    if (!txt) return;
+    const roomId = [this.currentUser.uid, SodfaLayout._quickPmActivePartner].sort().join("_");
+    const msgRef = push(ref(db, "privateMessages/" + roomId));
+    try {
+      await set(msgRef, {
+        id: msgRef.key,
+        senderUid: this.currentUser.uid,
+        senderName: this.userProfile ? this.userProfile.name : "مشترك",
+        senderAvatar: (this.userProfile && this.userProfile.avatar) ? this.userProfile.avatar : "male.jpg",
+        receiverUid: SodfaLayout._quickPmActivePartner,
+        text: txt,
+        imageUrl: "",
+        read: false,
+        timestamp: Date.now()
+      });
+      if (inp) inp.value = "";
+    } catch (e) {
+      SodfaLayout.showToast("تعذر إرسال الرسالة");
+    }
+  },
+
+  closeQuickMessagesModal: function () {
+    SodfaLayout.backQuickPmThreads();
+    if (SodfaLayout._quickPmUnsub) {
+      SodfaLayout._quickPmUnsub();
+      SodfaLayout._quickPmUnsub = null;
+    }
+    const overlay = document.getElementById("sodfaQuickPmOverlay");
+    if (overlay) overlay.classList.add("hidden");
   },
 
   init: function (options) {
