@@ -499,292 +499,319 @@ const SodfaLayout = {
           box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
         }
 
-        /* ===== هيدر التطبيق 3D الزجاجي اللامع المرتب (بدون flex أو direction: rtl) ===== */
+        /* ===== هيدر زجاجي فاخر ثلاثي الأبعاد بهوية تطبيق عصري ===== */
         .app-header-shell {
           position: relative;
-          background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 242, 250, 0.92) 52%, rgba(224, 234, 245, 0.9) 100%);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-          border-radius: 6px;
-          padding: 8px;
-          margin: 6px;
-          border-top: 1px solid #ffffff;
-          border-left: 1px solid rgba(255, 255, 255, 0.9);
-          border-right: 1px solid rgba(255, 255, 255, 0.9);
-          border-bottom: 3px solid rgba(52, 152, 219, 0.28);
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 245, 255, 0.86) 50%, rgba(224, 240, 255, 0.94) 100%);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-radius: 16px;
+          padding: 12px;
+          margin: 8px 6px 12px 6px;
+          border: 1px solid rgba(255, 255, 255, 0.95);
           box-shadow:
-            0 8px 18px rgba(44, 62, 80, 0.12),
-            6px 6px 14px #d1d9e6,
-            -5px -5px 12px #ffffff,
-            inset 0 1px 1px #ffffff;
+            0 14px 32px rgba(15, 23, 42, 0.08),
+            0 4px 10px rgba(52, 152, 219, 0.12),
+            inset 0 2px 3px rgba(255, 255, 255, 1);
           overflow: hidden;
         }
 
-        .app-top-table {
-          display: table;
-          width: 100%;
-          table-layout: fixed;
-          padding: 8px;
-          margin: 6px;
-          width: auto;
+        .app-header-shell::before {
+          content: "";
+          position: absolute;
+          top: -45px;
+          right: -35px;
+          width: 140px;
+          height: 140px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(52, 152, 219, 0.22) 0%, rgba(52, 152, 219, 0) 70%);
+          pointer-events: none;
         }
 
-        .app-actions-cell {
-          display: table-cell;
-          vertical-align: middle;
-          text-align: left;
-          white-space: nowrap;
+        .app-header-shell::after {
+          content: "";
+          position: absolute;
+          bottom: -55px;
+          left: -30px;
+          width: 150px;
+          height: 150px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(46, 204, 113, 0.14) 0%, rgba(46, 204, 113, 0) 70%);
+          pointer-events: none;
         }
 
-        .app-brand-cell {
-          display: table-cell;
-          vertical-align: middle;
-          text-align: right;
+        .app-top-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          position: relative;
+          z-index: 2;
         }
 
         .app-brand-link {
-          display: inline-block;
+          display: flex;
+          align-items: center;
+          gap: 10px;
           text-decoration: none;
-          vertical-align: middle;
-        }
-
-        .app-brand-texts {
-          display: inline-block;
-          vertical-align: middle;
-          text-align: right;
-          margin-left: 6px;
-        }
-
-        .app-brand-name {
-          display: inline-block;
-          font-size: 16px;
-          font-weight: 900;
-          color: #1e293b;
-          vertical-align: middle;
-        }
-
-        .app-live-pulse {
-          display: inline-block;
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background: #2ecc71;
-          margin-right: 4px;
-          vertical-align: middle;
-          box-shadow: 0 0 6px #2ecc71;
         }
 
         .app-brand-emblem {
-          display: inline-block;
-          width: 34px;
-          height: 34px;
-          line-height: 34px;
-          text-align: center;
-          border-radius: 6px;
-          padding: 8px;
-          margin: 6px;
-          box-sizing: content-box;
-          background: linear-gradient(180deg, #56b2f0 0%, #3498db 50%, #2471a3 100%);
+          width: 42px;
+          height: 42px;
+          border-radius: 13px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff;
-          font-size: 15px;
-          vertical-align: middle;
-          border-top: 1px solid rgba(255, 255, 255, 0.75);
-          border-bottom: 2px solid rgba(0, 0, 0, 0.25);
-          box-shadow: 0 5px 12px rgba(52, 152, 219, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+          font-size: 18px;
+          border: 1px solid rgba(255, 255, 255, 0.7);
+          box-shadow:
+            0 8px 18px rgba(2, 132, 199, 0.34),
+            inset 0 2px 2px rgba(255, 255, 255, 0.65);
+          flex-shrink: 0;
+        }
+
+        .app-brand-texts {
+          display: flex;
+          flex-direction: column;
+          text-align: right;
+        }
+
+        .app-brand-name {
+          font-size: 17px;
+          font-weight: 900;
+          color: #0f172a;
+          letter-spacing: -0.2px;
+          line-height: 1.2;
+        }
+
+        .app-brand-sub {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          font-size: 10.5px;
+          font-weight: 700;
+          color: #64748b;
+          margin-top: 2px;
+        }
+
+        .app-live-pulse {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #10b981;
+          box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+          display: inline-block;
+        }
+
+        .app-action-dock {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          background: rgba(255, 255, 255, 0.65);
+          padding: 4px;
+          border-radius: 14px;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          box-shadow:
+            inset 0 1px 2px rgba(255, 255, 255, 0.9),
+            0 4px 12px rgba(15, 23, 42, 0.05);
         }
 
         .app-icon-btn {
-          display: inline-block;
           position: relative;
-          width: 20px;
-          height: 20px;
-          line-height: 20px;
-          text-align: center;
-          padding: 8px;
-          margin: 6px;
-          box-sizing: content-box;
-          background: linear-gradient(180deg, #ffffff 0%, #e5ecf5 100%);
-          color: #2980b9;
-          border-top: 1px solid #ffffff;
-          border-left: 1px solid rgba(255, 255, 255, 0.85);
-          border-right: 1px solid rgba(255, 255, 255, 0.85);
-          border-bottom: 2px solid rgba(52, 152, 219, 0.25);
-          border-radius: 6px;
-          cursor: pointer;
+          width: 36px;
+          height: 36px;
+          border-radius: 11px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+          color: #0284c7;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          box-shadow:
+            0 4px 10px rgba(15, 23, 42, 0.07),
+            inset 0 1px 0 #ffffff;
+          font-size: 14px;
           text-decoration: none;
-          box-shadow: 0 4px 10px rgba(44, 62, 80, 0.12), inset 0 1px 1px #ffffff;
-          font-size: 13px;
-          vertical-align: middle;
+          cursor: pointer;
+          transition: transform 0.16s ease, box-shadow 0.16s ease;
         }
 
         .app-icon-btn:active {
-          box-shadow: inset 0 2px 5px rgba(44, 62, 80, 0.2);
+          transform: scale(0.93);
         }
 
         .app-menu-btn {
-          background: linear-gradient(180deg, #56b2f0 0%, #3498db 50%, #2980b9 100%);
+          background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff !important;
-          border-top: 1px solid rgba(255, 255, 255, 0.75);
-          border-bottom: 2px solid rgba(0, 0, 0, 0.25);
-          box-shadow: 0 4px 10px rgba(52, 152, 219, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+          border: 1px solid rgba(255, 255, 255, 0.6);
+          box-shadow:
+            0 6px 14px rgba(2, 132, 199, 0.32),
+            inset 0 1px 1px rgba(255, 255, 255, 0.6);
         }
 
         .app-badge-counter {
           position: absolute;
-          top: -3px;
-          left: -3px;
-          min-width: 15px;
-          height: 15px;
-          line-height: 15px;
-          background: linear-gradient(180deg, #ff7679, #e74c3c);
+          top: -4px;
+          left: -4px;
+          min-width: 17px;
+          height: 17px;
+          padding: 0 4px;
+          border-radius: 999px;
+          background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
           color: #ffffff;
-          font-size: 9px;
+          font-size: 9.5px;
           font-weight: 900;
-          padding: 0 3px;
-          border-radius: 6px;
-          border: 1px solid #ffffff;
-          box-shadow: 0 2px 5px rgba(231, 76, 60, 0.4);
-          text-align: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: 1.5px solid #ffffff;
+          box-shadow: 0 3px 8px rgba(225, 29, 72, 0.4);
         }
 
         .app-user-strip {
-          background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(236, 243, 250, 0.68));
-          border-top: 1px solid #ffffff;
-          border-bottom: 2px solid rgba(52, 152, 219, 0.2);
-          border-radius: 6px;
-          padding: 8px;
-          margin: 6px;
-          box-shadow: 0 4px 10px rgba(44, 62, 80, 0.08), inset 0 1px 1px #ffffff;
-        }
-
-        .app-user-table {
-          display: table;
-          width: 100%;
-        }
-
-        .app-user-tools-cell {
-          display: table-cell;
-          vertical-align: middle;
-          text-align: left;
-          white-space: nowrap;
-        }
-
-        .app-user-profile-cell {
-          display: table-cell;
-          vertical-align: middle;
-          text-align: right;
+          position: relative;
+          z-index: 2;
+          margin-top: 10px;
+          padding: 8px 10px;
+          border-radius: 13px;
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(241, 247, 254, 0.72));
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          box-shadow:
+            0 6px 16px rgba(15, 23, 42, 0.05),
+            inset 0 1px 1px #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
         }
 
         .app-user-link {
-          display: inline-block;
+          display: flex;
+          align-items: center;
+          gap: 10px;
           text-decoration: none;
-          vertical-align: middle;
-        }
-
-        .app-user-meta {
-          display: inline-block;
-          vertical-align: middle;
-          text-align: right;
-          margin: 6px;
-        }
-
-        .app-user-title {
-          display: block;
-          font-size: 12.5px;
-          font-weight: 900;
-          color: #2c3e50;
-          max-width: 130px;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-
-        .app-user-rank-tag {
-          display: inline-block;
-          background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(52, 152, 219, 0.16));
-          color: #2980b9;
-          border: 1px solid rgba(52, 152, 219, 0.28);
-          border-radius: 6px;
-          padding: 2px 6px;
-          margin-top: 2px;
-          font-size: 9.5px;
-          font-weight: 800;
+          min-width: 0;
         }
 
         .app-avatar-wrap {
           position: relative;
-          display: inline-block;
-          width: 34px;
-          height: 34px;
-          padding: 8px;
-          margin: 6px;
-          box-sizing: content-box;
-          border-radius: 6px;
-          background: linear-gradient(180deg, #ffffff, #e4ecf5);
-          border-top: 1px solid #ffffff;
-          border-bottom: 2px solid rgba(52, 152, 219, 0.25);
-          box-shadow: 0 4px 10px rgba(44, 62, 80, 0.14), inset 0 1px 1px #ffffff;
-          vertical-align: middle;
+          width: 42px;
+          height: 42px;
+          padding: 2px;
+          border-radius: 12px;
+          background: linear-gradient(135deg, #38bdf8, #818cf8);
+          box-shadow: 0 5px 12px rgba(2, 132, 199, 0.24);
+          flex-shrink: 0;
         }
 
         .app-avatar-img {
-          width: 34px;
-          height: 34px;
-          border-radius: 6px;
+          width: 100%;
+          height: 100%;
+          border-radius: 10px;
           object-fit: cover;
           display: block;
+          border: 1.5px solid #ffffff;
         }
 
         .app-avatar-dot {
           position: absolute;
-          bottom: 4px;
-          left: 4px;
-          width: 9px;
-          height: 9px;
+          bottom: -2px;
+          left: -2px;
+          width: 11px;
+          height: 11px;
           border-radius: 50%;
-          background: #2ecc71;
+          background: #10b981;
           border: 2px solid #ffffff;
+          box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
+        }
+
+        .app-user-meta {
+          display: flex;
+          flex-direction: column;
+          text-align: right;
+          min-width: 0;
+        }
+
+        .app-user-title {
+          font-size: 13.5px;
+          font-weight: 900;
+          color: #0f172a;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 145px;
+        }
+
+        .app-user-rank-tag {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          width: fit-content;
+          margin-top: 2px;
+          padding: 2px 8px;
+          border-radius: 999px;
+          background: rgba(2, 132, 199, 0.1);
+          color: #0284c7;
+          font-size: 10px;
+          font-weight: 800;
+        }
+
+        .app-user-tools {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          flex-shrink: 0;
         }
 
         .app-mini-pill-link,
         .app-admin-quick-btn {
-          display: inline-block;
-          border-radius: 6px;
-          padding: 8px;
-          margin: 6px;
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 7px 11px;
+          border-radius: 11px;
           font-size: 11px;
           font-weight: 800;
           text-decoration: none;
-          vertical-align: middle;
+          transition: transform 0.16s ease;
+        }
+
+        .app-mini-pill-link:active,
+        .app-admin-quick-btn:active {
+          transform: scale(0.95);
         }
 
         .app-mini-pill-link {
-          background: linear-gradient(180deg, #ffffff 0%, #e7eef6 100%);
-          color: #2980b9;
-          border-top: 1px solid #ffffff;
-          border-bottom: 2px solid rgba(52, 152, 219, 0.25);
-          box-shadow: 0 3px 8px rgba(44, 62, 80, 0.12), inset 0 1px 1px #ffffff;
+          background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+          color: #0284c7;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
         }
 
         .app-admin-quick-btn {
-          background: linear-gradient(180deg, #56b2f0 0%, #3498db 50%, #2471a3 100%);
+          background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
           color: #ffffff !important;
-          border-top: 1px solid rgba(255, 255, 255, 0.75);
-          border-bottom: 2px solid rgba(0, 0, 0, 0.25);
-          box-shadow: 0 4px 10px rgba(52, 152, 219, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+          border: 1px solid rgba(255, 255, 255, 0.5);
+          box-shadow: 0 5px 14px rgba(37, 99, 235, 0.3);
         }
 
         .app-nav-track {
-          background: linear-gradient(180deg, rgba(226, 234, 244, 0.72), rgba(242, 246, 251, 0.85));
-          border-top: 1px solid rgba(52, 152, 219, 0.16);
-          border-bottom: 1px solid #ffffff;
-          border-radius: 6px;
-          padding: 8px;
-          margin: 6px;
-          white-space: nowrap;
+          position: relative;
+          z-index: 2;
+          margin-top: 10px;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          padding: 5px;
+          border-radius: 13px;
+          background: rgba(226, 236, 247, 0.65);
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
           overflow-x: auto;
           scrollbar-width: none;
-          box-shadow: inset 0 2px 5px rgba(44, 62, 80, 0.1);
         }
 
         .app-nav-track::-webkit-scrollbar {
@@ -792,33 +819,35 @@ const SodfaLayout = {
         }
 
         .app-nav-pill {
-          display: inline-block;
-          padding: 8px;
-          margin: 6px;
-          border-radius: 6px;
-          font-size: 11px;
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 7px 12px;
+          border-radius: 10px;
+          font-size: 11.5px;
           font-weight: 800;
-          color: #3f556e;
-          background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(232, 239, 248, 0.8));
-          border-top: 1px solid #ffffff;
-          border-bottom: 2px solid rgba(52, 152, 219, 0.2);
+          color: #475569;
+          background: rgba(255, 255, 255, 0.72);
+          border: 1px solid rgba(255, 255, 255, 0.9);
           text-decoration: none;
-          vertical-align: middle;
-          box-shadow: 0 3px 7px rgba(44, 62, 80, 0.1), inset 0 1px 0 #ffffff;
+          white-space: nowrap;
+          flex-shrink: 0;
+          box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+          transition: all 0.2s ease;
         }
 
         .app-nav-pill i {
-          margin-right: 4px;
-          font-size: 11px;
-          color: #3498db;
+          font-size: 11.5px;
+          color: #0284c7;
         }
 
         .app-nav-pill.active {
-          background: linear-gradient(180deg, #56b2f0 0%, #3498db 50%, #2471a3 100%);
+          background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff;
-          border-top: 1px solid rgba(255, 255, 255, 0.75);
-          border-bottom: 2px solid rgba(0, 0, 0, 0.25);
-          box-shadow: 0 4px 10px rgba(52, 152, 219, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+          border-color: rgba(255, 255, 255, 0.65);
+          box-shadow:
+            0 6px 14px rgba(2, 132, 199, 0.34),
+            inset 0 1px 1px rgba(255, 255, 255, 0.6);
         }
 
         .app-nav-pill.active i {
@@ -1719,76 +1748,68 @@ const SodfaLayout = {
     }
 
     headerTarget.innerHTML = `
-      <div class="app-header-shell">
-        <div class="app-header-gloss-line"></div>
-
-        <!-- الصف الأول: أيقونات التحكم السريعة يساراً + شعار وهوية التطبيق يميناً -->
-        <div class="app-top-table">
-          <div class="app-actions-cell">
-            <div class="app-action-dock">
-              <button type="button" class="app-icon-btn app-menu-btn" id="drawerToggleBtn" title="القائمة الرئيسية">
-                <i class="fa-solid fa-bars"></i>
-              </button>
-              <a href="messages.html" class="app-icon-btn" title="الرسائل الخاصة">
-                <i class="fa-solid fa-envelope"></i>
-                <span class="app-badge-counter" id="msgCountBadge">0</span>
-              </a>
-              <a href="notifications.html" class="app-icon-btn" title="الإشعارات">
-                <i class="fa-solid fa-bell"></i>
-                <span class="app-badge-counter" id="notifCountBadge">0</span>
-              </a>
+      <div class="app-header-shell" dir="rtl">
+        <!-- الصف العلوي: هوية الموقع يميناً + أزرار التحكم السريعة يساراً -->
+        <div class="app-top-bar">
+          <a href="index.html" class="app-brand-link">
+            <div class="app-brand-emblem">
+              <i class="fa-solid fa-feather-pointed"></i>
             </div>
-          </div>
+            <div class="app-brand-texts">
+              <span class="app-brand-name">صدفة حلوة</span>
+              <span class="app-brand-sub">
+                <span class="app-live-pulse"></span> متصل الآن
+              </span>
+            </div>
+          </a>
 
-          <div class="app-brand-cell">
-            <a href="index.html" class="app-brand-link">
-              <div class="app-brand-texts">
-                <span class="app-brand-name">صدفة حلوة</span>
-                <span class="app-live-pulse"></span>
-              </div>
-              <div class="app-brand-emblem">
-                <i class="fa-solid fa-feather-pointed"></i>
-              </div>
+          <div class="app-action-dock">
+            <a href="messages.html" class="app-icon-btn" title="الرسائل الخاصة">
+              <i class="fa-solid fa-envelope"></i>
+              <span class="app-badge-counter" id="msgCountBadge">0</span>
+            </a>
+            <a href="notifications.html" class="app-icon-btn" title="الإشعارات">
+              <i class="fa-solid fa-bell"></i>
+              <span class="app-badge-counter" id="notifCountBadge">0</span>
+            </a>
+            <button type="button" class="app-icon-btn app-menu-btn" id="drawerToggleBtn" title="القائمة الرئيسية">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقة العضو المصغرة + أدوات الوصول السريع -->
+        <div class="app-user-strip">
+          <a href="profile.html" class="app-user-link">
+            <div class="app-avatar-wrap">
+              <img src="${userAvatar}" class="app-avatar-img" alt="avatar">
+              <span class="app-avatar-dot"></span>
+            </div>
+            <div class="app-user-meta">
+              <span class="app-user-title">${userName}</span>
+              <span class="app-user-rank-tag">
+                <i class="fa-solid fa-crown" style="font-size: 9px;"></i> ${userRank}
+              </span>
+            </div>
+          </a>
+
+          <div class="app-user-tools">
+            ${this.isAdmin() ? `
+              <a href="admin.html" class="app-admin-quick-btn" title="لوحة الإدارة">
+                <i class="fa-solid fa-shield-halved"></i> الإدارة
+              </a>
+            ` : `
+              <a href="edit-profile.html" class="app-mini-pill-link" title="تعديل الملف">
+                <i class="fa-solid fa-pen"></i> تعديل
+              </a>
+            `}
+            <a href="photos.html" class="app-mini-pill-link" title="رفع صورة">
+              <i class="fa-solid fa-camera"></i>
             </a>
           </div>
         </div>
 
-        <!-- الصف الثاني: كبسولة العضو الشخصية على اليمين + أزرار سريعة على اليسار -->
-        <div class="app-user-strip">
-          <div class="app-user-table">
-            <div class="app-user-tools-cell">
-              ${this.isAdmin() ? `
-                <a href="admin.html" class="app-admin-quick-btn" title="لوحة الإدارة">
-                  <i class="fa-solid fa-shield-halved"></i> الإدارة
-                </a>
-              ` : `
-                <a href="edit-profile.html" class="app-mini-pill-link" title="تعديل الملف">
-                  <i class="fa-solid fa-pen"></i> تعديل
-                </a>
-              `}
-              <a href="photos.html" class="app-mini-pill-link" title="رفع صورة">
-                <i class="fa-solid fa-camera"></i>
-              </a>
-            </div>
-
-            <div class="app-user-profile-cell">
-              <a href="profile.html" class="app-user-link">
-                <div class="app-user-meta">
-                  <span class="app-user-title">${userName}</span>
-                  <span class="app-user-rank-tag">
-                    ${userRank} <i class="fa-solid fa-crown" style="font-size: 8.5px;"></i>
-                  </span>
-                </div>
-                <div class="app-avatar-wrap">
-                  <img src="${userAvatar}" class="app-avatar-img" alt="avatar">
-                  <span class="app-avatar-dot"></span>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- الصف الثالث: شريط تنقل التطبيق المدمج -->
+        <!-- شريط التنقل المرن -->
         <div class="app-nav-track" id="appNavTrackContainer">
           ${navStripHtml}
         </div>
