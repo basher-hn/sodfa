@@ -116,6 +116,12 @@
       line-height: 1.25;
     }
 
+    .profile-name-flag {
+      font-size: 15px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
     .profile-meta-pills {
       line-height: 1.8;
     }
@@ -576,13 +582,16 @@
           </div>
 
           <div class="profile-details-box">
-            <div class="profile-main-name" id="profileDisplayName">المشترك</div>
+            <div class="profile-main-name">
+              <span id="profileDisplayName">المشترك</span>
+              <span id="profileNameFlag" class="profile-name-flag">🇮🇶</span>
+            </div>
             <div class="profile-meta-pills">
               <span class="profile-rank-pill" id="profileRankBadge">
                 <i class="fa-solid fa-award"></i> عضو
               </span>
               <span class="profile-info-pill" id="profileCityBadge">
-                <i class="fa-solid fa-location-dot"></i> العراق
+                🇮🇶 العراق
               </span>
               <span class="profile-info-pill" id="profileGenderBadge">
                 <i class="fa-solid fa-mars"></i> ذكر
@@ -677,6 +686,97 @@
     let usersLiveMap = {};
     let onlineLiveMap = {};
     let viewedFriendsCache = [];
+    let autoDetectedCountryCache = null;
+
+    const COUNTRY_BY_CODE = {
+      "IQ": { name: "العراق", flag: "🇮🇶" },
+      "EG": { name: "مصر", flag: "🇪🇬" },
+      "SA": { name: "السعودية", flag: "🇸🇦" },
+      "JO": { name: "الأردن", flag: "🇯🇴" },
+      "AE": { name: "الإمارات", flag: "🇦🇪" },
+      "KW": { name: "الكويت", flag: "🇰🇼" },
+      "LB": { name: "لبنان", flag: "🇱🇧" },
+      "PS": { name: "فلسطين", flag: "🇵🇸" },
+      "QA": { name: "قطر", flag: "🇶🇦" },
+      "BH": { name: "البحرين", flag: "🇧🇭" },
+      "OM": { name: "عمان", flag: "🇴🇲" },
+      "YE": { name: "اليمن", flag: "🇾🇪" },
+      "SY": { name: "سوريا", flag: "🇸🇾" },
+      "MA": { name: "المغرب", flag: "🇲🇦" },
+      "DZ": { name: "الجزائر", flag: "🇩🇿" },
+      "TN": { name: "تونس", flag: "🇹🇳" },
+      "LY": { name: "ليبيا", flag: "🇱🇾" },
+      "SD": { name: "السودان", flag: "🇸🇩" },
+      "TR": { name: "تركيا", flag: "🇹🇷" },
+      "US": { name: "أمريكا", flag: "🇺🇸" },
+      "GB": { name: "بريطانيا", flag: "🇬🇧" },
+      "DE": { name: "ألمانيا", flag: "🇩🇪" },
+      "FR": { name: "فرنسا", flag: "🇫🇷" },
+      "CA": { name: "كندا", flag: "🇨🇦" }
+    };
+
+    function codeToFlag(code) {
+      const cc = String(code || "").toUpperCase().trim();
+      if (cc.length !== 2) return "🌍";
+      return String.fromCodePoint(127397 + cc.charCodeAt(0)) + String.fromCodePoint(127397 + cc.charCodeAt(1));
+    }
+
+    function getCountryFlag(countryText) {
+      const clean = String(countryText || "").trim();
+      if (!clean) return "🇮🇶";
+      for (const code in COUNTRY_BY_CODE) {
+        const item = COUNTRY_BY_CODE[code];
+        if (clean.indexOf(item.name) !== -1 || clean.toUpperCase() === code) {
+          return item.flag;
+        }
+      }
+      return "🌍";
+    }
+
+    async function fetchAutoCountryIfNeeded(isOwnProfile) {
+      if (autoDetectedCountryCache) return autoDetectedCountryCache;
+      const cacheKey = "sodfa_auto_country_v1";
+      try {
+        const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+        if (cached && cached.name && (Date.now() - (cached.ts || 0) < 86400000)) {
+          autoDetectedCountryCache = cached;
+          return cached;
+        }
+      } catch (e) {}
+
+      try {
+        const res = await fetch("https://ipwho.is/");
+        const data = await res.json();
+        if (data && data.success && data.country_code) {
+          const code = String(data.country_code).toUpperCase();
+          const mapped = COUNTRY_BY_CODE[code];
+          const countryName = mapped ? mapped.name : (data.country || "العراق");
+          const countryFlag = mapped ? mapped.flag : codeToFlag(code);
+          autoDetectedCountryCache = { name: countryName, flag: countryFlag, ts: Date.now() };
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify(autoDetectedCountryCache));
+          } catch (e) {}
+
+          if (isOwnProfile && viewedUid && SodfaLayout.syncUserEverywhere && viewedProfile) {
+            await SodfaLayout.syncUserEverywhere(
+              viewedUid,
+              viewedProfile.name || "مشترك",
+              viewedProfile.avatar || (viewedProfile.gender === "أنثى" ? "female.jpg" : "male.jpg"),
+              {
+                city: countryName,
+                gender: viewedProfile.gender || "ذكر",
+                bio: viewedProfile.bio || "",
+                coverUrl: viewedProfile.coverUrl || ""
+              }
+            );
+          }
+          return autoDetectedCountryCache;
+        }
+      } catch (e) {}
+
+      autoDetectedCountryCache = { name: "العراق", flag: "🇮🇶", ts: Date.now() };
+      return autoDetectedCountryCache;
+    }
 
     SodfaLayout.init({
       pageType: "app",
@@ -749,7 +849,7 @@
         document.getElementById("profileOnlineBadge").classList.toggle("hidden", !isOnline);
       });
 
-      onValue(ref(SodfaLayout.db, "users/" + viewedUid), (snap) => {
+      onValue(ref(SodfaLayout.db, "users/" + viewedUid), async (snap) => {
         if (!snap.exists()) {
           document.getElementById("profileDisplayName").innerText = "عضو غير موجود";
           return;
@@ -766,7 +866,17 @@
         };
         avatarEl.src = (viewedProfile.avatar && String(viewedProfile.avatar).trim()) ? String(viewedProfile.avatar).trim() : defaultAvatar;
 
+        let cityText = (viewedProfile.city && String(viewedProfile.city).trim()) ? String(viewedProfile.city).trim() : "";
+        let flagEmoji = cityText ? getCountryFlag(cityText) : "🇮🇶";
+
+        if (!cityText) {
+          const detected = await fetchAutoCountryIfNeeded(isOwnProfile);
+          cityText = detected.name;
+          flagEmoji = detected.flag;
+        }
+
         document.getElementById("profileDisplayName").innerText = viewedProfile.name || "مشترك";
+        document.getElementById("profileNameFlag").innerText = flagEmoji;
 
         const displayRank = viewedUid === SodfaLayout.ADMIN_UID
           ? (viewedProfile.rank || "مدير الموقع")
@@ -776,7 +886,7 @@
         rankEl.className = "profile-rank-pill " + getRankStyleClass(displayRank);
         rankEl.innerHTML = `<i class="fa-solid fa-crown" style="font-size:9px; margin-left:3px;"></i> ${escapeHtmlSafe(displayRank)}`;
 
-        document.getElementById("profileCityBadge").innerHTML = `<i class="fa-solid fa-location-dot"></i> ${escapeHtmlSafe(viewedProfile.city || "العراق")}`;
+        document.getElementById("profileCityBadge").innerHTML = `${flagEmoji} ${escapeHtmlSafe(cityText)}`;
         document.getElementById("profileGenderBadge").innerHTML = `<i class="fa-solid ${gender === 'أنثى' ? 'fa-venus' : 'fa-mars'}"></i> ${escapeHtmlSafe(gender)}`;
         document.getElementById("profileBioText").innerText = viewedProfile.bio || "أهلاً بكم في ملفي الشخصي على موقع صدفة حلوة";
 
@@ -1103,6 +1213,7 @@
         const fGender = liveU.gender || "ذكر";
         const fAvatar = liveU.avatar || f.avatar || (fGender === "أنثى" ? "female.jpg" : "male.jpg");
         const fRank = fUid === SodfaLayout.ADMIN_UID ? (liveU.rank || "مدير الموقع") : (liveU.rank || f.rank || "عضو");
+        const fFlag = getCountryFlag(liveU.city || f.city || "العراق");
         const isOnline = !!onlineLiveMap[fUid];
 
         html += `
@@ -1117,7 +1228,7 @@
             </a>
 
             <div class="prof-friend-info">
-              <a href="profile.html?uid=${fUid}" class="prof-friend-name">${escapeHtmlSafe(fName)}</a>
+              <a href="profile.html?uid=${fUid}" class="prof-friend-name">${escapeHtmlSafe(fName)} ${fFlag}</a>
               <div style="margin-top: 3px;">
                 <span class="profile-rank-pill ${getRankStyleClass(fRank)}" style="margin:0; font-size:9.5px;">
                   ${escapeHtmlSafe(fRank)}
