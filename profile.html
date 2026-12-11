@@ -5,30 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>صدفة حلوة - الملف الشخصي</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     .clear { clear: both; }
 
-    /* ===== بطاقة الهوية والغلاف 3D الزجاجية ===== */
+    /* ===== بطاقة الهوية والغلاف 3D الزجاجية الفاخرة ===== */
     .profile-hero-card {
-      background: linear-gradient(145deg, rgba(248, 250, 253, 0.96), rgba(232, 238, 246, 0.92));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 8px 6px 12px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.08),
+        0 4px 10px rgba(2, 132, 199, 0.12),
+        inset 0 2px 2px #ffffff;
       text-align: right;
     }
 
     .profile-cover-frame {
       position: relative;
       width: 100%;
-      height: 145px;
-      border-radius: 6px;
+      height: 150px;
+      border-radius: 13px;
       overflow: hidden;
       border: 2px solid #ffffff;
-      background: linear-gradient(135deg, #3498db 0%, #2471a3 100%);
-      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.16);
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.2), inset 0 0 18px rgba(15, 23, 42, 0.14);
     }
 
     .profile-cover-img {
@@ -43,8 +50,8 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 44px;
-      background: linear-gradient(to top, rgba(30, 41, 59, 0.42), transparent);
+      height: 46px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.45), transparent);
       pointer-events: none;
     }
 
@@ -52,20 +59,20 @@
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #27ae60;
-      border: 1px solid rgba(46, 204, 113, 0.4);
-      border-radius: 6px;
-      padding: 3px 8px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
       font-size: 10px;
       font-weight: 800;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
     }
 
     .profile-identity-row {
       position: relative;
       padding: 4px 6px 2px 6px;
-      margin-top: -42px;
+      margin-top: -44px;
     }
 
     .profile-avatar-box {
@@ -73,21 +80,22 @@
       float: right;
       width: 84px;
       height: 84px;
-      border-radius: 6px;
+      border-radius: 16px;
       padding: 3px;
-      margin-left: 10px;
-      background: #eef2f7;
+      margin-left: 12px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
       border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 5px 5px 12px rgba(44, 62, 80, 0.16), -4px -4px 10px #ffffff;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.26);
     }
 
     .profile-avatar-img {
       width: 100%;
       height: 100%;
-      border-radius: 5px;
+      border-radius: 13px;
       object-fit: cover;
       display: block;
       cursor: pointer;
+      border: 1.5px solid #ffffff;
     }
 
     .profile-live-dot {
@@ -97,13 +105,13 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: #2ecc71;
+      background: #10b981;
       border: 2.5px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(46, 204, 113, 0.7);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
     }
 
     .profile-details-box {
-      padding-top: 46px;
+      padding-top: 48px;
       text-align: right;
       overflow: hidden;
     }
@@ -111,7 +119,7 @@
     .profile-main-name {
       font-size: 17px;
       font-weight: 900;
-      color: #1e293b;
+      color: #0f172a;
       margin-bottom: 4px;
       line-height: 1.25;
     }
@@ -122,56 +130,56 @@
 
     .profile-rank-pill {
       display: inline-block;
-      background: rgba(52, 152, 219, 0.14);
-      color: #2980b9;
-      border: 1px solid rgba(52, 152, 219, 0.28);
-      border-radius: 6px;
-      padding: 2px 8px;
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284c7;
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      border-radius: 999px;
+      padding: 2px 9px;
       margin: 2px;
       font-size: 10px;
       font-weight: 800;
     }
 
     .profile-rank-pill.rank-manager {
-      background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border: none;
-      box-shadow: 0 2px 6px rgba(41, 128, 185, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
     }
 
     .profile-rank-pill.rank-admin {
-      background: linear-gradient(135deg, #8e44ad 0%, #6c3483 100%);
+      background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
       color: #ffffff;
       border: none;
     }
 
     .profile-rank-pill.rank-mod {
-      background: linear-gradient(135deg, #16a085 0%, #117864 100%);
+      background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%);
       color: #ffffff;
       border: none;
     }
 
     .profile-rank-pill.rank-vip {
-      background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
       color: #ffffff;
       border: none;
     }
 
     .profile-info-pill {
       display: inline-block;
-      background: #eef2f7;
-      color: #4a607a;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 6px;
-      padding: 2px 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #475569;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 999px;
+      padding: 2px 9px;
       margin: 2px;
       font-size: 10px;
       font-weight: 700;
-      box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
     }
 
     .profile-info-pill i {
-      color: #3498db;
+      color: #0284c7;
       margin-left: 3px;
     }
 
@@ -179,26 +187,30 @@
       font-size: 12px;
       font-weight: 600;
       line-height: 1.65;
-      color: #2c3e50;
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 6px;
-      padding: 8px 10px;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 12px;
+      padding: 9px 11px;
       margin: 8px 0 6px 0;
-      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.05);
       text-align: right;
     }
 
     .profile-actions-bar {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed #d1d9e6;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
       text-align: left;
+    }
+
+    .profile-actions-bar .btn-3d {
+      border-radius: 11px;
     }
 
     /* ===== شريط الإحصائيات الرباعي التفاعلي 3D ===== */
     .stats-wrapper-box {
-      margin: 6px;
+      margin: 8px 6px 12px 6px;
     }
 
     .stats-table {
@@ -210,50 +222,53 @@
 
     .stats-cell {
       display: table-cell;
-      padding: 2px;
+      padding: 2px 3px;
       vertical-align: top;
     }
 
     .stat-glass-card {
-      background: linear-gradient(145deg, #f4f7fb, #e5ebf3);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 6px;
-      padding: 8px 3px;
-      box-shadow: 5px 5px 10px #d1d9e6, -5px -5px 10px #ffffff;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.88));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 14px;
+      padding: 9px 4px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .stat-glass-card:active {
-      box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+      transform: scale(0.96);
     }
 
     .stat-glass-card.active-stat {
-      border-bottom: 3px solid #3498db;
+      background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 100%);
+      border-bottom: 3px solid #0284c7;
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.18), inset 0 1px 1px #ffffff;
     }
 
     .stat-card-icon {
       display: inline-block;
-      width: 24px;
-      height: 24px;
-      line-height: 24px;
-      border-radius: 6px;
-      background: rgba(52, 152, 219, 0.13);
-      color: #3498db;
-      font-size: 11px;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      border-radius: 9px;
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284c7;
+      font-size: 11.5px;
       margin-bottom: 3px;
     }
 
     .stat-card-value {
       font-size: 15px;
       font-weight: 900;
-      color: #1e293b;
+      color: #0f172a;
       line-height: 1.2;
     }
 
     .stat-card-title {
       font-size: 10px;
-      color: #5d6d7e;
+      color: #64748b;
       font-weight: 800;
       margin-top: 2px;
     }
@@ -263,12 +278,12 @@
       display: table;
       width: 100%;
       table-layout: fixed;
-      background: rgba(209, 217, 230, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      border-radius: 6px;
-      padding: 3px;
-      margin-bottom: 8px;
-      box-shadow: inset 2px 2px 4px rgba(185, 196, 212, 0.55), inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+      background: rgba(221, 234, 248, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 13px;
+      padding: 4px;
+      margin-bottom: 10px;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
       text-align: center;
     }
 
@@ -281,33 +296,41 @@
       display: block;
       width: 100%;
       padding: 7px 2px;
-      border-radius: 6px;
+      border-radius: 10px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
       background: transparent;
-      color: #4a607a;
+      color: #475569;
       border: none;
       transition: all 0.2s ease;
     }
 
     .profile-tab-btn.active {
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(52, 152, 219, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
 
-    /* ===== بطاقات المنشورات ===== */
-    .prof-post-card {
-      background: linear-gradient(145deg, #f3f6fa, #e6ebf2);
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-right: 4px solid #3498db;
-      padding: 8px;
-      margin: 6px 0;
-      box-shadow: 5px 5px 10px #d1d9e6, -5px -5px 10px #ffffff;
+    /* ===== بطاقات المحتوى داخل الملف الشخصي ===== */
+    .prof-post-card,
+    .prof-topic-card,
+    .prof-friend-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(241, 247, 254, 0.88));
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-right: 4px solid #0284c7;
+      padding: 10px;
+      margin: 8px 0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
       text-align: right;
+    }
+
+    .prof-topic-card,
+    .prof-friend-card {
+      display: block;
+      text-decoration: none;
     }
 
     .prof-post-img {
@@ -315,10 +338,10 @@
       width: 100%;
       max-height: 240px;
       object-fit: cover;
-      border-radius: 6px;
-      border: 3px solid #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      margin: 6px 0;
+      border-radius: 12px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.09);
+      margin: 8px 0;
       cursor: pointer;
     }
 
@@ -331,7 +354,7 @@
       max-width: none !important;
       max-height: none !important;
       object-fit: contain !important;
-      background: rgba(30, 41, 59, 0.94) !important;
+      background: rgba(15, 23, 42, 0.95) !important;
       z-index: 99999 !important;
       margin: 0 !important;
       border: none !important;
@@ -342,40 +365,40 @@
       display: table;
       width: 100%;
       table-layout: fixed;
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed #d1d9e6;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
     }
 
     .prof-post-footer-cell {
       display: table-cell;
-      padding: 2px;
+      padding: 2px 3px;
       text-align: center;
     }
 
     .prof-mini-pill {
       display: block;
       width: 100%;
-      padding: 6px 4px;
-      border-radius: 6px;
+      padding: 7px 4px;
+      border-radius: 10px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
-      background: #eef2f7;
-      color: #2c3e50;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #334155;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
       text-decoration: none;
     }
 
     .prof-mini-pill.liked {
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
       border: none;
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32);
     }
 
-    /* ===== شبكة الصور 2×2 ===== */
     .prof-grid-table {
       display: table;
       width: 100%;
@@ -395,12 +418,12 @@
 
     .prof-photo-card {
       display: block;
-      background: linear-gradient(145deg, #f3f6fa, #e6ebf2);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 6px;
-      padding: 6px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(241, 247, 254, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 13px;
+      padding: 7px;
       text-align: center;
-      box-shadow: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
       text-decoration: none;
     }
 
@@ -408,7 +431,7 @@
       width: 100%;
       height: 125px;
       object-fit: cover;
-      border-radius: 5px;
+      border-radius: 10px;
       border: 2px solid #ffffff;
       display: block;
       background: #ffffff;
@@ -416,9 +439,9 @@
 
     .prof-photo-title {
       font-size: 11px;
-      color: #2c3e50;
+      color: #0f172a;
       font-weight: 800;
-      margin-top: 5px;
+      margin-top: 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -426,29 +449,15 @@
 
     .prof-photo-meta {
       font-size: 9.5px;
-      color: #5d6d7e;
+      color: #64748b;
       margin-top: 2px;
       font-weight: 700;
-    }
-
-    /* ===== بطاقات مواضيع المنتدى ===== */
-    .prof-topic-card {
-      display: block;
-      background: linear-gradient(145deg, #f3f6fa, #e6ebf2);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-right: 4px solid #3498db;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      box-shadow: 5px 5px 10px #d1d9e6, -5px -5px 10px #ffffff;
-      text-decoration: none;
-      text-align: right;
     }
 
     .prof-topic-title {
       font-size: 13px;
       font-weight: 900;
-      color: #2980b9;
+      color: #0284c7;
       margin-bottom: 4px;
       line-height: 1.45;
     }
@@ -456,7 +465,7 @@
     .prof-topic-snippet {
       font-size: 11.5px;
       font-weight: 600;
-      color: #4a607a;
+      color: #475569;
       line-height: 1.5;
       margin-bottom: 6px;
       white-space: nowrap;
@@ -467,32 +476,20 @@
     .prof-topic-meta {
       font-size: 10px;
       font-weight: 700;
-      color: #5d6d7e;
-      padding-top: 5px;
-      border-top: 1px dashed #d1d9e6;
+      color: #64748b;
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
     }
 
     .prof-topic-pill {
       display: inline-block;
-      background: rgba(52, 152, 219, 0.12);
-      color: #2980b9;
-      border-radius: 6px;
-      padding: 2px 7px;
+      background: rgba(2, 132, 199, 0.1);
+      color: #0284c7;
+      border-radius: 999px;
+      padding: 2px 8px;
       font-size: 10px;
       font-weight: 800;
       margin-left: 5px;
-    }
-
-    /* ===== بطاقات أصدقاء المشترك ===== */
-    .prof-friend-card {
-      background: linear-gradient(145deg, #f3f6fa, #e6ebf2);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-right: 4px solid #3498db;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      box-shadow: 5px 5px 10px #d1d9e6, -5px -5px 10px #ffffff;
-      text-align: right;
     }
 
     .prof-friend-avatar-box {
@@ -501,16 +498,16 @@
       width: 46px;
       height: 46px;
       padding: 2px;
-      border-radius: 6px;
-      background: #eef2f7;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
       margin-left: 10px;
-      box-shadow: 2px 2px 6px #cfd8e5, -2px -2px 6px #ffffff;
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.22);
     }
 
     .prof-friend-avatar-box img {
       width: 100%;
       height: 100%;
-      border-radius: 5px;
+      border-radius: 10px;
       object-fit: cover;
       border: 1.5px solid #ffffff;
       display: block;
@@ -523,7 +520,7 @@
       width: 11px;
       height: 11px;
       border-radius: 50%;
-      background: #2ecc71;
+      background: #10b981;
       border: 2px solid #ffffff;
     }
 
@@ -535,25 +532,26 @@
     .prof-friend-name {
       font-size: 13px;
       font-weight: 900;
-      color: #2980b9;
+      color: #0284c7;
       text-decoration: none;
     }
 
     .prof-friend-visit-btn {
       float: left;
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border-radius: 6px;
-      padding: 5px 10px;
+      border-radius: 10px;
+      padding: 6px 11px;
       font-size: 10.5px;
       font-weight: 800;
       text-decoration: none;
       margin-top: 6px;
-      box-shadow: 0 2px 6px rgba(52, 152, 219, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
     }
   </style>
 </head>
-<body>
+<body dir="rtl">
 
   <div class="site-wrapper">
     <div id="layout-header"></div>
