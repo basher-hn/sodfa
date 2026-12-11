@@ -116,12 +116,6 @@
       line-height: 1.25;
     }
 
-    .profile-name-flag {
-      font-size: 15px;
-      margin-right: 4px;
-      vertical-align: middle;
-    }
-
     .profile-meta-pills {
       line-height: 1.8;
     }
@@ -582,16 +576,13 @@
           </div>
 
           <div class="profile-details-box">
-            <div class="profile-main-name">
-              <span id="profileDisplayName">المشترك</span>
-              <span id="profileNameFlag" class="profile-name-flag">🇮🇶</span>
-            </div>
+            <div class="profile-main-name" id="profileDisplayName">المشترك</div>
             <div class="profile-meta-pills">
               <span class="profile-rank-pill" id="profileRankBadge">
                 <i class="fa-solid fa-award"></i> عضو
               </span>
               <span class="profile-info-pill" id="profileCityBadge">
-                🇮🇶 العراق
+                العراق 🇮🇶
               </span>
               <span class="profile-info-pill" id="profileGenderBadge">
                 <i class="fa-solid fa-mars"></i> ذكر
@@ -876,7 +867,6 @@
         }
 
         document.getElementById("profileDisplayName").innerText = viewedProfile.name || "مشترك";
-        document.getElementById("profileNameFlag").innerText = flagEmoji;
 
         const displayRank = viewedUid === SodfaLayout.ADMIN_UID
           ? (viewedProfile.rank || "مدير الموقع")
@@ -886,7 +876,7 @@
         rankEl.className = "profile-rank-pill " + getRankStyleClass(displayRank);
         rankEl.innerHTML = `<i class="fa-solid fa-crown" style="font-size:9px; margin-left:3px;"></i> ${escapeHtmlSafe(displayRank)}`;
 
-        document.getElementById("profileCityBadge").innerHTML = `${flagEmoji} ${escapeHtmlSafe(cityText)}`;
+        document.getElementById("profileCityBadge").innerHTML = `${escapeHtmlSafe(cityText)} ${flagEmoji}`;
         document.getElementById("profileGenderBadge").innerHTML = `<i class="fa-solid ${gender === 'أنثى' ? 'fa-venus' : 'fa-mars'}"></i> ${escapeHtmlSafe(gender)}`;
         document.getElementById("profileBioText").innerText = viewedProfile.bio || "أهلاً بكم في ملفي الشخصي على موقع صدفة حلوة";
 
@@ -1213,7 +1203,6 @@
         const fGender = liveU.gender || "ذكر";
         const fAvatar = liveU.avatar || f.avatar || (fGender === "أنثى" ? "female.jpg" : "male.jpg");
         const fRank = fUid === SodfaLayout.ADMIN_UID ? (liveU.rank || "مدير الموقع") : (liveU.rank || f.rank || "عضو");
-        const fFlag = getCountryFlag(liveU.city || f.city || "العراق");
         const isOnline = !!onlineLiveMap[fUid];
 
         html += `
@@ -1228,7 +1217,7 @@
             </a>
 
             <div class="prof-friend-info">
-              <a href="profile.html?uid=${fUid}" class="prof-friend-name">${escapeHtmlSafe(fName)} ${fFlag}</a>
+              <a href="profile.html?uid=${fUid}" class="prof-friend-name">${escapeHtmlSafe(fName)}</a>
               <div style="margin-top: 3px;">
                 <span class="profile-rank-pill ${getRankStyleClass(fRank)}" style="margin:0; font-size:9.5px;">
                   ${escapeHtmlSafe(fRank)}
