@@ -858,10 +858,12 @@
               });
 
               if (lastMsg) {
+                const isReadByPartner = lastMsg.senderUid === myUid && !!lastMsg.read && unreadCount === 0;
                 cachedThreads.push({
                   partnerUid,
                   lastMsg,
-                  unreadCount
+                  unreadCount,
+                  isReadByPartner
                 });
               }
             }
@@ -902,7 +904,9 @@
         const pAvatar = pInfo.avatar || t.lastMsg.senderAvatar || (pGender === "أنثى" ? "female.jpg" : "male.jpg");
         const pRank = t.partnerUid === SodfaLayout.ADMIN_UID ? (pInfo.rank || "مدير الموقع") : (pInfo.rank || "عضو");
         const isOnline = !!onlineMap[t.partnerUid];
-        const previewText = t.lastMsg.text ? escapeHtmlSafe(t.lastMsg.text) : (t.lastMsg.imageUrl ? "📷 صورة مرفقة" : "رسالة");
+        const rawPreview = t.lastMsg.text ? escapeHtmlSafe(t.lastMsg.text) : (t.lastMsg.imageUrl ? "📷 صورة مرفقة" : "رسالة");
+        const showDoubleCheck = !isOnline && t.unreadCount === 0 && t.isReadByPartner;
+        const previewText = (showDoubleCheck ? `<span style="color:#0284c7; font-weight:900; margin-left:4px;">✓✓</span>` : "") + rawPreview;
 
         html += `
           <div class="thread-card clearfix ${t.unreadCount > 0 ? "unread" : ""}" onclick="openChatWithUser('${t.partnerUid}')">
