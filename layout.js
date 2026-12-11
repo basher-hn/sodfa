@@ -948,43 +948,55 @@ const SodfaLayout = {
         }
 
         .drawer-item {
-          display: block;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
           width: 100%;
-          padding: 9px 12px;
+          padding: 10px 12px;
           margin: 6px 0;
-          border-radius: 6px;
+          border-radius: 12px;
           text-decoration: none;
           text-align: right;
-          color: #2c3e50;
+          color: #0f172a;
           font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
           font-size: 12.5px;
-          font-weight: bold;
-          background: #eef2f7;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
-          transition: all 0.2s;
+          font-weight: 800;
+          background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+          border: 1px solid rgba(255, 255, 255, 0.96);
+          box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+          transition: transform 0.15s ease, box-shadow 0.15s ease;
           cursor: pointer;
         }
 
         .drawer-item:active {
-          box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+          transform: scale(0.97);
         }
 
         .drawer-item.active {
-          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+          background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff;
-          border: none;
-          box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
+          border: 1px solid rgba(255, 255, 255, 0.6);
+          box-shadow: 0 6px 14px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
         }
 
         .drawer-item i {
-          display: inline-block;
-          width: 20px;
-          text-align: center;
-          font-size: 13.5px;
-          color: #3498db;
-          margin-right: 8px;
-          vertical-align: middle;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 26px;
+          height: 26px;
+          border-radius: 8px;
+          background: rgba(2, 132, 199, 0.1);
+          font-size: 13px;
+          color: #0284c7;
+          margin: 0;
+          flex-shrink: 0;
+        }
+
+        .drawer-item.active i,
+        .drawer-item.admin-only i {
+          background: rgba(255, 255, 255, 0.22);
+          color: #ffffff;
         }
 
         .drawer-item.active i {
