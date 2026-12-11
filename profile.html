@@ -758,7 +758,14 @@
         viewedProfile = snap.val();
         const gender = viewedProfile.gender || "ذكر";
         const defaultAvatar = gender === "أنثى" ? "female.jpg" : "male.jpg";
-        document.getElementById("profileAvatarImg").src = viewedProfile.avatar || defaultAvatar;
+
+        const avatarEl = document.getElementById("profileAvatarImg");
+        avatarEl.onerror = () => {
+          avatarEl.onerror = null;
+          avatarEl.src = defaultAvatar;
+        };
+        avatarEl.src = (viewedProfile.avatar && String(viewedProfile.avatar).trim()) ? String(viewedProfile.avatar).trim() : defaultAvatar;
+
         document.getElementById("profileDisplayName").innerText = viewedProfile.name || "مشترك";
 
         const displayRank = viewedUid === SodfaLayout.ADMIN_UID
@@ -774,10 +781,16 @@
         document.getElementById("profileBioText").innerText = viewedProfile.bio || "أهلاً بكم في ملفي الشخصي على موقع صدفة حلوة";
 
         const coverImg = document.getElementById("profileCoverImg");
-        if (viewedProfile.coverUrl) {
-          coverImg.src = viewedProfile.coverUrl;
+        const coverUrl = (viewedProfile.coverUrl && String(viewedProfile.coverUrl).trim()) ? String(viewedProfile.coverUrl).trim() : "";
+        if (coverUrl) {
+          coverImg.onerror = () => {
+            coverImg.onerror = null;
+            coverImg.classList.add("hidden");
+          };
+          coverImg.src = coverUrl;
           coverImg.classList.remove("hidden");
         } else {
+          coverImg.src = "";
           coverImg.classList.add("hidden");
         }
 
@@ -825,6 +838,7 @@
     }
 
     window.toggleFriendship = async (currentlyFriend) => {
+      if (!viewedProfile) return;
       const myUid = SodfaLayout.currentUser.uid;
       if (currentlyFriend) {
         if (!confirm("هل تريد إلغاء الصداقة؟")) return;
@@ -903,7 +917,7 @@
               </div>
 
               ${p.text ? `<div style="font-size:13px; font-weight:600; line-height:1.65; color:${p.textColor || '#2c3e50'}; white-space:pre-wrap;">${escapeHtmlSafe(p.text)}</div>` : ""}
-              ${p.imageUrl ? `<img src="${p.imageUrl}" class="prof-post-img" onclick="toggleProfileImgZoom(this)" alt="صورة">` : ""}
+              ${p.imageUrl ? `<img src="${escapeHtmlSafe(p.imageUrl)}" class="prof-post-img" onclick="toggleProfileImgZoom(this)" onerror="this.style.display='none'" alt="صورة">` : ""}
 
               <div class="prof-post-footer-table">
                 <div class="prof-post-footer-cell">
@@ -979,7 +993,7 @@
             const likesCount = g.likes ? Object.keys(g.likes).length : 0;
             return `
               <a href="upload-photo.html?id=${g.id}" class="prof-photo-card">
-                <img src="${g.imageUrl}" class="prof-photo-thumb" alt="صورة">
+                <img src="${escapeHtmlSafe(g.imageUrl)}" class="prof-photo-thumb" onerror="this.src='male.jpg'" alt="صورة">
                 <div class="prof-photo-title">${escapeHtmlSafe(g.title || "صورة")}</div>
                 <div class="prof-photo-meta">
                   <i class="fa-solid fa-heart" style="color:#e74c3c;"></i> ${likesCount}
@@ -1098,7 +1112,7 @@
             </a>
 
             <a href="profile.html?uid=${fUid}" class="prof-friend-avatar-box">
-              <img src="${fAvatar}" alt="صورة">
+              <img src="${escapeHtmlSafe(fAvatar)}" onerror="this.src='${fGender === "أنثى" ? "female.jpg" : "male.jpg"}'" alt="صورة">
               ${isOnline ? `<span class="prof-friend-online-dot" title="متصل الآن"></span>` : ""}
             </a>
 
