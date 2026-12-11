@@ -265,19 +265,31 @@
       activePage: "profile",
       onReady: (profile) => {
         document.getElementById("editProfileWrapper").classList.remove("hidden");
-        populateCurrentProfile(profile);
+        populateCurrentProfile(profile || {});
       }
     });
 
     function populateCurrentProfile(p) {
       currentGender = p.gender || "ذكر";
-      existingAvatarUrl = p.avatar || (currentGender === "أنثى" ? "female.jpg" : "male.jpg");
-      existingCoverUrl = p.coverUrl || "";
+      const defaultAvatar = currentGender === "أنثى" ? "female.jpg" : "male.jpg";
+      existingAvatarUrl = (p.avatar && String(p.avatar).trim()) ? String(p.avatar).trim() : defaultAvatar;
+      existingCoverUrl = (p.coverUrl && String(p.coverUrl).trim()) ? String(p.coverUrl).trim() : "";
 
-      document.getElementById("editAvatarPreview").src = existingAvatarUrl;
+      const avatarImg = document.getElementById("editAvatarPreview");
+      avatarImg.onerror = () => {
+        avatarImg.onerror = null;
+        avatarImg.src = defaultAvatar;
+      };
+      avatarImg.src = existingAvatarUrl;
+
       const covImg = document.getElementById("editCoverPreview");
       const remBtn = document.getElementById("removeCoverBtn");
       if (existingCoverUrl) {
+        covImg.onerror = () => {
+          covImg.onerror = null;
+          covImg.classList.add("hidden");
+          remBtn.classList.add("hidden");
+        };
         covImg.src = existingCoverUrl;
         covImg.classList.remove("hidden");
         remBtn.classList.remove("hidden");
@@ -306,7 +318,7 @@
       document.getElementById("editGenderMale").classList.toggle("active", gender === "ذكر");
       document.getElementById("editGenderFemale").classList.toggle("active", gender === "أنثى");
 
-      if (!newAvatarFile && (existingAvatarUrl === "male.jpg" || existingAvatarUrl === "female.jpg")) {
+      if (!newAvatarFile && (existingAvatarUrl === "male.jpg" || existingAvatarUrl === "female.jpg" || !existingAvatarUrl)) {
         existingAvatarUrl = gender === "أنثى" ? "female.jpg" : "male.jpg";
         document.getElementById("editAvatarPreview").src = existingAvatarUrl;
       }
@@ -314,35 +326,34 @@
 
     window.previewSelectedAvatar = () => {
       const file = document.getElementById("avatarFileInput").files[0];
-      if (file) {
-        newAvatarFile = file;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          document.getElementById("editAvatarPreview").src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      }
+      if (!file) return;
+      newAvatarFile = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById("editAvatarPreview").src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     };
 
     window.previewSelectedCover = () => {
       const file = document.getElementById("coverFileInput").files[0];
-      if (file) {
-        newCoverFile = file;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const covImg = document.getElementById("editCoverPreview");
-          covImg.src = e.target.result;
-          covImg.classList.remove("hidden");
-          document.getElementById("removeCoverBtn").classList.remove("hidden");
-        };
-        reader.readAsDataURL(file);
-      }
+      if (!file) return;
+      newCoverFile = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const covImg = document.getElementById("editCoverPreview");
+        covImg.src = e.target.result;
+        covImg.classList.remove("hidden");
+        document.getElementById("removeCoverBtn").classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
     };
 
     window.removeCoverPhoto = () => {
       newCoverFile = null;
       existingCoverUrl = "";
       document.getElementById("coverFileInput").value = "";
+      document.getElementById("editCoverPreview").src = "";
       document.getElementById("editCoverPreview").classList.add("hidden");
       document.getElementById("removeCoverBtn").classList.add("hidden");
     };
@@ -360,6 +371,12 @@
         return;
       }
 
+      if (!SodfaLayout.currentUser || !SodfaLayout.currentUser.uid) {
+        statusEl.innerText = "تعذر التحقق من الجلسة، يرجى إعادة تسجيل الدخول";
+        statusEl.classList.remove("hidden");
+        return;
+      }
+
       saveBtn.disabled = true;
       statusEl.innerText = "جاري رفع الصور ومزامنة التعديلات في جميع صفحات الموقع...";
       statusEl.classList.remove("hidden");
@@ -369,10 +386,19 @@
         let finalCover = existingCoverUrl;
 
         if (newAvatarFile) {
-          finalAvatar = await SodfaLayout.uploadToImgBB(newAvatarFile);
+          const uploadedAvatar = await SodfaLayout.uploadToImgBB(newAvatarFile);
+          if (!uploadedAvatar || !String(uploadedAvatar).startsWith("http")) {
+            throw new Error("لم يتم استلام رابط صحيح للصورة الشخصية من منصة رفع الصور");
+          }
+          finalAvatar = String(uploadedAvatar).trim();
         }
+
         if (newCoverFile) {
-          finalCover = await SodfaLayout.uploadToImgBB(newCoverFile);
+          const uploadedCover = await SodfaLayout.uploadToImgBB(newCoverFile);
+          if (!uploadedCover || !String(uploadedCover).startsWith("http")) {
+            throw new Error("لم يتم استلام رابط صحيح لصورة الغلاف من منصة رفع الصور");
+          }
+          finalCover = String(uploadedCover).trim();
         }
 
         const uid = SodfaLayout.currentUser.uid;
@@ -383,13 +409,18 @@
           coverUrl: finalCover
         });
 
+        existingAvatarUrl = finalAvatar;
+        existingCoverUrl = finalCover;
+        newAvatarFile = null;
+        newCoverFile = null;
+
         statusEl.innerText = "تم حفظ التغييرات ومزامنة ملفك الشخصي بنجاح!";
         setTimeout(() => {
           window.location.replace("profile.html");
         }, 900);
       } catch (err) {
         saveBtn.disabled = false;
-        statusEl.innerText = "حدث خطأ أثناء الحفظ: " + err.message;
+        statusEl.innerText = "حدث خطأ أثناء الحفظ: " + (err && err.message ? err.message : "خطأ غير معروف");
       }
     };
 
