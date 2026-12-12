@@ -7,43 +7,50 @@
   <style>
     .clear { clear: both; }
 
+    /* ===== الحاوية الزجاجية 3D بستايل الواتساب ===== */
     .c3d-glass-panel {
-      background: #eef2f7;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(236, 245, 242, 0.88));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: 6px;
       padding: 8px;
       margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+      box-shadow: 6px 6px 14px rgba(7, 94, 84, 0.14), -5px -5px 12px rgba(255, 255, 255, 0.9);
       text-align: right;
     }
 
+    /* ===== الهيدر العلوي بستايل الواتساب 3D ===== */
     .c3d-gloss-header {
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
       color: #ffffff;
-      padding: 8px 10px;
+      padding: 8px;
+      margin: 6px 0;
       border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       font-size: 13.5px;
-      font-weight: bold;
-      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.32);
+      font-weight: 900;
+      box-shadow: 0 5px 14px rgba(7, 94, 84, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .c3d-online-pill {
       float: left;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.2);
       color: #ffffff;
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 800;
       padding: 2px 8px;
       border-radius: 6px;
       border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
+    /* ===== شريط المتصلين ===== */
     .c3d-online-strip {
       white-space: nowrap;
       overflow-x: auto;
       padding: 6px 2px 2px 2px;
       margin-top: 6px;
-      border-top: 1px dashed #d1d9e6;
+      border-top: 1px dashed rgba(18, 140, 126, 0.25);
       scrollbar-width: none;
     }
     .c3d-online-strip::-webkit-scrollbar {
@@ -52,17 +59,17 @@
 
     .c3d-online-chip {
       display: inline-block;
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(145deg, #ffffff, #f1f7f5);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: 6px;
       padding: 4px 7px;
       margin: 2px;
       text-decoration: none;
-      color: #2c3e50;
+      color: #075e54;
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 800;
       vertical-align: middle;
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      box-shadow: 3px 3px 6px rgba(7, 94, 84, 0.1), -2px -2px 5px #ffffff;
     }
 
     .c3d-online-chip img {
@@ -71,155 +78,63 @@
       border-radius: 6px;
       vertical-align: middle;
       object-fit: cover;
-      border: 1.5px solid #3498db;
+      border: 1.5px solid #25d366;
       margin-left: 4px;
     }
 
-    .c3d-composer-box {
-      background: #eef2f7;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
-      text-align: right;
-    }
-
-    .c3d-reply-banner {
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-right: 4px solid #3498db;
+    /* ===== شاشة الرسائل المنقطة (ستايل واتساب) ===== */
+    .wa-messages-stage {
+      height: 410px;
+      overflow-y: auto;
+      background-color: #efeae2;
+      background-image: radial-gradient(rgba(7, 94, 84, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
-      font-size: 11.5px;
-      color: #2c3e50;
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.12), inset -3px -3px 8px rgba(255, 255, 255, 0.7);
     }
 
-    .c3d-chat-textarea {
-      width: 100%;
-      height: 68px;
-      background: #eef2f7;
-      border: 2px dashed rgba(52, 152, 219, 0.35);
-      border-radius: 6px;
-      padding: 8px;
+    .wa-msg-row {
       margin: 6px 0;
-      font-size: 13.5px;
-      font-weight: bold;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      color: #2c3e50;
-      text-align: right;
-      unicode-bidi: plaintext;
-      outline: none;
-      line-height: 1.55;
-      resize: vertical;
-      box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
     }
 
-    .c3d-tools-row {
-      padding-top: 6px;
-      margin-top: 4px;
-      border-top: 1px solid #d1d9e6;
-    }
-
-    .c3d-tool-btn {
-      display: inline-block;
-      position: relative;
-      width: 34px;
-      height: 34px;
-      line-height: 32px;
-      text-align: center;
-      background: #eef2f7;
-      color: #3498db !important;
-      border-radius: 6px;
-      margin: 2px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
-      cursor: pointer;
-      vertical-align: middle;
-      text-decoration: none;
-    }
-
-    .c3d-popup-menu {
-      position: absolute;
-      top: 38px;
-      right: 0;
-      width: 188px;
-      background: rgba(238, 242, 247, 0.98);
-      backdrop-filter: blur(15px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 6px;
-      padding: 8px;
-      z-index: 250;
-      box-shadow: 8px 8px 18px #d1d9e6, -6px -6px 14px #ffffff;
-      text-align: center;
-      line-height: normal;
-    }
-
-    .c3d-color-dot {
-      display: inline-block;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      margin: 3px;
-      cursor: pointer;
-      border: 1.5px solid #ffffff;
-      box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
-    }
-
-    .c3d-smiley-item {
-      display: inline-block;
-      font-size: 16px;
-      padding: 3px;
-      cursor: pointer;
-    }
-
-    .c3d-send-btn {
-      float: left;
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 16px;
-      margin: 2px 0;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 12.5px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 4px 4px 10px rgba(52, 152, 219, 0.35);
-    }
-
-    .c3d-send-btn:active {
-      transform: scale(0.97);
-    }
-
+    /* ===== فقاعات الرسائل الصادرة والواردة ===== */
     .c3d-msg-card {
-      background: linear-gradient(145deg, #f0f4f8, #e6e9ef);
+      display: inline-block;
+      float: left;
+      width: 86%;
+      background: linear-gradient(145deg, #ffffff 0%, #f5f7f8 100%);
+      color: #111b21;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-right: 4px solid #128c7e;
       border-radius: 6px;
       padding: 8px;
-      margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-right: 4px solid #3498db;
-      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+      margin: 6px 0;
       text-align: right;
+      box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.09), inset 0 1px 0 #ffffff;
     }
 
     .c3d-msg-card.my-msg {
-      background: linear-gradient(145deg, #f4f9fd, #e6f0f8);
-      border-right-color: #2980b9;
+      float: right;
+      background: linear-gradient(145deg, #dcf8c6 0%, #c8f3b0 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-right: 4px solid #25d366;
+      box-shadow: 3px 3px 8px rgba(7, 94, 84, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .c3d-msg-avatar-box {
       position: relative;
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       padding: 2px;
-      background: #eef2f7;
+      background: #ffffff;
+      border: 1px solid #d1e7e2;
       border-radius: 6px;
       float: right;
       margin-left: 8px;
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
     }
 
     .c3d-msg-avatar-box img {
@@ -227,20 +142,18 @@
       height: 100%;
       border-radius: 5px;
       object-fit: cover;
-      border: 1.5px solid #ffffff;
       display: block;
     }
 
     .c3d-online-dot {
       position: absolute;
-      top: -3px;
-      left: -3px;
-      width: 11px;
-      height: 11px;
-      border-radius: 6px;
-      background: #2ecc71;
+      bottom: -2px;
+      left: -2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #25d366;
       border: 2px solid #ffffff;
-      box-shadow: 0 0 5px rgba(46, 204, 113, 0.6);
     }
 
     .c3d-msg-header {
@@ -248,26 +161,26 @@
     }
 
     .c3d-author-name {
-      font-size: 13px;
-      font-weight: 800;
-      color: #3498db;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #075e54;
       text-decoration: none;
     }
 
     .c3d-rank-badge {
       display: inline-block;
-      background: rgba(52, 152, 219, 0.12);
-      color: #3498db;
+      background: rgba(18, 140, 126, 0.14);
+      color: #075e54;
       font-size: 9.5px;
-      font-weight: bold;
+      font-weight: 800;
       padding: 1px 6px;
       border-radius: 6px;
-      border: 1px solid rgba(52, 152, 219, 0.25);
+      border: 1px solid rgba(18, 140, 126, 0.25);
       margin-right: 4px;
     }
 
     .c3d-rank-badge.staff-manager {
-      background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
+      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
       color: #ffffff;
       border: none;
     }
@@ -290,74 +203,209 @@
       border: none;
     }
 
-    .c3d-msg-time {
-      font-size: 10px;
-      color: #5d6d7e;
-      font-weight: bold;
-      margin-top: 2px;
-    }
-
-    .c3d-mini-btn {
-      display: inline-block;
-      background: #eef2f7;
-      color: #3498db;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 6px;
-      padding: 4px 7px;
-      margin-right: 3px;
-      font-size: 10.5px;
-      font-weight: bold;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
-    }
-
-    .c3d-mini-btn.liked {
-      background: linear-gradient(135deg, #3498db, #2980b9);
-      color: #ffffff;
-      border: none;
-    }
-
-    .c3d-mini-btn.del {
-      background: #eef2f7;
-      color: #e74c3c;
-    }
-
     .c3d-quote-well {
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      border-right: 3px solid #3498db;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(7, 94, 84, 0.15);
+      border-right: 3px solid #128c7e;
       border-radius: 6px;
       padding: 6px 8px;
       margin: 6px 0 4px 0;
       font-size: 11px;
-      color: #5d6d7e;
-      box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+      color: #54656f;
     }
 
     .c3d-msg-body {
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      border-radius: 6px;
-      padding: 8px;
       margin-top: 6px;
       font-size: 13px;
       font-weight: 600;
-      line-height: 1.65;
-      color: #2c3e50;
+      line-height: 1.55;
+      color: #111b21;
       word-wrap: break-word;
       unicode-bidi: plaintext;
-      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
     }
 
     .c3d-msg-photo {
       display: block;
       max-width: 100%;
-      max-height: 240px;
+      max-height: 220px;
       border-radius: 6px;
       margin-top: 6px;
-      border: 3px solid #ffffff;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+    }
+
+    .wa-msg-footer {
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(7, 94, 84, 0.15);
+    }
+
+    .c3d-msg-time {
+      float: left;
+      font-size: 10px;
+      color: #667781;
+      font-weight: 700;
+      padding-top: 3px;
+    }
+
+    .wa-ticks-read {
+      color: #0284c7;
+      font-weight: 900;
+      margin-right: 3px;
+    }
+
+    .c3d-mini-btn {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.85);
+      color: #075e54;
+      border: 1px solid rgba(7, 94, 84, 0.18);
+      border-radius: 6px;
+      padding: 3px 7px;
+      margin-left: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .c3d-mini-btn.liked {
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .c3d-mini-btn.del {
+      color: #e74c3c;
+    }
+
+    /* ===== شريط الكتابة والأدوات السفلي (ستايل واتساب) ===== */
+    .c3d-reply-banner {
+      background: #f5f9f8;
+      border: 1px solid rgba(18, 140, 126, 0.25);
+      border-right: 4px solid #25d366;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      font-size: 11.5px;
+      color: #111b21;
+    }
+
+    .wa-compose-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin-top: 6px;
+    }
+
+    .wa-compose-input-cell {
+      display: table-cell;
+      vertical-align: middle;
+      padding: 2px;
+    }
+
+    .wa-compose-btn-cell {
+      display: table-cell;
+      width: 78px;
+      vertical-align: middle;
+      padding: 2px;
+      text-align: center;
+    }
+
+    .c3d-chat-textarea {
+      width: 100%;
+      height: 44px;
+      background: #ffffff;
+      border: 1px solid rgba(7, 94, 84, 0.22);
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #111b21;
+      text-align: right;
+      unicode-bidi: plaintext;
+      outline: none;
+      line-height: 1.4;
+      resize: none;
+      box-shadow: inset 2px 2px 5px rgba(7, 94, 84, 0.1), inset -2px -2px 5px #ffffff;
+    }
+
+    .c3d-send-btn {
+      display: block;
+      width: 100%;
+      height: 44px;
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(18, 140, 126, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .c3d-send-btn:active {
+      transform: scale(0.97);
+    }
+
+    .c3d-tools-row {
+      padding-top: 6px;
+      margin-top: 4px;
+      border-top: 1px dashed rgba(7, 94, 84, 0.18);
+    }
+
+    .c3d-tool-btn {
+      display: inline-block;
+      position: relative;
+      width: 34px;
+      height: 34px;
+      line-height: 32px;
+      text-align: center;
+      background: linear-gradient(145deg, #ffffff, #f1f7f5);
+      color: #075e54 !important;
+      border-radius: 6px;
+      margin: 2px;
+      border: 1px solid rgba(7, 94, 84, 0.18);
+      box-shadow: 2px 2px 6px rgba(7, 94, 84, 0.12), -2px -2px 5px #ffffff;
+      cursor: pointer;
+      vertical-align: middle;
+      text-decoration: none;
+    }
+
+    .c3d-popup-menu {
+      position: absolute;
+      bottom: 40px;
+      right: 0;
+      width: 192px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(7, 94, 84, 0.2);
+      border-radius: 6px;
+      padding: 8px;
+      z-index: 250;
+      box-shadow: 0 8px 20px rgba(7, 94, 84, 0.2);
+      text-align: center;
+      line-height: normal;
+    }
+
+    .c3d-color-dot {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      margin: 3px;
+      cursor: pointer;
+      border: 1.5px solid #ffffff;
+      box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .c3d-smiley-item {
+      display: inline-block;
+      font-size: 16px;
+      padding: 3px;
       cursor: pointer;
     }
 
@@ -370,7 +418,7 @@
       max-width: none !important;
       max-height: none !important;
       object-fit: contain !important;
-      background: rgba(44, 62, 80, 0.94) !important;
+      background: rgba(11, 20, 26, 0.94) !important;
       z-index: 99999 !important;
       margin: 0 !important;
       border: none !important;
@@ -384,52 +432,64 @@
 
     <div id="chatPageWrapper" class="hidden">
       <div class="c3d-glass-panel">
-        <div class="c3d-gloss-header">
-          <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
-          <span>غرفة الدردشة العامة</span>
+        <!-- الهيدر العلوي للغرفة -->
+        <div class="c3d-gloss-header clearfix">
           <span class="c3d-online-pill">
-            <i class="fa-solid fa-circle-dot"></i> <span id="chatOnlineCount">0</span> متصل
+            <i class="fa-solid fa-circle" style="color:#25d366; font-size:8px;"></i> <span id="chatOnlineCount">0</span> متصل
           </span>
-          <div class="clear"></div>
+          <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
+          <span><i class="fa-brands fa-whatsapp"></i> غرفة الدردشة العامة</span>
         </div>
 
+        <!-- شريط المتصلين الآن -->
         <div class="c3d-online-strip" id="chatOnlineStrip"></div>
-      </div>
 
-      <div class="c3d-composer-box">
-        <div id="chatReplyBanner" class="c3d-reply-banner hidden">
+        <!-- ساحة الرسائل بستايل الواتساب -->
+        <div id="chatMessagesStream" class="wa-messages-stage">
+          <div style="text-align:center; color:#54656f; font-weight:bold; padding:20px 8px;">جاري تحميل رسائل الدردشة...</div>
+        </div>
+
+        <!-- شريط الرد بالاقتباس -->
+        <div id="chatReplyBanner" class="c3d-reply-banner hidden clearfix">
           <button type="button" class="c3d-mini-btn del" style="float:left;" onclick="clearChatReply()" title="إلغاء الرد">
             <i class="fa-solid fa-xmark"></i>
           </button>
           <div>
-            <strong style="color:#3498db;"><i class="fa-solid fa-reply"></i> رد على <span id="replyTargetName"></span>:</strong>
-            <div id="replyTargetSnippet" style="margin-top:3px; color:#5d6d7e;"></div>
+            <strong style="color:#075e54;"><i class="fa-solid fa-reply"></i> رد على <span id="replyTargetName"></span>:</strong>
+            <div id="replyTargetSnippet" style="margin-top:3px; color:#54656f;"></div>
           </div>
-          <div class="clear"></div>
         </div>
 
-        <textarea id="chatMsgInput" class="c3d-chat-textarea" placeholder="اكتب رسالتك في الدردشة العامة هنا..." onkeydown="handleChatKeydown(event)"></textarea>
-
+        <!-- معاينة الصورة قبل الإرسال -->
         <div id="chatImgPreviewBox" class="hidden" style="margin:6px 0; position:relative; text-align:center;">
-          <img id="chatImgPreview" src="" alt="معاينة الصورة" style="max-width:100%; max-height:150px; border-radius:6px; border:2px solid #ffffff; box-shadow:0 4px 10px rgba(0,0,0,0.08);" />
+          <img id="chatImgPreview" src="" alt="معاينة الصورة" style="max-width:100%; max-height:140px; border-radius:6px; border:2px solid #ffffff; box-shadow:0 4px 10px rgba(0,0,0,0.1);" />
           <button type="button" class="btn-3d btn-danger" style="position:absolute; top:4px; left:4px; padding:4px 8px; font-size:10px; margin:0;" onclick="cancelChatImage()">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
 
-        <div class="c3d-tools-row">
-          <button type="button" id="chatSendBtn" class="c3d-send-btn" onclick="sendChatMessage()">
-            <i class="fa-solid fa-paper-plane"></i> إرسال
-          </button>
+        <!-- شريط الكتابة والإرسال -->
+        <div class="wa-compose-table">
+          <div class="wa-compose-btn-cell">
+            <button type="button" id="chatSendBtn" class="c3d-send-btn" onclick="sendChatMessage()" title="إرسال">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+          <div class="wa-compose-input-cell">
+            <textarea id="chatMsgInput" class="c3d-chat-textarea" placeholder="اكتب رسالتك هنا..." onkeydown="handleChatKeydown(event)"></textarea>
+          </div>
+        </div>
 
+        <!-- شريط الأدوات (الألوان، السمايلات، الصور، التنظيف) -->
+        <div class="c3d-tools-row clearfix">
           <div class="c3d-tool-btn" id="chatColorBtn" title="لون النص">
             <i class="fa-solid fa-palette" id="chatColorIcon"></i>
             <div class="c3d-popup-menu hidden" id="chatColorMenu">
-              <span class="c3d-color-dot" style="background:#2c3e50;" onclick="selectChatColor('#2c3e50')"></span>
-              <span class="c3d-color-dot" style="background:#3498db;" onclick="selectChatColor('#3498db')"></span>
+              <span class="c3d-color-dot" style="background:#111b21;" onclick="selectChatColor('#111b21')"></span>
+              <span class="c3d-color-dot" style="background:#075e54;" onclick="selectChatColor('#075e54')"></span>
+              <span class="c3d-color-dot" style="background:#128c7e;" onclick="selectChatColor('#128c7e')"></span>
+              <span class="c3d-color-dot" style="background:#0284c7;" onclick="selectChatColor('#0284c7')"></span>
               <span class="c3d-color-dot" style="background:#2980b9;" onclick="selectChatColor('#2980b9')"></span>
-              <span class="c3d-color-dot" style="background:#0d9488;" onclick="selectChatColor('#0d9488')"></span>
-              <span class="c3d-color-dot" style="background:#2ecc71;" onclick="selectChatColor('#2ecc71')"></span>
               <span class="c3d-color-dot" style="background:#e74c3c;" onclick="selectChatColor('#e74c3c')"></span>
               <span class="c3d-color-dot" style="background:#7c3aed;" onclick="selectChatColor('#7c3aed')"></span>
               <span class="c3d-color-dot" style="background:#9333ea;" onclick="selectChatColor('#9333ea')"></span>
@@ -461,30 +521,24 @@
             <i class="fa-solid fa-camera"></i>
           </a>
 
-          <a href="javascript:void(0)" id="adminClearChatBtn" class="c3d-tool-btn hidden" onclick="clearAllChatRoom()" title="تنظيف الدردشة (للإدارة)">
+          <a href="javascript:void(0)" id="adminClearChatBtn" class="c3d-tool-btn hidden" style="float:left; color:#e74c3c !important;" onclick="clearAllChatRoom()" title="تنظيف الدردشة (للإدارة)">
             <i class="fa-solid fa-broom"></i>
           </a>
-
-          <div class="clear"></div>
         </div>
-      </div>
-
-      <div id="chatMessagesStream">
-        <div class="c3d-glass-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">جاري تحميل رسائل الدردشة...</div>
       </div>
     </div>
 
     <div id="layout-footer"></div>
   </div>
 
-  <script type="module" src="layout.js"></script>
   <script type="module">
+    import SodfaLayout from "./layout.js";
     const { ref, push, set, get, remove, onValue } = SodfaLayout.dbRefs;
 
     let usersLiveMap = {};
     let onlineLiveMap = {};
     let messagesCache = [];
-    let selectedChatColor = "#2c3e50";
+    let selectedChatColor = "#111b21";
     let chosenChatImgFile = null;
     let replyContext = null;
 
@@ -552,8 +606,21 @@
     };
 
     window.previewChatImage = () => {
-      const file = document.getElementById("chatImgFile").files[0];
+      const input = document.getElementById("chatImgFile");
+      const file = input.files[0];
       if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
+        input.value = "";
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        SodfaLayout.showToast("حجم الصورة كبير جداً (الحد الأقصى 15MB)");
+        input.value = "";
+        return;
+      }
+
       chosenChatImgFile = file;
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -611,7 +678,7 @@
       const text = input.value.trim();
 
       if (!text && !chosenChatImgFile) {
-        alert("يرجى كتابة رسالة أو إرفاق صورة للإرسال");
+        SodfaLayout.showToast("يرجى كتابة رسالة أو إرفاق صورة للإرسال");
         return;
       }
 
@@ -641,16 +708,16 @@
         });
 
         input.value = "";
-        selectedChatColor = "#2c3e50";
-        input.style.color = "#2c3e50";
-        document.getElementById("chatColorIcon").style.color = "#3498db";
+        selectedChatColor = "#111b21";
+        input.style.color = "#111b21";
+        document.getElementById("chatColorIcon").style.color = "#075e54";
         clearChatReply();
         cancelChatImage();
       } catch (err) {
-        alert("تعذر إرسال الرسالة: " + err.message);
+        SodfaLayout.showToast("تعذر إرسال الرسالة: " + err.message);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> إرسال`;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`;
       }
     };
 
@@ -676,25 +743,27 @@
     window.deleteChatMessage = async (msgId) => {
       if (!confirm("هل تريد حذف هذه الرسالة؟")) return;
       await remove(ref(SodfaLayout.db, `publicChat/${msgId}`));
+      SodfaLayout.showToast("تم حذف الرسالة ✓");
     };
 
     window.clearAllChatRoom = async () => {
       if (!SodfaLayout.isAdmin()) return;
       if (!confirm("هل أنت متأكد من مسح جميع رسائل الدردشة العامة؟")) return;
       await remove(ref(SodfaLayout.db, "publicChat"));
+      SodfaLayout.showToast("تم تنظيف غرفة الدردشة ✓");
     };
 
     function startChatListeners() {
       onValue(ref(SodfaLayout.db, "users"), (snap) => {
         usersLiveMap = snap.val() || {};
         renderChatOnlineBar();
-        if (messagesCache.length) renderChatMessages();
+        if (messagesCache.length) renderChatMessages(false);
       });
 
       onValue(ref(SodfaLayout.db, "online"), (snap) => {
         onlineLiveMap = snap.val() || {};
         renderChatOnlineBar();
-        if (messagesCache.length) renderChatMessages();
+        if (messagesCache.length) renderChatMessages(false);
       });
 
       onValue(ref(SodfaLayout.db, "publicChat"), (snap) => {
@@ -707,8 +776,9 @@
             }
           });
         }
-        messagesCache.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-        renderChatMessages();
+        // ترتيب تصاعدي مثل الواتساب (الأحدث بالأسفل)
+        messagesCache.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+        renderChatMessages(true);
       });
     }
 
@@ -718,7 +788,7 @@
       document.getElementById("chatOnlineCount").innerText = uids.length;
 
       if (!uids.length) {
-        strip.innerHTML = `<span style="font-size:11px; color:#5d6d7e;">لا يوجد متصلون حالياً</span>`;
+        strip.innerHTML = `<span style="font-size:11px; color:#54656f;">لا يوجد متصلون حالياً</span>`;
         return;
       }
 
@@ -740,10 +810,10 @@
       strip.innerHTML = html;
     }
 
-    function renderChatMessages() {
+    function renderChatMessages(autoScroll) {
       const stream = document.getElementById("chatMessagesStream");
       if (!messagesCache.length) {
-        stream.innerHTML = `<div class="c3d-glass-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">غرفة الدردشة هادئة حالياً، ابدأ بالتحية!</div>`;
+        stream.innerHTML = `<div style="text-align:center; color:#54656f; font-weight:bold; padding:24px 8px;">غرفة الدردشة هادئة حالياً، ابدأ بالتحية!</div>`;
         return;
       }
 
@@ -772,51 +842,57 @@
         const snippetAttr = escapeHtmlSafe((m.text || "صورة مرفقة").substring(0, 75));
 
         html += `
-          <div class="c3d-msg-card ${isMine ? 'my-msg' : ''}">
-            <div>
-              <div style="float:left;">
-                <button type="button" class="c3d-mini-btn ${isLiked ? 'liked' : ''}" onclick="toggleChatMsgLike('${m.id}', '${uid}')" title="إعجاب">
-                  <i class="fa-solid fa-heart"></i> ${likesCount > 0 ? likesCount : ""}
-                </button>
-                <button type="button" class="c3d-mini-btn" data-author="${safeName}" data-snippet="${snippetAttr}" onclick="replyToChatMsg(this)" title="رد">
-                  <i class="fa-solid fa-reply"></i>
-                </button>
-                ${canDelete ? `
-                  <button type="button" class="c3d-mini-btn del" onclick="deleteChatMessage('${m.id}')" title="حذف">
-                    <i class="fa-solid fa-trash"></i>
-                  </button>
-                ` : ""}
-              </div>
+          <div class="wa-msg-row clearfix">
+            <div class="c3d-msg-card ${isMine ? 'my-msg' : ''}">
+              <div class="clearfix">
+                <a href="profile.html?uid=${uid}" class="c3d-msg-avatar-box">
+                  <img src="${liveAvatar}" alt="صورة" />
+                  ${isOnline ? `<span class="c3d-online-dot"></span>` : ""}
+                </a>
 
-              <a href="profile.html?uid=${uid}" class="c3d-msg-avatar-box">
-                <img src="${liveAvatar}" alt="صورة" />
-                ${isOnline ? `<span class="c3d-online-dot"></span>` : ""}
-              </a>
-
-              <div class="c3d-msg-header">
-                <a href="profile.html?uid=${uid}" class="c3d-author-name">${safeName}</a>
-                <span class="c3d-rank-badge ${rankCls}">${escapeHtmlSafe(liveRank)}</span>
-                <div class="c3d-msg-time">
-                  <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(m.timestamp)}
+                <div class="c3d-msg-header">
+                  <a href="profile.html?uid=${uid}" class="c3d-author-name">${safeName}</a>
+                  <span class="c3d-rank-badge ${rankCls}">${escapeHtmlSafe(liveRank)}</span>
                 </div>
               </div>
-              <div class="clear"></div>
-            </div>
 
-            ${m.replyToAuthor ? `
-              <div class="c3d-quote-well">
-                <strong style="color:#3498db;"><i class="fa-solid fa-reply"></i> رد على ${escapeHtmlSafe(m.replyToAuthor)}:</strong>
-                <span>${escapeHtmlSafe(m.replyToText || "")}</span>
+              ${m.replyToAuthor ? `
+                <div class="c3d-quote-well">
+                  <strong style="color:#075e54;"><i class="fa-solid fa-reply"></i> رد على ${escapeHtmlSafe(m.replyToAuthor)}:</strong>
+                  <span>${escapeHtmlSafe(m.replyToText || "")}</span>
+                </div>
+              ` : ""}
+
+              ${m.text ? `<div class="c3d-msg-body" style="color:${m.textColor || '#111b21'};">${safeTextHtml}</div>` : ""}
+              ${m.imageUrl ? `<img src="${m.imageUrl}" class="c3d-msg-photo" onclick="toggleChatImgZoom(this)" alt="صورة" loading="lazy" />` : ""}
+
+              <div class="wa-msg-footer clearfix">
+                <span class="c3d-msg-time">
+                  ${SodfaLayout.formatTime(m.timestamp)} ${isMine ? '<span class="wa-ticks-read">✓✓</span>' : ''}
+                </span>
+                <div>
+                  <button type="button" class="c3d-mini-btn ${isLiked ? 'liked' : ''}" onclick="toggleChatMsgLike('${m.id}', '${uid}')" title="إعجاب">
+                    <i class="fa-solid fa-heart"></i> ${likesCount > 0 ? likesCount : ""}
+                  </button>
+                  <button type="button" class="c3d-mini-btn" data-author="${safeName}" data-snippet="${snippetAttr}" onclick="replyToChatMsg(this)" title="رد">
+                    <i class="fa-solid fa-reply"></i>
+                  </button>
+                  ${canDelete ? `
+                    <button type="button" class="c3d-mini-btn del" onclick="deleteChatMessage('${m.id}')" title="حذف">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  ` : ""}
+                </div>
               </div>
-            ` : ""}
-
-            ${m.text ? `<div class="c3d-msg-body" style="color:${m.textColor || '#2c3e50'};">${safeTextHtml}</div>` : ""}
-            ${m.imageUrl ? `<img src="${m.imageUrl}" class="c3d-msg-photo" onclick="toggleChatImgZoom(this)" alt="صورة" />` : ""}
+            </div>
           </div>
         `;
       }
 
       stream.innerHTML = html;
+      if (autoScroll) {
+        stream.scrollTop = stream.scrollHeight;
+      }
     }
   </script>
 </body>
