@@ -1144,6 +1144,7 @@
           timestamp: Date.now()
         });
 
+        await SodfaLayout.addPoints(20);
         document.getElementById("tTitle").value = "";
         document.getElementById("tBody").value = "";
         selectedTopicColor = "#2c3e50";
@@ -1256,7 +1257,7 @@
               <div class="f3d-topic-info">
                 <a href="topic.html?id=${t.id}" class="f3d-topic-link">${escapeHtmlSafe(t.title || t.subject || "موضوع بدون عنوان")}</a>
                 <div class="f3d-detail-line">
-                  <a href="profile.html?uid=${uid}" style="color:#2980b9; text-decoration:none; font-weight:800;">${escapeHtmlSafe(liveAuthor)}</a>
+                  <a href="profile.html?uid=${uid}" style="color:#2980b9; text-decoration:none; font-weight:800; ${SodfaLayout.getNameColorStyle(liveU.points)}">${escapeHtmlSafe(liveAuthor)} ${SodfaLayout.renderOrangeBadge(liveU.points)}</a>
                   <span class="f3d-rank-tag ${getForumRankClass(liveRank)}">${escapeHtmlSafe(liveRank)}</span>
                 </div>
                 <div class="f3d-detail-line">

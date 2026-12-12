@@ -598,6 +598,7 @@
 
       if (!file.type.startsWith("image/")) {
         SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
+        await SodfaLayout.addPoints(2);
         input.value = "";
         return;
       }
@@ -836,7 +837,7 @@
                 </a>
 
                 <div class="c3d-msg-header">
-                  <a href="profile.html?uid=${uid}" class="c3d-author-name">${safeName}</a>
+                  <a href="profile.html?uid=${uid}" class="c3d-author-name" style="${SodfaLayout.getNameColorStyle(liveU.points)}">${safeName} ${SodfaLayout.renderOrangeBadge(liveU.points)}</a>
                   <span class="c3d-rank-badge ${rankCls}">${escapeHtmlSafe(liveRank)}</span>
                 </div>
               </div>

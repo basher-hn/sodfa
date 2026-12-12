@@ -614,6 +614,9 @@
       <div id="activeChatView" class="wa-glass-card hidden">
         <div class="wa-room-header clearfix">
           <div class="wa-top-actions">
+            <button type="button" id="chatBlockBtn" class="wa-icon-btn" style="color:#e11d48;" onclick="toggleBlockPartner()" title="حظر المستخدم">
+              <i class="fa-solid fa-ban"></i>
+            </button>
             <button type="button" class="wa-icon-btn" onclick="backToThreadsList()" title="رجوع">
               <i class="fa-solid fa-arrow-left"></i>
             </button>
@@ -642,7 +645,10 @@
           </button>
         </div>
 
+        <div id="pmBlockedBanner" class="status-banner hidden" style="color:#e11d48; margin:6px 0;"></div>
+
         <!-- شريط الإرسال السفلي -->
+        <div id="pmComposeWrapper">
         <div class="wa-compose-table">
           <div class="wa-compose-btn-cell">
             <button type="button" id="pmSendBtn" class="wa-btn-3d" onclick="sendPrivateMessage()" title="إرسال">
@@ -650,7 +656,7 @@
             </button>
           </div>
           <div class="wa-compose-input-cell">
-            <input type="text" id="privateMsgInput" class="wa-input" placeholder="اكتب رسالة..." onkeydown="handlePmKeydown(event)">
+            <input type="text" id="privateMsgInput" class="wa-input" placeholder="اكتب رسالة..." oninput="handlePmTyping()" onkeydown="handlePmKeydown(event)">
           </div>
         </div>
 
@@ -676,6 +682,7 @@
           <button type="button" class="pm-tool-btn" onclick="document.getElementById('pmImageFile').click()" title="إرسال صورة">
             <i class="fa-solid fa-camera"></i>
           </button>
+        </div>
         </div>
       </div>
 
@@ -742,7 +749,7 @@
 
   <script type="module">
     import SodfaLayout from "./layout.js";
-    const { ref, set, push, get, update, remove, onValue } = SodfaLayout.dbRefs;
+    const { ref, set, push, get, update, remove, onValue, onDisconnect } = SodfaLayout.dbRefs;
 
     let allUsersMap = {};
     let onlineMap = {};
@@ -757,6 +764,13 @@
     let pmLongPressTimer = null;
     let threadLongPressTimer = null;
     let suppressNextThreadClick = false;
+    let typingUnsub = null;
+    let myBlockUnsub = null;
+    let partnerBlockUnsub = null;
+    let isPartnerTyping = false;
+    let iBlockedPartner = false;
+    let partnerBlockedMe = false;
+    let typingClearTimer = null;
 
     SodfaLayout.init({
       pageType: "app",
@@ -866,10 +880,73 @@
       document.getElementById("chatPartnerOnlineDot").classList.toggle("hidden", !isOnline);
       const stEl = document.getElementById("chatPartnerStatusText");
       if (stEl) {
-        stEl.innerHTML = isOnline
-          ? `<i class="fa-solid fa-circle" style="color:#86efac; font-size:8px;"></i> متصل الآن`
-          : `غير متصل حالياً`;
+        if (isPartnerTyping && !iBlockedPartner && !partnerBlockedMe) {
+          stEl.innerHTML = `<i class="fa-solid fa-pen-nib fa-fade" style="color:#fde047; font-size:10px; margin-left:4px;"></i> <strong style="color:#fef08a;">جاري الكتابة...</strong>`;
+        } else {
+          stEl.innerHTML = isOnline
+            ? `<i class="fa-solid fa-circle" style="color:#86efac; font-size:8px;"></i> متصل الآن`
+            : `غير متصل حالياً`;
+        }
       }
+    }
+
+    function updateBlockUI() {
+      const composeWrap = document.getElementById("pmComposeWrapper");
+      const banner = document.getElementById("pmBlockedBanner");
+      const blockBtn = document.getElementById("chatBlockBtn");
+      if (!composeWrap || !banner) return;
+
+      if (blockBtn) {
+        blockBtn.classList.toggle("hidden", currentPartnerUid === SodfaLayout.ADMIN_UID);
+        blockBtn.title = iBlockedPartner ? "فك الحظر" : "حظر المستخدم";
+        blockBtn.style.color = iBlockedPartner ? "#059669" : "#e11d48";
+        blockBtn.innerHTML = iBlockedPartner ? `<i class="fa-solid fa-unlock"></i>` : `<i class="fa-solid fa-ban"></i>`;
+      }
+
+      if (iBlockedPartner) {
+        composeWrap.classList.add("hidden");
+        banner.classList.remove("hidden");
+        banner.innerHTML = `<i class="fa-solid fa-ban"></i> لقد قمت بحظر هذا المستخدم. <button type="button" class="btn-3d btn-emerald" style="padding:4px 10px; font-size:11px; margin-right:6px;" onclick="toggleBlockPartner()">فك الحظر</button>`;
+      } else if (partnerBlockedMe) {
+        composeWrap.classList.add("hidden");
+        banner.classList.remove("hidden");
+        banner.innerHTML = `<i class="fa-solid fa-ban"></i> لا يمكنك إرسال رسائل لهذا المستخدم حالياً.`;
+      } else {
+        composeWrap.classList.remove("hidden");
+        banner.classList.add("hidden");
+      }
+    }
+
+    window.toggleBlockPartner = async () => {
+      if (!currentPartnerUid) return;
+      const pInfo = allUsersMap[currentPartnerUid] || {};
+      const pName = pInfo.name || "هذا العضو";
+      if (iBlockedPartner) {
+        await SodfaLayout.unblockUser(currentPartnerUid, pName);
+      } else {
+        await SodfaLayout.blockUser(currentPartnerUid, pName);
+      }
+    };
+
+    window.handlePmTyping = () => {
+      if (!currentPartnerUid || iBlockedPartner || partnerBlockedMe) return;
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, currentPartnerUid].sort().join("_");
+      const myTypingRef = ref(SodfaLayout.db, `typingStatus/${roomId}/${myUid}`);
+      set(myTypingRef, true).catch(() => {});
+      onDisconnect(myTypingRef).remove();
+      clearTimeout(typingClearTimer);
+      typingClearTimer = setTimeout(() => {
+        remove(myTypingRef).catch(() => {});
+      }, 2400);
+    };
+
+    function clearMyTypingNow() {
+      clearTimeout(typingClearTimer);
+      if (!currentPartnerUid || !SodfaLayout.currentUser) return;
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, currentPartnerUid].sort().join("_");
+      remove(ref(SodfaLayout.db, `typingStatus/${roomId}/${myUid}`)).catch(() => {});
     }
 
     async function loadUsersDirectory() {
@@ -999,8 +1076,8 @@
             </div>
 
             <div class="wa-chat-info">
-              <div class="wa-chat-name">
-                ${escapeHtmlSafe(pName)}
+              <div class="wa-chat-name" style="${SodfaLayout.getNameColorStyle(pInfo.points)}">
+                ${escapeHtmlSafe(pName)} ${SodfaLayout.renderOrangeBadge(pInfo.points)}
                 <span class="pm-rank-pill ${getPmRankClass(pRank)}">${escapeHtmlSafe(pRank)}</span>
               </div>
               <div class="wa-chat-preview">${previewText}</div>
@@ -1065,14 +1142,35 @@
 
     /* ===== فتح المحادثة المباشرة ===== */
     window.openChatWithUser = (partnerUid) => {
-      if (activeChatUnsub) {
-        activeChatUnsub();
-        activeChatUnsub = null;
-      }
+      clearMyTypingNow();
+      if (activeChatUnsub) { activeChatUnsub(); activeChatUnsub = null; }
+      if (typingUnsub) { typingUnsub(); typingUnsub = null; }
+      if (myBlockUnsub) { myBlockUnsub(); myBlockUnsub = null; }
+      if (partnerBlockUnsub) { partnerBlockUnsub(); partnerBlockUnsub = null; }
+      isPartnerTyping = false;
+      iBlockedPartner = false;
+      partnerBlockedMe = false;
 
       currentPartnerUid = partnerUid;
       const myUid = SodfaLayout.currentUser.uid;
       const roomId = [myUid, partnerUid].sort().join("_");
+
+      typingUnsub = onValue(ref(SodfaLayout.db, `typingStatus/${roomId}/${partnerUid}`), (tSnap) => {
+        isPartnerTyping = !!(tSnap.exists() && tSnap.val());
+        updateActivePartnerStatus();
+      });
+
+      myBlockUnsub = onValue(ref(SodfaLayout.db, `blocks/${myUid}/${partnerUid}`), (bSnap) => {
+        iBlockedPartner = !!(bSnap.exists() && bSnap.val());
+        updateBlockUI();
+        updateActivePartnerStatus();
+      });
+
+      partnerBlockUnsub = onValue(ref(SodfaLayout.db, `blocks/${partnerUid}/${myUid}`), (bSnap) => {
+        partnerBlockedMe = !!(bSnap.exists() && bSnap.val());
+        updateBlockUI();
+        updateActivePartnerStatus();
+      });
 
       const pInfo = allUsersMap[partnerUid] || { name: "مشترك", avatar: "male.jpg", rank: "عضو" };
       const pRank = partnerUid === SodfaLayout.ADMIN_UID ? (pInfo.rank || "مدير الموقع") : (pInfo.rank || "عضو");
@@ -1151,10 +1249,12 @@
     };
 
     window.backToThreadsList = () => {
-      if (activeChatUnsub) {
-        activeChatUnsub();
-        activeChatUnsub = null;
-      }
+      clearMyTypingNow();
+      if (activeChatUnsub) { activeChatUnsub(); activeChatUnsub = null; }
+      if (typingUnsub) { typingUnsub(); typingUnsub = null; }
+      if (myBlockUnsub) { myBlockUnsub(); myBlockUnsub = null; }
+      if (partnerBlockUnsub) { partnerBlockUnsub(); partnerBlockUnsub = null; }
+      isPartnerTyping = false;
       currentPartnerUid = null;
       cancelPmImage();
       document.getElementById("activeChatView").classList.add("hidden");
@@ -1165,7 +1265,8 @@
     };
 
     window.sendPrivateMessage = async () => {
-      if (!currentPartnerUid) return;
+      if (!currentPartnerUid || iBlockedPartner || partnerBlockedMe) return;
+      clearMyTypingNow();
       const input = document.getElementById("privateMsgInput");
       const text = input.value.trim();
       if (!text && !chosenPmImageFile) return;

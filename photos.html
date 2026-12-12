@@ -494,7 +494,8 @@
         statusEl.classList.add("hidden");
         document.getElementById("uploadFormSection").classList.add("hidden");
         document.getElementById("uploadedResultSection").classList.remove("hidden");
-        SodfaLayout.showToast("تم رفع الصورة بنجاح ✓");
+        await SodfaLayout.addPoints(10);
+        SodfaLayout.showToast("تم رفع الصورة (+10 نقاط) ✓");
       } catch (err) {
         btn.disabled = false;
         statusEl.innerText = "حدث خطأ أثناء رفع الصورة: " + err.message;

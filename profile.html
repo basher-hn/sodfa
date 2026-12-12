@@ -596,6 +596,9 @@
               <span class="profile-info-pill" id="profileGenderBadge">
                 <i class="fa-solid fa-mars"></i> ذكر
               </span>
+              <span class="profile-info-pill" id="profilePointsBadge" style="color:#ea580c;">
+                <i class="fa-solid fa-star" style="color:#f59e0b;"></i> 0 نقطة
+              </span>
             </div>
           </div>
         </div>
@@ -683,6 +686,7 @@
     let viewedUid = null;
     let viewedProfile = null;
     let friendStatus = "none"; // "none" | "pending_sent" | "pending_received" | "accepted"
+    let isBlockedByMe = false;
     let usersLiveMap = {};
     let onlineLiveMap = {};
     let viewedFriendsCache = [];
@@ -788,6 +792,7 @@
         loadUserProfileData();
         listenToGlobalMaps();
         listenToFriendshipStatus();
+        listenToBlockStatus();
         loadUserPosts();
         loadUserPhotos();
         loadUserTopics();
@@ -875,7 +880,12 @@
           flagEmoji = detected.flag;
         }
 
-        document.getElementById("profileDisplayName").innerText = viewedProfile.name || "مشترك";
+        const pts = Number(viewedProfile.points) || 0;
+        const nameEl = document.getElementById("profileDisplayName");
+        nameEl.innerHTML = `${escapeHtmlSafe(viewedProfile.name || "مشترك")} ${SodfaLayout.renderOrangeBadge(pts)}`;
+        nameEl.style.color = SodfaLayout.isRedName(pts) ? "#e11d48" : "#0f172a";
+        const ptsBadge = document.getElementById("profilePointsBadge");
+        if (ptsBadge) ptsBadge.innerHTML = `<i class="fa-solid fa-star" style="color:#f59e0b;"></i> ${pts} نقطة`;
 
         const displayRank = viewedUid === SodfaLayout.ADMIN_UID
           ? (viewedProfile.rank || "مدير الموقع")
@@ -906,6 +916,24 @@
         renderProfileButtons(isOwnProfile);
       });
     }
+
+    function listenToBlockStatus() {
+      const myUid = SodfaLayout.currentUser.uid;
+      if (viewedUid === myUid) return;
+      onValue(ref(SodfaLayout.db, `blocks/${myUid}/${viewedUid}`), (snap) => {
+        isBlockedByMe = !!(snap.exists() && snap.val());
+        renderProfileButtons(false);
+      });
+    }
+
+    window.toggleProfileBlock = async () => {
+      if (!viewedProfile) return;
+      if (isBlockedByMe) {
+        await SodfaLayout.unblockUser(viewedUid, viewedProfile.name);
+      } else {
+        await SodfaLayout.blockUser(viewedUid, viewedProfile.name);
+      }
+    };
 
     function listenToFriendshipStatus() {
       const myUid = SodfaLayout.currentUser.uid;
@@ -966,11 +994,18 @@
         `;
       }
 
+      const blockBtnHtml = (viewedUid !== SodfaLayout.ADMIN_UID) ? `
+        <button type="button" class="btn-3d ${isBlockedByMe ? 'btn-emerald' : 'btn-danger'}" style="padding: 8px 10px; margin: 2px;" onclick="toggleProfileBlock()">
+          <i class="fa-solid ${isBlockedByMe ? 'fa-unlock' : 'fa-ban'}"></i> ${isBlockedByMe ? 'فك الحظر' : 'حظر'}
+        </button>
+      ` : "";
+
       box.innerHTML = `
         <a href="messages.html?uid=${viewedUid}" class="btn-3d" style="padding: 8px 12px; margin: 2px;">
           <i class="fa-solid fa-envelope"></i> مراسلة خاصة
         </a>
         ${friendBtnHtml}
+        ${blockBtnHtml}
         ${SodfaLayout.isAdmin() ? `
           <a href="admin.html" class="btn-3d btn-amber" style="padding: 8px 10px; margin: 2px;" title="لوحة الإدارة">
             <i class="fa-solid fa-shield-halved"></i> الإدارة

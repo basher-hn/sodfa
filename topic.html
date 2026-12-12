@@ -1117,7 +1117,7 @@
               ${isOnline ? `<span class="t3d-online-dot"></span>` : ""}
             </a>
             <div style="overflow:hidden; padding-top:2px;">
-              <a href="profile.html?uid=${uid}" style="font-size:14px; font-weight:900; color:#2980b9; text-decoration:none;">${escapeHtmlSafe(liveAuthor)}</a>
+              <a href="profile.html?uid=${uid}" style="font-size:14px; font-weight:900; color:#2980b9; text-decoration:none; ${SodfaLayout.getNameColorStyle(liveU.points)}">${escapeHtmlSafe(liveAuthor)} ${SodfaLayout.renderOrangeBadge(liveU.points)}</a>
               <span class="t3d-rank-pill ${getTopicRankClass(liveRank)}" style="margin-right:4px;">${escapeHtmlSafe(liveRank)}</span>
               <div style="margin-top:4px; font-size:10.5px; color:#5d6d7e; font-weight:700;">
                 <i class="fa-regular fa-clock" style="color:#3498db;"></i> ${SodfaLayout.formatTime(t.timestamp)}
@@ -1344,6 +1344,7 @@
           );
         }
 
+        await SodfaLayout.addPoints(8);
         inp.value = "";
         selectedReplyColor = "#2c3e50";
         inp.style.color = "#2c3e50";
@@ -1399,7 +1400,7 @@
                 ${isOnline ? `<span class="t3d-online-dot"></span>` : ""}
               </a>
               <div style="overflow:hidden; padding-top:2px;">
-                <a href="profile.html?uid=${uid}" style="font-size:13.5px; font-weight:900; color:#2980b9; text-decoration:none;">${escapeHtmlSafe(liveAuthor)}</a>
+                <a href="profile.html?uid=${uid}" style="font-size:13.5px; font-weight:900; color:#2980b9; text-decoration:none; ${SodfaLayout.getNameColorStyle(liveU.points)}">${escapeHtmlSafe(liveAuthor)} ${SodfaLayout.renderOrangeBadge(liveU.points)}</a>
                 <span class="t3d-rank-pill ${getTopicRankClass(liveRank)}" style="margin-right:4px;">${escapeHtmlSafe(liveRank)}</span>
                 <div style="font-size:10px; color:#5d6d7e; font-weight:700; margin-top:2px;">
                   <i class="fa-regular fa-clock" style="color:#3498db;"></i> ${SodfaLayout.formatTime(r.timestamp)}

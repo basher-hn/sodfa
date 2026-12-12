@@ -526,6 +526,7 @@
           rank: displayRank,
           city: prof.city || "العراق",
           gender: gender,
+          points: prof.points || 0,
           bio: prof.bio || "متواجد حالياً في صدفة حلوة",
           lastSeen: onData.lastSeen || Date.now()
         });
@@ -600,7 +601,7 @@
               <div class="on3d-user-details">
                 <div>
                   <span class="on3d-rank-tag ${rankCls}">${escapeHtmlSafe(u.rank)}</span>
-                  <a href="profile.html?uid=${u.uid}" class="on3d-user-link">${escapeHtmlSafe(u.name)}</a>
+                  <a href="profile.html?uid=${u.uid}" class="on3d-user-link" style="${SodfaLayout.getNameColorStyle(u.points)}">${escapeHtmlSafe(u.name)} ${SodfaLayout.renderOrangeBadge(u.points)}</a>
                 </div>
                 <div class="on3d-sub-line">
                   <span class="on3d-sub-chip">

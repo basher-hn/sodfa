@@ -63,7 +63,7 @@ const SodfaLayout = {
   auth,
   db,
   ADMIN_UID,
-  dbRefs: { ref, set, get, push, update, remove, onValue },
+  dbRefs: { ref, set, get, push, update, remove, onValue, onDisconnect },
   authHelpers: { sendPasswordResetEmail },
   currentUser: null,
   userProfile: null,
@@ -96,6 +96,87 @@ const SodfaLayout = {
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  },
+
+  /* ===== نظام النقاط وأوسمة البرتقال ===== */
+  getOrangeLevel: function (points) {
+    const pts = Math.max(0, Number(points) || 0);
+    const fullOranges = Math.floor(pts / 1500);
+    const isVipOrange = fullOranges >= 5;
+    const rem = pts % 1500;
+    let slices = 0;
+    if (rem >= 1250) slices = 5;
+    else if (rem >= 1000) slices = 4;
+    else if (rem >= 750) slices = 3;
+    else if (rem >= 500) slices = 2;
+    else if (rem >= 240) slices = 1;
+    return { points: pts, fullOranges, slices, isVipOrange };
+  },
+
+  isRedName: function (points) {
+    return (Number(points) || 0) >= 7500;
+  },
+
+  getNameColorStyle: function (points) {
+    return this.isRedName(points) ? 'color: #e11d48 !important;' : '';
+  },
+
+  renderOrangeBadge: function (points) {
+    const info = this.getOrangeLevel(points);
+    if (info.points < 240) return "";
+
+    const sliceSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="15" height="15" title="شيف برتقال (${info.points} نقطة)"><path d="M3 14C3 18.97 7.03 23 12 23C16.97 23 21 18.97 21 14H3Z" fill="#ff8c00" stroke="#ea580c" stroke-width="1.5"/><path d="M5.5 14.8C6.3 18.2 8.9 20.5 12 20.5C15.1 20.5 17.7 18.2 18.5 14.8H5.5Z" fill="#ffb347"/><line x1="12" y1="14.5" x2="12" y2="20.5" stroke="#fff7ed" stroke-width="1.2"/><line x1="12" y1="14.5" x2="7.5" y2="18.8" stroke="#fff7ed" stroke-width="1.1"/><line x1="12" y1="14.5" x2="16.5" y2="18.8" stroke="#fff7ed" stroke-width="1.1"/></svg>`;
+
+    const fullSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="16" height="16" title="برتقالة كاملة (${info.points} نقطة)"><circle cx="12" cy="13.5" r="8.5" fill="url(#orgGrad)" stroke="#ea580c" stroke-width="1.2"/><defs><radialGradient id="orgGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffd066"/><stop offset="55%" stop-color="#ff8c00"/><stop offset="100%" stop-color="#ea580c"/></radialGradient></defs><path d="M12 5C12 3 13.8 1.5 16 2C15.5 4 14 5.2 12 5Z" fill="#22c55e"/><path d="M12 5V3.5" stroke="#15803d" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+
+    const vipSvg = `<svg class="orange-badge-svg orange-vip-glow" viewBox="0 0 24 24" width="19" height="19" title="برتقالة VIP (${info.points} نقطة)"><circle cx="12" cy="13.5" r="9" fill="#ff7b00" stroke="#e11d48" stroke-width="1.6"/><path d="M12 4.5C12 2.5 14 1 16.5 1.8C15.8 3.8 14.2 5 12 4.5Z" fill="#16a34a"/><text x="12" y="17.2" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="900" font-family="Arial, sans-serif">V</text></svg>`;
+
+    let html = `<span class="orange-badges-wrap" title="النقاط: ${info.points}">`;
+    if (info.isVipOrange) {
+      html += vipSvg;
+    } else {
+      for (let i = 0; i < info.fullOranges; i++) html += fullSvg;
+      for (let j = 0; j < info.slices; j++) html += sliceSvg;
+    }
+    html += `</span>`;
+    return html;
+  },
+
+  addPoints: async function (amount) {
+    if (!this.currentUser || !amount) return;
+    const uid = this.currentUser.uid;
+    try {
+      const ptsRef = ref(db, `users/${uid}/points`);
+      const snap = await get(ptsRef);
+      const current = snap.exists() ? (Number(snap.val()) || 0) : 0;
+      const updated = current + Number(amount);
+      await set(ptsRef, updated);
+      if (this.userProfile) this.userProfile.points = updated;
+    } catch (e) {
+      console.error("Add points error:", e);
+    }
+  },
+
+  /* ===== نظام الحظر بين المستخدمين ===== */
+  blockUser: async function (targetUid, targetName) {
+    if (!this.currentUser || !targetUid || targetUid === this.currentUser.uid) return false;
+    if (targetUid === ADMIN_UID) {
+      this.showToast("لا يمكن حظر مدير الموقع");
+      return false;
+    }
+    if (!confirm(`هل تريد حظر (${targetName || "هذا العضو"}) ومنعه من مراسلتك؟`)) return false;
+    const myUid = this.currentUser.uid;
+    await set(ref(db, `blocks/${myUid}/${targetUid}`), true);
+    this.showToast(`تم حظر (${targetName || "العضو"}) بنجاح ✓`);
+    return true;
+  },
+
+  unblockUser: async function (targetUid, targetName) {
+    if (!this.currentUser || !targetUid) return false;
+    const myUid = this.currentUser.uid;
+    await remove(ref(db, `blocks/${myUid}/${targetUid}`));
+    this.showToast(`تم فك الحظر عن (${targetName || "العضو"}) ✓`);
+    return true;
   },
 
   normalizeHex: function (hex) {
@@ -1401,6 +1482,27 @@ const SodfaLayout = {
           font-weight: 700;
           color: #64748b;
         }
+
+        .orange-badges-wrap {
+          display: inline-block;
+          vertical-align: middle;
+          margin: 0 3px;
+          line-height: 1;
+        }
+
+        .orange-badge-svg {
+          display: inline-block;
+          vertical-align: middle;
+          margin: 0 1px;
+        }
+
+        .orange-vip-glow {
+          filter: drop-shadow(0 0 4px rgba(225, 29, 72, 0.55));
+        }
+
+        .vip-red-name {
+          color: #e11d48 !important;
+        }
       `;
       document.head.appendChild(style);
     }
@@ -1860,7 +1962,7 @@ const SodfaLayout = {
               <span class="app-avatar-dot"></span>
             </div>
             <div class="app-user-meta">
-              <span class="app-user-title">${userName}</span>
+              <span class="app-user-title" style="${this.getNameColorStyle(this.userProfile ? this.userProfile.points : 0)}">${userName} ${this.renderOrangeBadge(this.userProfile ? this.userProfile.points : 0)}</span>
               <span class="app-user-rank-tag">
                 <i class="fa-solid fa-crown" style="font-size: 9px;"></i> ${userRank}
               </span>
@@ -2214,6 +2316,7 @@ const SodfaLayout = {
         bio: "مرحباً بكم في ملفي الشخصي على موقع صدفة حلوة",
         city: "العراق",
         rank: assignedRank,
+        points: 0,
         banned: false,
         createdAt: Date.now()
       };

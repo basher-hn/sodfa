@@ -1460,7 +1460,8 @@
         document.getElementById("postColorActiveIcon").style.color = "#0284c7";
         cancelPostImage();
         document.getElementById("publisherBody").classList.add("hidden");
-        SodfaLayout.showToast("تم نشر المنشور بنجاح ✓");
+        await SodfaLayout.addPoints(15);
+        SodfaLayout.showToast("تم نشر المنشور (+15 نقطة) ✓");
       } catch (e) {
         SodfaLayout.showToast("تعذر النشر: " + e.message);
       } finally {
@@ -2050,6 +2051,7 @@
           timestamp: Date.now()
         });
 
+        await SodfaLayout.addPoints(5);
         if (input) input.value = "";
         cancelCommentImage(postId);
 
