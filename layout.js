@@ -1,5 +1,5 @@
 /* layout.js - المحرك المركزي لموقع صدفة حلوة */
-/* ستايل Neumorphism 3D الزجاجي اللامع بهوية تطبيقات الهواتف الذكية */
+/* ستايل Glass 3D الزجاجي اللامع الموحد بهوية تطبيقات الهواتف الذكية */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -71,8 +71,13 @@ const SodfaLayout = {
   isRegistering: false,
   onReadyCallback: null,
   selectedOldColor: DEFAULT_SEVEN_COLORS[0],
-  selectedNewColor: "#3498DB",
+  selectedNewColor: "#0284C7",
   deferredInstallPrompt: null,
+  _listenersStarted: false,
+  _unreadNotifCount: 0,
+  _unreadMsgCount: 0,
+  _pendingFriendReqCount: 0,
+  _pinnedAnnouncementData: null,
 
   navItems: [
     { key: "home", label: "الرئيسية", icon: "fa-house", url: "index.html" },
@@ -129,8 +134,6 @@ const SodfaLayout = {
   applyColorReplacementsToPage: function () {
     const colorMap = SodfaLayout.loadColorMap();
     const cC1 = colorMap["#C1E0C8"] || "#C1E0C8";
-    const cDE = colorMap["#DEE9DF"] || "#DEE9DF";
-    const cE3 = colorMap["#E3EBFA"] || "#E3EBFA";
     const c71 = colorMap["#71ADB7"] || "#71ADB7";
     const c8A = colorMap["#8A8EA9"] || "#8A8EA9";
 
@@ -152,7 +155,7 @@ const SodfaLayout = {
       colorMap["#09A8EC"] !== "#09A8EC" ? colorMap["#09A8EC"] :
       colorMap["#909CF9"] !== "#909CF9" ? colorMap["#909CF9"] :
       colorMap["#71ADB7"] !== "#71ADB7" ? colorMap["#71ADB7"] :
-      colorMap["#8A8EA9"] !== "#8A8EA9" ? colorMap["#8A8EA9"] : "#3498db";
+      colorMap["#8A8EA9"] !== "#8A8EA9" ? colorMap["#8A8EA9"] : "#0284c7";
 
     const accentSoft =
       colorMap["#E3EBFA"] !== "#E3EBFA" ? colorMap["#E3EBFA"] :
@@ -193,6 +196,8 @@ const SodfaLayout = {
       .up3d-gloss-header,
       .up3d-tab-btn.active,
       .up3d-mini-btn,
+      .admin-hero-banner,
+      .admin-tab-btn.active,
       .page-nav-btn:not(:disabled),
       .feed-divider-bar,
       .pub-plus-badge {
@@ -218,6 +223,7 @@ const SodfaLayout = {
       .uf3d-friend-card,
       .up3d-glass-panel,
       .up3d-photo-card,
+      .admin-item-card,
       .post-card,
       .online-panel-3d,
       .pub-trigger-card,
@@ -232,6 +238,7 @@ const SodfaLayout = {
       .on3d-user-card,
       .c3d-msg-card,
       .uf3d-friend-card,
+      .admin-item-card,
       .post-card {
         border-right-color: ${accentPrimary} !important;
       }
@@ -279,7 +286,7 @@ const SodfaLayout = {
     if (!document.querySelector('meta[name="theme-color"]')) {
       const tMeta = document.createElement("meta");
       tMeta.name = "theme-color";
-      tMeta.content = "#3498db";
+      tMeta.content = "#0284c7";
       document.head.appendChild(tMeta);
     }
 
@@ -372,16 +379,16 @@ const SodfaLayout = {
       style.textContent = `
         :root {
           --color-ice: #eef2f7;
-          --color-ice-glow: #3498db;
+          --color-ice-glow: #0284c7;
           --color-gray-silver: #d1d9e6;
-          --color-gray-dark: #5d6d7e;
+          --color-gray-dark: #64748b;
           --color-white: #ffffff;
-          --color-ink: #2c3e50;
-          --color-ink-light: #34495e;
-          --color-ink-navy: #3498db;
-          --glass-bg: #eef2f7;
-          --glass-border: 1px solid rgba(255, 255, 255, 0.85);
-          --glass-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+          --color-ink: #0f172a;
+          --color-ink-light: #334155;
+          --color-ink-navy: #0284c7;
+          --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(235, 245, 255, 0.88));
+          --glass-border: 1px solid rgba(255, 255, 255, 0.96);
+          --glass-shadow: 0 14px 30px rgba(15, 23, 42, 0.08), 0 4px 10px rgba(2, 132, 199, 0.12), inset 0 2px 2px #ffffff;
         }
 
         * {
@@ -395,7 +402,7 @@ const SodfaLayout = {
 
         body {
           margin: 0;
-          padding: 4px 6px 76px 6px;
+          padding: 4px 6px 78px 6px;
           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
           background: linear-gradient(135deg, #e8f1fb 0%, #f4f8fd 50%, #e1eef9 100%);
           color: #0f172a;
@@ -413,7 +420,7 @@ const SodfaLayout = {
           left: 0;
           width: 100%;
           height: 100%;
-          background: #eef2f7;
+          background: linear-gradient(135deg, #e8f1fb 0%, #f4f8fd 50%, #e1eef9 100%);
           z-index: 99999;
           text-align: center;
           padding-top: 34vh;
@@ -422,12 +429,12 @@ const SodfaLayout = {
 
         .sodfa-splash-card {
           display: inline-block;
-          background: #eef2f7;
-          border: 1px solid rgba(255, 255, 255, 0.92);
-          border-radius: 6px;
-          padding: 18px 28px;
+          background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.9));
+          border: 1px solid rgba(255, 255, 255, 0.96);
+          border-radius: 16px;
+          padding: 20px 30px;
           margin: 6px;
-          box-shadow: 8px 8px 18px #d1d9e6, -8px -8px 18px #ffffff;
+          box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1), inset 0 2px 2px #ffffff;
         }
 
         .sodfa-splash-logo {
@@ -435,24 +442,24 @@ const SodfaLayout = {
           width: 54px;
           height: 54px;
           line-height: 54px;
-          border-radius: 6px;
-          background: linear-gradient(135deg, #3498db 0%, #2471a3 100%);
+          border-radius: 14px;
+          background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff;
           font-size: 24px;
           margin-bottom: 8px;
-          box-shadow: 0 6px 16px rgba(52, 152, 219, 0.35);
+          box-shadow: 0 8px 18px rgba(2, 132, 199, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.6);
         }
 
         .sodfa-splash-title {
           font-size: 18px;
           font-weight: 900;
-          color: #1e293b;
+          color: #0f172a;
         }
 
         .sodfa-splash-sub {
           font-size: 11px;
           font-weight: 700;
-          color: #5d6d7e;
+          color: #64748b;
           margin-top: 4px;
         }
 
@@ -461,15 +468,15 @@ const SodfaLayout = {
           top: 14px;
           left: 50%;
           transform: translateX(-50%);
-          background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
+          background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          border-radius: 6px;
-          padding: 8px 14px;
+          border: 1px solid rgba(255, 255, 255, 0.8);
+          border-radius: 12px;
+          padding: 9px 16px;
           font-size: 12px;
           font-weight: 800;
           z-index: 99998;
-          box-shadow: 0 6px 18px rgba(41, 128, 185, 0.38);
+          box-shadow: 0 8px 20px rgba(2, 132, 199, 0.38);
           max-width: 90%;
           text-align: center;
         }
@@ -489,7 +496,7 @@ const SodfaLayout = {
           display: none !important;
         }
 
-        /* التصميم الزجاجي المجسم 3D العصري */
+        /* التصميم الزجاجي المجسم 3D العصري الموحد */
         .glass-box {
           background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
           backdrop-filter: blur(18px);
@@ -504,7 +511,7 @@ const SodfaLayout = {
             inset 0 2px 2px #ffffff;
         }
 
-        /* ===== هيدر زجاجي فاخر ثلاثي الأبعاد بهوية تطبيق عصري ===== */
+        /* ===== هيدر زجاجي فاخر ثلاثي الأبعاد ===== */
         .app-header-shell {
           position: relative;
           background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 245, 255, 0.86) 50%, rgba(224, 240, 255, 0.94) 100%);
@@ -550,7 +557,7 @@ const SodfaLayout = {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: 8px;
           position: relative;
           z-index: 2;
         }
@@ -558,20 +565,21 @@ const SodfaLayout = {
         .app-brand-link {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: 8px;
           text-decoration: none;
+          min-width: 0;
         }
 
         .app-brand-emblem {
-          width: 42px;
-          height: 42px;
-          border-radius: 13px;
+          width: 40px;
+          height: 40px;
+          border-radius: 12px;
           display: flex;
           align-items: center;
           justify-content: center;
           background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff;
-          font-size: 18px;
+          font-size: 17px;
           border: 1px solid rgba(255, 255, 255, 0.7);
           box-shadow:
             0 8px 18px rgba(2, 132, 199, 0.34),
@@ -586,18 +594,19 @@ const SodfaLayout = {
         }
 
         .app-brand-name {
-          font-size: 17px;
+          font-size: 16px;
           font-weight: 900;
           color: #0f172a;
           letter-spacing: -0.2px;
           line-height: 1.2;
+          white-space: nowrap;
         }
 
         .app-brand-sub {
           display: flex;
           align-items: center;
           gap: 5px;
-          font-size: 10.5px;
+          font-size: 10px;
           font-weight: 700;
           color: #64748b;
           margin-top: 2px;
@@ -615,7 +624,7 @@ const SodfaLayout = {
         .app-action-dock {
           display: flex;
           align-items: center;
-          gap: 6px;
+          gap: 5px;
           background: rgba(255, 255, 255, 0.65);
           padding: 4px;
           border-radius: 14px;
@@ -623,13 +632,14 @@ const SodfaLayout = {
           box-shadow:
             inset 0 1px 2px rgba(255, 255, 255, 0.9),
             0 4px 12px rgba(15, 23, 42, 0.05);
+          flex-shrink: 0;
         }
 
         .app-icon-btn {
           position: relative;
-          width: 36px;
-          height: 36px;
-          border-radius: 11px;
+          width: 34px;
+          height: 34px;
+          border-radius: 10px;
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -639,7 +649,7 @@ const SodfaLayout = {
           box-shadow:
             0 4px 10px rgba(15, 23, 42, 0.07),
             inset 0 1px 0 #ffffff;
-          font-size: 14px;
+          font-size: 13.5px;
           text-decoration: none;
           cursor: pointer;
           transition: transform 0.16s ease, box-shadow 0.16s ease;
@@ -675,6 +685,11 @@ const SodfaLayout = {
           justify-content: center;
           border: 1.5px solid #ffffff;
           box-shadow: 0 3px 8px rgba(225, 29, 72, 0.4);
+        }
+
+        .app-badge-counter.badge-green {
+          background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+          box-shadow: 0 3px 8px rgba(5, 150, 105, 0.4);
         }
 
         .app-user-strip {
@@ -867,7 +882,7 @@ const SodfaLayout = {
           left: 0;
           width: 100%;
           height: 100%;
-          background: rgba(30, 41, 59, 0.48);
+          background: rgba(15, 23, 42, 0.48);
           backdrop-filter: blur(6px);
           -webkit-backdrop-filter: blur(6px);
           z-index: 1000;
@@ -885,15 +900,15 @@ const SodfaLayout = {
           position: fixed;
           top: 0;
           right: -285px;
-          width: 272px;
+          width: 274px;
           height: 100%;
-          background: rgba(238, 242, 247, 0.98);
-          backdrop-filter: blur(16px);
-          box-shadow: -8px 0 26px rgba(30, 41, 59, 0.25);
+          background: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(235, 245, 255, 0.96));
+          backdrop-filter: blur(18px);
+          box-shadow: -8px 0 28px rgba(15, 23, 42, 0.22);
           z-index: 1001;
           transition: right 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
           padding: 12px;
-          border-left: 1px solid rgba(255, 255, 255, 0.9);
+          border-left: 1px solid rgba(255, 255, 255, 0.95);
           overflow-y: auto;
         }
 
@@ -905,7 +920,7 @@ const SodfaLayout = {
           display: table;
           width: 100%;
           padding-bottom: 10px;
-          border-bottom: 1px solid #d1d9e6;
+          border-bottom: 1px solid rgba(203, 213, 225, 0.65);
           margin-bottom: 10px;
         }
 
@@ -925,11 +940,12 @@ const SodfaLayout = {
         .drawer-avatar {
           width: 44px;
           height: 44px;
-          border-radius: 6px;
+          border-radius: 11px;
           object-fit: cover;
-          border: 2px solid #3498db;
+          border: 2px solid #38bdf8;
           vertical-align: middle;
           margin-left: 8px;
+          box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
         }
 
         .drawer-close {
@@ -938,23 +954,21 @@ const SodfaLayout = {
           height: 32px;
           line-height: 30px;
           text-align: center;
-          border-radius: 6px;
-          background: #eef2f7;
-          color: #e74c3c;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+          border-radius: 10px;
+          background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+          color: #e11d48;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
           cursor: pointer;
           padding: 0;
         }
 
         .drawer-item {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
+          display: block;
           width: 100%;
-          padding: 10px 12px;
+          padding: 9px 12px;
           margin: 6px 0;
-          border-radius: 12px;
+          border-radius: 11px;
           text-decoration: none;
           text-align: right;
           color: #0f172a;
@@ -962,41 +976,31 @@ const SodfaLayout = {
           font-size: 12.5px;
           font-weight: 800;
           background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-          border: 1px solid rgba(255, 255, 255, 0.96);
-          box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-          transition: transform 0.15s ease, box-shadow 0.15s ease;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
+          transition: all 0.2s;
           cursor: pointer;
         }
 
         .drawer-item:active {
-          transform: scale(0.97);
+          transform: scale(0.98);
         }
 
         .drawer-item.active {
           background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.6);
-          box-shadow: 0 6px 14px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+          border-color: rgba(255, 255, 255, 0.6);
+          box-shadow: 0 6px 14px rgba(2, 132, 199, 0.3);
         }
 
         .drawer-item i {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 26px;
-          height: 26px;
-          border-radius: 8px;
-          background: rgba(2, 132, 199, 0.1);
-          font-size: 13px;
+          display: inline-block;
+          width: 20px;
+          text-align: center;
+          font-size: 13.5px;
           color: #0284c7;
-          margin: 0;
-          flex-shrink: 0;
-        }
-
-        .drawer-item.active i,
-        .drawer-item.admin-only i {
-          background: rgba(255, 255, 255, 0.22);
-          color: #ffffff;
+          margin-right: 8px;
+          vertical-align: middle;
         }
 
         .drawer-item.active i {
@@ -1004,7 +1008,7 @@ const SodfaLayout = {
         }
 
         .drawer-item.admin-only {
-          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+          background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
           color: #ffffff;
           border: none;
         }
@@ -1015,18 +1019,18 @@ const SodfaLayout = {
 
         /* لوحة التحكم بالألوان السبعة */
         .color-studio-box {
-          background: #eef2f7;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
-          border-radius: 6px;
+          background: rgba(241, 247, 254, 0.9);
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
+          border-radius: 12px;
           padding: 8px;
           margin: 6px 0;
         }
 
         .color-studio-title {
           font-size: 12px;
-          font-weight: bold;
-          color: #3498db;
+          font-weight: 800;
+          color: #0284c7;
           margin-bottom: 6px;
         }
 
@@ -1035,17 +1039,17 @@ const SodfaLayout = {
           width: calc(33.33% - 6px);
           margin: 3px;
           padding: 6px 4px;
-          border-radius: 6px;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          background: #eef2f7;
-          box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
+          border-radius: 8px;
+          border: 1px solid rgba(255, 255, 255, 0.9);
+          background: #ffffff;
+          box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
           text-align: center;
           cursor: pointer;
           vertical-align: top;
         }
 
         .old-color-chip.selected-old {
-          border: 2px solid #3498db;
+          border: 2px solid #0284c7;
         }
 
         .old-color-swatch {
@@ -1053,30 +1057,30 @@ const SodfaLayout = {
           width: 100%;
           height: 20px;
           border-radius: 6px;
-          border: 1px solid rgba(0, 0, 0, 0.15);
+          border: 1px solid rgba(0, 0, 0, 0.12);
           margin-bottom: 3px;
         }
 
         .old-color-hex {
           display: block;
           font-size: 9px;
-          font-weight: bold;
-          color: #2c3e50;
+          font-weight: 800;
+          color: #0f172a;
         }
 
         .new-color-dot-btn {
           display: inline-block;
           width: 24px;
           height: 24px;
-          border-radius: 6px;
+          border-radius: 7px;
           margin: 2px;
           border: 1px solid rgba(0, 0, 0, 0.15);
           cursor: pointer;
         }
 
         .new-color-dot-btn.picked-new {
-          border: 2px solid #2c3e50;
-          box-shadow: 0 0 0 2px #3498db;
+          border: 2px solid #0f172a;
+          box-shadow: 0 0 0 2px #38bdf8;
         }
 
         /* شريط التنقل السفلي الثابت للجوال (بدون flex) */
@@ -1085,11 +1089,11 @@ const SodfaLayout = {
           bottom: 0;
           left: 0;
           right: 0;
-          background: rgba(238, 242, 247, 0.96);
-          backdrop-filter: blur(15px);
-          -webkit-backdrop-filter: blur(15px);
-          border-top: 1px solid rgba(255, 255, 255, 0.9);
-          box-shadow: 0 -6px 16px rgba(163, 177, 198, 0.25);
+          background: rgba(248, 251, 255, 0.94);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          border-top: 1px solid rgba(255, 255, 255, 0.95);
+          box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
           padding: 5px 0;
           z-index: 999;
         }
@@ -1111,16 +1115,16 @@ const SodfaLayout = {
         .bottom-tab-item {
           display: block;
           text-decoration: none;
-          color: #5d6d7e;
+          color: #64748b;
           font-size: 10px;
-          font-weight: bold;
+          font-weight: 800;
         }
 
         .bottom-tab-item i {
           display: inline-block;
           font-size: 15px;
           padding: 5px 12px;
-          border-radius: 6px;
+          border-radius: 10px;
           margin-bottom: 2px;
           transition: all 0.2s;
         }
@@ -1130,29 +1134,30 @@ const SodfaLayout = {
         }
 
         .bottom-tab-item.active {
-          color: #3498db;
+          color: #0284c7;
         }
 
         .bottom-tab-item.active i {
-          background: #eef2f7;
-          color: #3498db;
-          box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+          background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+          color: #ffffff;
+          box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
         }
 
         /* حقول الإدخال والأزرار 3D المشتركة */
         .glass-input, .glass-textarea {
           display: block;
           width: 100%;
-          padding: 8px 10px;
+          padding: 9px 11px;
           margin: 6px 0;
-          border-radius: 6px;
-          border: 2px dashed rgba(52, 152, 219, 0.35);
-          background: #eef2f7;
-          color: #2c3e50;
+          border-radius: 11px;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          background: rgba(255, 255, 255, 0.88);
+          color: #0f172a;
           font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
           font-size: 13px;
+          font-weight: 600;
           text-align: right;
-          box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
+          box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06), 0 3px 10px rgba(15, 23, 42, 0.04);
           outline: none;
         }
 
@@ -1165,10 +1170,10 @@ const SodfaLayout = {
           display: table;
           width: 100%;
           margin: 6px 0;
-          background: #eef2f7;
-          border: 1px solid rgba(255, 255, 255, 0.75);
-          border-radius: 6px;
-          box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
+          background: rgba(255, 255, 255, 0.88);
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          border-radius: 11px;
+          box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
         }
 
         .input-icon-cell {
@@ -1176,9 +1181,9 @@ const SodfaLayout = {
           width: 38px;
           text-align: center;
           vertical-align: middle;
-          color: #3498db;
+          color: #0284c7;
           font-size: 14px;
-          border-left: 1px solid rgba(52, 152, 219, 0.15);
+          border-left: 1px solid rgba(2, 132, 199, 0.14);
         }
 
         .input-field-cell {
@@ -1193,30 +1198,31 @@ const SodfaLayout = {
           padding: 9px 10px;
           font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
           font-size: 13px;
-          color: #2c3e50;
+          color: #0f172a;
           text-align: right;
           outline: none;
         }
 
         .btn-3d {
           display: inline-block;
-          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+          background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff;
-          border: none;
-          border-radius: 6px;
+          border: 1px solid rgba(255, 255, 255, 0.6);
+          border-radius: 11px;
           padding: 8px 14px;
           margin: 4px;
           font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
           font-size: 12px;
-          font-weight: bold;
+          font-weight: 800;
           cursor: pointer;
           text-decoration: none;
-          box-shadow: 4px 4px 10px rgba(52, 152, 219, 0.32), -2px -2px 6px rgba(255, 255, 255, 0.8);
+          box-shadow: 0 6px 14px rgba(2, 132, 199, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.6);
           text-align: center;
+          transition: transform 0.15s ease;
         }
 
         .btn-3d:active {
-          transform: scale(0.97);
+          transform: scale(0.96);
         }
 
         .btn-full {
@@ -1228,32 +1234,35 @@ const SodfaLayout = {
         }
 
         .btn-soft {
-          background: #eef2f7;
-          color: #3498db;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
+          background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+          color: #0284c7;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
         }
 
         .btn-emerald {
-          background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+          background: linear-gradient(145deg, #34d399 0%, #059669 100%);
           color: #ffffff;
+          box-shadow: 0 6px 14px rgba(5, 150, 105, 0.3);
         }
 
         .btn-amber {
-          background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+          background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%);
           color: #ffffff;
+          box-shadow: 0 6px 14px rgba(217, 119, 6, 0.3);
         }
 
         .btn-violet {
-          background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+          background: linear-gradient(145deg, #a78bfa 0%, #7c3aed 100%);
           color: #ffffff;
+          box-shadow: 0 6px 14px rgba(124, 58, 237, 0.3);
         }
 
         .btn-danger {
-          background: #eef2f7;
-          color: #e74c3c;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+          background: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
+          color: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.55);
+          box-shadow: 0 6px 14px rgba(225, 29, 72, 0.28);
         }
 
         .btn-google-3d {
@@ -1261,15 +1270,15 @@ const SodfaLayout = {
           width: 100%;
           margin: 6px 0;
           padding: 10px 8px;
-          border-radius: 6px;
-          background: #eef2f7;
-          color: #2c3e50;
+          border-radius: 11px;
+          background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+          color: #0f172a;
           font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
           font-size: 13px;
-          font-weight: bold;
+          font-weight: 800;
           cursor: pointer;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
         }
 
         .google-icon-badge {
@@ -1282,7 +1291,7 @@ const SodfaLayout = {
         .auth-card {
           max-width: 440px;
           margin: 14px auto;
-          padding: 12px;
+          padding: 14px;
           text-align: center;
         }
 
@@ -1291,98 +1300,99 @@ const SodfaLayout = {
           width: 52px;
           height: 52px;
           line-height: 52px;
-          border-radius: 6px;
+          border-radius: 14px;
           margin: 6px;
           font-size: 22px;
           color: #ffffff;
-          background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-          box-shadow: 4px 4px 10px rgba(52, 152, 219, 0.35);
+          background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+          box-shadow: 0 8px 18px rgba(2, 132, 199, 0.35);
         }
 
         .auth-divider {
           margin: 12px 0;
           padding: 4px;
           font-size: 11px;
-          color: #5d6d7e;
-          border-bottom: 1px solid #d1d9e6;
+          color: #64748b;
+          border-bottom: 1px solid rgba(203, 213, 225, 0.7);
           line-height: 0.1em;
         }
 
         .auth-divider span {
-          background: #eef2f7;
+          background: #f1f7fe;
           padding: 0 10px;
-          border-radius: 6px;
+          border-radius: 8px;
         }
 
         .rank-badge {
           display: inline-block;
-          background: rgba(52, 152, 219, 0.12);
-          color: #3498db;
-          border: 1px solid rgba(52, 152, 219, 0.25);
-          border-radius: 6px;
-          padding: 2px 6px;
+          background: rgba(2, 132, 199, 0.1);
+          color: #0284c7;
+          border: 1px solid rgba(2, 132, 199, 0.22);
+          border-radius: 999px;
+          padding: 2px 8px;
           margin: 1px 3px;
           font-size: 10px;
-          font-weight: bold;
+          font-weight: 800;
         }
 
         .status-banner {
-          background: #eef2f7;
-          color: #3498db;
-          border: 1px solid rgba(255, 255, 255, 0.85);
-          border-radius: 6px;
-          padding: 8px;
+          background: rgba(241, 247, 254, 0.92);
+          color: #0284c7;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          border-radius: 12px;
+          padding: 10px;
           margin: 6px 4px;
           font-size: 12px;
           text-align: center;
-          font-weight: bold;
-          box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
+          font-weight: 800;
+          box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
         }
 
         .section-heading {
           display: block;
           font-size: 14px;
-          font-weight: bold;
-          color: #2c3e50;
+          font-weight: 900;
+          color: #0f172a;
           padding: 6px 2px;
           margin: 4px;
-          border-bottom: 2px dashed rgba(52, 152, 219, 0.25);
+          border-bottom: 1.5px dashed rgba(2, 132, 199, 0.22);
         }
 
         .section-heading i {
-          color: #3498db;
+          color: #0284c7;
           margin-left: 5px;
         }
 
         .site-pinned-banner {
-          background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
+          background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.45);
-          border-radius: 6px;
-          padding: 8px 10px;
+          border: 1px solid rgba(255, 255, 255, 0.6);
+          border-radius: 13px;
+          padding: 9px 12px;
           margin: 6px;
           font-size: 12px;
-          font-weight: bold;
-          box-shadow: 0 4px 12px rgba(41, 128, 185, 0.3);
+          font-weight: 800;
+          box-shadow: 0 8px 18px rgba(2, 132, 199, 0.3);
           text-align: right;
           line-height: 1.5;
         }
 
         .site-pinned-badge {
           display: inline-block;
-          background: rgba(255, 255, 255, 0.22);
+          background: rgba(255, 255, 255, 0.24);
           color: #ffffff;
-          border-radius: 6px;
-          padding: 2px 7px;
+          border-radius: 999px;
+          padding: 2px 8px;
           font-size: 10px;
           margin-left: 6px;
-          border: 1px solid rgba(255, 255, 255, 0.35);
+          border: 1px solid rgba(255, 255, 255, 0.4);
         }
 
         .footer-box {
           text-align: center;
           font-size: 11px;
-          color: #5d6d7e;
+          font-weight: 700;
+          color: #64748b;
         }
       `;
       document.head.appendChild(style);
@@ -1405,7 +1415,7 @@ const SodfaLayout = {
         <div class="old-color-chip ${isSelected}" onclick="SodfaLayout.chooseOldColor('${hex}')">
           <span class="old-color-swatch" style="background:${currentAssigned};"></span>
           <span class="old-color-hex">${hex}</span>
-          <span class="old-color-hex" style="color:#3498db;">← ${currentAssigned}</span>
+          <span class="old-color-hex" style="color:#0284c7;">← ${currentAssigned}</span>
         </div>
       `;
     }
@@ -1425,18 +1435,18 @@ const SodfaLayout = {
           <i class="fa-solid fa-palette"></i> التحكم بالألوان السبعة (بضغطة واحدة)
         </div>
 
-        <div style="font-size:10.5px; color:#5d6d7e; margin-bottom:4px;">
+        <div style="font-size:10.5px; color:#64748b; margin-bottom:4px;">
           1. اختر اللون القديم المراد تغييره:
         </div>
         <div>${oldCardsHtml}</div>
 
-        <div style="font-size:10.5px; color:#5d6d7e; margin:8px 0 4px 0;">
-          2. اختر اللون الجديد للون <strong style="color:#2c3e50;">${activeOld}</strong>:
+        <div style="font-size:10.5px; color:#64748b; margin:8px 0 4px 0;">
+          2. اختر اللون الجديد للون <strong style="color:#0f172a;">${activeOld}</strong>:
         </div>
         <div style="text-align:center;">${paletteDotsHtml}</div>
 
         <div style="margin-top:6px;">
-          <input type="text" id="customReplacementHexInput" class="glass-input" style="margin:4px 0; padding:6px; font-size:11px; text-align:left;" value="${activeNew}" placeholder="#3498DB" />
+          <input type="text" id="customReplacementHexInput" class="glass-input" style="margin:4px 0; padding:6px; font-size:11px; text-align:left;" value="${activeNew}" placeholder="#0284C7" />
         </div>
 
         <div class="clearfix" style="margin-top:4px;">
@@ -1539,8 +1549,6 @@ const SodfaLayout = {
         read: false,
         timestamp: Date.now()
       });
-
-
     } catch (e) {
       console.error("Welcome message error:", e);
     }
@@ -1727,19 +1735,56 @@ const SodfaLayout = {
     await update(ref(db), updates);
   },
 
+  updateHeaderBadgesUI: function () {
+    const msgBadge = document.getElementById("msgCountBadge");
+    if (msgBadge) msgBadge.innerText = this._unreadMsgCount;
+
+    const notifBadge = document.getElementById("notifCountBadge");
+    if (notifBadge) notifBadge.innerText = this._unreadNotifCount;
+
+    const friendReqBadge = document.getElementById("friendReqCountBadge");
+    if (friendReqBadge) {
+      friendReqBadge.innerText = this._pendingFriendReqCount;
+      friendReqBadge.classList.toggle("badge-green", this._pendingFriendReqCount > 0);
+    }
+
+    const friendReqLink = document.getElementById("headerFriendReqBtn");
+    if (friendReqLink) {
+      friendReqLink.title = this._pendingFriendReqCount > 0
+        ? `لديك ${this._pendingFriendReqCount} طلب صداقة`
+        : "طلبات الصداقة";
+    }
+
+    const host = document.getElementById("sitePinnedAnnouncementHost");
+    if (host) {
+      const data = this._pinnedAnnouncementData;
+      if (!data || !data.active || !data.text) {
+        host.classList.add("hidden");
+        host.innerHTML = "";
+      } else {
+        host.classList.remove("hidden");
+        host.innerHTML = `
+          <div class="site-pinned-banner">
+            <span class="site-pinned-badge"><i class="fa-solid fa-thumbtack"></i> إعلان الإدارة</span>
+            <span>${data.text}</span>
+          </div>
+        `;
+      }
+    }
+  },
+
   renderHeader: function (pageType) {
     const headerTarget = document.getElementById("layout-header");
     if (!headerTarget) return;
 
     if (pageType === "auth") {
       headerTarget.innerHTML = `
-        <div class="app-header-shell" style="text-align: center; padding: 12px 8px;">
-          <div class="app-header-gloss-line"></div>
-          <div class="app-brand-emblem" style="width: 44px; height: 44px; line-height: 44px; font-size: 19px; margin-bottom: 6px;">
+        <div class="app-header-shell" style="text-align: center; padding: 14px 8px;">
+          <div class="app-brand-emblem" style="width: 48px; height: 48px; font-size: 20px; margin: 0 auto 8px auto;">
             <i class="fa-solid fa-feather-pointed"></i>
           </div>
-          <div style="font-size: 19px; font-weight: 900; color: #1e293b;">صدفة حلوة</div>
-          <div style="font-size: 11px; font-weight: 700; color: #5d6d7e; margin-top: 2px;">
+          <div style="font-size: 19px; font-weight: 900; color: #0f172a;">صدفة حلوة</div>
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; margin-top: 2px;">
             مجتمع التواصل والدردشة الراقية
           </div>
         </div>
@@ -1782,13 +1827,17 @@ const SodfaLayout = {
           </a>
 
           <div class="app-action-dock">
+            <a href="user-friends.html?tab=requests" class="app-icon-btn" id="headerFriendReqBtn" title="طلبات الصداقة">
+              <i class="fa-solid fa-user-plus"></i>
+              <span class="app-badge-counter" id="friendReqCountBadge">${this._pendingFriendReqCount}</span>
+            </a>
             <a href="messages.html" class="app-icon-btn" title="الرسائل الخاصة">
               <i class="fa-solid fa-envelope"></i>
-              <span class="app-badge-counter" id="msgCountBadge">0</span>
+              <span class="app-badge-counter" id="msgCountBadge">${this._unreadMsgCount}</span>
             </a>
             <a href="notifications.html" class="app-icon-btn" title="الإشعارات">
               <i class="fa-solid fa-bell"></i>
-              <span class="app-badge-counter" id="notifCountBadge">0</span>
+              <span class="app-badge-counter" id="notifCountBadge">${this._unreadNotifCount}</span>
             </a>
             <button type="button" class="app-icon-btn app-menu-btn" id="drawerToggleBtn" title="القائمة الرئيسية">
               <i class="fa-solid fa-bars"></i>
@@ -1846,8 +1895,8 @@ const SodfaLayout = {
             </div>
             <div class="drawer-user-cell">
               <div style="display: inline-block; vertical-align: middle; text-align: right; margin-left: 8px;">
-                <strong style="font-size: 13px; color: #2c3e50; display: block;">${userName}</strong>
-                <span style="font-size: 10px; color: #3498db; font-weight: bold;">${userRank}</span>
+                <strong style="font-size: 13px; color: #0f172a; display: block;">${userName}</strong>
+                <span style="font-size: 10px; color: #0284c7; font-weight: 800;">${userRank}</span>
               </div>
               <img src="${userAvatar}" class="drawer-avatar" alt="avatar">
             </div>
@@ -1884,7 +1933,7 @@ const SodfaLayout = {
               منتدى صدفة حلوة <i class="fa-solid fa-newspaper"></i>
             </a>
             <a href="user-friends.html" class="drawer-item ${this.activePage === 'friends' ? 'active' : ''}">
-              أصدقائي <i class="fa-solid fa-user-group"></i>
+              أصدقائي وطلبات الصداقة <i class="fa-solid fa-user-group"></i>
             </a>
             <a href="user-photos.html" class="drawer-item">
               ألبوم صوري <i class="fa-solid fa-images"></i>
@@ -1900,8 +1949,8 @@ const SodfaLayout = {
             </a>
 
             <!-- زر تثبيت التطبيق على الهاتف -->
-            <button type="button" class="drawer-item ${this.deferredInstallPrompt ? '' : 'hidden'}" id="pwaInstallDrawerBtn" style="color: #27ae60;" onclick="SodfaLayout.triggerPwaInstall()">
-              تثبيت تطبيق صدفة حلوة <i class="fa-solid fa-mobile-screen-button" style="color: #27ae60;"></i>
+            <button type="button" class="drawer-item ${this.deferredInstallPrompt ? '' : 'hidden'}" id="pwaInstallDrawerBtn" style="color: #059669;" onclick="SodfaLayout.triggerPwaInstall()">
+              تثبيت تطبيق صدفة حلوة <i class="fa-solid fa-mobile-screen-button" style="color: #059669;"></i>
             </button>
 
             <!-- زر فتح/إغلاق لوحة التحكم بالألوان السبعة -->
@@ -1912,9 +1961,9 @@ const SodfaLayout = {
               ${SodfaLayout.renderSevenColorStudioHtml()}
             </div>
 
-            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid #d1d9e6;">
-              <button type="button" class="drawer-item" style="color: #e74c3c;" id="drawerLogoutBtn">
-                تسجيل الخروج <i class="fa-solid fa-right-from-bracket" style="color: #e74c3c;"></i>
+            <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(203, 213, 225, 0.7);">
+              <button type="button" class="drawer-item" style="color: #e11d48;" id="drawerLogoutBtn">
+                تسجيل الخروج <i class="fa-solid fa-right-from-bracket" style="color: #e11d48;"></i>
               </button>
             </div>
           </div>
@@ -1922,7 +1971,6 @@ const SodfaLayout = {
       </div>
     `;
 
-    // تمرير شريط الأقسام فقط بدون التأثير على الهيدر
     const navTrack = document.getElementById("appNavTrackContainer");
     const activePill = document.getElementById("activeAppNavPill");
     if (navTrack && activePill) {
@@ -1964,9 +2012,13 @@ const SodfaLayout = {
       };
     }
 
-    if (this.currentUser) {
+    this.updateHeaderBadgesUI();
+
+    if (this.currentUser && !this._listenersStarted) {
+      this._listenersStarted = true;
       this.listenToUnreadNotifications();
       this.listenToUnreadMessages();
+      this.listenToFriendRequests();
       this.listenToPinnedAnnouncement();
     }
 
@@ -2040,22 +2092,19 @@ const SodfaLayout = {
     if (!targetUid || !this.currentUser || targetUid === this.currentUser.uid) return;
     if (type === "message") return;
     let icon = "fa-bell";
-    let color = "#3498db";
+    let color = "#0284c7";
     if (type === "like") {
       icon = "fa-heart";
-      color = "#e74c3c";
+      color = "#e11d48";
     } else if (type === "comment" || type === "reply") {
       icon = "fa-comment";
-      color = "#3498db";
+      color = "#0284c7";
     } else if (type === "friend") {
       icon = "fa-user-plus";
-      color = "#2ecc71";
-    } else if (type === "message") {
-      icon = "fa-envelope";
-      color = "#3498db";
+      color = "#10b981";
     } else if (type === "system") {
       icon = "fa-award";
-      color = "#f39c12";
+      color = "#f59e0b";
     }
 
     const notifRef = push(ref(db, "notifications/" + targetUid));
@@ -2073,26 +2122,26 @@ const SodfaLayout = {
   listenToPinnedAnnouncement: function () {
     if (!this.currentUser) return;
     onValue(ref(db, "siteSettings/announcement"), (snap) => {
-      const host = document.getElementById("sitePinnedAnnouncementHost");
-      if (!host) return;
-      if (!snap.exists()) {
-        host.classList.add("hidden");
-        host.innerHTML = "";
-        return;
+      this._pinnedAnnouncementData = snap.exists() ? snap.val() : null;
+      this.updateHeaderBadgesUI();
+    });
+  },
+
+  listenToFriendRequests: function () {
+    if (!this.currentUser) return;
+    const myFriendsRef = ref(db, "friends/" + this.currentUser.uid);
+    onValue(myFriendsRef, (snapshot) => {
+      let pending = 0;
+      if (snapshot.exists()) {
+        snapshot.forEach((child) => {
+          const val = child.val();
+          if (val && val.status === "pending_received") {
+            pending++;
+          }
+        });
       }
-      const data = snap.val();
-      if (!data || !data.active || !data.text) {
-        host.classList.add("hidden");
-        host.innerHTML = "";
-        return;
-      }
-      host.classList.remove("hidden");
-      host.innerHTML = `
-        <div class="site-pinned-banner">
-          <span class="site-pinned-badge"><i class="fa-solid fa-thumbtack"></i> إعلان الإدارة</span>
-          <span>${data.text}</span>
-        </div>
-      `;
+      this._pendingFriendReqCount = pending;
+      this.updateHeaderBadgesUI();
     });
   },
 
@@ -2100,17 +2149,15 @@ const SodfaLayout = {
     if (!this.currentUser) return;
     const notifRef = ref(db, "notifications/" + this.currentUser.uid);
     onValue(notifRef, (snapshot) => {
-      const badgeEl = document.getElementById("notifCountBadge");
-      if (!badgeEl) return;
-
       let unread = 0;
       if (snapshot.exists()) {
         snapshot.forEach((child) => {
           const val = child.val();
-          if (!val.read) unread++;
+          if (val && !val.read) unread++;
         });
       }
-      badgeEl.innerText = unread;
+      this._unreadNotifCount = unread;
+      this.updateHeaderBadgesUI();
     });
   },
 
@@ -2119,9 +2166,6 @@ const SodfaLayout = {
     const myUid = this.currentUser.uid;
     const pmRef = ref(db, "privateMessages");
     onValue(pmRef, (snapshot) => {
-      const badgeEl = document.getElementById("msgCountBadge");
-      if (!badgeEl) return;
-
       let unreadMsgs = 0;
       if (snapshot.exists()) {
         snapshot.forEach((roomChild) => {
@@ -2136,7 +2180,8 @@ const SodfaLayout = {
           }
         });
       }
-      badgeEl.innerText = unreadMsgs;
+      this._unreadMsgCount = unreadMsgs;
+      this.updateHeaderBadgesUI();
     });
   },
 
