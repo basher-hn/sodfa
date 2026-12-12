@@ -396,9 +396,7 @@ const SodfaLayout = {
           -webkit-tap-highlight-color: transparent;
         }
 
-        html, body {
-          overscroll-behavior-y: none;
-        }
+        
 
         body {
           margin: 0;
