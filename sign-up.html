@@ -6,26 +6,30 @@
   <title>صدفة حلوة - إنشاء حساب جديد</title>
   <style>
     .auth-shell-3d {
-      background: linear-gradient(145deg, rgba(246, 249, 252, 0.96), rgba(232, 238, 246, 0.94));
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 8px 6px 12px 6px;
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.08),
+        0 4px 10px rgba(2, 132, 199, 0.12),
+        inset 0 2px 2px #ffffff;
       text-align: right;
     }
 
-    /* شريط التبديل العلوي بين الدخول والتسجيل مثل التطبيقات */
     .auth-switch-track {
       display: table;
       width: 100%;
       table-layout: fixed;
-      background: rgba(209, 217, 230, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 6px;
+      background: rgba(221, 234, 248, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 13px;
       padding: 4px;
-      margin-bottom: 10px;
-      box-shadow: inset 2px 2px 5px rgba(185, 196, 212, 0.6), inset -2px -2px 5px rgba(255, 255, 255, 0.85);
+      margin-bottom: 12px;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
     }
 
     .auth-switch-cell {
@@ -37,34 +41,33 @@
     .auth-switch-tab {
       display: block;
       padding: 8px 6px;
-      border-radius: 6px;
+      border-radius: 10px;
       font-size: 12.5px;
       font-weight: 800;
-      color: #5d6d7e;
+      color: #475569;
       text-decoration: none;
       transition: all 0.2s ease;
     }
 
     .auth-switch-tab.active {
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(52, 152, 219, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
 
     .auth-switch-tab i {
       margin-left: 4px;
     }
 
-    /* بطاقة اختيار الصورة الشخصية الأفقية المدمجة */
     .reg-avatar-card {
       display: table;
       width: 100%;
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0 10px 0;
-      box-shadow: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
+      background: rgba(241, 247, 254, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 13px;
+      padding: 10px;
+      margin: 6px 0 12px 0;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.05);
     }
 
     .reg-avatar-info-cell {
@@ -76,7 +79,7 @@
 
     .reg-avatar-img-cell {
       display: table-cell;
-      width: 68px;
+      width: 70px;
       vertical-align: middle;
       text-align: center;
     }
@@ -84,21 +87,21 @@
     .reg-avatar-frame {
       position: relative;
       display: inline-block;
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       padding: 2px;
-      border-radius: 6px;
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 3px 3px 7px #d1d9e6, -3px -3px 7px #ffffff;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.24);
       cursor: pointer;
     }
 
     .reg-avatar-img {
       width: 100%;
       height: 100%;
-      border-radius: 5px;
+      border-radius: 12px;
       object-fit: cover;
+      border: 1.5px solid #ffffff;
       display: block;
     }
 
@@ -106,11 +109,11 @@
       position: absolute;
       bottom: -3px;
       left: -3px;
-      width: 20px;
-      height: 20px;
-      line-height: 20px;
-      border-radius: 6px;
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      width: 22px;
+      height: 22px;
+      line-height: 22px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
       font-size: 9.5px;
       text-align: center;
@@ -119,13 +122,13 @@
 
     .reg-photo-pick-btn {
       display: inline-block;
-      margin-top: 5px;
-      padding: 5px 10px;
-      border-radius: 6px;
-      background: linear-gradient(145deg, #f5f8fc, #e6ecf4);
-      color: #2980b9;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 2px 2px 5px #d1d9e6, -2px -2px 5px #ffffff;
+      margin-top: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0284c7;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: 800;
@@ -136,25 +139,24 @@
       display: block;
       font-size: 11.5px;
       font-weight: 800;
-      color: #3498db;
-      margin: 7px 2px 3px 2px;
+      color: #0284c7;
+      margin: 8px 2px 4px 2px;
       text-align: right;
     }
 
-    /* حقول الإدخال الزجاجية ثلاثية الأبعاد (متطابقة تماماً مع صفحة الدخول) */
     .auth-input-box {
       display: table;
       width: 100%;
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 6px;
-      margin: 4px 0 6px 0;
-      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 11px;
+      margin: 4px 0 7px 0;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06), 0 3px 10px rgba(15, 23, 42, 0.04);
     }
 
     .auth-input-box:focus-within {
-      border-color: rgba(52, 152, 219, 0.55);
-      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff, 0 0 0 2px rgba(52, 152, 219, 0.14);
+      border-color: rgba(2, 132, 199, 0.45);
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05), 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
 
     .auth-eye-cell {
@@ -167,7 +169,7 @@
     .auth-eye-btn {
       background: transparent;
       border: none;
-      color: #7f8c8d;
+      color: #64748b;
       font-size: 13px;
       cursor: pointer;
       padding: 6px;
@@ -187,13 +189,13 @@
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 13px;
       font-weight: 600;
-      color: #2c3e50;
+      color: #0f172a;
       text-align: right;
       outline: none;
     }
 
     .auth-clean-input::placeholder {
-      color: #8b9bb0;
+      color: #94a3b8;
       font-weight: 600;
     }
 
@@ -202,7 +204,7 @@
       width: 40px;
       vertical-align: middle;
       text-align: center;
-      border-right: 1px solid rgba(209, 217, 230, 0.75);
+      border-right: 1px solid rgba(2, 132, 199, 0.14);
     }
 
     .auth-icon-badge {
@@ -210,45 +212,48 @@
       width: 28px;
       height: 28px;
       line-height: 28px;
-      border-radius: 6px;
-      background: rgba(52, 152, 219, 0.12);
-      color: #3498db;
+      border-radius: 8px;
+      background: rgba(2, 132, 199, 0.1);
+      color: #0284c7;
       font-size: 12.5px;
     }
 
-    /* اختيار الجنس بشكل زجاجي متوازن */
     .gender-choice-table {
       display: table;
       width: 100%;
       table-layout: fixed;
-      margin: 4px 0 8px 0;
+      margin: 4px 0 10px 0;
+      background: rgba(221, 234, 248, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 13px;
+      padding: 4px;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
     }
 
     .gender-choice-cell {
       display: table-cell;
-      padding: 3px;
+      padding: 2px;
     }
 
     .gender-option-card {
       display: block;
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 6px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
       padding: 9px 6px;
       text-align: center;
       cursor: pointer;
       font-size: 13px;
       font-weight: 800;
-      color: #2c3e50;
-      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
+      color: #475569;
       transition: all 0.2s ease;
     }
 
     .gender-option-card.selected {
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border: none;
-      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.36);
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
 
     .gender-option-card i {
@@ -260,15 +265,15 @@
       width: 100%;
       padding: 11px 8px;
       margin: 6px 0;
-      border: none;
-      border-radius: 6px;
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 12px;
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 13.5px;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 5px 14px rgba(52, 152, 219, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 7px 16px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
       text-align: center;
     }
 
@@ -281,22 +286,17 @@
       cursor: not-allowed;
     }
 
-    /* زر جوجل المنظم بجدول لمنع تداخل النص العربي والإنجليزي */
     .google-card-btn {
       display: table;
       width: 100%;
-      padding: 6px 8px;
+      padding: 7px 10px;
       margin: 6px 0;
-      border-radius: 6px;
-      background: linear-gradient(145deg, #f5f8fc, #e6ecf4);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff;
       cursor: pointer;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-    }
-
-    .google-card-btn:active {
-      box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
     }
 
     .google-text-cell {
@@ -305,7 +305,7 @@
       text-align: center;
       font-size: 13px;
       font-weight: 800;
-      color: #2c3e50;
+      color: #0f172a;
     }
 
     .google-logo-cell {
@@ -320,27 +320,27 @@
       width: 30px;
       height: 30px;
       line-height: 30px;
-      border-radius: 6px;
+      border-radius: 9px;
       background: #ffffff;
       color: #ea4335;
       font-size: 15px;
-      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
     }
 
     .auth-bottom-note {
-      margin-top: 10px;
-      padding: 8px;
-      background: rgba(255, 255, 255, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 6px;
+      margin-top: 12px;
+      padding: 9px;
+      background: rgba(241, 247, 254, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 11px;
       text-align: center;
       font-size: 12px;
       font-weight: 700;
-      color: #5d6d7e;
+      color: #64748b;
     }
 
     .auth-bottom-note a {
-      color: #2980b9;
+      color: #0284c7;
       font-weight: 900;
       text-decoration: none;
       margin-right: 4px;
@@ -353,7 +353,6 @@
     <div id="layout-header"></div>
 
     <div class="auth-shell-3d">
-      <!-- شريط التبديل السريع بين إنشاء حساب وتسجيل الدخول -->
       <div class="auth-switch-track">
         <div class="auth-switch-cell">
           <span class="auth-switch-tab active">
@@ -367,13 +366,12 @@
         </div>
       </div>
 
-      <!-- بطاقة الصورة الشخصية المدمجة -->
       <div class="reg-avatar-card">
         <div class="reg-avatar-info-cell">
-          <div style="font-size: 13px; font-weight: 900; color: #2c3e50;">
-            الصورة الشخصية <span style="font-size: 10.5px; color: #5d6d7e; font-weight: 600;">(اختياري)</span>
+          <div style="font-size: 13px; font-weight: 900; color: #0f172a;">
+            الصورة الشخصية <span style="font-size: 10.5px; color: #64748b; font-weight: 600;">(اختياري)</span>
           </div>
-          <div style="font-size: 10.5px; color: #5d6d7e; margin-top: 2px;">
+          <div style="font-size: 10.5px; color: #64748b; margin-top: 2px;">
             تُعيّن صورة افتراضية تلقائياً حسب الجنس
           </div>
           <input type="file" id="regAvatarFile" accept="image/*" class="hidden" onchange="previewCustomRegAvatar()">
@@ -465,14 +463,13 @@
     <div id="layout-footer"></div>
   </div>
 
-  <script type="module" src="layout.js"></script>
   <script type="module">
+    import SodfaLayout from "./layout.js";
+
     let selectedGender = "ذكر";
     let customAvatarFile = null;
 
-    SodfaLayout.init({
-      pageType: "auth"
-    });
+    SodfaLayout.init({ pageType: "auth" });
 
     window.toggleRegPassView = () => {
       const input = document.getElementById("regPassword");
@@ -497,15 +494,20 @@
     };
 
     window.previewCustomRegAvatar = () => {
-      const file = document.getElementById("regAvatarFile").files[0];
-      if (file) {
-        customAvatarFile = file;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          document.getElementById("registerAvatarPreview").src = e.target.result;
-        };
-        reader.readAsDataURL(file);
+      const input = document.getElementById("regAvatarFile");
+      const file = input.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
+        input.value = "";
+        return;
       }
+      customAvatarFile = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById("registerAvatarPreview").src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     };
 
     window.handleRegister = async () => {
