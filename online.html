@@ -413,9 +413,9 @@
     <div id="layout-footer"></div>
   </div>
 
-  <script type="module" src="layout.js"></script>
   <script type="module">
-    const { ref, set, remove, onValue } = SodfaLayout.dbRefs;
+    import SodfaLayout from "./layout.js";
+    const { ref, set, update, remove, onValue } = SodfaLayout.dbRefs;
 
     let onlineLiveMap = {};
     let usersLiveMap = {};
@@ -508,7 +508,8 @@
 
         if (prof.banned && uid !== SodfaLayout.ADMIN_UID) return;
 
-        if (friendsLiveMap[uid]) {
+        const frCheck = friendsLiveMap[uid];
+        if (frCheck && (!frCheck.status || frCheck.status === "accepted")) {
           onlineFriendsCount++;
         }
 
@@ -541,7 +542,10 @@
       });
 
       const filtered = activeList.filter((u) => {
-        if (onlineFilterMode === "friends" && !friendsLiveMap[u.uid]) return false;
+        if (onlineFilterMode === "friends") {
+          const fr = friendsLiveMap[u.uid];
+          if (!fr || (fr.status && fr.status !== "accepted")) return false;
+        }
         if (!query) return true;
         return (
           u.name.toLowerCase().includes(query) ||
@@ -559,7 +563,24 @@
       for (let i = 0; i < filtered.length; i++) {
         const u = filtered[i];
         const isMe = u.uid === myUid;
-        const isFriend = !!friendsLiveMap[u.uid];
+        const frObj = friendsLiveMap[u.uid] || null;
+        const fStatus = frObj ? (frObj.status || "accepted") : "none";
+        let fBtnLabel = "صداقة";
+        let fBtnIcon = "fa-user-plus";
+        let fBtnCls = "";
+        if (fStatus === "accepted") {
+          fBtnLabel = "أصدقاء ✓";
+          fBtnIcon = "fa-user-check";
+          fBtnCls = "friend-active";
+        } else if (fStatus === "pending_sent") {
+          fBtnLabel = "بانتظار القبول";
+          fBtnIcon = "fa-clock";
+          fBtnCls = "ice";
+        } else if (fStatus === "pending_received") {
+          fBtnLabel = "قبول الصداقة";
+          fBtnIcon = "fa-check";
+          fBtnCls = "friend-active";
+        }
         const rankCls = getOnlineRankClass(u.rank);
         const isStaffCard = rankCls !== "" && rankCls !== "rank-vip";
         const genderIcon = u.gender === "أنثى" ? "fa-venus" : "fa-mars";
@@ -616,8 +637,8 @@
             ` : `
               <div class="on3d-btns-table">
                 <div class="on3d-btn-cell">
-                  <button type="button" class="on3d-action-pill ${isFriend ? 'friend-active' : ''}" onclick="toggleOnlineFriend('${u.uid}')">
-                    <i class="fa-solid ${isFriend ? 'fa-user-check' : 'fa-user-plus'}"></i> ${isFriend ? "أصدقاء ✓" : "صداقة"}
+                  <button type="button" class="on3d-action-pill ${fBtnCls}" onclick="toggleOnlineFriend('${u.uid}')">
+                    <i class="fa-solid ${fBtnIcon}"></i> ${fBtnLabel}
                   </button>
                 </div>
                 <div class="on3d-btn-cell">
@@ -645,34 +666,55 @@
       const targetProf = usersLiveMap[targetUid] || onlineLiveMap[targetUid];
       if (!targetProf) return;
 
-      const isFriend = !!friendsLiveMap[targetUid];
-      if (isFriend) {
+      const frObj = friendsLiveMap[targetUid] || null;
+      const fStatus = frObj ? (frObj.status || "accepted") : "none";
+
+      if (fStatus === "accepted") {
         if (!confirm(`هل تريد إلغاء الصداقة مع (${targetProf.name})؟`)) return;
         await remove(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`));
         await remove(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`));
         showOnlineToast("تم إلغاء الصداقة");
+      } else if (fStatus === "pending_sent") {
+        if (!confirm(`هل تريد إلغاء طلب الصداقة المرسل إلى (${targetProf.name})؟`)) return;
+        await remove(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`));
+        await remove(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`));
+        showOnlineToast("تم إلغاء طلب الصداقة");
+      } else if (fStatus === "pending_received") {
+        const now = Date.now();
+        await update(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), { status: "accepted", addedAt: now });
+        await update(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`), { status: "accepted", addedAt: now });
+        await SodfaLayout.sendNotification(
+          targetUid,
+          "friend",
+          `وافق ${SodfaLayout.userProfile.name} على طلب صداقتك`,
+          `profile.html?uid=${myUid}`
+        );
+        showOnlineToast(`تم قبول طلب الصداقة من ${targetProf.name} ✓`);
       } else {
+        const now = Date.now();
         await set(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), {
           uid: targetUid,
           name: targetProf.name || "مشترك",
           avatar: targetProf.avatar || "male.jpg",
           rank: targetProf.rank || "عضو",
-          addedAt: Date.now()
+          status: "pending_sent",
+          addedAt: now
         });
         await set(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`), {
           uid: myUid,
           name: SodfaLayout.userProfile.name,
           avatar: SodfaLayout.userProfile.avatar || "male.jpg",
           rank: SodfaLayout.userProfile.rank || "عضو",
-          addedAt: Date.now()
+          status: "pending_received",
+          addedAt: now
         });
         await SodfaLayout.sendNotification(
           targetUid,
           "friend",
-          `أضافك ${SodfaLayout.userProfile.name} إلى قائمة أصدقائه`,
-          `profile.html?uid=${myUid}`
+          `أرسل لك ${SodfaLayout.userProfile.name} طلب صداقة`,
+          `user-friends.html?tab=requests`
         );
-        showOnlineToast(`تمت إضافة ${targetProf.name} للأصدقاء ✓`);
+        showOnlineToast(`تم إرسال طلب صداقة إلى ${targetProf.name} ✓`);
       }
     };
   </script>
