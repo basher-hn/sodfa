@@ -5,86 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>صدفة حلوة - سيرفر رفع الصور</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 8px 6px 80px 6px;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #e8f1fb 0%, #f4f8fd 50%, #e1eef9 100%);
-      color: #0f172a;
-      text-align: right;
-    }
-
-    .server-banner-box {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+    .up3d-gloss-header {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border-radius: 16px;
-      padding: 12px 10px;
-      margin: 8px 6px 12px 6px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 6px;
+      padding: 10px 8px;
+      margin: 6px;
+      box-shadow:
+        0 8px 18px rgba(2, 132, 199, 0.28),
+        inset 0 2px 2px rgba(255, 255, 255, 0.55);
       text-align: center;
     }
 
-    .server-photo-showcase,
-    .uploaded-server-stage,
-    .preview-frame-3d {
-      position: relative;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 16px;
-      padding: 10px;
-      margin: 8px 6px 12px 6px;
-      text-align: center;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08), inset 0 2px 2px #ffffff;
-    }
-
-    .server-full-image,
-    .uploaded-result-img,
-    .preview-frame-img {
-      width: 100%;
-      max-width: 100%;
-      max-height: 350px;
-      object-fit: contain;
-      border-radius: 12px;
-      display: block;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 2px solid #ffffff;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.09);
-      cursor: pointer;
-    }
-
-    .zoom-overlay-img {
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      max-width: none !important;
-      max-height: none !important;
-      object-fit: contain !important;
-      background: rgba(15, 23, 42, 0.95) !important;
-      z-index: 99999 !important;
-      margin: 0 !important;
-      border: none !important;
-      border-radius: 0 !important;
+    .up3d-glass-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(235, 245, 255, 0.88));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow:
+        0 10px 22px rgba(15, 23, 42, 0.08),
+        inset 0 2px 2px #ffffff;
     }
 
     .upload-drop-area {
-      background: rgba(255, 255, 255, 0.82);
+      background: #eef2f7;
       border: 2px dashed rgba(2, 132, 199, 0.42);
-      border-radius: 15px;
-      padding: 20px 10px;
-      margin: 6px 0 10px 0;
+      border-radius: 6px;
+      padding: 20px 8px;
+      margin: 6px;
       text-align: center;
       cursor: pointer;
-      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: inset 5px 5px 10px #d1d9e6, inset -5px -5px 10px #ffffff;
     }
 
     .upload-drop-icon {
@@ -92,62 +47,91 @@
       width: 54px;
       height: 54px;
       line-height: 54px;
-      border-radius: 15px;
+      border-radius: 6px;
       margin: 6px;
-      font-size: 23px;
+      font-size: 24px;
       color: #ffffff;
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
       border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 8px 16px rgba(2, 132, 199, 0.34),
+        inset 0 2px 2px rgba(255, 255, 255, 0.55);
+    }
+
+    .preview-frame-img {
+      max-width: 100%;
+      max-height: 260px;
+      border-radius: 6px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+      display: block;
+      margin: 0 auto;
     }
 
     .quick-emoji-bar {
-      background: rgba(241, 247, 254, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 12px;
+      background: #eef2f7;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
       padding: 6px;
-      margin: 8px 0;
+      margin: 6px;
       text-align: center;
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
     }
 
     .quick-emoji-btn {
       display: inline-block;
       font-size: 16px;
-      padding: 4px 7px;
+      padding: 4px 6px;
       margin: 2px;
       cursor: pointer;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 9px;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+      background: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 6px;
+      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.07);
     }
 
     .gallery-exclusive-note {
-      background: rgba(2, 132, 199, 0.1);
+      background: rgba(2, 132, 199, 0.08);
       border: 1px solid rgba(2, 132, 199, 0.22);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin: 8px 0;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: bold;
       color: #0284c7;
       text-align: center;
     }
 
+    .uploaded-server-stage {
+      position: relative;
+      text-align: center;
+    }
+
+    .uploaded-result-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+      background: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+    }
+
     .corner-details-badge {
       position: absolute;
-      top: 16px;
-      right: 16px;
+      top: 14px;
+      right: 14px;
       z-index: 20;
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border-radius: 11px;
-      padding: 7px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 6px;
+      padding: 7px 10px;
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: bold;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.35);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
     }
 
     .corner-details-badge i {
@@ -155,88 +139,25 @@
       margin-left: 4px;
     }
 
-    .meta-info-card,
-    .share-box-item,
-    .link-copy-block {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(241, 247, 254, 0.88));
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 14px;
-      padding: 9px;
-      margin: 8px 0;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
-    }
-
-    .meta-row-item {
-      padding: 7px 6px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-      font-size: 12px;
-    }
-
-    .meta-row-item:last-child {
-      border-bottom: none;
-    }
-
-    .meta-key-label {
-      color: #64748b;
-      font-weight: 800;
-      margin-left: 6px;
-    }
-
-    .meta-val-text {
-      color: #0f172a;
-      font-weight: 800;
-    }
-
-    .owner-mini-avatar {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      vertical-align: middle;
-      object-fit: cover;
-      border: 1.5px solid #0284c7;
-      margin-left: 5px;
-    }
-
-    .detail-actions-table,
-    .nav-links-table,
-    .gallery-filter-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      text-align: center;
-      margin: 8px 0;
-    }
-
-    .detail-action-cell,
-    .nav-links-cell,
-    .gallery-filter-cell {
-      display: table-cell;
-      padding: 2px 3px;
-    }
-
-    .share-box-title,
     .link-copy-label {
       font-size: 11px;
-      font-weight: 800;
+      font-weight: bold;
       color: #0284c7;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
-    .share-box-table,
     .link-copy-table {
       display: table;
       width: 100%;
       table-layout: fixed;
     }
 
-    .share-input-cell,
     .link-input-cell {
       display: table-cell;
       width: 74%;
       vertical-align: middle;
     }
 
-    .share-btn-cell,
     .link-btn-cell {
       display: table-cell;
       width: 26%;
@@ -244,179 +165,50 @@
       text-align: left;
     }
 
-    .share-url-input,
     .server-code-input {
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      background: rgba(255, 255, 255, 0.9);
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: #eef2f7;
       color: #0f172a;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       text-align: left;
       outline: none;
-      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.05);
+      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
     }
 
-    .share-copy-btn,
-    .copy-mini-btn {
+    .up3d-mini-btn {
       width: 94%;
       padding: 8px 4px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+      box-shadow:
+        0 4px 10px rgba(2, 132, 199, 0.3),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55);
     }
 
-    .gal-filter-btn {
-      display: block;
-      width: calc(100% - 4px);
-      margin: 2px;
-      padding: 8px 4px;
-      border-radius: 11px;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #334155;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+    .up3d-mini-btn:active {
+      transform: scale(0.97);
     }
 
-    .gal-filter-btn.active {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.34);
-    }
-
-    .gal-grid-table {
+    .nav-links-table {
       display: table;
       width: 100%;
       table-layout: fixed;
-    }
-
-    .gal-grid-row {
-      display: table-row;
-    }
-
-    .gal-grid-cell {
-      display: table-cell;
-      width: 50%;
-      vertical-align: top;
-    }
-
-    .gallery-card-3d {
-      margin: 8px 6px;
-      padding: 9px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(236, 245, 255, 0.89));
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 15px;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07), inset 0 1px 1px #ffffff;
-    }
-
-    .gal-photo-frame {
-      position: relative;
-      width: 100%;
-      height: 145px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid #ffffff;
-      background: rgba(241, 247, 254, 0.85);
-      cursor: pointer;
-      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    .gal-photo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gal-corner-info-icon {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      z-index: 10;
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border-radius: 8px;
-      padding: 5px 7px;
-      font-size: 11px;
-      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.35);
-    }
-
-    .gal-corner-info-icon i {
-      color: #ffffff;
-    }
-
-    .gal-likes-corner {
-      position: absolute;
-      bottom: 6px;
-      left: 6px;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.94);
-      color: #e11d48;
-      border-radius: 999px;
-      padding: 2px 7px;
-      font-size: 10px;
-      font-weight: 800;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
-    }
-
-    .gal-photo-caption {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #0f172a;
-      margin: 7px 0 3px 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .gal-owner-sub {
-      font-size: 10px;
-      color: #64748b;
-      margin-bottom: 7px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .gal-mini-btn {
-      display: block;
-      width: 100%;
-      padding: 8px 4px;
-      border-radius: 10px;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 10.5px;
-      font-weight: 800;
-      cursor: pointer;
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.6);
       text-align: center;
-      text-decoration: none;
     }
 
-    html, body {
-      overflow-x: hidden;
-    }
-
-    .site-wrapper {
-      width: 100%;
-      max-width: 500px;
-      margin: 0 auto;
-      overflow-x: hidden;
+    .nav-links-cell {
+      display: table-cell;
+      padding: 2px;
     }
   </style>
 </head>
@@ -426,11 +218,11 @@
     <div id="layout-header"></div>
 
     <div id="uploadPhotoWrapper" class="hidden">
-      <div class="server-banner-box">
-        <div style="font-size: 15px; font-weight: bold;">
+      <div class="up3d-gloss-header">
+        <div style="font-size: 15px; font-weight: 900;">
           <i class="fa-solid fa-server"></i> مركز رفع واستضافة الصور السريع
         </div>
-        <div style="font-size: 10px; color: #eef2f7; margin-top: 3px;">
+        <div style="font-size: 10.5px; color: rgba(255, 255, 255, 0.92); margin-top: 3px;">
           ارفع صورك إلى معرض الصور واحصل على روابط مباشرة وأكواد مشاركة فوراً
         </div>
       </div>
@@ -442,15 +234,15 @@
           <div class="upload-drop-icon">
             <i class="fa-solid fa-cloud-arrow-up"></i>
           </div>
-          <div style="font-size: 14px; font-weight: bold; color: #3498db; margin-top: 4px;">
+          <div style="font-size: 14px; font-weight: bold; color: #0284c7; margin-top: 4px;">
             اضغط هنا لاختيار صورة من جهازك
           </div>
-          <div style="font-size: 11px; color: #5d6d7e; margin-top: 4px;">
+          <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
             JPG, PNG, GIF, WEBP — حفظ دائم وجودة أصلية
           </div>
         </div>
 
-        <div id="photoPreviewBox" class="preview-frame-3d hidden">
+        <div id="photoPreviewBox" class="up3d-glass-panel hidden" style="text-align:center;">
           <img id="photoPreviewImg" src="" alt="معاينة الصورة" class="preview-frame-img">
           <div style="margin-top: 8px;">
             <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('newPhotoFile').click()">
@@ -496,7 +288,7 @@
           <i class="fa-solid fa-circle-check"></i> تم رفع الصورة بنجاح في المعرض
         </div>
 
-        <div class="uploaded-server-stage">
+        <div class="up3d-glass-panel uploaded-server-stage">
           <a id="cornerDetailsLink" href="upload-photo.html" class="corner-details-badge" title="صفحة تفاصيل وتنزيل الصورة">
             <i class="fa-solid fa-circle-info"></i> تفاصيل الصورة
           </a>
@@ -518,50 +310,50 @@
           </div>
         </div>
 
-        <div class="link-copy-block">
+        <div class="up3d-glass-panel">
           <div class="link-copy-label"><i class="fa-solid fa-link"></i> رابط صفحة الصورة والتنزيل:</div>
           <div class="link-copy-table">
             <div class="link-input-cell">
               <input type="text" id="resPageUrl" class="server-code-input" readonly>
             </div>
             <div class="link-btn-cell">
-              <button type="button" class="copy-mini-btn" onclick="copyServerCode('resPageUrl', this)">نسخ</button>
+              <button type="button" class="up3d-mini-btn" onclick="copyServerCode('resPageUrl', this)">نسخ</button>
             </div>
           </div>
         </div>
 
-        <div class="link-copy-block">
+        <div class="up3d-glass-panel">
           <div class="link-copy-label"><i class="fa-solid fa-image"></i> الرابط المباشر للصورة (Direct Link):</div>
           <div class="link-copy-table">
             <div class="link-input-cell">
               <input type="text" id="resDirectUrl" class="server-code-input" readonly>
             </div>
             <div class="link-btn-cell">
-              <button type="button" class="copy-mini-btn" onclick="copyServerCode('resDirectUrl', this)">نسخ</button>
+              <button type="button" class="up3d-mini-btn" onclick="copyServerCode('resDirectUrl', this)">نسخ</button>
             </div>
           </div>
         </div>
 
-        <div class="link-copy-block">
+        <div class="up3d-glass-panel">
           <div class="link-copy-label"><i class="fa-solid fa-newspaper"></i> كود المشاركة في المنتديات (BBCode):</div>
           <div class="link-copy-table">
             <div class="link-input-cell">
               <input type="text" id="resForumCode" class="server-code-input" readonly>
             </div>
             <div class="link-btn-cell">
-              <button type="button" class="copy-mini-btn" onclick="copyServerCode('resForumCode', this)">نسخ</button>
+              <button type="button" class="up3d-mini-btn" onclick="copyServerCode('resForumCode', this)">نسخ</button>
             </div>
           </div>
         </div>
 
-        <div class="link-copy-block">
+        <div class="up3d-glass-panel">
           <div class="link-copy-label"><i class="fa-solid fa-code"></i> كود المواقع والمدونات (HTML):</div>
           <div class="link-copy-table">
             <div class="link-input-cell">
               <input type="text" id="resHtmlCode" class="server-code-input" readonly>
             </div>
             <div class="link-btn-cell">
-              <button type="button" class="copy-mini-btn" onclick="copyServerCode('resHtmlCode', this)">نسخ</button>
+              <button type="button" class="up3d-mini-btn" onclick="copyServerCode('resHtmlCode', this)">نسخ</button>
             </div>
           </div>
         </div>
@@ -586,10 +378,19 @@
     <div id="layout-footer"></div>
   </div>
 
-  <script type="module" src="layout.js"></script>
   <script type="module">
+    import SodfaLayout from "./layout.js";
     const { ref, set, push } = SodfaLayout.dbRefs;
     let selectedFile = null;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     SodfaLayout.init({
       pageType: "app",
@@ -600,8 +401,21 @@
     });
 
     window.handlePhotoSelected = () => {
-      const file = document.getElementById("newPhotoFile").files[0];
+      const input = document.getElementById("newPhotoFile");
+      const file = input.files[0];
       if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
+        input.value = "";
+        return;
+      }
+
+      if (file.size > 15 * 1024 * 1024) {
+        SodfaLayout.showToast("حجم الصورة كبير جداً (الحد الأقصى 15MB)");
+        input.value = "";
+        return;
+      }
 
       selectedFile = file;
       const reader = new FileReader();
@@ -635,6 +449,7 @@
       }
 
       const title = document.getElementById("photoTitleInput").value.trim() || "صورة مرفوعة";
+      const safeTitle = escapeHtml(title);
 
       btn.disabled = true;
       statusEl.innerText = "جاري رفع الصورة إلى المعرض وتوليد الروابط...";
@@ -648,7 +463,6 @@
         const myAvatar = SodfaLayout.userProfile.avatar || "male.jpg";
         const myRank = SodfaLayout.isAdmin() ? (SodfaLayout.userProfile.rank || "مدير الموقع") : (SodfaLayout.userProfile.rank || "عضو");
 
-        // الحفظ حصراً في معرض الصور (gallery) دون النشر في المنشورات العامة
         const galRef = push(ref(SodfaLayout.db, "gallery"));
         const photoId = galRef.key;
 
@@ -673,12 +487,13 @@
         document.getElementById("resPageUrl").value = detailsPageUrl;
         document.getElementById("resDirectUrl").value = imageUrl;
         document.getElementById("resForumCode").value = `[url=${detailsPageUrl}][img]${imageUrl}[/img][/url]`;
-        document.getElementById("resHtmlCode").value = `<a href="${detailsPageUrl}" target="_blank"><img src="${imageUrl}" alt="${title}"></a>`;
+        document.getElementById("resHtmlCode").value = `<a href="${detailsPageUrl}" target="_blank"><img src="${imageUrl}" alt="${safeTitle}"></a>`;
 
         btn.disabled = false;
         statusEl.classList.add("hidden");
         document.getElementById("uploadFormSection").classList.add("hidden");
         document.getElementById("uploadedResultSection").classList.remove("hidden");
+        SodfaLayout.showToast("تم رفع الصورة بنجاح ✓");
       } catch (err) {
         btn.disabled = false;
         statusEl.innerText = "حدث خطأ أثناء رفع الصورة: " + err.message;
@@ -703,6 +518,7 @@
       }
       const oldText = btnEl.innerText;
       btnEl.innerText = "تم النسخ ✓";
+      SodfaLayout.showToast("تم النسخ إلى الحافظة ✓");
       setTimeout(() => {
         btnEl.innerText = oldText;
       }, 1500);
