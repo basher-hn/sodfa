@@ -398,6 +398,7 @@
     }
 
     .post-author-avatar-wrap {
+      position: relative;
       float: right;
       width: 44px;
       height: 44px;
@@ -1136,6 +1137,7 @@
     let editNewImageFiles = [];
 
     let onlineUidsSet = new Set();
+    let usersLiveMap = {};
     const commentUsersCache = {};
     const commentImageFiles = {};
     const commentReplyTargets = {};
@@ -1161,6 +1163,7 @@
       onReady: () => {
         document.getElementById("homePageContent").classList.remove("hidden");
         initPublisherToggle();
+        listenToUsersLive();
         listenToOnlineNow();
         listenToPostsFeed();
       }
@@ -1470,6 +1473,13 @@
       }
     };
 
+    function listenToUsersLive() {
+      onValue(ref(SodfaLayout.db, "users"), (snap) => {
+        usersLiveMap = snap.val() || {};
+        if (postsCache.length) renderPostsPage();
+      });
+    }
+
     function listenToOnlineNow() {
       onValue(ref(SodfaLayout.db, "online"), (snap) => {
         const shelf = document.getElementById("onlineCarousel");
@@ -1631,7 +1641,9 @@
         const canEdit = isOwner || isAdminUser;
         const canDelete = isOwner || canModerate;
         const showMoreMenu = true;
-        const displayRank = p.authorUid === SodfaLayout.ADMIN_UID ? (p.authorRank || "مدير الموقع") : (p.authorRank || "عضو");
+        const liveU = (p.authorUid && usersLiveMap[p.authorUid]) || {};
+        const livePts = Number(liveU.points) || 0;
+        const displayRank = p.authorUid === SodfaLayout.ADMIN_UID ? (liveU.rank || p.authorRank || "مدير الموقع") : (liveU.rank || p.authorRank || "عضو");
 
         html += `
           <div class="post-card" id="postCard_${p.id}">
@@ -1662,11 +1674,12 @@
               ` : ""}
 
               <a href="profile.html?uid=${p.authorUid}" class="post-author-avatar-wrap">
-                <img src="${p.authorAvatar || 'male.jpg'}" class="post-author-img" alt="صورة">
+                <img src="${liveU.avatar || p.authorAvatar || 'male.jpg'}" class="post-author-img" alt="صورة">
+                ${SodfaLayout.renderLevelBadge(livePts)}
               </a>
 
               <div class="post-author-info">
-                <a href="profile.html?uid=${p.authorUid}" class="post-author-name">${escapeHtmlSafe(p.authorName || "مشترك")}</a>
+                <a href="profile.html?uid=${p.authorUid}" class="post-author-name" style="${SodfaLayout.getNameColorStyle(livePts)}">${escapeHtmlSafe(liveU.name || p.authorName || "مشترك")} ${SodfaLayout.renderOrangeBadge(livePts)}</a>
                 <span class="rank-badge">${escapeHtmlSafe(displayRank)}</span>
                 <div class="post-time-sub">
                   <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(p.timestamp)}
@@ -1968,7 +1981,7 @@
                     <span class="comment-rank-pill" data-uid="${c.authorUid}" ${hasRank ? 'data-has-rank="1"' : ''}>
                       ${escapeHtmlSafe(displayRank)} <i class="fa-solid fa-star"></i>
                     </span>
-                    <a href="profile.html?uid=${c.authorUid}" class="comment-author">${safeAuthorName}</a>
+                    <a href="profile.html?uid=${c.authorUid}" class="comment-author" style="${SodfaLayout.getNameColorStyle((usersLiveMap[c.authorUid] && usersLiveMap[c.authorUid].points) || 0)}">${safeAuthorName} ${SodfaLayout.renderOrangeBadge((usersLiveMap[c.authorUid] && usersLiveMap[c.authorUid].points) || 0)}</a>
                   </div>
 
                   ${c.text ? `<div class="comment-text-content">${escapeHtmlSafe(c.text)}</div>` : ""}
@@ -1998,6 +2011,7 @@
               <div class="comment-avatar-cell">
                 <a href="profile.html?uid=${c.authorUid}" class="comment-avatar-wrap">
                   <img src="${avatarSrc}" class="comment-avatar-img" data-uid="${c.authorUid}" ${hasAvatar ? 'data-has-avatar="1"' : ''} alt="صورة">
+                  ${SodfaLayout.renderLevelBadge((usersLiveMap[c.authorUid] && usersLiveMap[c.authorUid].points) || 0)}
                   ${isOnline ? `<span class="comment-online-dot"></span>` : ""}
                 </a>
               </div>
