@@ -704,6 +704,9 @@
           <button type="button" id="pmActEditBtn" class="pm-action-btn edit-btn" onclick="openEditSelectedPm()">
             <i class="fa-solid fa-pen-to-square"></i> تعديل
           </button>
+          <button type="button" id="pmActReportBtn" class="pm-action-btn del-btn" onclick="reportSelectedPm()">
+            <i class="fa-solid fa-flag"></i> إبلاغ الإدارة عن الرسالة
+          </button>
           <button type="button" id="pmActDeleteBtn" class="pm-action-btn del-btn" onclick="deleteSelectedPm()">
             <i class="fa-solid fa-trash"></i> حذف
           </button>
@@ -1335,6 +1338,7 @@
 
       document.getElementById("pmActCopyBtn").classList.toggle("hidden", !msg.text);
       document.getElementById("pmActEditBtn").classList.toggle("hidden", !isMine);
+      document.getElementById("pmActReportBtn").classList.toggle("hidden", isMine);
       document.getElementById("pmActDeleteBtn").classList.toggle("hidden", !canDelete);
 
       document.getElementById("pmActionButtonsGroup").classList.remove("hidden");
@@ -1403,6 +1407,14 @@
         SodfaLayout.showToast("تعذر تعديل الرسالة: " + e.message);
       }
       closePmActionSheet();
+    };
+
+    window.reportSelectedPm = () => {
+      const msg = selectedMsgKey ? activeMsgsMap[selectedMsgKey] : null;
+      if (!msg) return;
+      const partnerInfo = allUsersMap[msg.senderUid] || {};
+      closePmActionSheet();
+      SodfaLayout.openReportModal("رسالة خاصة", selectedMsgKey, msg.senderUid, partnerInfo.name || msg.senderName || "مشترك", msg.text || "صورة مرفقة", `profile.html?uid=${msg.senderUid}`);
     };
 
     window.deleteSelectedPm = async () => {

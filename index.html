@@ -1630,7 +1630,7 @@
         const isOwner = p.authorUid === myUid;
         const canEdit = isOwner || isAdminUser;
         const canDelete = isOwner || canModerate;
-        const showMoreMenu = canEdit || canDelete;
+        const showMoreMenu = true;
         const displayRank = p.authorUid === SodfaLayout.ADMIN_UID ? (p.authorRank || "مدير الموقع") : (p.authorRank || "عضو");
 
         html += `
@@ -1650,6 +1650,11 @@
                     ${canDelete ? `
                       <button type="button" class="post-more-item del-item" onclick="deletePost('${p.id}')">
                         <i class="fa-solid fa-trash"></i> حذف المنشور
+                      </button>
+                    ` : ""}
+                    ${!isOwner ? `
+                      <button type="button" class="post-more-item del-item" onclick="reportPostNow('${p.id}')">
+                        <i class="fa-solid fa-flag"></i> إبلاغ الإدارة
                       </button>
                     ` : ""}
                   </div>
@@ -1784,6 +1789,14 @@
       });
       currentPostsPage = 1;
       SodfaLayout.showToast("تمت مشاركة المنشور ✓");
+    };
+
+    window.reportPostNow = (postId) => {
+      const menu = document.getElementById(`postMoreMenu_${postId}`);
+      if (menu) menu.classList.add("hidden");
+      const p = postsCache.find((item) => item.id === postId);
+      if (!p) return;
+      SodfaLayout.openReportModal("منشور عام", p.id, p.authorUid, p.authorName, p.text || "منشور مصور", `index.html?post=${p.id}`);
     };
 
     window.deletePost = async (postId) => {

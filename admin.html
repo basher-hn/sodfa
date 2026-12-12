@@ -524,6 +524,11 @@
               <i class="fa-solid fa-comment-dots"></i> الدردشة
             </button>
           </div>
+          <div class="admin-tab-cell">
+            <button type="button" class="admin-tab-btn" id="tabBtnReports" onclick="switchAdminTab('reports')" style="color:#e11d48;">
+              <i class="fa-solid fa-flag"></i> البلاغات (<span id="statReportsBadge">0</span>)
+            </button>
+          </div>
         </div>
 
         <!-- تبويب الأعضاء -->
@@ -564,6 +569,16 @@
             </button>
           </div>
           <div id="adminChatList"></div>
+        </div>
+
+        <!-- تبويب البلاغات الواردة -->
+        <div id="adminTabReports" class="hidden">
+          <div class="clearfix" style="margin-bottom: 8px;">
+            <button type="button" class="admin-ctrl-btn ctrl-delete" style="padding: 9px;" onclick="adminClearAllReports()">
+              <i class="fa-solid fa-broom"></i> مسح جميع البلاغات
+            </button>
+          </div>
+          <div id="adminReportsList"></div>
         </div>
       </div>
     </div>
@@ -625,7 +640,7 @@
     }
 
     window.switchAdminTab = (tabName) => {
-      ["users", "posts", "topics", "photos", "chat"].forEach((t) => {
+      ["users", "posts", "topics", "photos", "chat", "reports"].forEach((t) => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         document.getElementById("tabBtn" + cap).classList.toggle("active", tabName === t);
         document.getElementById("adminTab" + cap).classList.toggle("hidden", tabName !== t);
@@ -964,7 +979,65 @@
         }
         document.getElementById("adminChatList").innerHTML = html || `<div class="status-banner">لا توجد رسائل في الدردشة</div>`;
       });
+      onValue(ref(SodfaLayout.db, "reports"), (snap) => {
+        const list = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && typeof val === "object") list.push({ id: child.key, ...val });
+          });
+        }
+        list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        const badge = document.getElementById("statReportsBadge");
+        if (badge) badge.innerText = list.length;
+
+        let html = "";
+        for (let i = 0; i < list.length; i++) {
+          const r = list[i];
+          html += `
+            <div class="admin-item-card banned-card">
+              <div style="font-size:12px; font-weight:900; color:#e11d48; margin-bottom:4px;">
+                <i class="fa-solid fa-flag"></i> بلاغ عن (${escapeHtmlSafe(r.type || "محتوى")})
+                <span style="float:left; font-size:10px; color:#64748b; font-weight:700;">${SodfaLayout.formatTime(r.timestamp)}</span>
+              </div>
+              <div style="font-size:11.5px; color:#0f172a; margin:3px 0;">
+                <strong>السبب:</strong> ${escapeHtmlSafe(r.reason || "")}
+              </div>
+              <div style="font-size:11px; color:#475569; margin:3px 0;">
+                <strong>المُبلِّغ:</strong> ${escapeHtmlSafe(r.reporterName || "مشترك")} &nbsp;|&nbsp; <strong>صاحب المحتوى:</strong> <a href="profile.html?uid=${r.authorUid}" style="color:#0284c7; font-weight:800; text-decoration:none;">${escapeHtmlSafe(r.authorName || "مشترك")}</a>
+              </div>
+              <div style="font-size:11.5px; background:rgba(255,255,255,0.85); padding:6px 8px; border-radius:6px; margin:5px 0; color:#0f172a;">
+                ${escapeHtmlSafe(r.snippet || "محتوى مصور")}
+              </div>
+              <div class="member-actions-table" style="margin-top:6px;">
+                <div class="member-action-cell">
+                  <a href="${escapeHtmlSafe(r.linkUrl || 'index.html')}" class="admin-ctrl-btn ctrl-msg">
+                    <i class="fa-solid fa-eye"></i> معاينة
+                  </a>
+                </div>
+                <div class="member-action-cell">
+                  <button type="button" class="admin-ctrl-btn ctrl-delete" onclick="adminDeleteReport('${r.id}')">
+                    <i class="fa-solid fa-check"></i> إغلاق وحذف البلاغ
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        document.getElementById("adminReportsList").innerHTML = html || `<div class="status-banner">لا توجد بلاغات واردة حالياً ✓</div>`;
+      });
     }
+
+    window.adminDeleteReport = async (repId) => {
+      await remove(ref(SodfaLayout.db, "reports/" + repId));
+      showToast("تم إغلاق وحذف البلاغ ✓");
+    };
+
+    window.adminClearAllReports = async () => {
+      if (!confirm("مسح جميع البلاغات الواردة؟")) return;
+      await remove(ref(SodfaLayout.db, "reports"));
+      showToast("تم مسح جميع البلاغات ✓");
+    };
 
     window.savePinnedAnnouncement = async () => {
       const text = (document.getElementById("pinnedAnnouncementInput").value || "").trim();

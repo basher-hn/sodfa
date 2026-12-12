@@ -342,6 +342,11 @@
               <i class="fa-solid fa-heart"></i> إعجاب (<span id="detailLikesCount">0</span>)
             </button>
           </div>
+          <div class="detail-action-cell hidden" id="detailReportCell">
+            <button type="button" id="detailReportBtn" class="btn-3d btn-danger" style="width: 95%; margin: 4px 0;">
+              <i class="fa-solid fa-flag"></i> إبلاغ
+            </button>
+          </div>
           <div class="detail-action-cell hidden" id="detailDeleteCell">
             <button type="button" id="detailDeleteBtn" class="btn-3d btn-danger" style="width: 95%; margin: 4px 0;">
               <i class="fa-solid fa-trash"></i> حذف الصورة
@@ -640,6 +645,16 @@
       likeBtn.onclick = () => togglePhotoLike(g.id, g.authorUid);
 
       document.getElementById("detailDownloadBtn").onclick = () => downloadPhotoFile(g.imageUrl, g.id);
+
+      const reportCell = document.getElementById("detailReportCell");
+      if (g.authorUid !== myUid) {
+        reportCell.classList.remove("hidden");
+        document.getElementById("detailReportBtn").onclick = () => {
+          SodfaLayout.openReportModal("صورة بالمعرض", g.id, g.authorUid, liveU.name || g.authorName || "عضو", g.title || "صورة بالمعرض", `upload-photo.html?id=${g.id}`);
+        };
+      } else {
+        reportCell.classList.add("hidden");
+      }
 
       const deleteCell = document.getElementById("detailDeleteCell");
       if (canDelete) {

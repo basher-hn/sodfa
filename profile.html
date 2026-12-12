@@ -883,7 +883,7 @@
         const pts = Number(viewedProfile.points) || 0;
         const nameEl = document.getElementById("profileDisplayName");
         nameEl.innerHTML = `${escapeHtmlSafe(viewedProfile.name || "مشترك")} ${SodfaLayout.renderOrangeBadge(pts)}`;
-        nameEl.style.color = SodfaLayout.isRedName(pts) ? "#e11d48" : "#0f172a";
+        nameEl.setAttribute("style", SodfaLayout.getNameColorStyle(pts) || "");
         const ptsBadge = document.getElementById("profilePointsBadge");
         if (ptsBadge) ptsBadge.innerHTML = `<i class="fa-solid fa-star" style="color:#f59e0b;"></i> ${pts} نقطة`;
 

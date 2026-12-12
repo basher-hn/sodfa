@@ -1100,11 +1100,12 @@
       const likesCount = Object.keys(likesObj).length;
       const isLiked = activeUid && !!likesObj[activeUid];
 
-      let adminTools = canManage ? `
+      let adminTools = `
         <div style="float:left;">
-          ${isOwner || SodfaLayout.isAdmin() ? `<a href="edit-topic.html?id=${topicId}" class="mini-pill-btn" style="color:#3498db;" title="تعديل"><i class="fa-solid fa-pen"></i></a>` : ""}
-          <a href="javascript:void(0)" onclick="deleteTopicNow()" class="mini-pill-btn" style="color:#e74c3c;" title="حذف"><i class="fa-solid fa-trash"></i></a>
-        </div>` : "";
+          ${!isOwner ? `<a href="javascript:void(0)" onclick="reportTopicNow()" class="mini-pill-btn" style="color:#e11d48;" title="إبلاغ الإدارة"><i class="fa-solid fa-flag"></i></a>` : ""}
+          ${canManage && (isOwner || SodfaLayout.isAdmin()) ? `<a href="edit-topic.html?id=${topicId}" class="mini-pill-btn" style="color:#3498db;" title="تعديل"><i class="fa-solid fa-pen"></i></a>` : ""}
+          ${canManage ? `<a href="javascript:void(0)" onclick="deleteTopicNow()" class="mini-pill-btn" style="color:#e74c3c;" title="حذف"><i class="fa-solid fa-trash"></i></a>` : ""}
+        </div>`;
 
       area.innerHTML = `
         <div class="t3d-panel">
@@ -1235,6 +1236,17 @@
         drawRepliesList();
       });
     }
+
+    window.reportTopicNow = () => {
+      if (!currentTopicData) return;
+      SodfaLayout.openReportModal("موضوع بالمنتدى", topicId, currentTopicData.authorUid || currentTopicData.uid, currentTopicData.authorName, currentTopicData.title || "موضوع", `topic.html?id=${topicId}`);
+    };
+
+    window.reportReplyNow = (rKey) => {
+      const r = repliesCache.find((item) => item.key === rKey);
+      if (!r) return;
+      SodfaLayout.openReportModal("رد بالمنتدى", rKey, r.authorUid || r.uid, r.authorName, r.text || "رد", `topic.html?id=${topicId}`);
+    };
 
     window.deleteTopicNow = async () => {
       if (confirm("هل أنت متأكد من حذف هذا الموضوع نهائياً؟")) {
@@ -1393,6 +1405,7 @@
           <div class="t3d-panel" style="border-right: 4px solid #3498db;">
             <div>
               <div style="float:left;">
+                ${activeUid && activeUid !== uid ? `<a href="javascript:void(0)" onclick="reportReplyNow('${r.key}')" class="mini-pill-btn" style="color:#e11d48;" title="إبلاغ الإدارة"><i class="fa-solid fa-flag"></i></a>` : ""}
                 ${canDel ? `<a href="javascript:void(0)" onclick="deleteReply('${r.key}')" class="mini-pill-btn" style="color:#e74c3c;" title="حذف الرد"><i class="fa-solid fa-trash"></i></a>` : ""}
               </div>
               <a href="profile.html?uid=${uid}" class="t3d-avatar-frame" style="width:42px; height:42px;">

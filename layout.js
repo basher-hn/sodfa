@@ -98,19 +98,31 @@ const SodfaLayout = {
       .replace(/'/g, "&#39;");
   },
 
-  /* ===== نظام النقاط وأوسمة البرتقال ===== */
+  /* ===== نظام النقاط وأوسمة البرتقال المتطور ===== */
   getOrangeLevel: function (points) {
     const pts = Math.max(0, Number(points) || 0);
-    const fullOranges = Math.floor(pts / 1500);
-    const isVipOrange = fullOranges >= 5;
-    const rem = pts % 1500;
+    const isVipOrange = pts >= 7500;
+    let fullOranges = 0;
+    let extraOranges = 0;
+    let rem = 0;
+
+    if (isVipOrange) {
+      const afterVip = pts - 7500;
+      extraOranges = Math.floor(afterVip / 1500);
+      rem = afterVip % 1500;
+    } else {
+      fullOranges = Math.floor(pts / 1500);
+      rem = pts % 1500;
+    }
+
     let slices = 0;
     if (rem >= 1250) slices = 5;
     else if (rem >= 1000) slices = 4;
     else if (rem >= 750) slices = 3;
     else if (rem >= 500) slices = 2;
     else if (rem >= 240) slices = 1;
-    return { points: pts, fullOranges, slices, isVipOrange };
+
+    return { points: pts, fullOranges, extraOranges, slices, isVipOrange };
   },
 
   isRedName: function (points) {
@@ -118,7 +130,20 @@ const SodfaLayout = {
   },
 
   getNameColorStyle: function (points) {
-    return this.isRedName(points) ? 'color: #e11d48 !important;' : '';
+    const pts = Number(points) || 0;
+    if (pts >= 12000) {
+      return "background: linear-gradient(90deg, #ff3b00, #ffb700, #ff0040, #ff7b00, #ff3b00); background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: sodfaFireName 1.8s linear infinite; filter: drop-shadow(0 0 4px rgba(255, 69, 0, 0.55)); font-weight: 900;";
+    }
+    if (pts >= 10500) {
+      return "color: #ec4899 !important; text-shadow: 0 0 8px rgba(236, 72, 153, 0.35); font-weight: 900;";
+    }
+    if (pts >= 9000) {
+      return "color: #059669 !important; text-shadow: 0 0 7px rgba(16, 185, 129, 0.35); font-weight: 900;";
+    }
+    if (pts >= 7500) {
+      return "color: #e11d48 !important; font-weight: 900;";
+    }
+    return "";
   },
 
   renderOrangeBadge: function (points) {
@@ -127,19 +152,131 @@ const SodfaLayout = {
 
     const sliceSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="15" height="15" title="شيف برتقال (${info.points} نقطة)"><path d="M3 14C3 18.97 7.03 23 12 23C16.97 23 21 18.97 21 14H3Z" fill="#ff8c00" stroke="#ea580c" stroke-width="1.5"/><path d="M5.5 14.8C6.3 18.2 8.9 20.5 12 20.5C15.1 20.5 17.7 18.2 18.5 14.8H5.5Z" fill="#ffb347"/><line x1="12" y1="14.5" x2="12" y2="20.5" stroke="#fff7ed" stroke-width="1.2"/><line x1="12" y1="14.5" x2="7.5" y2="18.8" stroke="#fff7ed" stroke-width="1.1"/><line x1="12" y1="14.5" x2="16.5" y2="18.8" stroke="#fff7ed" stroke-width="1.1"/></svg>`;
 
-    const fullSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="16" height="16" title="برتقالة كاملة (${info.points} نقطة)"><circle cx="12" cy="13.5" r="8.5" fill="url(#orgGrad)" stroke="#ea580c" stroke-width="1.2"/><defs><radialGradient id="orgGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffd066"/><stop offset="55%" stop-color="#ff8c00"/><stop offset="100%" stop-color="#ea580c"/></radialGradient></defs><path d="M12 5C12 3 13.8 1.5 16 2C15.5 4 14 5.2 12 5Z" fill="#22c55e"/><path d="M12 5V3.5" stroke="#15803d" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+    const fullSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="16" height="16" title="برتقالة كاملة (${info.points} نقطة)"><circle cx="12" cy="13.5" r="8.5" fill="#ff8c00" stroke="#ea580c" stroke-width="1.3"/><circle cx="9.5" cy="10.5" r="2.2" fill="#ffd066" opacity="0.65"/><path d="M12 5C12 3 13.8 1.5 16 2C15.5 4 14 5.2 12 5Z" fill="#22c55e"/><path d="M12 5V3.5" stroke="#15803d" stroke-width="1.4" stroke-linecap="round"/></svg>`;
 
     const vipSvg = `<svg class="orange-badge-svg orange-vip-glow" viewBox="0 0 24 24" width="19" height="19" title="برتقالة VIP (${info.points} نقطة)"><circle cx="12" cy="13.5" r="9" fill="#ff7b00" stroke="#e11d48" stroke-width="1.6"/><path d="M12 4.5C12 2.5 14 1 16.5 1.8C15.8 3.8 14.2 5 12 4.5Z" fill="#16a34a"/><text x="12" y="17.2" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="900" font-family="Arial, sans-serif">V</text></svg>`;
 
     let html = `<span class="orange-badges-wrap" title="النقاط: ${info.points}">`;
     if (info.isVipOrange) {
       html += vipSvg;
+      const shownExtra = Math.min(info.extraOranges, 5);
+      for (let i = 0; i < shownExtra; i++) html += fullSvg;
+      if (info.extraOranges < 3) {
+        for (let j = 0; j < info.slices; j++) html += sliceSvg;
+      }
     } else {
       for (let i = 0; i < info.fullOranges; i++) html += fullSvg;
       for (let j = 0; j < info.slices; j++) html += sliceSvg;
     }
     html += `</span>`;
     return html;
+  },
+
+  /* ===== نظام البلاغات المركزي ===== */
+  _pendingReport: null,
+
+  openReportModal: function (type, targetId, authorUid, authorName, snippet, linkUrl) {
+    if (!this.currentUser) return;
+    this._pendingReport = {
+      type: type || "محتوى",
+      targetId: targetId || "",
+      authorUid: authorUid || "",
+      authorName: authorName || "مشترك",
+      snippet: String(snippet || "").substring(0, 140),
+      linkUrl: linkUrl || "index.html"
+    };
+
+    let overlay = document.getElementById("sodfaReportModalOverlay");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "sodfaReportModalOverlay";
+      overlay.className = "sodfa-report-overlay hidden";
+      overlay.onclick = () => SodfaLayout.closeReportModal();
+      overlay.innerHTML = `
+        <div class="sodfa-report-box" onclick="event.stopPropagation()">
+          <div style="background:linear-gradient(145deg,#fb7185 0%,#e11d48 100%); color:#ffffff; padding:9px 12px; border-radius:6px; font-size:13px; font-weight:900; margin-bottom:8px;">
+            <i class="fa-solid fa-flag"></i> إبلاغ الإدارة عن محتوى مخالف
+          </div>
+          <div id="sodfaReportSummary" style="font-size:11.5px; color:#475569; background:rgba(241,247,254,0.9); border-radius:6px; padding:8px; margin:6px 0; border-right:3px solid #e11d48;"></div>
+          <select id="sodfaReportReasonSelect" class="glass-input" style="border-radius:6px; padding:8px; margin:6px 0; font-size:12px;">
+            <option value="إساءة أدب أو ألفاظ نابية">إساءة أدب أو ألفاظ نابية</option>
+            <option value="صورة غير لائقة أو مخالفة">صورة غير لائقة أو مخالفة</option>
+            <option value="إزعاج أو مضايقة الأعضاء">إزعاج أو مضايقة الأعضاء</option>
+            <option value="إعلان مزعج أو روابط مشبوهة">إعلان مزعج أو روابط مشبوهة</option>
+            <option value="سبب آخر">سبب آخر</option>
+          </select>
+          <textarea id="sodfaReportDetails" class="glass-textarea" style="border-radius:6px; padding:8px; margin:6px 0; min-height:60px; font-size:12px;" placeholder="تفاصيل إضافية (اختياري)..."></textarea>
+          <div class="clearfix" style="margin-top:8px;">
+            <button type="button" id="sodfaReportSubmitBtn" class="btn-3d btn-danger" style="float:right; margin:0; padding:8px 14px;" onclick="SodfaLayout.submitReportNow()">
+              <i class="fa-solid fa-paper-plane"></i> إرسال البلاغ
+            </button>
+            <button type="button" class="btn-3d btn-soft" style="float:left; margin:0; padding:8px 14px;" onclick="SodfaLayout.closeReportModal()">
+              إلغاء
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+    }
+
+    const sumEl = document.getElementById("sodfaReportSummary");
+    if (sumEl) {
+      sumEl.innerHTML = `<strong>البلاغ عن (${this.escapeHtmlSafe(this._pendingReport.type)})</strong> بواسطة: ${this.escapeHtmlSafe(this._pendingReport.authorName)}<div style="margin-top:3px; color:#0f172a;">${this.escapeHtmlSafe(this._pendingReport.snippet || "محتوى مصور")}</div>`;
+    }
+    const detEl = document.getElementById("sodfaReportDetails");
+    if (detEl) detEl.value = "";
+    overlay.classList.remove("hidden");
+  },
+
+  closeReportModal: function () {
+    const overlay = document.getElementById("sodfaReportModalOverlay");
+    if (overlay) overlay.classList.add("hidden");
+    this._pendingReport = null;
+  },
+
+  submitReportNow: async function () {
+    if (!this._pendingReport || !this.currentUser) return;
+    const reasonSel = document.getElementById("sodfaReportReasonSelect");
+    const detailsEl = document.getElementById("sodfaReportDetails");
+    const btn = document.getElementById("sodfaReportSubmitBtn");
+
+    const reason = reasonSel ? reasonSel.value : "محتوى مخالف";
+    const details = detailsEl ? detailsEl.value.trim() : "";
+    const fullReason = details ? `${reason} - ${details}` : reason;
+
+    if (btn) btn.disabled = true;
+    try {
+      const repRef = push(ref(db, "reports"));
+      await set(repRef, {
+        id: repRef.key,
+        type: this._pendingReport.type,
+        targetId: this._pendingReport.targetId,
+        authorUid: this._pendingReport.authorUid,
+        authorName: this._pendingReport.authorName,
+        snippet: this._pendingReport.snippet,
+        linkUrl: this._pendingReport.linkUrl,
+        reason: fullReason,
+        reporterUid: this.currentUser.uid,
+        reporterName: (this.userProfile && this.userProfile.name) ? this.userProfile.name : "مشترك",
+        timestamp: Date.now()
+      });
+
+      if (this.currentUser.uid !== ADMIN_UID) {
+        await this.sendNotification(
+          ADMIN_UID,
+          "system",
+          `بلاغ جديد (${this._pendingReport.type}) من ${this.userProfile ? this.userProfile.name : "عضو"}: ${reason}`,
+          "admin.html"
+        );
+      }
+
+      this.showToast("تم إرسال البلاغ للإدارة بنجاح، شكراً لحرصك ✓");
+      this.closeReportModal();
+    } catch (e) {
+      this.showToast("تعذر إرسال البلاغ: " + e.message);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   },
 
   addPoints: async function (amount) {
@@ -1502,6 +1639,40 @@ const SodfaLayout = {
 
         .vip-red-name {
           color: #e11d48 !important;
+        }
+
+        @keyframes sodfaFireName {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+
+        .sodfa-report-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(15, 23, 42, 0.52);
+          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
+          z-index: 99995;
+        }
+
+        .sodfa-report-box {
+          position: fixed;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%, -50%);
+          width: 92%;
+          max-width: 360px;
+          background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(235, 245, 255, 0.95));
+          border: 1px solid rgba(255, 255, 255, 0.96);
+          border-radius: 6px;
+          padding: 12px;
+          box-shadow: 0 18px 36px rgba(15, 23, 42, 0.28), inset 0 2px 2px #ffffff;
+          text-align: right;
+          z-index: 99996;
         }
       `;
       document.head.appendChild(style);

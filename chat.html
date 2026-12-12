@@ -727,6 +727,12 @@
       }
     };
 
+    window.reportChatMsg = (msgId) => {
+      const m = messagesCache.find((item) => item.id === msgId);
+      if (!m) return;
+      SodfaLayout.openReportModal("رسالة دردشة عامة", m.id, m.authorUid, m.authorName, m.text || "رسالة مصورة", "chat.html");
+    };
+
     window.deleteChatMessage = async (msgId) => {
       if (!confirm("هل تريد حذف هذه الرسالة؟")) return;
       await remove(ref(SodfaLayout.db, `publicChat/${msgId}`));
@@ -863,6 +869,11 @@
                   <button type="button" class="c3d-mini-btn" data-author="${safeName}" data-snippet="${snippetAttr}" onclick="replyToChatMsg(this)" title="رد">
                     <i class="fa-solid fa-reply"></i>
                   </button>
+                  ${!isMine ? `
+                    <button type="button" class="c3d-mini-btn del" onclick="reportChatMsg('${m.id}')" title="إبلاغ الإدارة">
+                      <i class="fa-solid fa-flag"></i>
+                    </button>
+                  ` : ""}
                   ${canDelete ? `
                     <button type="button" class="c3d-mini-btn del" onclick="deleteChatMessage('${m.id}')" title="حذف">
                       <i class="fa-solid fa-trash"></i>
