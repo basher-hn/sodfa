@@ -1009,8 +1009,8 @@
     <div id="layout-footer"></div>
   </div>
 
-  <script type="module" src="layout.js"></script>
   <script type="module">
+    import SodfaLayout from "./layout.js";
     const { ref, push, set, remove, onValue } = SodfaLayout.dbRefs;
 
     let usersLiveMap = {};
