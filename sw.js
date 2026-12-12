@@ -1,5 +1,5 @@
 /* sw.js - مشغل تطبيق صدفة حلوة (PWA Service Worker) */
-const CACHE_NAME = "sodfa-app-v2";
+const CACHE_NAME = "sodfa-app-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,10 +9,23 @@ const CORE_ASSETS = [
   "./sign-up.html",
   "./chat.html",
   "./forum.html",
+  "./topic.html",
+  "./edit-topic.html",
   "./messages.html",
   "./profile.html",
+  "./edit-profile.html",
   "./online.html",
-  "./members.html"
+  "./members.html",
+  "./notifications.html",
+  "./photos.html",
+  "./upload-photo.html",
+  "./user-friends.html",
+  "./user-photos.html",
+  "./404.html",
+  "./logo.png",
+  "./logo-192.png",
+  "./male.jpg",
+  "./female.jpg"
 ];
 
 self.addEventListener("install", (event) => {

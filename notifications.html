@@ -143,8 +143,9 @@
         let html = "";
         for (let i = 0; i < items.length; i++) {
           const n = items[i];
+          const safeHref = (n.linkUrl && !/^javascript:/i.test(String(n.linkUrl).trim())) ? escapeHtmlSafe(n.linkUrl) : "index.html";
           html += `
-            <a href="${n.linkUrl || "index.html"}" class="notif-card-link ${!n.read ? "notif-card-unread" : ""}">
+            <a href="${safeHref}" class="notif-card-link ${!n.read ? "notif-card-unread" : ""}">
               <div>
                 <span class="notif-icon-pill">
                   <i class="fa-solid ${n.icon || "fa-bell"}" style="color: ${n.color || "#0284c7"};"></i>

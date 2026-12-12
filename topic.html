@@ -1066,7 +1066,7 @@
         .replace(/\[i\]([\s\S]*?)\[\/i\]/gi, "<i>$1</i>")
         .replace(/\[u\]([\s\S]*?)\[\/u\]/gi, "<u>$1</u>")
         .replace(/\[center\]([\s\S]*?)\[\/center\]/gi, "<div style='text-align:center;'>$1</div>")
-        .replace(/\[img\](https?:\/\/[^\s\]]+)\[\/img\]/gi, "<img src='$1' onclick='toggleTopicImgZoom(this)' title='اضغط للتكبير' />")
+        .replace(/\[img\](https?:\/\/[^\s\]\"'<>]+)\[\/img\]/gi, "<img src='$1' onclick='toggleTopicImgZoom(this)' title='اضغط للتكبير' />")
         .replace(/\n/g, "<br>");
     }
 

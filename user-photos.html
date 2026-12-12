@@ -259,7 +259,7 @@
         <div class="up3d-photo-card">
           <div class="up-photo-frame">
             ${likesCount > 0 ? `<span class="up-likes-corner"><i class="fa-solid fa-heart"></i> ${likesCount}</span>` : ""}
-            <img src="${g.imageUrl}" class="up-photo-img" alt="${safeTitle}" loading="lazy" onclick="toggleAlbumZoom(this)">
+            <img src="${g.imageUrl}" class="up-photo-img" alt="${safeTitle}" loading="lazy" onerror="this.src='male.jpg'" onclick="toggleAlbumZoom(this)">
           </div>
 
           <div class="up-photo-title">${safeTitle}</div>

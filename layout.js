@@ -89,6 +89,15 @@ const SodfaLayout = {
     { key: "photos", label: "الصور", icon: "fa-images", url: "upload-photo.html" }
   ],
 
+  escapeHtmlSafe: function (str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  },
+
   normalizeHex: function (hex) {
     if (!hex) return "";
     let clean = String(hex).trim();
@@ -330,7 +339,7 @@ const SodfaLayout = {
       toast.className = "sodfa-app-toast hidden";
       document.body.appendChild(toast);
     }
-    toast.innerHTML = `<i class="fa-solid fa-circle-info" style="margin-left:5px;"></i> ${msg}`;
+    toast.innerHTML = `<i class="fa-solid fa-circle-info" style="margin-left:5px;"></i> ${SodfaLayout.escapeHtmlSafe(msg)}`;
     toast.classList.remove("hidden");
     clearTimeout(window._sodfaToastTimer);
     window._sodfaToastTimer = setTimeout(() => {
@@ -1764,7 +1773,7 @@ const SodfaLayout = {
         host.innerHTML = `
           <div class="site-pinned-banner">
             <span class="site-pinned-badge"><i class="fa-solid fa-thumbtack"></i> إعلان الإدارة</span>
-            <span>${data.text}</span>
+            <span>${SodfaLayout.escapeHtmlSafe(data.text)}</span>
           </div>
         `;
       }
@@ -1791,8 +1800,8 @@ const SodfaLayout = {
       return;
     }
 
-    const userName = this.userProfile ? this.userProfile.name : "مشترك";
-    const userRank = this.isAdmin() ? ((this.userProfile && this.userProfile.rank) ? this.userProfile.rank : "مدير الموقع") : ((this.userProfile && this.userProfile.rank) ? this.userProfile.rank : "عضو");
+    const userName = this.escapeHtmlSafe(this.userProfile ? this.userProfile.name : "مشترك");
+    const userRank = this.escapeHtmlSafe(this.isAdmin() ? ((this.userProfile && this.userProfile.rank) ? this.userProfile.rank : "مدير الموقع") : ((this.userProfile && this.userProfile.rank) ? this.userProfile.rank : "عضو"));
     const userAvatar = (this.userProfile && this.userProfile.avatar)
       ? this.userProfile.avatar
       : "male.jpg";
@@ -2350,8 +2359,9 @@ const SodfaLayout = {
               await this.logout();
               return;
             }
+            const changed = JSON.stringify(this.userProfile) !== JSON.stringify(updatedProfile);
             this.userProfile = updatedProfile;
-            this.renderHeader("app");
+            if (changed) this.renderHeader("app");
           }
         });
 
