@@ -1115,6 +1115,7 @@
             ${adminTools}
             <a href="profile.html?uid=${uid}" class="t3d-avatar-frame">
               <img src="${liveAvatar}" alt="صورة" />
+              ${SodfaLayout.renderLevelBadge(liveU.points)}
               ${isOnline ? `<span class="t3d-online-dot"></span>` : ""}
             </a>
             <div style="overflow:hidden; padding-top:2px;">
@@ -1410,6 +1411,7 @@
               </div>
               <a href="profile.html?uid=${uid}" class="t3d-avatar-frame" style="width:42px; height:42px;">
                 <img src="${liveAvatar}" alt="صورة" />
+                ${SodfaLayout.renderLevelBadge(liveU.points)}
                 ${isOnline ? `<span class="t3d-online-dot"></span>` : ""}
               </a>
               <div style="overflow:hidden; padding-top:2px;">

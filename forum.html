@@ -1251,6 +1251,7 @@
               ${canDel ? `<a href="javascript:void(0)" onclick="deleteTopicFromList('${t.id}')" class="f3d-del-mini" title="حذف الموضوع"><i class="fa-solid fa-trash"></i></a>` : ""}
               <a href="profile.html?uid=${uid}" class="f3d-avatar-frame">
                 <img src="${liveAvatar}" alt="صورة" />
+                ${SodfaLayout.renderLevelBadge(liveU.points)}
                 ${isOnline ? `<span class="f3d-online-dot"></span>` : ""}
               </a>
 

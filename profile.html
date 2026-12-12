@@ -159,6 +159,49 @@
       margin-left: 3px;
     }
 
+    
+    /* ===== بطاقة شريط المستوى الزجاجية 3D ===== */
+    .prof-level-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(241, 247, 254, 0.86));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 8px 0;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 10px rgba(2, 132, 199, 0.08);
+    }
+
+    .prof-level-top {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .prof-level-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(203, 213, 225, 0.55);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.14);
+    }
+
+    .prof-level-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #38bdf8 0%, #0284c7 60%, #6366f1 100%);
+      transition: width 0.5s ease;
+    }
+
+    .prof-level-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 5px;
+      text-align: center;
+    }
+
     .profile-bio-text {
       font-size: 12.5px;
       font-weight: 600;
@@ -581,6 +624,7 @@
         <div class="profile-identity-row clearfix">
           <div class="profile-avatar-box">
             <img id="profileAvatarImg" src="male.jpg" alt="الصورة الشخصية" class="profile-avatar-img" onclick="toggleProfileImgZoom(this)">
+            <span id="profileLevelBadgeSlot"></span>
             <span id="profileOnlineDot" class="profile-live-dot hidden" title="متصل الآن"></span>
           </div>
 
@@ -596,11 +640,25 @@
               <span class="profile-info-pill" id="profileGenderBadge">
                 <i class="fa-solid fa-mars"></i> ذكر
               </span>
-              <span class="profile-info-pill" id="profilePointsBadge" style="color:#ea580c;">
-                <i class="fa-solid fa-star" style="color:#f59e0b;"></i> 0 نقطة
-              </span>
+
             </div>
           </div>
+        </div>
+
+        <!-- شريط تقدم المستوى الزجاجي 3D -->
+        <div class="prof-level-card">
+          <div class="prof-level-top clearfix">
+            <span style="float:right; color:#0284c7;" id="profLevelTitle">
+              <i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> المستوى Lv.1
+            </span>
+            <span style="float:left; color:#ea580c;" id="profilePointsBadge">
+              <i class="fa-solid fa-star" style="color:#f59e0b;"></i> 0 نقطة
+            </span>
+          </div>
+          <div class="prof-level-track">
+            <div class="prof-level-fill" id="profLevelFill"></div>
+          </div>
+          <div class="prof-level-sub" id="profLevelSub">جاري حساب المستوى...</div>
         </div>
 
         <div class="profile-bio-text" id="profileBioText">
@@ -884,8 +942,25 @@
         const nameEl = document.getElementById("profileDisplayName");
         nameEl.innerHTML = `${escapeHtmlSafe(viewedProfile.name || "مشترك")} ${SodfaLayout.renderOrangeBadge(pts)}`;
         nameEl.setAttribute("style", SodfaLayout.getNameColorStyle(pts) || "");
+        const lvlInfo = SodfaLayout.getLevelInfo(pts);
+        const lvlSlot = document.getElementById("profileLevelBadgeSlot");
+        if (lvlSlot) lvlSlot.innerHTML = SodfaLayout.renderLevelBadge(pts);
+
+        const lvlTitle = document.getElementById("profLevelTitle");
+        if (lvlTitle) lvlTitle.innerHTML = `<i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> المستوى Lv.${lvlInfo.level}`;
+
         const ptsBadge = document.getElementById("profilePointsBadge");
         if (ptsBadge) ptsBadge.innerHTML = `<i class="fa-solid fa-star" style="color:#f59e0b;"></i> ${pts} نقطة`;
+
+        const lvlFill = document.getElementById("profLevelFill");
+        if (lvlFill) lvlFill.style.width = lvlInfo.progressPct + "%";
+
+        const lvlSub = document.getElementById("profLevelSub");
+        if (lvlSub) {
+          lvlSub.innerText = lvlInfo.isMax
+            ? "وصلت إلى أقصى مستوى في الموقع (Lv.100) 👑"
+            : `التقدم: ${lvlInfo.progressPct}% • باقي ${lvlInfo.remainingPts} نقطة للمستوى Lv.${lvlInfo.level + 1}`;
+        }
 
         const displayRank = viewedUid === SodfaLayout.ADMIN_UID
           ? (viewedProfile.rank || "مدير الموقع")

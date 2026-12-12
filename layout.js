@@ -172,6 +172,57 @@ const SodfaLayout = {
     return html;
   },
 
+
+  /* ===== نظام المستويات (من Lv.1 إلى Lv.100) ===== */
+  getLevelInfo: function (points) {
+    const pts = Math.max(0, Number(points) || 0);
+    let level = 1;
+    let levelStartPts = 0;
+    let stepPts = 40;
+
+    while (level < 100) {
+      stepPts = level < 15 ? (40 + (level - 1) * 20) : (350 + (level - 14) * 65);
+      if (pts >= levelStartPts + stepPts) {
+        levelStartPts += stepPts;
+        level++;
+      } else {
+        break;
+      }
+    }
+
+    const isMax = level >= 100;
+    const nextLevelPts = isMax ? levelStartPts : (levelStartPts + stepPts);
+    const remainingPts = isMax ? 0 : Math.max(0, nextLevelPts - pts);
+    const progressPct = isMax ? 100 : Math.min(100, Math.max(0, Math.round(((pts - levelStartPts) / stepPts) * 100)));
+
+    let tierClass = "lvl-t1";
+    if (level >= 91) tierClass = "lvl-t10";
+    else if (level >= 81) tierClass = "lvl-t9";
+    else if (level >= 71) tierClass = "lvl-t8";
+    else if (level >= 61) tierClass = "lvl-t7";
+    else if (level >= 51) tierClass = "lvl-t6";
+    else if (level >= 41) tierClass = "lvl-t5";
+    else if (level >= 31) tierClass = "lvl-t4";
+    else if (level >= 21) tierClass = "lvl-t3";
+    else if (level >= 11) tierClass = "lvl-t2";
+
+    return {
+      level,
+      currentPts: pts,
+      levelStartPts,
+      nextLevelPts,
+      remainingPts,
+      progressPct,
+      isMax,
+      tierClass
+    };
+  },
+
+  renderLevelBadge: function (points) {
+    const info = this.getLevelInfo(points);
+    return `<span class="sodfa-lvl-badge ${info.tierClass}" title="المستوى ${info.level} • ${info.currentPts} نقطة">Lv.${info.level}</span>`;
+  },
+
   /* ===== نظام البلاغات المركزي ===== */
   _pendingReport: null,
 
@@ -600,6 +651,14 @@ const SodfaLayout = {
       document.head.appendChild(fa);
     }
 
+    if (!document.getElementById("sodfa-tajawal-font")) {
+      const gFont = document.createElement("link");
+      gFont.id = "sodfa-tajawal-font";
+      gFont.rel = "stylesheet";
+      gFont.href = "https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap";
+      document.head.appendChild(gFont);
+    }
+
     if (!document.getElementById("sodfa-core-style")) {
       const style = document.createElement("style");
       style.id = "sodfa-core-style";
@@ -628,7 +687,7 @@ const SodfaLayout = {
         body {
           margin: 0;
           padding: 4px 6px 78px 6px;
-          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif !important;
           background: linear-gradient(135deg, #e8f1fb 0%, #f4f8fd 50%, #e1eef9 100%);
           color: #0f172a;
           text-align: right;
@@ -1641,6 +1700,44 @@ const SodfaLayout = {
           color: #e11d48 !important;
         }
 
+
+        body, input, textarea, button, select {
+          font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif !important;
+        }
+
+        .sodfa-lvl-badge {
+          position: absolute;
+          top: -5px;
+          right: -5px;
+          z-index: 6;
+          padding: 1px 5px;
+          border-radius: 6px;
+          font-size: 8.5px;
+          font-weight: 900;
+          line-height: 1.3;
+          color: #ffffff;
+          border: 1.5px solid #ffffff;
+          box-shadow: 0 3px 7px rgba(15, 23, 42, 0.24);
+          letter-spacing: 0.2px;
+          pointer-events: none;
+        }
+
+        .sodfa-lvl-badge.lvl-t1  { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+        .sodfa-lvl-badge.lvl-t2  { background: linear-gradient(135deg, #34d399, #059669); }
+        .sodfa-lvl-badge.lvl-t3  { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+        .sodfa-lvl-badge.lvl-t4  { background: linear-gradient(135deg, #f472b6, #db2777); }
+        .sodfa-lvl-badge.lvl-t5  { background: linear-gradient(135deg, #fbbf24, #d97706); }
+        .sodfa-lvl-badge.lvl-t6  { background: linear-gradient(135deg, #2dd4bf, #0d9488); }
+        .sodfa-lvl-badge.lvl-t7  { background: linear-gradient(135deg, #818cf8, #4f46e5); }
+        .sodfa-lvl-badge.lvl-t8  { background: linear-gradient(135deg, #fb7185, #e11d48); }
+        .sodfa-lvl-badge.lvl-t9  { background: linear-gradient(135deg, #f59e0b, #92400e); }
+        .sodfa-lvl-badge.lvl-t10 {
+          background: linear-gradient(90deg, #ff3b00, #ffb700, #ff0040, #ff3b00);
+          background-size: 220% auto;
+          animation: sodfaFireName 2s linear infinite;
+          box-shadow: 0 0 8px rgba(255, 69, 0, 0.65);
+        }
+
         @keyframes sodfaFireName {
           0% { background-position: 0% 50%; }
           50% { background-position: 100% 50%; }
@@ -2130,6 +2227,7 @@ const SodfaLayout = {
           <a href="profile.html" class="app-user-link">
             <div class="app-avatar-wrap">
               <img src="${userAvatar}" class="app-avatar-img" alt="avatar">
+              ${this.renderLevelBadge(this.userProfile ? this.userProfile.points : 0)}
               <span class="app-avatar-dot"></span>
             </div>
             <div class="app-user-meta">

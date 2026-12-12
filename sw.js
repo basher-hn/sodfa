@@ -1,5 +1,5 @@
 /* sw.js - مشغل تطبيق صدفة حلوة (PWA Service Worker) */
-const CACHE_NAME = "sodfa-app-v5";
+const CACHE_NAME = "sodfa-app-v6";
 const CORE_ASSETS = [
   "./",
   "./index.html",

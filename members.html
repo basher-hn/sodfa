@@ -620,6 +620,7 @@
 
               <a href="profile.html?uid=${u.uid}" class="m3d-avatar-wrap">
                 <img src="${avatar}" alt="صورة" />
+                ${SodfaLayout.renderLevelBadge(u.points)}
                 <span class="m3d-presence-dot ${u.isOnline ? 'online' : ''}"></span>
               </a>
 
