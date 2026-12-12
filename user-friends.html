@@ -3,30 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>الأصدقاء • صدفة حلوة</title>
+  <title>الأصدقاء وطلبات الصداقة • صدفة حلوة</title>
   <style>
     .clear { clear: both; }
 
+    /* ===== اللوحة الزجاجية 3D الموحدة ===== */
     .uf3d-glass-panel {
-      background: linear-gradient(145deg, rgba(248, 250, 253, 0.94), rgba(232, 238, 246, 0.9));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 8px 6px 12px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.08),
+        0 4px 10px rgba(2, 132, 199, 0.12),
+        inset 0 2px 2px #ffffff;
       text-align: right;
     }
 
     .uf3d-gloss-header {
-      background: linear-gradient(135deg, #3498db 0%, #2471a3 100%);
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      padding: 8px 10px;
-      border-radius: 6px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
       font-size: 13.5px;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
 
     .uf3d-count-pill {
@@ -35,9 +40,9 @@
       color: #ffffff;
       font-size: 11px;
       font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
     }
 
     .uf3d-stats-table {
@@ -45,7 +50,7 @@
       width: 100%;
       table-layout: fixed;
       text-align: center;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .uf3d-stat-cell {
@@ -54,35 +59,35 @@
     }
 
     .uf3d-stat-box {
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 6px;
-      padding: 7px 4px;
-      margin: 4px 2px;
-      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f7fe 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 12px;
+      padding: 8px 4px;
+      margin: 2px;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
     }
 
     .uf3d-stat-num {
       font-size: 15px;
       font-weight: 900;
-      color: #2980b9;
+      color: #0284c7;
     }
 
     .uf3d-stat-lbl {
       font-size: 10px;
       font-weight: 800;
-      color: #5d6d7e;
+      color: #64748b;
       margin-top: 2px;
     }
 
     .uf3d-search-box {
       display: table;
       width: 100%;
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 6px;
-      margin: 6px 0;
-      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 11px;
+      margin: 8px 0;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
     }
 
     .uf3d-search-clear-cell {
@@ -95,7 +100,7 @@
     .uf3d-search-clear-btn {
       background: transparent;
       border: none;
-      color: #95a5a6;
+      color: #94a3b8;
       font-size: 12px;
       cursor: pointer;
       padding: 6px;
@@ -110,11 +115,11 @@
       width: 100%;
       background: transparent;
       border: none;
-      padding: 8px;
+      padding: 9px 10px;
       font-size: 12.5px;
       font-weight: 700;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      color: #2c3e50;
+      color: #0f172a;
       text-align: right;
       outline: none;
     }
@@ -124,9 +129,8 @@
       width: 36px;
       vertical-align: middle;
       text-align: center;
-      color: #3498db;
+      color: #0284c7;
       font-size: 13px;
-      border-right: 1px solid rgba(209, 217, 230, 0.75);
     }
 
     .uf3d-tabs-table {
@@ -134,7 +138,12 @@
       width: 100%;
       table-layout: fixed;
       text-align: center;
-      margin-top: 4px;
+      margin-top: 6px;
+      background: rgba(221, 234, 248, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 13px;
+      padding: 4px;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
     }
 
     .uf3d-tab-cell {
@@ -145,59 +154,66 @@
     .uf3d-tab-btn {
       display: block;
       width: 100%;
-      background: #eef2f7;
-      color: #2c3e50;
-      padding: 7px 3px;
-      border-radius: 6px;
+      background: transparent;
+      color: #475569;
+      padding: 8px 3px;
+      border-radius: 10px;
       text-align: center;
       text-decoration: none;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      border: 1px solid transparent;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .uf3d-tab-btn.active {
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border: none;
-      box-shadow: 0 3px 10px rgba(52, 152, 219, 0.35);
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
 
+    /* ===== بطاقة الصديق / طلب الصداقة 3D ===== */
     .uf3d-friend-card {
-      background: linear-gradient(145deg, rgba(250, 252, 255, 0.95), rgba(234, 240, 248, 0.92));
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-right: 4px solid #3498db;
-      box-shadow: 6px 6px 14px #d1d9e6, -6px -6px 14px #ffffff;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 254, 0.88));
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin: 8px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-right: 4px solid #0284c7;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
       text-align: right;
     }
 
     .uf3d-friend-card.online-friend {
-      background: linear-gradient(145deg, #f2f9ff, #e4f0fb);
-      border-right-color: #2471a3;
+      background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+      border-right-color: #0369a1;
+    }
+
+    .uf3d-friend-card.request-card {
+      margin: 8px 0;
+      border-right: 4px solid #10b981;
+      background: linear-gradient(145deg, #ffffff, #ecfdf5);
     }
 
     .uf3d-avatar-frame {
       position: relative;
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       padding: 2px;
-      background: #eef2f7;
-      border-radius: 6px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      border-radius: 13px;
       float: right;
       margin-left: 10px;
-      box-shadow: 3px 3px 6px #cfd8e5, -3px -3px 6px #ffffff;
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.22);
     }
 
     .uf3d-avatar-frame img {
       width: 100%;
       height: 100%;
-      border-radius: 5px;
+      border-radius: 11px;
       object-fit: cover;
       border: 1.5px solid #ffffff;
       display: block;
@@ -211,12 +227,12 @@
       height: 12px;
       border-radius: 50%;
       border: 2px solid #ffffff;
-      background: #95a5a6;
+      background: #94a3b8;
     }
 
     .uf3d-status-dot.online {
-      background: #2ecc71;
-      box-shadow: 0 0 6px rgba(46, 204, 113, 0.7);
+      background: #10b981;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
     }
 
     .uf3d-friend-info {
@@ -228,88 +244,69 @@
     .uf3d-friend-name {
       font-size: 14px;
       font-weight: 900;
-      color: #2980b9;
+      color: #0f172a;
       text-decoration: none;
       vertical-align: middle;
     }
 
     .uf3d-rank-tag {
       display: inline-block;
-      background: rgba(52, 152, 219, 0.13);
-      color: #2980b9;
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284c7;
       font-size: 9.5px;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px solid rgba(52, 152, 219, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(2, 132, 199, 0.22);
       margin-right: 4px;
       vertical-align: middle;
     }
 
-    .uf3d-rank-tag.rank-manager {
-      background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .uf3d-rank-tag.rank-admin {
-      background: linear-gradient(135deg, #8e44ad 0%, #6c3483 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .uf3d-rank-tag.rank-mod {
-      background: linear-gradient(135deg, #16a085 0%, #117864 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .uf3d-rank-tag.rank-vip {
-      background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
-      color: #ffffff;
-      border: none;
-    }
+    .uf3d-rank-tag.rank-manager { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); color: #ffffff; border: none; }
+    .uf3d-rank-tag.rank-admin { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #ffffff; border: none; }
+    .uf3d-rank-tag.rank-mod { background: linear-gradient(135deg, #10b981, #047857); color: #ffffff; border: none; }
+    .uf3d-rank-tag.rank-vip { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; }
 
     .uf3d-state-pill {
       float: left;
       font-size: 9.5px;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
     }
 
     .uf3d-state-pill.online {
-      background: rgba(46, 204, 113, 0.14);
-      color: #27ae60;
-      border: 1px solid rgba(46, 204, 113, 0.35);
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
     .uf3d-state-pill.offline {
-      background: #eef2f7;
-      color: #5d6d7e;
-      border: 1px solid #d1d9e6;
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
     }
 
     .uf3d-sub-line {
       font-size: 11px;
       font-weight: 700;
-      color: #5d6d7e;
+      color: #64748b;
       margin-top: 4px;
     }
 
     .uf3d-bio-well {
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 6px;
-      padding: 6px 8px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      padding: 7px 9px;
       margin-top: 8px;
       font-size: 11.5px;
       font-weight: 600;
-      color: #2c3e50;
+      color: #334155;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
     }
 
     .uf3d-actions-table {
@@ -318,8 +315,8 @@
       table-layout: fixed;
       text-align: center;
       margin-top: 8px;
-      padding-top: 6px;
-      border-top: 1px dashed #d1d9e6;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(2, 132, 199, 0.2);
     }
 
     .uf3d-action-cell {
@@ -330,34 +327,53 @@
     .uf3d-pill-btn {
       display: block;
       width: 100%;
-      padding: 7px 4px;
-      border-radius: 6px;
+      padding: 8px 4px;
+      border-radius: 10px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
       text-decoration: none;
       text-align: center;
-      background: #eef2f7;
-      color: #2c3e50;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 0.15s ease;
     }
 
     .uf3d-pill-btn:active {
-      box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+      transform: scale(0.96);
     }
 
     .uf3d-pill-btn.navy {
-      background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border: none;
-      box-shadow: 0 3px 8px rgba(52, 152, 219, 0.35);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.3);
+    }
+
+    .uf3d-pill-btn.accept-btn {
+      background: linear-gradient(145deg, #34d399 0%, #059669 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 5px 12px rgba(5, 150, 105, 0.3);
+    }
+
+    .uf3d-pill-btn.reject-btn {
+      background: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 5px 12px rgba(225, 29, 72, 0.28);
     }
 
     .uf3d-pill-btn.ice {
-      background: #eef2f7;
-      color: #2980b9;
+      color: #0284c7;
+    }
+
+    .requests-highlight-box {
+      border: 1.5px solid #10b981 !important;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.28) !important;
     }
   </style>
 </head>
@@ -367,13 +383,12 @@
 
     <div id="userFriendsWrapper" class="hidden">
       <div class="uf3d-glass-panel">
-        <div class="uf3d-gloss-header">
-          <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
-          <span id="friendsPageTitle">أصدقائي</span>
+        <div class="uf3d-gloss-header clearfix">
           <span class="uf3d-count-pill">
             <i class="fa-solid fa-user-group"></i> <span id="friendsHeaderBadge">0</span>
           </span>
-          <div class="clear"></div>
+          <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
+          <span id="friendsPageTitle">أصدقائي</span>
         </div>
 
         <div class="uf3d-stats-table">
@@ -413,7 +428,7 @@
 
         <div class="uf3d-tabs-table">
           <div class="uf3d-tab-cell">
-            <a href="members.html" class="uf3d-tab-btn"><i class="fa-solid fa-user-plus" style="color:#3498db;"></i> إضافة أصدقاء</a>
+            <a href="members.html" class="uf3d-tab-btn"><i class="fa-solid fa-user-plus" style="color:#0284c7;"></i> إضافة أصدقاء</a>
           </div>
           <div class="uf3d-tab-cell">
             <button type="button" id="fTabOnline" class="uf3d-tab-btn" onclick="setFriendsFilter('online')">متصل الآن</button>
@@ -424,28 +439,30 @@
         </div>
       </div>
 
-      <div id="friendsToastMsg" class="status-banner hidden"></div>
-
+      <!-- قسم طلبات الصداقة الواردة (قبول / رفض) -->
       <div id="incomingRequestsBox" class="uf3d-glass-panel hidden">
-        <div class="uf3d-gloss-header" style="margin-bottom:6px;">
+        <div class="uf3d-gloss-header clearfix" style="margin-bottom:8px; background:linear-gradient(145deg, #34d399 0%, #059669 100%);">
+          <span class="uf3d-count-pill" id="incomingReqBadge">0 طلب</span>
           <i class="fa-solid fa-user-clock"></i> طلبات الصداقة الواردة
         </div>
         <div id="incomingRequestsList"></div>
       </div>
 
       <div id="acceptedFriendsList">
-        <div class="uf3d-glass-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">جاري تحميل قائمة الأصدقاء...</div>
+        <div class="uf3d-glass-panel" style="text-align:center; color:#64748b; font-weight:bold;">جاري تحميل قائمة الأصدقاء...</div>
       </div>
     </div>
 
     <div id="layout-footer"></div>
   </div>
 
-  <script type="module" src="layout.js"></script>
   <script type="module">
+    import SodfaLayout from "./layout.js";
     const { ref, get, update, remove, onValue } = SodfaLayout.dbRefs;
     const params = new URLSearchParams(window.location.search);
     let targetUid = params.get("uid");
+    const initialTab = params.get("tab") || "";
+    let focusRequestsHandled = false;
 
     let usersLiveMap = {};
     let onlineLiveMap = {};
@@ -502,13 +519,6 @@
       document.getElementById("fTabOnline").className = "uf3d-tab-btn" + (mode === "online" ? " active" : "");
       renderFriendsUI();
     };
-
-    function showFriendToast(msg) {
-      const el = document.getElementById("friendsToastMsg");
-      el.innerText = msg;
-      el.classList.remove("hidden");
-      setTimeout(() => el.classList.add("hidden"), 2200);
-    }
 
     function startFriendsListeners() {
       onValue(ref(SodfaLayout.db, "users"), (snap) => {
@@ -579,11 +589,12 @@
 
       if (isMe && incoming.length > 0) {
         reqBox.classList.remove("hidden");
+        document.getElementById("incomingReqBadge").innerText = `${incoming.length} طلب`;
         let rHtml = "";
         for (let i = 0; i < incoming.length; i++) {
           const r = incoming[i];
           rHtml += `
-            <div class="uf3d-friend-card online-friend">
+            <div class="uf3d-friend-card request-card">
               <div>
                 <a href="profile.html?uid=${r.uid}" class="uf3d-avatar-frame">
                   <img src="${r.avatar}" alt="صورة" />
@@ -591,11 +602,11 @@
                 </a>
                 <div class="uf3d-friend-info">
                   <div>
-                    <span class="uf3d-rank-tag ${getFriendRankClass(r.rank)}">${escapeHtmlSafe(r.rank)}</span>
                     <a href="profile.html?uid=${r.uid}" class="uf3d-friend-name">${escapeHtmlSafe(r.name)}</a>
+                    <span class="uf3d-rank-tag ${getFriendRankClass(r.rank)}">${escapeHtmlSafe(r.rank)}</span>
                   </div>
-                  <div class="uf3d-sub-line" style="color:#2980b9;">
-                    <i class="fa-solid fa-user-plus"></i> يرغب بإضافتك إلى قائمة أصدقائه
+                  <div class="uf3d-sub-line" style="color:#059669;">
+                    <i class="fa-solid fa-user-plus"></i> أرسل لك طلب صداقة
                   </div>
                 </div>
                 <div class="clear"></div>
@@ -603,12 +614,12 @@
 
               <div class="uf3d-actions-table">
                 <div class="uf3d-action-cell">
-                  <button type="button" class="uf3d-pill-btn" style="color:#e74c3c;" onclick="removeFriendRelation('${r.uid}')">
-                    <i class="fa-solid fa-xmark"></i> رفض الطلب
+                  <button type="button" class="uf3d-pill-btn reject-btn" onclick="rejectFriendRequest('${r.uid}')">
+                    <i class="fa-solid fa-xmark"></i> رفض
                   </button>
                 </div>
                 <div class="uf3d-action-cell">
-                  <button type="button" class="uf3d-pill-btn navy" onclick="acceptFriendFromList('${r.uid}')">
+                  <button type="button" class="uf3d-pill-btn accept-btn" onclick="acceptFriendFromList('${r.uid}')">
                     <i class="fa-solid fa-check"></i> قبول الصداقة
                   </button>
                 </div>
@@ -617,6 +628,19 @@
           `;
         }
         reqList.innerHTML = rHtml;
+
+        if (initialTab === "requests" && !focusRequestsHandled) {
+          focusRequestsHandled = true;
+          setTimeout(() => {
+            reqBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            reqBox.classList.add("requests-highlight-box");
+            setTimeout(() => reqBox.classList.remove("requests-highlight-box"), 3200);
+          }, 220);
+        }
+      } else if (isMe && initialTab === "requests" && !focusRequestsHandled) {
+        reqBox.classList.remove("hidden");
+        document.getElementById("incomingReqBadge").innerText = "0 طلب";
+        reqList.innerHTML = `<div class="status-banner" style="margin:4px 0;">لا توجد طلبات صداقة واردة حالياً</div>`;
       } else {
         reqBox.classList.add("hidden");
       }
@@ -637,7 +661,7 @@
       });
 
       if (filtered.length === 0) {
-        accList.innerHTML = `<div class="uf3d-glass-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">لا يوجد أصدقاء مطابقون في هذه القائمة حالياً</div>`;
+        accList.innerHTML = `<div class="uf3d-glass-panel" style="text-align:center; color:#64748b; font-weight:bold;">لا يوجد أصدقاء مطابقون في هذه القائمة حالياً</div>`;
         return;
       }
 
@@ -658,26 +682,26 @@
 
               <div class="uf3d-friend-info">
                 <div>
-                  <span class="uf3d-rank-tag ${getFriendRankClass(f.rank)}">${escapeHtmlSafe(f.rank)}</span>
                   <a href="profile.html?uid=${f.uid}" class="uf3d-friend-name">${escapeHtmlSafe(f.name)}</a>
+                  <span class="uf3d-rank-tag ${getFriendRankClass(f.rank)}">${escapeHtmlSafe(f.rank)}</span>
                 </div>
                 <div class="uf3d-sub-line">
-                  <i class="fa-solid fa-location-dot" style="color:#3498db; margin-left:3px;"></i> ${escapeHtmlSafe(f.city)}
+                  <i class="fa-solid fa-location-dot" style="color:#0284c7; margin-left:3px;"></i> ${escapeHtmlSafe(f.city)}
                   &nbsp;•&nbsp;
-                  <i class="fa-solid ${f.gender === 'أنثى' ? 'fa-venus' : 'fa-mars'}" style="color:#3498db;"></i> ${escapeHtmlSafe(f.gender)}
+                  <i class="fa-solid ${f.gender === 'أنثى' ? 'fa-venus' : 'fa-mars'}" style="color:#0284c7;"></i> ${escapeHtmlSafe(f.gender)}
                 </div>
               </div>
               <div class="clear"></div>
             </div>
 
             <div class="uf3d-bio-well">
-              <i class="fa-solid fa-quote-right" style="color:#3498db; margin-left:4px; font-size:10px;"></i> ${escapeHtmlSafe(f.bio)}
+              <i class="fa-solid fa-quote-right" style="color:#0284c7; margin-left:4px; font-size:10px;"></i> ${escapeHtmlSafe(f.bio)}
             </div>
 
             ${isMe ? `
               <div class="uf3d-actions-table">
                 <div class="uf3d-action-cell">
-                  <button type="button" class="uf3d-pill-btn" style="color:#e74c3c;" onclick="removeFriendRelation('${f.uid}')">
+                  <button type="button" class="uf3d-pill-btn" style="color:#e11d48;" onclick="removeFriendRelation('${f.uid}')">
                     <i class="fa-solid fa-user-minus"></i> إزالة
                   </button>
                 </div>
@@ -722,7 +746,15 @@
         `وافق ${SodfaLayout.userProfile.name} على طلب صداقتك`,
         "user-friends.html"
       );
-      showFriendToast("تم قبول طلب الصداقة بنجاح ✓");
+      SodfaLayout.showToast("تم قبول طلب الصداقة وأصبح صديقك ✓");
+    };
+
+    window.rejectFriendRequest = async (uid) => {
+      if (!confirm("هل تريد رفض طلب الصداقة هذا؟")) return;
+      const myUid = SodfaLayout.currentUser.uid;
+      await remove(ref(SodfaLayout.db, `friends/${myUid}/${uid}`));
+      await remove(ref(SodfaLayout.db, `friends/${uid}/${myUid}`));
+      SodfaLayout.showToast("تم رفض طلب الصداقة");
     };
 
     window.removeFriendRelation = async (uid) => {
@@ -730,7 +762,7 @@
       const myUid = SodfaLayout.currentUser.uid;
       await remove(ref(SodfaLayout.db, `friends/${myUid}/${uid}`));
       await remove(ref(SodfaLayout.db, `friends/${uid}/${myUid}`));
-      showFriendToast("تمت إزالة الصديق");
+      SodfaLayout.showToast("تمت إزالة الصديق");
     };
   </script>
 </body>
