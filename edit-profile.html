@@ -5,20 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>صدفة حلوة - تعديل الملف الشخصي</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
     .edit-cover-box {
       position: relative;
       width: 100%;
-      height: 152px;
-      border-radius: 14px;
+      height: 155px;
+      border-radius: 13px;
       overflow: hidden;
       border: 2px solid #ffffff;
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.2), inset 0 2px 6px rgba(15, 23, 42, 0.14);
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.22);
       text-align: center;
+      margin-top: 8px;
     }
 
     .edit-cover-preview {
@@ -33,35 +30,34 @@
       top: 38px;
       left: 0;
       right: 0;
-      width: 182px;
+      width: 180px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      color: #0f172a;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0284c7;
       border: 1px solid rgba(255, 255, 255, 0.98);
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 8px 10px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
     }
 
     .remove-cover-corner-btn {
       position: absolute;
       top: 8px;
       left: 8px;
-      background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+      background: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 9px;
       padding: 5px 9px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.3);
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.32);
     }
 
     .edit-avatar-center-wrap {
@@ -77,8 +73,7 @@
       border-radius: 16px;
       padding: 3px;
       background: linear-gradient(135deg, #38bdf8, #818cf8);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28);
     }
 
     .edit-avatar-img {
@@ -87,25 +82,26 @@
       border-radius: 13px;
       object-fit: cover;
       display: block;
-      border: 1.5px solid #ffffff;
+      border: 2px solid #ffffff;
+      background: #ffffff;
     }
 
     .field-label-title {
       font-size: 12px;
       font-weight: 800;
       color: #0284c7;
-      margin: 10px 6px 4px 6px;
+      margin: 10px 4px 4px 4px;
       text-align: right;
     }
 
     .auto-detect-mini-btn {
       display: inline-block;
-      padding: 5px 10px;
-      margin: 2px 0;
-      border-radius: 10px;
+      padding: 4px 10px;
+      margin: 0;
+      border-radius: 9px;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       color: #0284c7;
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 10.5px;
@@ -117,26 +113,29 @@
       display: table;
       width: 100%;
       table-layout: fixed;
+      background: rgba(221, 234, 248, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 13px;
+      padding: 4px;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
     }
 
     .gender-row-cell {
       display: table-cell;
-      padding: 2px 3px;
+      padding: 2px;
     }
 
     .gender-toggle-pill {
       display: block;
       text-align: center;
-      padding: 9px 8px;
-      margin: 4px 0;
-      border-radius: 12px;
+      padding: 9px 6px;
+      border-radius: 10px;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #334155;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+      background: transparent;
+      color: #475569;
+      border: 1px solid transparent;
       transition: all 0.2s ease;
     }
 
@@ -144,7 +143,7 @@
       background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.65);
-      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
 
     .bio-emoji-strip {
@@ -158,14 +157,14 @@
       margin: 2px;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 10px;
+      border-radius: 9px;
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
-      font-size: 14px;
+      font-size: 15px;
       cursor: pointer;
     }
   </style>
 </head>
-<body dir="rtl">
+<body>
 
   <div class="site-wrapper">
     <div id="layout-header"></div>
@@ -191,7 +190,7 @@
           <div class="edit-avatar-frame">
             <img id="editAvatarPreview" src="male.jpg" alt="صورة شخصية" class="edit-avatar-img">
           </div>
-          <div style="margin-top: 6px;">
+          <div style="margin-top: 8px;">
             <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="previewSelectedAvatar()">
             <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('avatarFileInput').click()">
               <i class="fa-solid fa-camera"></i> تغيير الصورة الشخصية
@@ -208,7 +207,7 @@
         </div>
 
         <div class="field-label-title clearfix">
-          <span style="float: right;">الدولة (تلقائية أو قابلة للتعديل)</span>
+          <span style="float: right; padding-top: 3px;">الدولة (تلقائية أو قابلة للتعديل)</span>
           <button type="button" class="auto-detect-mini-btn" style="float: left;" onclick="detectUserCountryAuto(true)">
             <i class="fa-solid fa-location-crosshairs"></i> كشف تلقائي
           </button>
@@ -247,7 +246,7 @@
 
         <div id="editStatusBanner" class="status-banner hidden"></div>
 
-        <div style="text-align: center; margin-top: 8px;">
+        <div style="text-align: center; margin-top: 10px;">
           <button type="button" id="saveProfileBtn" class="btn-3d" style="padding: 10px 22px; font-size: 13px;" onclick="saveProfileChanges()">
             <i class="fa-solid fa-circle-check"></i> حفظ التغييرات
           </button>
@@ -266,10 +265,10 @@
         <div class="input-group-table">
           <div class="input-icon-cell"><i class="fa-solid fa-envelope"></i></div>
           <div class="input-field-cell">
-            <input type="text" id="accountEmailReadonly" class="clean-input" readonly style="color: #5d6d7e;">
+            <input type="text" id="accountEmailReadonly" class="clean-input" readonly style="color: #64748b;">
           </div>
         </div>
-        <div style="text-align: left; margin-top: 6px;">
+        <div style="text-align: left; margin-top: 8px;">
           <button type="button" id="resetPassBtn" class="btn-3d btn-soft" onclick="sendAccountPasswordReset()">
             <i class="fa-solid fa-key"></i> إرسال رابط تغيير كلمة المرور
           </button>
@@ -280,8 +279,9 @@
     <div id="layout-footer"></div>
   </div>
 
-  <script type="module" src="layout.js"></script>
   <script type="module">
+    import SodfaLayout from "./layout.js";
+
     let currentGender = "ذكر";
     let newAvatarFile = null;
     let newCoverFile = null;
@@ -372,6 +372,7 @@
               ts: Date.now()
             }));
           } catch (e) {}
+          if (forceRefresh) SodfaLayout.showToast("تم تحديد دولتك تلقائياً: " + countryName);
         }
       } catch (e) {
         if (!cityInput.value.trim()) {
@@ -451,8 +452,19 @@
     };
 
     window.previewSelectedAvatar = () => {
-      const file = document.getElementById("avatarFileInput").files[0];
+      const input = document.getElementById("avatarFileInput");
+      const file = input.files[0];
       if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
+        input.value = "";
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        SodfaLayout.showToast("حجم الصورة كبير جداً (الحد الأقصى 15MB)");
+        input.value = "";
+        return;
+      }
       newAvatarFile = file;
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -462,8 +474,19 @@
     };
 
     window.previewSelectedCover = () => {
-      const file = document.getElementById("coverFileInput").files[0];
+      const input = document.getElementById("coverFileInput");
+      const file = input.files[0];
       if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
+        input.value = "";
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        SodfaLayout.showToast("حجم صورة الغلاف كبير جداً (الحد الأقصى 15MB)");
+        input.value = "";
+        return;
+      }
       newCoverFile = file;
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -544,7 +567,8 @@
         newAvatarFile = null;
         newCoverFile = null;
 
-        statusEl.innerText = "تم حفظ التغييرات ومزامنة ملفك الشخصي بنجاح!";
+        statusEl.innerText = "تم حفظ التغييرات ومزامنة ملفك الشخصي بنجاح ✓";
+        SodfaLayout.showToast("تم حفظ التعديلات بنجاح ✓");
         setTimeout(() => {
           window.location.replace("profile.html");
         }, 900);
@@ -561,9 +585,9 @@
       btn.disabled = true;
       try {
         await SodfaLayout.authHelpers.sendPasswordResetEmail(SodfaLayout.auth, email);
-        alert("تم إرسال رابط تغيير كلمة المرور إلى بريدك الإلكتروني: " + email);
+        SodfaLayout.showToast("تم إرسال رابط تغيير كلمة المرور إلى بريدك الإلكتروني ✓");
       } catch (e) {
-        alert("تعذر إرسال الرابط: " + e.message);
+        SodfaLayout.showToast("تعذر إرسال الرابط: " + e.message);
       } finally {
         btn.disabled = false;
       }
