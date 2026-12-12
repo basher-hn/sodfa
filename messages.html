@@ -7,419 +7,369 @@
   <style>
     .clear { clear: both; }
 
-    /* ===== لوحة صندوق الرسائل 3D الزجاجية ===== */
-    .pm-glass-panel {
-      background: linear-gradient(145deg, rgba(248, 250, 253, 0.94), rgba(232, 238, 246, 0.9));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      box-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+    /* ===== الحاوية الزجاجية 3D بستايل maseg ===== */
+    .wa-glass-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(235, 245, 255, 0.88));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 8px 6px 12px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.08),
+        0 4px 10px rgba(2, 132, 199, 0.12),
+        inset 0 2px 2px #ffffff;
       text-align: right;
     }
 
-    .pm-gloss-header {
-      background: linear-gradient(135deg, #3498db 0%, #2471a3 100%);
+    /* ===== الهيدر العلوي لقائمة المحادثات ===== */
+    .wa-top-bar-box {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      padding: 8px 10px;
-      border-radius: 6px;
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
       font-size: 13.5px;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      font-weight: 900;
     }
 
-    .pm-count-badge {
+    .wa-count-pill {
       float: left;
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
       font-size: 11px;
       font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
     }
 
-    /* حقل البحث واختيار عضو */
-    .pm-search-box {
+    /* ===== البحث وبدء محادثة جديدة ===== */
+    .wa-search-table {
       display: table;
       width: 100%;
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 6px;
-      margin: 8px 0 6px 0;
-      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 11px;
+      margin: 6px 0;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06), 0 3px 10px rgba(15, 23, 42, 0.04);
     }
 
-    .pm-search-field-cell {
+    .wa-search-input-cell {
       display: table-cell;
       vertical-align: middle;
     }
 
-    .pm-search-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      padding: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      color: #2c3e50;
-      text-align: right;
-      outline: none;
-    }
-
-    .pm-search-icon-cell {
+    .wa-search-icon-cell {
       display: table-cell;
       width: 36px;
       vertical-align: middle;
       text-align: center;
-      color: #3498db;
+      color: #0284c7;
       font-size: 13px;
-      border-right: 1px solid rgba(209, 217, 230, 0.75);
     }
 
-    .pm-member-select {
+    .wa-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 11px;
+      margin: 0;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.88);
+      color: #0f172a;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: right;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06), 0 3px 10px rgba(15, 23, 42, 0.04);
+      outline: none;
+    }
+
+    .wa-search-table .wa-input {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    .wa-member-select {
       display: block;
       width: 100%;
-      padding: 8px 10px;
-      margin: 6px 0;
-      border-radius: 6px;
-      border: 1px solid rgba(52, 152, 219, 0.32);
-      background: #eef2f7;
-      color: #2c3e50;
+      padding: 9px 11px;
+      margin: 6px 0 8px 0;
+      border-radius: 11px;
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 12.5px;
       font-weight: 800;
       text-align: right;
-      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
       outline: none;
     }
 
-    /* ===== بطاقة المحادثة في القائمة ===== */
-    .thread-card {
-      background: linear-gradient(145deg, rgba(250, 252, 255, 0.95), rgba(234, 240, 248, 0.92));
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-right: 4px solid #3498db;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
+    /* ===== بطاقة المحادثة في القائمة (الصورة الأولى) ===== */
+    .wa-chat-row {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 254, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-right: 4px solid #0284c7;
+      border-radius: 13px;
+      padding: 10px;
+      margin: 8px 0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
       cursor: pointer;
-      box-shadow: 5px 5px 12px #d1d9e6, -5px -5px 12px #ffffff;
       text-align: right;
+      transition: transform 0.15s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
-    .thread-card:active {
-      box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
+    .wa-chat-row:active {
+      transform: scale(0.985);
     }
 
-    .thread-card.unread {
-      background: linear-gradient(145deg, #f2f9ff, #e2effb);
-      border-right: 4px solid #2471a3;
+    .wa-chat-row.unread {
+      background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+      border-right: 4px solid #0369a1;
     }
 
-    .thread-avatar-wrap {
+    .wa-avatar-wrap {
       position: relative;
       float: right;
       width: 48px;
       height: 48px;
       padding: 2px;
-      border-radius: 6px;
-      background: #eef2f7;
       margin-left: 10px;
-      box-shadow: 3px 3px 6px #cfd8e5, -3px -3px 6px #ffffff;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.22);
     }
 
-    .thread-avatar-wrap img {
+    .wa-avatar-img {
       width: 100%;
       height: 100%;
-      border-radius: 5px;
+      border-radius: 10px;
       object-fit: cover;
-      border: 1.5px solid #ffffff;
       display: block;
+      border: 1.5px solid #ffffff;
     }
 
-    .pm-online-dot {
+    .wa-online-dot {
       position: absolute;
       bottom: -2px;
       left: -2px;
       width: 11px;
       height: 11px;
       border-radius: 50%;
-      background: #2ecc71;
+      background: #10b981;
       border: 2px solid #ffffff;
-      box-shadow: 0 0 5px rgba(46, 204, 113, 0.7);
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
     }
 
-    .thread-info {
+    .wa-chat-meta-left {
+      float: left;
+      text-align: left;
+    }
+
+    .wa-chat-time {
+      font-size: 10px;
+      color: #64748b;
+      font-weight: 700;
+      display: block;
+    }
+
+    .wa-unread-badge {
+      display: inline-block;
+      margin-top: 4px;
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.35);
+    }
+
+    .wa-chat-info {
       overflow: hidden;
       padding-top: 2px;
     }
 
-    .thread-name {
+    .wa-chat-name {
       font-size: 13.5px;
       font-weight: 900;
-      color: #2980b9;
-      vertical-align: middle;
+      color: #0f172a;
     }
 
-    .thread-time {
-      float: left;
-      font-size: 10px;
-      font-weight: 700;
-      color: #7f8c8d;
-    }
-
-    .thread-preview {
+    .wa-chat-preview {
       font-size: 11.5px;
-      font-weight: 600;
-      color: #5d6d7e;
-      margin-top: 4px;
+      color: #64748b;
+      margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .unread-pill {
-      float: left;
-      background: linear-gradient(135deg, #ff5e62, #e74c3c);
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-top: 3px;
-      box-shadow: 0 2px 5px rgba(231, 76, 60, 0.35);
-    }
-
-    /* أوسمة الرتب الملونة */
     .pm-rank-pill {
       display: inline-block;
-      background: rgba(52, 152, 219, 0.13);
-      color: #2980b9;
-      border: 1px solid rgba(52, 152, 219, 0.25);
-      border-radius: 6px;
-      padding: 1px 6px;
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284c7;
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      border-radius: 999px;
+      padding: 1px 7px;
       margin-right: 4px;
       font-size: 9.5px;
       font-weight: 800;
       vertical-align: middle;
     }
 
-    .pm-rank-pill.rank-manager {
-      background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
-      color: #ffffff;
-      border: none;
-    }
+    .pm-rank-pill.rank-manager { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); color: #ffffff; border: none; }
+    .pm-rank-pill.rank-admin { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #ffffff; border: none; }
+    .pm-rank-pill.rank-mod { background: linear-gradient(135deg, #10b981, #047857); color: #ffffff; border: none; }
+    .pm-rank-pill.rank-vip { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; }
 
-    .pm-rank-pill.rank-admin {
-      background: linear-gradient(135deg, #8e44ad 0%, #6c3483 100%);
+    /* ===== نافذة المحادثة المباشرة (الصورة الثانية) ===== */
+    .wa-room-header {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border: none;
-    }
-
-    .pm-rank-pill.rank-mod {
-      background: linear-gradient(135deg, #16a085 0%, #117864 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .pm-rank-pill.rank-vip {
-      background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    /* ===== نافذة المحادثة النشطة ===== */
-    .pm-chat-header {
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 6px;
-      padding: 8px;
+      border-radius: 13px;
+      padding: 10px;
       margin-bottom: 8px;
-      box-shadow: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.65);
     }
 
-    .pm-partner-avatar-box {
-      position: relative;
-      float: right;
-      width: 42px;
-      height: 42px;
-      padding: 2px;
-      border-radius: 6px;
-      background: #eef2f7;
-      margin-left: 8px;
-      box-shadow: 2px 2px 5px #cfd8e5, -2px -2px 5px #ffffff;
+    .wa-top-actions {
+      float: left;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
     }
 
-    .pm-partner-avatar-box img {
-      width: 100%;
-      height: 100%;
-      border-radius: 5px;
-      object-fit: cover;
-      border: 1.5px solid #ffffff;
-      display: block;
-    }
-
-    .chat-messages-area {
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      min-height: 220px;
-      max-height: 380px;
-      overflow-y: auto;
-      box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff;
-    }
-
-    .msg-bubble-mine {
-      background: linear-gradient(135deg, #3498db 0%, #2471a3 100%);
-      color: #ffffff;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 2px 6px 24px;
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.5;
-      word-wrap: break-word;
-      box-shadow: 3px 3px 10px rgba(52, 152, 219, 0.32);
-      text-align: right;
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-      cursor: pointer;
-    }
-
-    .msg-bubble-theirs {
-      background: linear-gradient(145deg, #f5f8fc, #e6ecf4);
-      color: #2c3e50;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 24px 6px 2px;
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.5;
-      word-wrap: break-word;
-      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
-      text-align: right;
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-      cursor: pointer;
-    }
-
-    .msg-bubble-mine:active,
-    .msg-bubble-theirs:active {
-      opacity: 0.92;
-    }
-
-    .pm-edited-tag {
-      font-size: 9px;
-      opacity: 0.8;
-      margin-left: 4px;
-      font-style: italic;
-    }
-
-    /* ===== نافذة خيارات الرسالة عند الضغط المطول 3D ===== */
-    .pm-action-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(30, 41, 59, 0.48);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      z-index: 99990;
-      text-align: center;
-      padding: 16px;
-    }
-
-    .pm-action-sheet {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 90%;
-      max-width: 340px;
-      background: linear-gradient(145deg, rgba(248, 250, 253, 0.98), rgba(232, 238, 246, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 6px;
-      padding: 8px;
-      box-shadow: 0 14px 32px rgba(30, 41, 59, 0.28), 6px 6px 14px #d1d9e6, -6px -6px 14px #ffffff;
-      text-align: right;
-      z-index: 99991;
-    }
-
-    .pm-action-preview {
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-right: 3px solid #3498db;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #4a607a;
-      max-height: 58px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
-    }
-
-    .pm-action-btn {
-      display: block;
-      width: 100%;
-      padding: 9px 10px;
-      margin: 6px 0;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      background: #eef2f7;
-      color: #2c3e50;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-align: right;
-      cursor: pointer;
-      box-shadow: 4px 4px 8px #d1d9e6, -4px -4px 8px #ffffff;
-    }
-
-    .pm-action-btn:active {
-      box-shadow: inset 2px 2px 5px #d1d9e6, inset -2px -2px 5px #ffffff;
-    }
-
-    .pm-action-btn i {
+    .wa-icon-btn {
       display: inline-block;
-      width: 22px;
-      text-align: center;
-      margin-left: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0284c7;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 9px;
+      padding: 6px 10px;
+      margin: 1px;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+      text-decoration: none;
     }
 
-    .pm-action-btn.copy-btn i { color: #3498db; }
-    .pm-action-btn.edit-btn i { color: #f39c12; }
-    .pm-action-btn.del-btn { color: #e74c3c; }
-    .pm-action-btn.del-btn i { color: #e74c3c; }
-    .pm-action-btn.cancel-btn {
-      text-align: center;
-      color: #5d6d7e;
-      margin-top: 8px;
+    .wa-icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .wa-messages-stage {
+      height: 350px;
+      overflow-y: auto;
+      background: linear-gradient(180deg, rgba(241, 247, 254, 0.88), rgba(226, 238, 250, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 13px;
+      padding: 10px;
+      margin: 8px 0;
+      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .wa-msg-row {
+      margin: 6px 0;
+    }
+
+    .wa-msg-out {
+      display: inline-block;
+      float: right;
+      max-width: 82%;
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 13px;
+      padding: 8px 11px;
+      margin: 4px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      word-wrap: break-word;
+      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      cursor: pointer;
+    }
+
+    .wa-msg-in {
+      display: inline-block;
+      float: left;
+      max-width: 82%;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 13px;
+      padding: 8px 11px;
+      margin: 4px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      word-wrap: break-word;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      cursor: pointer;
+    }
+
+    .wa-msg-out:active,
+    .wa-msg-in:active {
+      opacity: 0.9;
     }
 
     .pm-msg-text {
       white-space: pre-wrap;
       word-wrap: break-word;
-      margin: 0;
-      padding: 0;
+    }
+
+    .wa-msg-meta {
+      font-size: 10px;
+      opacity: 0.88;
+      text-align: left;
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .wa-msg-in .wa-msg-meta {
+      color: #64748b;
+    }
+
+    .wa-ticks-read {
+      color: #bae6fd;
+      font-weight: 900;
+      margin-right: 3px;
+    }
+
+    .pm-edited-tag {
+      font-size: 9px;
+      opacity: 0.85;
+      margin-left: 4px;
+      font-style: italic;
     }
 
     .pm-msg-photo {
       display: block;
       max-width: 100%;
       max-height: 210px;
-      border-radius: 6px;
+      border-radius: 10px;
       border: 2px solid #ffffff;
       margin-top: 6px;
       cursor: pointer;
@@ -434,49 +384,52 @@
       max-width: none !important;
       max-height: none !important;
       object-fit: contain !important;
-      background: rgba(30, 41, 59, 0.94) !important;
+      background: rgba(15, 23, 42, 0.94) !important;
       z-index: 99999 !important;
       margin: 0 !important;
       border: none !important;
       border-radius: 0 !important;
     }
 
-    .msg-meta-line {
-      display: block;
-      font-size: 9.5px;
-      opacity: 0.82;
-      margin-top: 4px;
-      text-align: left;
-    }
-
-    /* ===== شريط كتابة الرسالة المطور ===== */
-    .pm-composer-wrap {
-      position: relative;
-      margin: 6px 0;
-      background: #eef2f7;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 6px;
-      padding: 8px;
-      box-shadow: 4px 4px 10px #d1d9e6, -4px -4px 10px #ffffff;
-    }
-
-    .pm-composer-textarea {
-      display: block;
+    /* ===== شريط الإرسال السفلي ===== */
+    .wa-compose-table {
+      display: table;
       width: 100%;
-      min-height: 54px;
-      max-height: 120px;
-      background: #eef2f7;
-      border: 1px solid rgba(52, 152, 219, 0.25);
-      border-radius: 6px;
-      padding: 8px;
+      table-layout: fixed;
+      margin-top: 6px;
+    }
+
+    .wa-compose-input-cell {
+      display: table-cell;
+      vertical-align: middle;
+      padding: 2px;
+    }
+
+    .wa-compose-btn-cell {
+      display: table-cell;
+      width: 58px;
+      vertical-align: middle;
+      padding: 2px;
+      text-align: center;
+    }
+
+    .wa-btn-3d {
+      display: inline-block;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 13px;
-      font-weight: 600;
-      color: #2c3e50;
-      text-align: right;
-      outline: none;
-      resize: vertical;
-      box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .wa-btn-3d:active {
+      transform: scale(0.95);
     }
 
     .pm-tools-bar {
@@ -490,11 +443,11 @@
       height: 34px;
       line-height: 32px;
       text-align: center;
-      background: #eef2f7;
-      color: #3498db;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 6px;
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0284c7;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
       cursor: pointer;
       margin-left: 4px;
       vertical-align: middle;
@@ -502,23 +455,23 @@
 
     .pm-emoji-popup {
       position: absolute;
-      top: 40px;
+      bottom: 40px;
       right: 0;
-      width: 200px;
-      background: rgba(238, 242, 247, 0.98);
+      width: 205px;
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 6px;
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: 12px;
       padding: 6px;
       z-index: 200;
-      box-shadow: 6px 6px 14px #d1d9e6, -4px -4px 10px #ffffff;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
       text-align: center;
       line-height: normal;
     }
 
     .pm-emoji-item {
       display: inline-block;
-      font-size: 16px;
+      font-size: 17px;
       padding: 3px;
       cursor: pointer;
     }
@@ -528,17 +481,99 @@
       display: inline-block;
       margin-bottom: 6px;
       padding: 4px;
-      background: #eef2f7;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 3px 3px 6px #d1d9e6, -3px -3px 6px #ffffff;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
     }
 
     .pm-img-preview-box img {
       max-width: 120px;
       max-height: 85px;
-      border-radius: 5px;
+      border-radius: 8px;
       display: block;
+    }
+
+    /* ===== نافذة خيارات الضغط المطوّل 3D (للرسالة وللمحادثة) ===== */
+    .pm-action-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 99990;
+    }
+
+    .pm-action-sheet {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 340px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(235, 245, 255, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.25), inset 0 2px 2px #ffffff;
+      text-align: right;
+      z-index: 99991;
+    }
+
+    .pm-action-preview {
+      background: rgba(241, 247, 254, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-right: 4px solid #0284c7;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 8px 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      max-height: 60px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pm-action-btn {
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: right;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .pm-action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pm-action-btn i {
+      display: inline-block;
+      width: 22px;
+      text-align: center;
+      margin-left: 6px;
+    }
+
+    .pm-action-btn.copy-btn i { color: #0284c7; }
+    .pm-action-btn.edit-btn i { color: #f59e0b; }
+    .pm-action-btn.del-btn { color: #e11d48; }
+    .pm-action-btn.del-btn i { color: #e11d48; }
+    .pm-action-btn.cancel-btn {
+      text-align: center;
+      color: #64748b;
+      margin-top: 8px;
     }
   </style>
 </head>
@@ -548,25 +583,25 @@
     <div id="layout-header"></div>
 
     <div id="messagesContainer" class="hidden">
-      <!-- قائمة المحادثات -->
-      <div id="threadsListView" class="pm-glass-panel">
-        <div class="pm-gloss-header">
+
+      <!-- 1. قائمة المحادثات (الصورة الأولى) -->
+      <div id="threadsListView" class="wa-glass-card">
+        <div class="wa-top-bar-box clearfix">
+          <span class="wa-count-pill" id="threadsTotalCount">0 محادثة</span>
           <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
-          <span>صندوق الرسائل الخاصة</span>
-          <span class="pm-count-badge" id="threadsTotalCount">0 محادثة</span>
-          <div class="clear"></div>
+          <span><i class="fa-solid fa-envelope"></i> الرسائل الخاصة</span>
         </div>
 
-        <div class="pm-search-box">
-          <div class="pm-search-field-cell">
-            <input type="text" id="threadsSearchInput" class="pm-search-input" placeholder="ابحث في محادثاتك..." oninput="renderThreadsList()">
+        <div class="wa-search-table">
+          <div class="wa-search-input-cell">
+            <input type="text" id="threadsSearchInput" class="wa-input" placeholder="ابحث في محادثاتك..." oninput="renderThreadsList()">
           </div>
-          <div class="pm-search-icon-cell">
+          <div class="wa-search-icon-cell">
             <i class="fa-solid fa-magnifying-glass"></i>
           </div>
         </div>
 
-        <select id="startChatMemberSelect" class="pm-member-select" onchange="openSelectedMemberChat()">
+        <select id="startChatMemberSelect" class="wa-member-select" onchange="openSelectedMemberChat()">
           <option value="">+ بدء محادثة جديدة مع عضو...</option>
         </select>
 
@@ -575,102 +610,108 @@
         </div>
       </div>
 
-      <!-- نافذة المحادثة الخاصة -->
-      <div id="activeChatView" class="pm-glass-panel hidden">
-        <div class="pm-chat-header clearfix">
-          <button type="button" class="btn-3d btn-soft" style="float:left; margin:2px 0; padding:6px 10px; font-size:11px;" onclick="backToThreadsList()">
-            <i class="fa-solid fa-arrow-left"></i> رجوع
-          </button>
+      <!-- 2. نافذة المحادثة الخاصة (الصورة الثانية) -->
+      <div id="activeChatView" class="wa-glass-card hidden">
+        <div class="wa-room-header clearfix">
+          <div class="wa-top-actions">
+            <button type="button" class="wa-icon-btn" onclick="backToThreadsList()" title="رجوع">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+          </div>
 
-          <a id="chatPartnerAvatarLink" href="profile.html" class="pm-partner-avatar-box">
-            <img id="chatPartnerAvatar" src="male.jpg" alt="صورة">
-            <span id="chatPartnerOnlineDot" class="pm-online-dot hidden"></span>
+          <a id="chatPartnerAvatarLink" href="profile.html" class="wa-avatar-wrap" style="width:42px; height:42px;">
+            <img id="chatPartnerAvatar" src="male.jpg" alt="صورة" class="wa-avatar-img">
+            <span id="chatPartnerOnlineDot" class="wa-online-dot hidden"></span>
           </a>
 
-          <div style="overflow:hidden; padding-top:2px;">
-            <a id="chatPartnerLink" href="profile.html" style="font-size:13.5px; font-weight:900; color:#2980b9; text-decoration:none;">المشترك</a>
-            <span id="chatPartnerRank" class="pm-rank-pill">عضو</span>
-            <div id="chatPartnerStatusText" style="font-size:10px; color:#5d6d7e; font-weight:700; margin-top:2px;">محادثة خاصة</div>
+          <div class="wa-chat-info">
+            <a id="chatPartnerLink" href="profile.html" style="font-size:14px; font-weight:900; color:#ffffff; text-decoration:none;">المشترك</a>
+            <span id="chatPartnerRank" class="pm-rank-pill" style="background:rgba(255,255,255,0.22); color:#ffffff; border-color:rgba(255,255,255,0.4);">عضو</span>
+            <div id="chatPartnerStatusText" style="font-size:11px; color:#e0f2fe; font-weight:700; margin-top:2px;">محادثة خاصة</div>
           </div>
         </div>
 
-        <div class="pm-composer-wrap">
-          <div id="pmImgPreviewWrap" class="pm-img-preview-box hidden">
-            <img id="pmImgPreview" src="" alt="معاينة">
-            <button type="button" class="btn-3d btn-danger" style="position:absolute; top:-6px; left:-6px; padding:2px 6px; font-size:10px; margin:0;" onclick="cancelPmImage()">
-              <i class="fa-solid fa-xmark"></i>
+        <!-- مساحة الرسائل -->
+        <div class="wa-messages-stage" id="chatMessagesBox"></div>
+
+        <!-- معاينة الصورة المرفقة -->
+        <div id="pmImgPreviewWrap" class="pm-img-preview-box hidden">
+          <img id="pmImgPreview" src="" alt="معاينة">
+          <button type="button" class="btn-3d btn-danger" style="position:absolute; top:-6px; left:-6px; padding:2px 6px; font-size:10px; margin:0;" onclick="cancelPmImage()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- شريط الإرسال السفلي -->
+        <div class="wa-compose-table">
+          <div class="wa-compose-btn-cell">
+            <button type="button" id="pmSendBtn" class="wa-btn-3d" onclick="sendPrivateMessage()" title="إرسال">
+              <i class="fa-solid fa-paper-plane"></i>
             </button>
           </div>
+          <div class="wa-compose-input-cell">
+            <input type="text" id="privateMsgInput" class="wa-input" placeholder="اكتب رسالة..." onkeydown="handlePmKeydown(event)">
+          </div>
+        </div>
 
-          <textarea id="privateMsgInput" class="pm-composer-textarea" placeholder="اكتب رسالتك الخاصة هنا..." onkeydown="handlePmKeydown(event)"></textarea>
-
-          <div class="pm-tools-bar clearfix">
-            <div style="float:right;">
-              <div class="pm-tool-btn" id="pmEmojiBtn" title="سمايلات">
-                <i class="fa-regular fa-face-smile"></i>
-                <div class="pm-emoji-popup hidden" id="pmEmojiMenu" onclick="event.stopPropagation()">
-                  <span class="pm-emoji-item" onclick="insertPmEmoji('😊')">😊</span>
-                  <span class="pm-emoji-item" onclick="insertPmEmoji('❤️')">❤️</span>
-                  <span class="pm-emoji-item" onclick="insertPmEmoji('🌹')">🌹</span>
-                  <span class="pm-emoji-item" onclick="insertPmEmoji('😍')">😍</span>
-                  <span class="pm-emoji-item" onclick="insertPmEmoji('👍')">👍</span>
-                  <span class="pm-emoji-item" onclick="insertPmEmoji('😂')">😂</span>
-                  <span class="pm-emoji-item" onclick="insertPmEmoji('🔥')">🔥</span>
-                  <span class="pm-emoji-item" onclick="insertPmEmoji('✨')">✨</span>
-                  <span class="pm-emoji-item" onclick="insertPmEmoji('🌸')">🌸</span>
-                  <span class="pm-emoji-item" onclick="insertPmEmoji('🙏')">🙏</span>
-                </div>
-              </div>
-
-              <input type="file" id="pmImageFile" accept="image/*" class="hidden" onchange="previewPmImage()">
-              <button type="button" class="pm-tool-btn" onclick="document.getElementById('pmImageFile').click()" title="إرسال صورة">
-                <i class="fa-solid fa-camera"></i>
-              </button>
+        <!-- أدوات السمايلات والصور -->
+        <div class="pm-tools-bar clearfix">
+          <div class="pm-tool-btn" id="pmEmojiBtn" title="سمايلات">
+            <i class="fa-regular fa-face-smile"></i>
+            <div class="pm-emoji-popup hidden" id="pmEmojiMenu" onclick="event.stopPropagation()">
+              <span class="pm-emoji-item" onclick="insertPmEmoji('😊')">😊</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('❤️')">❤️</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('🌹')">🌹</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('😍')">😍</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('👍')">👍</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('😂')">😂</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('🔥')">🔥</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('✨')">✨</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('🌸')">🌸</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('🙏')">🙏</span>
             </div>
-
-            <button type="button" id="pmSendBtn" class="btn-3d" style="float:left; margin:0; padding:8px 16px;" onclick="sendPrivateMessage()">
-              <i class="fa-solid fa-paper-plane"></i> إرسال
-            </button>
           </div>
-        </div>
 
-        <div class="chat-messages-area" id="chatMessagesBox"></div>
+          <input type="file" id="pmImageFile" accept="image/*" class="hidden" onchange="previewPmImage()">
+          <button type="button" class="pm-tool-btn" onclick="document.getElementById('pmImageFile').click()" title="إرسال صورة">
+            <i class="fa-solid fa-camera"></i>
+          </button>
+        </div>
       </div>
+
     </div>
 
-    <!-- نافذة خيارات الرسالة عند الضغط المطول -->
+    <!-- نافذة خيارات الرسالة عند الضغط المطول (حذف، تعديل، نسخ) -->
     <div id="pmActionOverlay" class="pm-action-overlay hidden" onclick="closePmActionSheet()">
       <div class="pm-action-sheet" onclick="event.stopPropagation()">
-        <div class="pm-gloss-header" style="font-size:12.5px; padding:7px 10px;">
+        <div class="wa-top-bar-box" style="font-size:12.5px; padding:8px 10px; margin-bottom:6px;">
           <i class="fa-solid fa-sliders"></i> خيارات الرسالة
         </div>
 
         <div id="pmActionPreviewText" class="pm-action-preview"></div>
 
-        <!-- وضع الخيارات -->
         <div id="pmActionButtonsGroup">
           <button type="button" id="pmActCopyBtn" class="pm-action-btn copy-btn" onclick="copySelectedPm()">
-            <i class="fa-regular fa-copy"></i> نسخ نص الرسالة
+            <i class="fa-regular fa-copy"></i> نسخ
           </button>
           <button type="button" id="pmActEditBtn" class="pm-action-btn edit-btn" onclick="openEditSelectedPm()">
-            <i class="fa-solid fa-pen-to-square"></i> تعديل الرسالة
+            <i class="fa-solid fa-pen-to-square"></i> تعديل
           </button>
           <button type="button" id="pmActDeleteBtn" class="pm-action-btn del-btn" onclick="deleteSelectedPm()">
-            <i class="fa-solid fa-trash"></i> حذف الرسالة
+            <i class="fa-solid fa-trash"></i> حذف
           </button>
           <button type="button" class="pm-action-btn cancel-btn" onclick="closePmActionSheet()">
             إلغاء
           </button>
         </div>
 
-        <!-- وضع التعديل -->
         <div id="pmEditBoxGroup" class="hidden">
-          <textarea id="pmEditTextarea" class="pm-composer-textarea" style="min-height:75px; margin:6px 0;" placeholder="عدّل نص الرسالة..."></textarea>
+          <textarea id="pmEditTextarea" class="wa-input" style="min-height:78px; margin:6px 0; resize:vertical;" placeholder="عدّل نص الرسالة..."></textarea>
           <div class="clearfix" style="margin-top:6px;">
-            <button type="button" class="btn-3d" style="float:right; margin:0; padding:7px 14px;" onclick="saveEditedPm()">
+            <button type="button" class="btn-3d" style="float:right; margin:0; padding:8px 14px;" onclick="saveEditedPm()">
               <i class="fa-solid fa-check"></i> حفظ التعديل
             </button>
-            <button type="button" class="btn-3d btn-soft" style="float:left; margin:0; padding:7px 14px;" onclick="closePmActionSheet()">
+            <button type="button" class="btn-3d btn-soft" style="float:left; margin:0; padding:8px 14px;" onclick="closePmActionSheet()">
               إلغاء
             </button>
           </div>
@@ -678,11 +719,29 @@
       </div>
     </div>
 
+    <!-- نافذة حذف المحادثة بالكامل عند الضغط المطول على المحادثة -->
+    <div id="threadActionOverlay" class="pm-action-overlay hidden" onclick="closeThreadActionSheet()">
+      <div class="pm-action-sheet" onclick="event.stopPropagation()">
+        <div class="wa-top-bar-box" style="font-size:12.5px; padding:8px 10px; margin-bottom:6px;">
+          <i class="fa-solid fa-comments"></i> خيارات المحادثة
+        </div>
+
+        <div id="threadActionTitle" class="pm-action-preview"></div>
+
+        <button type="button" class="pm-action-btn del-btn" onclick="confirmDeleteThread()">
+          <i class="fa-solid fa-trash"></i> حذف المحادثة بالكامل
+        </button>
+        <button type="button" class="pm-action-btn cancel-btn" onclick="closeThreadActionSheet()">
+          إلغاء
+        </button>
+      </div>
+    </div>
+
     <div id="layout-footer"></div>
   </div>
 
-  <script type="module" src="layout.js"></script>
   <script type="module">
+    import SodfaLayout from "./layout.js";
     const { ref, set, push, get, update, remove, onValue } = SodfaLayout.dbRefs;
 
     let allUsersMap = {};
@@ -691,9 +750,13 @@
     let currentPartnerUid = null;
     let chosenPmImageFile = null;
     let activeChatUnsub = null;
+    let threadsUnsub = null;
     let activeMsgsMap = {};
     let selectedMsgKey = null;
+    let selectedThreadPartnerUid = null;
     let pmLongPressTimer = null;
+    let threadLongPressTimer = null;
+    let suppressNextThreadClick = false;
 
     SodfaLayout.init({
       pageType: "app",
@@ -703,13 +766,12 @@
         setupPmToolbar();
         startGlobalListeners();
         await loadUsersDirectory();
+        listenToAllThreads();
 
         const params = new URLSearchParams(window.location.search);
         const targetUid = params.get("uid");
         if (targetUid && targetUid !== SodfaLayout.currentUser.uid) {
           openChatWithUser(targetUid);
-        } else {
-          listenToAllThreads();
         }
       }
     });
@@ -755,8 +817,14 @@
     };
 
     window.previewPmImage = () => {
-      const file = document.getElementById("pmImageFile").files[0];
+      const input = document.getElementById("pmImageFile");
+      const file = input.files[0];
       if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
+        input.value = "";
+        return;
+      }
       chosenPmImageFile = file;
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -799,7 +867,7 @@
       const stEl = document.getElementById("chatPartnerStatusText");
       if (stEl) {
         stEl.innerHTML = isOnline
-          ? `<span style="color:#27ae60;"><i class="fa-solid fa-circle-dot"></i> متصل الآن</span>`
+          ? `<i class="fa-solid fa-circle" style="color:#86efac; font-size:8px;"></i> متصل الآن`
           : `غير متصل حالياً`;
       }
     }
@@ -834,8 +902,9 @@
     };
 
     function listenToAllThreads() {
+      if (threadsUnsub) return;
       const myUid = SodfaLayout.currentUser.uid;
-      onValue(ref(SodfaLayout.db, "privateMessages"), (snap) => {
+      threadsUnsub = onValue(ref(SodfaLayout.db, "privateMessages"), (snap) => {
         cachedThreads = [];
         if (snap.exists()) {
           snap.forEach((roomChild) => {
@@ -905,26 +974,36 @@
         const pRank = t.partnerUid === SodfaLayout.ADMIN_UID ? (pInfo.rank || "مدير الموقع") : (pInfo.rank || "عضو");
         const isOnline = !!onlineMap[t.partnerUid];
         const rawPreview = t.lastMsg.text ? escapeHtmlSafe(t.lastMsg.text) : (t.lastMsg.imageUrl ? "📷 صورة مرفقة" : "رسالة");
-        const showDoubleCheck = !isOnline && t.unreadCount === 0 && t.isReadByPartner;
+        const showDoubleCheck = t.unreadCount === 0 && t.isReadByPartner;
         const previewText = (showDoubleCheck ? `<span style="color:#0284c7; font-weight:900; margin-left:4px;">✓✓</span>` : "") + rawPreview;
 
         html += `
-          <div class="thread-card clearfix ${t.unreadCount > 0 ? "unread" : ""}" onclick="openChatWithUser('${t.partnerUid}')">
-            <div class="thread-avatar-wrap">
-              <img src="${pAvatar}" alt="صورة">
-              ${isOnline ? `<span class="pm-online-dot"></span>` : ""}
+          <div class="wa-chat-row clearfix ${t.unreadCount > 0 ? "unread" : ""}"
+               onclick="handleThreadRowClick('${t.partnerUid}')"
+               ontouchstart="startThreadLongPress('${t.partnerUid}')"
+               ontouchend="cancelThreadLongPress()"
+               ontouchmove="cancelThreadLongPress()"
+               ontouchcancel="cancelThreadLongPress()"
+               onmousedown="startThreadLongPress('${t.partnerUid}')"
+               onmouseup="cancelThreadLongPress()"
+               onmouseleave="cancelThreadLongPress()"
+               oncontextmenu="openThreadActionSheet(event, '${t.partnerUid}')">
+            <div class="wa-chat-meta-left">
+              <span class="wa-chat-time">${SodfaLayout.formatTime(t.lastMsg.timestamp)}</span>
+              ${t.unreadCount > 0 ? `<span class="wa-unread-badge">${t.unreadCount}</span>` : ""}
             </div>
 
-            <div class="thread-info">
-              <div>
-                <span class="thread-time">${SodfaLayout.formatTime(t.lastMsg.timestamp)}</span>
-                <span class="thread-name">${escapeHtmlSafe(pName)}</span>
+            <div class="wa-avatar-wrap">
+              <img src="${pAvatar}" alt="صورة" class="wa-avatar-img">
+              ${isOnline ? `<span class="wa-online-dot"></span>` : ""}
+            </div>
+
+            <div class="wa-chat-info">
+              <div class="wa-chat-name">
+                ${escapeHtmlSafe(pName)}
                 <span class="pm-rank-pill ${getPmRankClass(pRank)}">${escapeHtmlSafe(pRank)}</span>
               </div>
-              <div class="clearfix">
-                ${t.unreadCount > 0 ? `<span class="unread-pill">${t.unreadCount}</span>` : ""}
-                <div class="thread-preview">${previewText}</div>
-              </div>
+              <div class="wa-chat-preview">${previewText}</div>
             </div>
           </div>
         `;
@@ -932,6 +1011,59 @@
       listEl.innerHTML = html;
     };
 
+    /* ===== الضغط المطول لحذف المحادثة بالكامل ===== */
+    window.handleThreadRowClick = (partnerUid) => {
+      if (suppressNextThreadClick) {
+        suppressNextThreadClick = false;
+        return;
+      }
+      openChatWithUser(partnerUid);
+    };
+
+    window.startThreadLongPress = (partnerUid) => {
+      clearTimeout(threadLongPressTimer);
+      threadLongPressTimer = setTimeout(() => {
+        suppressNextThreadClick = true;
+        openThreadActionSheet(null, partnerUid);
+      }, 500);
+    };
+
+    window.cancelThreadLongPress = () => {
+      clearTimeout(threadLongPressTimer);
+    };
+
+    window.openThreadActionSheet = (e, partnerUid) => {
+      if (e && e.preventDefault) e.preventDefault();
+      clearTimeout(threadLongPressTimer);
+      selectedThreadPartnerUid = partnerUid;
+      const pInfo = allUsersMap[partnerUid] || {};
+      document.getElementById("threadActionTitle").innerText = `المحادثة مع: ${pInfo.name || "مشترك"}`;
+      document.getElementById("threadActionOverlay").classList.remove("hidden");
+      if (navigator.vibrate) {
+        try { navigator.vibrate(25); } catch (err) {}
+      }
+    };
+
+    window.closeThreadActionSheet = () => {
+      selectedThreadPartnerUid = null;
+      document.getElementById("threadActionOverlay").classList.add("hidden");
+    };
+
+    window.confirmDeleteThread = async () => {
+      if (!selectedThreadPartnerUid) return;
+      if (!confirm("هل أنت متأكد من حذف هذه المحادثة بالكامل نهائياً؟")) return;
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, selectedThreadPartnerUid].sort().join("_");
+      try {
+        await remove(ref(SodfaLayout.db, "privateMessages/" + roomId));
+        SodfaLayout.showToast("تم حذف المحادثة بالكامل ✓");
+      } catch (err) {
+        SodfaLayout.showToast("تعذر حذف المحادثة: " + err.message);
+      }
+      closeThreadActionSheet();
+    };
+
+    /* ===== فتح المحادثة المباشرة ===== */
     window.openChatWithUser = (partnerUid) => {
       if (activeChatUnsub) {
         activeChatUnsub();
@@ -949,9 +1081,7 @@
       document.getElementById("chatPartnerAvatarLink").href = "profile.html?uid=" + partnerUid;
       document.getElementById("chatPartnerLink").innerText = pInfo.name || "مشترك";
       document.getElementById("chatPartnerLink").href = "profile.html?uid=" + partnerUid;
-      const rankEl = document.getElementById("chatPartnerRank");
-      rankEl.className = "pm-rank-pill " + getPmRankClass(pRank);
-      rankEl.innerText = pRank;
+      document.getElementById("chatPartnerRank").innerText = pRank;
       updateActivePartnerStatus();
 
       document.getElementById("threadsListView").classList.add("hidden");
@@ -983,7 +1113,8 @@
           await update(ref(SodfaLayout.db), readUpdates);
         }
 
-        msgs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        // ترتيب تصاعدي مثل الواتساب (الأحدث بالأسفل)
+        msgs.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
 
         let html = "";
         for (let i = 0; i < msgs.length; i++) {
@@ -992,14 +1123,30 @@
           const editedTag = m.edited ? `<span class="pm-edited-tag">(معدّلة)</span>` : "";
           const readIcon = isMine
             ? (m.read
-                ? `<i class="fa-solid fa-check-double" style="margin-right:4px; color:#d6f5ff;" title="تمت القراءة"></i>`
-                : `<i class="fa-solid fa-check" style="margin-right:4px; opacity:0.75;" title="تم الإرسال"></i>`)
+                ? `<span class="wa-ticks-read" title="تمت القراءة">✓✓</span>`
+                : `<span style="opacity:0.75; margin-right:3px;" title="تم الإرسال">✓</span>`)
             : "";
 
-          html += `<div class="${isMine ? "msg-bubble-mine" : "msg-bubble-theirs"}" ontouchstart="startPmLongPress('${m.msgKey}')" ontouchend="cancelPmLongPress()" ontouchmove="cancelPmLongPress()" ontouchcancel="cancelPmLongPress()" onmousedown="startPmLongPress('${m.msgKey}')" onmouseup="cancelPmLongPress()" onmouseleave="cancelPmLongPress()" oncontextmenu="openPmActionSheet(event, '${m.msgKey}')">${m.text ? `<div class="pm-msg-text">${escapeHtmlSafe(m.text)}</div>` : ""}${m.imageUrl ? `<img src="${m.imageUrl}" class="pm-msg-photo" onclick="event.stopPropagation(); togglePmImgZoom(this)" alt="صورة">` : ""}<span class="msg-meta-line">${editedTag}${SodfaLayout.formatTime(m.timestamp)} ${readIcon}</span></div>`;
+          html += `
+            <div class="wa-msg-row clearfix">
+              <div class="${isMine ? "wa-msg-out" : "wa-msg-in"}"
+                   ontouchstart="startPmLongPress('${m.msgKey}')"
+                   ontouchend="cancelPmLongPress()"
+                   ontouchmove="cancelPmLongPress()"
+                   ontouchcancel="cancelPmLongPress()"
+                   onmousedown="startPmLongPress('${m.msgKey}')"
+                   onmouseup="cancelPmLongPress()"
+                   onmouseleave="cancelPmLongPress()"
+                   oncontextmenu="openPmActionSheet(event, '${m.msgKey}')">
+                ${m.text ? `<div class="pm-msg-text">${escapeHtmlSafe(m.text)}</div>` : ""}
+                ${m.imageUrl ? `<img src="${m.imageUrl}" class="pm-msg-photo" onclick="event.stopPropagation(); togglePmImgZoom(this)" alt="صورة" loading="lazy">` : ""}
+                <div class="wa-msg-meta">${editedTag}${SodfaLayout.formatTime(m.timestamp)} ${readIcon}</div>
+              </div>
+            </div>
+          `;
         }
         box.innerHTML = html;
-        box.scrollTop = 0;
+        box.scrollTop = box.scrollHeight;
       });
     };
 
@@ -1015,7 +1162,6 @@
       if (window.history && window.history.replaceState) {
         window.history.replaceState({}, document.title, window.location.pathname);
       }
-      listenToAllThreads();
     };
 
     window.sendPrivateMessage = async () => {
@@ -1052,16 +1198,15 @@
 
         input.value = "";
         cancelPmImage();
-
-
       } catch (e) {
-        alert("تعذر إرسال الرسالة: " + e.message);
+        SodfaLayout.showToast("تعذر إرسال الرسالة: " + e.message);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> إرسال`;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`;
       }
     };
 
+    /* ===== الضغط المطول على الرسائل (حذف، تعديل، نسخ) ===== */
     window.startPmLongPress = (msgKey) => {
       clearTimeout(pmLongPressTimer);
       pmLongPressTimer = setTimeout(() => {
@@ -1119,11 +1264,9 @@
           document.execCommand("copy");
           document.body.removeChild(temp);
         }
-        if (SodfaLayout.showToast) {
-          SodfaLayout.showToast("تم نسخ الرسالة ✓");
-        }
+        SodfaLayout.showToast("تم نسخ الرسالة ✓");
       } catch (err) {
-        alert("تعذر نسخ النص");
+        SodfaLayout.showToast("تعذر نسخ النص");
       }
       closePmActionSheet();
     };
@@ -1143,7 +1286,7 @@
       const newText = document.getElementById("pmEditTextarea").value.trim();
       const msg = activeMsgsMap[selectedMsgKey];
       if (!newText && (!msg || !msg.imageUrl)) {
-        alert("لا يمكن ترك الرسالة فارغة!");
+        SodfaLayout.showToast("لا يمكن ترك الرسالة فارغة!");
         return;
       }
 
@@ -1154,11 +1297,9 @@
           text: newText,
           edited: true
         });
-        if (SodfaLayout.showToast) {
-          SodfaLayout.showToast("تم تعديل الرسالة ✓");
-        }
+        SodfaLayout.showToast("تم تعديل الرسالة ✓");
       } catch (e) {
-        alert("تعذر تعديل الرسالة: " + e.message);
+        SodfaLayout.showToast("تعذر تعديل الرسالة: " + e.message);
       }
       closePmActionSheet();
     };
@@ -1171,11 +1312,9 @@
       const roomId = [myUid, currentPartnerUid].sort().join("_");
       try {
         await remove(ref(SodfaLayout.db, `privateMessages/${roomId}/${selectedMsgKey}`));
-        if (SodfaLayout.showToast) {
-          SodfaLayout.showToast("تم حذف الرسالة");
-        }
+        SodfaLayout.showToast("تم حذف الرسالة ✓");
       } catch (e) {
-        alert("تعذر حذف الرسالة: " + e.message);
+        SodfaLayout.showToast("تعذر حذف الرسالة: " + e.message);
       }
       closePmActionSheet();
     };
