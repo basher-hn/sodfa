@@ -999,7 +999,7 @@ const SodfaLayout = {
           text-align: center;
           font-size: 13.5px;
           color: #0284c7;
-          margin-right: 8px;
+          margin-left: 8px;
           vertical-align: middle;
         }
 
@@ -1905,57 +1905,57 @@ const SodfaLayout = {
           <div dir="rtl">
             ${this.isAdmin() ? `
               <a href="admin.html" class="drawer-item admin-only ${this.activePage === 'admin' ? 'active' : ''}">
-                لوحة الإدارة الخاصة <i class="fa-solid fa-shield-halved"></i>
+                <i class="fa-solid fa-shield-halved"></i> لوحة الإدارة الخاصة
               </a>
             ` : ''}
             <a href="index.html" class="drawer-item ${this.activePage === 'home' ? 'active' : ''}">
-              الرئيسية <i class="fa-solid fa-house"></i>
+              <i class="fa-solid fa-house"></i> الرئيسية
             </a>
             <a href="profile.html" class="drawer-item ${this.activePage === 'profile' ? 'active' : ''}">
-              الملف الشخصي <i class="fa-solid fa-user"></i>
+              <i class="fa-solid fa-user"></i> الملف الشخصي
             </a>
             <a href="edit-profile.html" class="drawer-item">
-              تعديل الملف الشخصي <i class="fa-solid fa-user-pen"></i>
+              <i class="fa-solid fa-user-pen"></i> تعديل الملف الشخصي
             </a>
             <a href="online.html" class="drawer-item ${this.activePage === 'online' ? 'active' : ''}">
-              المتواجدون الآن <i class="fa-solid fa-circle-dot"></i>
+              <i class="fa-solid fa-circle-dot"></i> المتواجدون الآن
             </a>
             <a href="members.html" class="drawer-item ${this.activePage === 'members' ? 'active' : ''}">
-              جميع المسجلين <i class="fa-solid fa-users"></i>
+              <i class="fa-solid fa-users"></i> جميع المسجلين
             </a>
             <a href="chat.html" class="drawer-item ${this.activePage === 'chat' ? 'active' : ''}">
-              غرفة الدردشة العامة <i class="fa-solid fa-comments"></i>
+              <i class="fa-solid fa-comments"></i> غرفة الدردشة العامة
             </a>
             <a href="messages.html" class="drawer-item ${this.activePage === 'messages' ? 'active' : ''}">
-              الرسائل الخاصة <i class="fa-solid fa-envelope"></i>
+              <i class="fa-solid fa-envelope"></i> الرسائل الخاصة
             </a>
             <a href="forum.html" class="drawer-item ${this.activePage === 'forums' || this.activePage === 'forum' ? 'active' : ''}">
-              منتدى صدفة حلوة <i class="fa-solid fa-newspaper"></i>
+              <i class="fa-solid fa-newspaper"></i> منتدى صدفة حلوة
             </a>
             <a href="user-friends.html" class="drawer-item ${this.activePage === 'friends' ? 'active' : ''}">
-              أصدقائي وطلبات الصداقة <i class="fa-solid fa-user-group"></i>
+              <i class="fa-solid fa-user-group"></i> أصدقائي وطلبات الصداقة
             </a>
             <a href="user-photos.html" class="drawer-item">
-              ألبوم صوري <i class="fa-solid fa-images"></i>
+              <i class="fa-solid fa-images"></i> ألبوم صوري
             </a>
             <a href="upload-photo.html" class="drawer-item ${this.activePage === 'photos' ? 'active' : ''}">
-              معرض وتنزيل الصور <i class="fa-solid fa-cloud-arrow-up"></i>
+              <i class="fa-solid fa-cloud-arrow-up"></i> معرض وتنزيل الصور
             </a>
             <a href="photos.html" class="drawer-item">
-              رفع صورة جديدة <i class="fa-solid fa-camera"></i>
+              <i class="fa-solid fa-camera"></i> رفع صورة جديدة
             </a>
             <a href="notifications.html" class="drawer-item ${this.activePage === 'notifications' ? 'active' : ''}">
-              الإشعارات <i class="fa-solid fa-bell"></i>
+              <i class="fa-solid fa-bell"></i> الإشعارات
             </a>
 
             <!-- زر تثبيت التطبيق على الهاتف -->
             <button type="button" class="drawer-item ${this.deferredInstallPrompt ? '' : 'hidden'}" id="pwaInstallDrawerBtn" style="color: #059669;" onclick="SodfaLayout.triggerPwaInstall()">
-              تثبيت تطبيق صدفة حلوة <i class="fa-solid fa-mobile-screen-button" style="color: #059669;"></i>
+              <i class="fa-solid fa-mobile-screen-button" style="color: #059669;"></i> تثبيت تطبيق صدفة حلوة
             </button>
 
             <!-- زر فتح/إغلاق لوحة التحكم بالألوان السبعة -->
             <button type="button" class="drawer-item" id="toggleSevenColorStudioBtn">
-              تغيير ألوان الموقع (7 ألوان) <i class="fa-solid fa-palette"></i>
+              <i class="fa-solid fa-palette"></i> تغيير ألوان الموقع (7 ألوان)
             </button>
             <div id="sevenColorStudioHost" class="hidden">
               ${SodfaLayout.renderSevenColorStudioHtml()}
@@ -1963,7 +1963,7 @@ const SodfaLayout = {
 
             <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(203, 213, 225, 0.7);">
               <button type="button" class="drawer-item" style="color: #e11d48;" id="drawerLogoutBtn">
-                تسجيل الخروج <i class="fa-solid fa-right-from-bracket" style="color: #e11d48;"></i>
+                <i class="fa-solid fa-right-from-bracket" style="color: #e11d48;"></i> تسجيل الخروج
               </button>
             </div>
           </div>
