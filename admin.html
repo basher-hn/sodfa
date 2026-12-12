@@ -433,35 +433,35 @@
             <div class="admin-stat-card">
               <div class="admin-stat-icon"><i class="fa-solid fa-users"></i></div>
               <div class="admin-stat-num" id="statUsers">0</div>
-              <div class="admin-stat-lbl">إعضاء</div>
+              <div class="admin-stat-lbl">الأعضاء</div>
             </div>
           </div>
           <div class="admin-stat-cell">
             <div class="admin-stat-card">
               <div class="admin-stat-icon"><i class="fa-solid fa-newspaper"></i></div>
               <div class="admin-stat-num" id="statPosts">0</div>
-              <div class="admin-stat-lbl">منشورات</div>
+              <div class="admin-stat-lbl">المنشورات</div>
             </div>
           </div>
           <div class="admin-stat-cell">
             <div class="admin-stat-card">
               <div class="admin-stat-icon"><i class="fa-solid fa-comments"></i></div>
               <div class="admin-stat-num" id="statTopics">0</div>
-              <div class="admin-stat-lbl">مواضيع</div>
+              <div class="admin-stat-lbl">المواضيع</div>
             </div>
           </div>
           <div class="admin-stat-cell">
             <div class="admin-stat-card">
               <div class="admin-stat-icon"><i class="fa-solid fa-images"></i></div>
               <div class="admin-stat-num" id="statPhotos">0</div>
-              <div class="admin-stat-lbl">صور</div>
+              <div class="admin-stat-lbl">الصور</div>
             </div>
           </div>
           <div class="admin-stat-cell">
             <div class="admin-stat-card">
               <div class="admin-stat-icon"><i class="fa-solid fa-comment-dots"></i></div>
               <div class="admin-stat-num" id="statChat">0</div>
-              <div class="admin-stat-lbl">دردشة</div>
+              <div class="admin-stat-lbl">الدردشة</div>
             </div>
           </div>
         </div>
@@ -705,7 +705,7 @@
 
               <div class="admin-user-info-cell">
                 <div>
-                  <a href="profile.html?uid=${u.uid}" class="admin-user-name-link">${safeNameDisplay}</a>
+                  <a href="profile.html?uid=${u.uid}" class="admin-user-name-link" style="${SodfaLayout.getNameColorStyle(u.points)}">${safeNameDisplay} ${SodfaLayout.renderOrangeBadge(u.points)}</a>
                   <span class="rank-pill-custom ${badgeClass}">
                     <i class="fa-solid fa-crown" style="font-size:8.5px; margin-left:2px;"></i> ${escapeHtmlSafe(currentRank)}
                   </span>
@@ -713,12 +713,30 @@
                 </div>
                 <div class="admin-user-sub">
                   <i class="fa-regular fa-envelope" style="margin-left:3px;"></i> ${escapeHtmlSafe(u.email || "بدون بريد")}
+                  &nbsp;•&nbsp;
+                  <strong style="color:#ea580c;"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> ${Number(u.points) || 0} نقطة</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="member-controls-panel">
+              <div class="promote-row-table">
+                <div class="promote-label-cell">
+                  <i class="fa-solid fa-star" style="color:#f59e0b; margin-left:3px;"></i> النقاط:
+                </div>
+                <div class="promote-select-cell">
+                  <input type="number" min="0" id="pointsInput_${u.uid}" class="rank-select" value="${Number(u.points) || 0}" placeholder="عدد النقاط">
+                </div>
+                <div class="promote-btn-cell">
+                  <button type="button" class="admin-ctrl-btn ctrl-unban" onclick="adminUpdatePoints('${u.uid}', '${safeNameAttr}')">
+                    <i class="fa-solid fa-floppy-disk"></i> حفظ
+                  </button>
                 </div>
               </div>
             </div>
 
             ${!isMainAdmin ? `
-              <div class="member-controls-panel">
+              <div class="member-controls-panel" style="margin-top:4px; padding-top:6px;">
                 <div class="promote-row-table">
                   <div class="promote-label-cell">
                     <i class="fa-solid fa-award" style="color:#0284c7; margin-left:3px;"></i> ترقية الرتبة:
@@ -966,6 +984,18 @@
       await remove(ref(SodfaLayout.db, "siteSettings/announcement"));
       document.getElementById("pinnedAnnouncementInput").value = "";
       showToast("تم إخفاء الإعلان المثبت");
+    };
+
+    window.adminUpdatePoints = async (uid, name) => {
+      const inp = document.getElementById(`pointsInput_${uid}`);
+      if (!inp) return;
+      const newPts = Math.max(0, parseInt(inp.value, 10) || 0);
+      try {
+        await update(ref(SodfaLayout.db, "users/" + uid), { points: newPts });
+        showToast(`تم تحديث نقاط (${name}) إلى ${newPts} نقطة ✓`);
+      } catch (e) {
+        showToast("تعذر تحديث النقاط: " + e.message);
+      }
     };
 
     window.adminPromoteUser = async (uid, name) => {
