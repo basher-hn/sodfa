@@ -598,7 +598,6 @@
 
       if (!file.type.startsWith("image/")) {
         SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
-        await SodfaLayout.addPoints(2);
         input.value = "";
         return;
       }
@@ -694,6 +693,7 @@
           timestamp: Date.now()
         });
 
+        await SodfaLayout.addPoints(2);
         input.value = "";
         selectedChatColor = "#0f172a";
         input.style.color = "#0f172a";
