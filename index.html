@@ -5,34 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>صدفة حلوة - الصفحة الرئيسية</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 8px 6px 80px 6px;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #e8f1fb 0%, #f4f8fd 50%, #e1eef9 100%);
-      color: #0f172a;
-      text-align: right;
-    }
-
+    /* ===== بطاقة إضافة منشور جديد 3D زجاجية ===== */
     .pub-trigger-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.88));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.96);
       border-right: 4px solid #0284c7;
-      border-radius: 16px;
-      padding: 12px;
-      margin: 8px 6px 12px 6px;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin: 8px 6px;
       cursor: pointer;
       box-shadow:
-        0 14px 30px rgba(15, 23, 42, 0.08),
-        0 4px 10px rgba(2, 132, 199, 0.12),
+        0 10px 24px rgba(15, 23, 42, 0.07),
+        0 3px 8px rgba(2, 132, 199, 0.1),
         inset 0 2px 2px #ffffff;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease;
     }
 
     .pub-trigger-card:active {
@@ -49,66 +37,55 @@
       display: table-cell;
       vertical-align: middle;
       text-align: right;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: #0f172a;
       padding-right: 4px;
     }
 
     .pub-trigger-right i {
-      margin-left: 7px;
+      margin-left: 6px;
       color: #0284c7;
     }
 
     .pub-trigger-left {
       display: table-cell;
-      width: 46px;
+      width: 44px;
       vertical-align: middle;
       text-align: left;
     }
 
     .pub-plus-badge {
       display: inline-block;
-      width: 36px;
-      height: 36px;
-      line-height: 36px;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
       text-align: center;
-      border-radius: 12px;
+      border-radius: 11px;
       background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      font-size: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow:
-        0 6px 14px rgba(2, 132, 199, 0.34),
-        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
 
     .publisher-body-box {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(235, 245, 255, 0.88));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-radius: 16px;
       border: 1px solid rgba(255, 255, 255, 0.96);
       padding: 12px;
-      margin: 8px 6px 12px 6px;
+      margin: 8px 6px;
       box-shadow:
         0 14px 30px rgba(15, 23, 42, 0.08),
-        0 4px 10px rgba(2, 132, 199, 0.12),
         inset 0 2px 2px #ffffff;
     }
 
-    .publisher-body-box .glass-textarea {
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.06);
-      color: #0f172a;
-    }
-
     .tool-icon-row {
-      margin: 10px 0 0 0;
+      margin: 8px 0 0 0;
       padding-top: 8px;
-      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      border-top: 1px dashed rgba(2, 132, 199, 0.2);
     }
 
     .tool-btn {
@@ -116,10 +93,10 @@
       position: relative;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 11px;
-      width: 36px;
-      height: 36px;
-      line-height: 34px;
+      border-radius: 10px;
+      width: 35px;
+      height: 35px;
+      line-height: 33px;
       text-align: center;
       margin: 2px;
       cursor: pointer;
@@ -127,7 +104,6 @@
       color: #0284c7;
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff;
       vertical-align: middle;
-      transition: transform 0.15s ease;
     }
 
     .tool-btn:active {
@@ -138,10 +114,10 @@
       position: absolute;
       bottom: 42px;
       right: 0;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: 12px;
       padding: 8px;
       z-index: 150;
       box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
@@ -154,26 +130,26 @@
       display: inline-block;
       width: 24px;
       height: 24px;
-      border-radius: 8px;
+      border-radius: 7px;
       margin: 3px;
       cursor: pointer;
       border: 1.5px solid #ffffff;
-      box-shadow: 0 3px 6px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
     }
 
     .emoji-picker-dropdown {
       position: absolute;
       bottom: 42px;
       right: 0;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: 12px;
       padding: 8px;
       z-index: 150;
       box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
-      width: 214px;
-      max-height: 134px;
+      width: 212px;
+      max-height: 135px;
       overflow-y: auto;
       text-align: center;
       line-height: normal;
@@ -186,37 +162,37 @@
       cursor: pointer;
     }
 
+    /* ===== شريط المتواجدون الآن 3D ===== */
     .online-panel-3d {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(235, 245, 255, 0.88));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-radius: 16px;
-      padding: 12px;
-      margin: 8px 6px 12px 6px;
+      padding: 10px 12px;
+      margin: 8px 6px;
       border: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow:
-        0 14px 30px rgba(15, 23, 42, 0.08),
-        0 4px 10px rgba(2, 132, 199, 0.12),
+        0 12px 26px rgba(15, 23, 42, 0.07),
         inset 0 2px 2px #ffffff;
     }
 
     .online-panel-head {
-      padding-bottom: 8px;
+      padding-bottom: 7px;
       margin-bottom: 6px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
-      font-size: 13.5px;
+      border-bottom: 1px dashed rgba(2, 132, 199, 0.2);
+      font-size: 13px;
       font-weight: 900;
       color: #0f172a;
     }
 
     .online-count-tag {
       float: left;
-      background: rgba(2, 132, 199, 0.12);
+      background: rgba(2, 132, 199, 0.1);
       color: #0284c7;
       border: 1px solid rgba(2, 132, 199, 0.22);
       border-radius: 999px;
       padding: 2px 9px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
     }
 
@@ -234,8 +210,8 @@
     .online-bubble {
       display: inline-block;
       text-decoration: none;
-      width: 58px;
-      margin: 2px 4px;
+      width: 56px;
+      margin: 2px 3px;
       text-align: center;
       vertical-align: top;
     }
@@ -246,7 +222,7 @@
       height: 46px;
       margin: 0 auto;
       padding: 2px;
-      border-radius: 13px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #38bdf8, #818cf8);
       box-shadow: 0 5px 12px rgba(2, 132, 199, 0.22);
     }
@@ -254,7 +230,7 @@
     .online-avatar-img {
       width: 100%;
       height: 100%;
-      border-radius: 11px;
+      border-radius: 10px;
       object-fit: cover;
       border: 1.5px solid #ffffff;
       background: #ffffff;
@@ -275,31 +251,31 @@
 
     .online-name-text {
       display: block;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
-      color: #1e293b;
+      color: #0f172a;
       margin-top: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    /* ===== شريط عنوان المنشورات ===== */
     .feed-divider-bar {
       background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin: 8px 6px 12px 6px;
-      font-size: 13.5px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 13px;
+      padding: 9px 12px;
+      margin: 8px 6px;
+      font-size: 13px;
       font-weight: 900;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow:
-        0 8px 18px rgba(2, 132, 199, 0.32),
-        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
 
+    /* ===== بطاقة المنشور 3D الزجاجية ===== */
     .post-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(236, 245, 255, 0.89));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-radius: 16px;
@@ -309,16 +285,17 @@
       margin: 8px 6px 12px 6px;
       box-shadow:
         0 14px 30px rgba(15, 23, 42, 0.08),
-        0 4px 10px rgba(2, 132, 199, 0.12),
+        0 4px 10px rgba(2, 132, 199, 0.1),
         inset 0 2px 2px #ffffff;
     }
 
     .post-header {
       padding-bottom: 8px;
       margin-bottom: 8px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      border-bottom: 1px dashed rgba(2, 132, 199, 0.18);
     }
 
+    /* ===== قائمة الثلاث نقاط للمنشور ===== */
     .post-more-wrap {
       float: left;
       position: relative;
@@ -332,16 +309,12 @@
       text-align: center;
       border-radius: 10px;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #475569;
+      color: #64748b;
       border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
       cursor: pointer;
       font-size: 13px;
       padding: 0;
-    }
-
-    .post-more-btn:active {
-      transform: scale(0.94);
     }
 
     .post-more-menu {
@@ -352,8 +325,8 @@
       background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      border-radius: 13px;
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: 12px;
       padding: 6px;
       z-index: 220;
       box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
@@ -363,17 +336,18 @@
     .post-more-item {
       display: block;
       width: 100%;
-      padding: 7px 9px;
+      padding: 8px 9px;
       margin: 3px 0;
       border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.9);
-      background: rgba(241, 245, 249, 0.85);
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       color: #0f172a;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11.5px;
       font-weight: 800;
       text-align: right;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
 
     .post-more-item i {
@@ -394,15 +368,16 @@
       font-style: italic;
     }
 
+    /* نافذة تعديل المنشور 3D الزجاجية */
     .post-edit-overlay {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       z-index: 99990;
     }
 
@@ -414,39 +389,49 @@
       width: 92%;
       max-width: 390px;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(235, 245, 255, 0.95));
-      border: 1px solid rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 16px;
       padding: 12px;
-      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.24), inset 0 2px 2px #ffffff;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.25), inset 0 2px 2px #ffffff;
       text-align: right;
       z-index: 99991;
     }
 
-    .post-author-img {
+    .post-author-avatar-wrap {
       float: right;
       width: 44px;
       height: 44px;
+      padding: 2px;
       border-radius: 12px;
-      object-fit: cover;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
       margin-left: 10px;
-      border: 2px solid #ffffff;
       box-shadow: 0 5px 12px rgba(2, 132, 199, 0.2);
+    }
+
+    .post-author-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
       background: #ffffff;
+      display: block;
     }
 
     .post-author-info {
       overflow: hidden;
+      padding-top: 2px;
     }
 
     .post-author-name {
       font-size: 13.5px;
       font-weight: 900;
-      color: #0284c7;
+      color: #0f172a;
       text-decoration: none;
     }
 
     .post-time-sub {
-      font-size: 10.5px;
+      font-size: 10px;
       color: #64748b;
       margin-top: 2px;
       font-weight: 700;
@@ -454,10 +439,10 @@
 
     .post-text-body {
       background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: 12px;
       padding: 10px;
-      margin: 8px 0;
+      margin: 6px 0;
       font-size: 13px;
       font-weight: 600;
       line-height: 1.65;
@@ -469,19 +454,20 @@
 
     .post-media-img {
       width: 100%;
-      max-height: 270px;
+      max-height: 280px;
       object-fit: cover;
       border-radius: 12px;
       border: 2px solid #ffffff;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
-      margin: 8px 0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+      margin: 6px 0;
       display: block;
       background: #ffffff;
       cursor: pointer;
     }
 
+    /* ===== شبكة الصور المتعددة (بدون flex) ===== */
     .post-gallery-grid {
-      margin: 8px 0;
+      margin: 6px 0;
       width: 100%;
     }
 
@@ -508,20 +494,21 @@
       width: 100%;
       height: 155px;
       object-fit: cover;
-      border-radius: 11px;
+      border-radius: 10px;
       border: 2px solid #ffffff;
-      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.09);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
       display: block;
       background: #ffffff;
       cursor: pointer;
     }
 
     .multi-preview-wrap {
-      margin: 8px 0;
-      padding: 8px;
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 12px;
+      margin: 6px 0;
+      padding: 6px;
+      background: rgba(241, 247, 254, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 11px;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
       text-align: right;
     }
 
@@ -535,7 +522,7 @@
       vertical-align: top;
       background: #ffffff;
       border: 2px solid #ffffff;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1);
     }
 
     .multi-preview-item img {
@@ -561,6 +548,7 @@
       font-size: 10px;
       cursor: pointer;
       padding: 0;
+      box-shadow: 0 2px 5px rgba(225, 29, 72, 0.35);
     }
 
     .zoom-overlay-img {
@@ -572,7 +560,7 @@
       max-width: none !important;
       max-height: none !important;
       object-fit: contain !important;
-      background: rgba(15, 23, 42, 0.95) !important;
+      background: rgba(15, 23, 42, 0.94) !important;
       z-index: 99999 !important;
       margin: 0 !important;
       border: none !important;
@@ -583,14 +571,14 @@
       display: table;
       width: 100%;
       table-layout: fixed;
-      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      border-top: 1px dashed rgba(2, 132, 199, 0.18);
       padding-top: 8px;
       margin-top: 8px;
     }
 
     .post-action-cell {
       display: table-cell;
-      padding: 2px 3px;
+      padding: 2px;
     }
 
     .action-pill {
@@ -598,7 +586,7 @@
       width: 100%;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 11px;
+      border-radius: 10px;
       padding: 8px 4px;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       font-size: 11px;
@@ -617,28 +605,27 @@
     .action-pill.liked {
       background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.65);
-      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.3);
     }
 
     .post-card-highlight {
       border: 1.5px solid #0284c7 !important;
-      box-shadow: 0 0 20px rgba(2, 132, 199, 0.35), 0 14px 30px rgba(15, 23, 42, 0.1) !important;
-      transition: all 0.4s ease;
+      box-shadow: 0 0 20px rgba(2, 132, 199, 0.38) !important;
     }
 
     .comment-bubble-highlight {
       background: linear-gradient(145deg, #e0f2fe, #bae6fd) !important;
       border: 1.5px solid #0284c7 !important;
-      transition: all 0.4s ease;
     }
 
+    /* ===== قسم التعليقات 3D الزجاجي ===== */
     .comments-box {
-      margin-top: 10px;
+      margin-top: 8px;
       background: rgba(241, 247, 254, 0.85);
       border-radius: 13px;
-      padding: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
       box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
@@ -660,10 +647,10 @@
     .comment-avatar-wrap {
       position: relative;
       display: inline-block;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       padding: 2px;
-      border-radius: 11px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #38bdf8, #818cf8);
       box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
     }
@@ -671,7 +658,7 @@
     .comment-avatar-img {
       width: 100%;
       height: 100%;
-      border-radius: 9px;
+      border-radius: 10px;
       object-fit: cover;
       border: 1.5px solid #ffffff;
       background: #ffffff;
@@ -697,11 +684,11 @@
 
     .comment-bubble {
       position: relative;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
       border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 12px;
       padding: 8px 10px 10px 10px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
       text-align: right;
     }
 
@@ -713,7 +700,7 @@
 
     .comment-author {
       display: inline-block;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 900;
       color: #0284c7;
       text-decoration: none;
@@ -753,7 +740,7 @@
       max-height: 180px;
       border-radius: 10px;
       border: 2px solid #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
       margin-top: 6px;
       display: block;
       background: #ffffff;
@@ -762,16 +749,16 @@
 
     .comment-like-badge {
       position: absolute;
-      bottom: -9px;
+      bottom: -10px;
       left: 8px;
       background: #ffffff;
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      border: 1px solid rgba(203, 213, 225, 0.8);
       border-radius: 999px;
       padding: 2px 7px;
       font-size: 10px;
       font-weight: 800;
       color: #0f172a;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1);
       line-height: 1.2;
     }
 
@@ -791,35 +778,11 @@
       text-align: right;
     }
 
-    .comment-meta-time,
-    .comment-meta-sep,
-    .comment-meta-action,
-    .comment-meta-delete {
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    .comment-meta-sep {
-      margin: 0 5px;
-      color: #94a3b8;
-    }
-
-    .comment-meta-action {
-      color: #475569;
-      cursor: pointer;
-      font-weight: 800;
-    }
-
-    .comment-meta-action.liked-active {
-      color: #e11d48;
-    }
-
-    .comment-meta-delete {
-      color: #e11d48;
-      cursor: pointer;
-      font-weight: 800;
-      margin-right: 10px;
-    }
+    .comment-meta-time { display: inline-block; vertical-align: middle; }
+    .comment-meta-sep { display: inline-block; margin: 0 5px; color: #94a3b8; vertical-align: middle; }
+    .comment-meta-action { display: inline-block; color: #334155; cursor: pointer; font-weight: 800; vertical-align: middle; }
+    .comment-meta-action.liked-active { color: #e11d48; }
+    .comment-meta-delete { display: inline-block; color: #e11d48; cursor: pointer; font-weight: 800; margin-right: 10px; vertical-align: middle; }
 
     .comment-img-preview-box {
       position: relative;
@@ -828,8 +791,8 @@
       padding: 4px;
       background: #ffffff;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
     }
 
     .comment-img-preview-box img {
@@ -859,12 +822,11 @@
     .comment-composer-box {
       position: relative;
       margin-top: 8px;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.98);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 12px;
       padding: 5px 6px;
-      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05), 0 3px 10px rgba(15, 23, 42, 0.05);
     }
 
     .comment-composer-table {
@@ -883,23 +845,18 @@
 
     .comment-tool-icon {
       display: inline-block;
-      width: 28px;
-      height: 28px;
-      line-height: 28px;
+      width: 27px;
+      height: 27px;
+      line-height: 27px;
       text-align: center;
       border-radius: 8px;
-      color: #64748b;
+      color: #0284c7;
       font-size: 14px;
       cursor: pointer;
       background: transparent;
       border: none;
       padding: 0;
       vertical-align: middle;
-    }
-
-    .comment-tool-icon:hover {
-      color: #0284c7;
-      background: rgba(2, 132, 199, 0.1);
     }
 
     .comment-field-cell {
@@ -941,8 +898,13 @@
       color: #ffffff;
       font-size: 13px;
       cursor: pointer;
-      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.32);
       padding: 0;
+    }
+
+    .comment-send-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .comment-emoji-dropdown {
@@ -951,7 +913,7 @@
       right: 4px;
       background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(2, 132, 199, 0.2);
       border-radius: 12px;
       padding: 6px;
       z-index: 160;
@@ -960,14 +922,14 @@
       text-align: center;
     }
 
+    /* ===== شريط الترقيم 3D ===== */
     .pagination-card-3d {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(235, 245, 255, 0.88));
-      backdrop-filter: blur(18px);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
       border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 10px;
-      margin: 8px 6px 14px 6px;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08), inset 0 2px 2px #ffffff;
+      margin: 8px 6px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07), inset 0 2px 2px #ffffff;
     }
 
     .pagination-table {
@@ -986,7 +948,7 @@
       display: block;
       width: 100%;
       padding: 8px 6px;
-      border-radius: 11px;
+      border-radius: 10px;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       font-size: 12px;
       font-weight: 800;
@@ -994,31 +956,30 @@
       background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.28);
     }
 
     .page-nav-btn:disabled {
-      background: rgba(226, 232, 240, 0.7);
+      background: rgba(226, 232, 240, 0.8);
       color: #94a3b8;
-      border-color: rgba(255, 255, 255, 0.7);
+      border-color: transparent;
       box-shadow: none;
       cursor: not-allowed;
     }
 
     .page-indicator-pill {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(241, 247, 254, 0.95);
       color: #0f172a;
       border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: 10px;
       padding: 7px 10px;
       font-size: 11.5px;
       font-weight: 800;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
     }
   </style>
 </head>
-<body dir="rtl">
+<body>
 
   <div class="site-wrapper">
     <div id="layout-header"></div>
@@ -1049,12 +1010,12 @@
                 <span class="color-dot" style="background:#0284c7;" onclick="selectPostColor('#0284c7')"></span>
                 <span class="color-dot" style="background:#2563eb;" onclick="selectPostColor('#2563eb')"></span>
                 <span class="color-dot" style="background:#0d9488;" onclick="selectPostColor('#0d9488')"></span>
-                <span class="color-dot" style="background:#10b981;" onclick="selectPostColor('#10b981')"></span>
+                <span class="color-dot" style="background:#059669;" onclick="selectPostColor('#059669')"></span>
                 <span class="color-dot" style="background:#e11d48;" onclick="selectPostColor('#e11d48')"></span>
                 <span class="color-dot" style="background:#7c3aed;" onclick="selectPostColor('#7c3aed')"></span>
                 <span class="color-dot" style="background:#9333ea;" onclick="selectPostColor('#9333ea')"></span>
                 <span class="color-dot" style="background:#d97706;" onclick="selectPostColor('#d97706')"></span>
-                <span class="color-dot" style="background:#475569;" onclick="selectPostColor('#475569')"></span>
+                <span class="color-dot" style="background:#64748b;" onclick="selectPostColor('#64748b')"></span>
               </div>
             </div>
 
@@ -1083,7 +1044,7 @@
           </div>
 
           <div style="float:left;">
-            <button type="button" class="btn-3d" id="submitPostBtn" onclick="submitNewPost()" style="margin:2px 0; padding:8px 14px; border-radius:11px; background:linear-gradient(145deg, #38bdf8 0%, #0284c7 100%); border:1px solid rgba(255,255,255,0.65); box-shadow:0 6px 14px rgba(2,132,199,0.32), inset 0 1px 1px rgba(255,255,255,0.65);">
+            <button type="button" class="btn-3d" id="submitPostBtn" onclick="submitNewPost()" style="margin:2px 0; padding:8px 14px;">
               <i class="fa-solid fa-paper-plane"></i> نشر المنشور
             </button>
           </div>
@@ -1093,7 +1054,7 @@
       <div class="online-panel-3d">
         <div class="online-panel-head clearfix">
           <span style="float:right;">
-            <i class="fa-solid fa-circle-dot" style="color:#0284c7;"></i> المتواجدون الآن
+            <i class="fa-solid fa-circle-dot" style="color:#10b981;"></i> المتواجدون الآن
           </span>
           <span class="online-count-tag" id="homeOnlineCount">0 متصل</span>
         </div>
@@ -1133,25 +1094,25 @@
     <!-- نافذة تعديل المنشور 3D (النص + الصور) -->
     <div id="editPostOverlay" class="post-edit-overlay hidden" onclick="closeEditPostModal()">
       <div class="post-edit-modal" onclick="event.stopPropagation()">
-        <div class="feed-divider-bar" style="margin:0 0 8px 0; padding:8px 12px; font-size:12.5px;">
+        <div class="feed-divider-bar" style="margin:0 0 8px 0; padding:8px 10px; font-size:12.5px;">
           <i class="fa-solid fa-pen-to-square"></i> تعديل المنشور
         </div>
-        <textarea id="editPostTextarea" class="glass-textarea" style="margin:6px 0; min-height:85px; border-radius:12px;" placeholder="عدّل نص المنشور هنا..."></textarea>
+        <textarea id="editPostTextarea" class="glass-textarea" style="margin:6px 0; min-height:85px;" placeholder="عدّل نص المنشور هنا..."></textarea>
 
         <div id="editPostImagesPreview" class="multi-preview-wrap hidden"></div>
 
         <div style="margin:6px 0; text-align:right;">
           <input type="file" id="editPostImageFile" accept="image/*" multiple class="hidden" onchange="addEditPostImages()">
-          <button type="button" class="btn-3d btn-soft" style="margin:0; padding:7px 12px; font-size:11.5px; border-radius:10px;" onclick="document.getElementById('editPostImageFile').click()">
+          <button type="button" class="btn-3d btn-soft" style="margin:0; padding:7px 12px; font-size:11.5px;" onclick="document.getElementById('editPostImageFile').click()">
             <i class="fa-solid fa-images"></i> إضافة أو تغيير صور
           </button>
         </div>
 
-        <div class="clearfix" style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(148,163,184,0.25);">
-          <button type="button" id="saveEditPostBtn" class="btn-3d" style="float:right; margin:0; padding:8px 16px; border-radius:11px; background:linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);" onclick="saveEditedPost()">
+        <div class="clearfix" style="margin-top:8px; padding-top:8px; border-top:1px dashed rgba(2, 132, 199, 0.2);">
+          <button type="button" id="saveEditPostBtn" class="btn-3d" style="float:right; margin:0; padding:8px 16px;" onclick="saveEditedPost()">
             <i class="fa-solid fa-check"></i> حفظ التعديل
           </button>
-          <button type="button" class="btn-3d btn-soft" style="float:left; margin:0; padding:8px 16px; border-radius:11px;" onclick="closeEditPostModal()">
+          <button type="button" class="btn-3d btn-soft" style="float:left; margin:0; padding:8px 16px;" onclick="closeEditPostModal()">
             إلغاء
           </button>
         </div>
@@ -1161,8 +1122,8 @@
     <div id="layout-footer"></div>
   </div>
 
-  <script type="module" src="layout.js"></script>
   <script type="module">
+    import SodfaLayout from "./layout.js";
     const { ref, set, push, get, update, remove, onValue } = SodfaLayout.dbRefs;
 
     let selectedColor = "#0f172a";
@@ -1178,11 +1139,21 @@
     const commentUsersCache = {};
     const commentImageFiles = {};
     const commentReplyTargets = {};
+    const commentsListenersMap = {};
 
     const urlParams = new URLSearchParams(window.location.search);
     const initialTargetPostId = urlParams.get("post") || "";
     let pendingTargetCommentId = urlParams.get("comment") || "";
     let initialDeepLinkHandled = false;
+
+    function escapeHtmlSafe(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     SodfaLayout.init({
       pageType: "app",
@@ -1306,6 +1277,7 @@
       if (!files.length) return;
 
       files.forEach((file) => {
+        if (!file.type.startsWith("image/")) return;
         const reader = new FileReader();
         reader.onload = (e) => {
           editNewImageFiles.push({ file, preview: e.target.result });
@@ -1346,7 +1318,7 @@
       const newText = document.getElementById("editPostTextarea").value.trim();
 
       if (!newText && editExistingImages.length === 0 && editNewImageFiles.length === 0) {
-        alert("لا يمكن ترك المنشور فارغاً بدون نص أو صور!");
+        SodfaLayout.showToast("لا يمكن ترك المنشور فارغاً بدون نص أو صور!");
         return;
       }
 
@@ -1370,12 +1342,10 @@
           edited: true
         });
 
-        if (SodfaLayout.showToast) {
-          SodfaLayout.showToast("تم تعديل المنشور بنجاح ✓");
-        }
+        SodfaLayout.showToast("تم تعديل المنشور بنجاح ✓");
         closeEditPostModal();
       } catch (e) {
-        alert("تعذر تعديل المنشور: " + e.message);
+        SodfaLayout.showToast("تعذر تعديل المنشور: " + e.message);
       } finally {
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-solid fa-check"></i> حفظ التعديل`;
@@ -1432,6 +1402,7 @@
       const files = Array.from(document.getElementById("postImageFile").files || []);
       if (!files.length) return;
       files.forEach((file) => {
+        if (!file.type.startsWith("image/")) return;
         const reader = new FileReader();
         reader.onload = (e) => {
           chosenImageFiles.push({ file, preview: e.target.result });
@@ -1453,13 +1424,13 @@
       const text = area.value.trim();
 
       if (!text && chosenImageFiles.length === 0) {
-        alert("يرجى كتابة نص أو إرفاق صورة للنشر");
+        SodfaLayout.showToast("يرجى كتابة نص أو إرفاق صورة للنشر");
         return;
       }
 
       const btn = document.getElementById("submitPostBtn");
       btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري رفع الصور والنشر...`;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري النشر...`;
 
       try {
         const uploadedUrls = [];
@@ -1489,11 +1460,9 @@
         document.getElementById("postColorActiveIcon").style.color = "#0284c7";
         cancelPostImage();
         document.getElementById("publisherBody").classList.add("hidden");
-        if (SodfaLayout.showToast) {
-          SodfaLayout.showToast("تم نشر المنشور بنجاح ✓");
-        }
+        SodfaLayout.showToast("تم نشر المنشور بنجاح ✓");
       } catch (e) {
-        alert("تعذر النشر: " + e.message);
+        SodfaLayout.showToast("تعذر النشر: " + e.message);
       } finally {
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> نشر المنشور`;
@@ -1516,9 +1485,8 @@
         let html = "";
         snap.forEach((child) => {
           const u = child.val();
-          if (u && u.uid) {
-            onlineUidsSet.add(u.uid);
-          }
+          if (!u) return;
+          if (u.uid) onlineUidsSet.add(u.uid);
           count++;
           html += `
             <a href="profile.html?uid=${u.uid}" class="online-bubble">
@@ -1526,7 +1494,7 @@
                 <img src="${u.avatar || 'male.jpg'}" class="online-avatar-img" alt="صورة">
                 <div class="online-green-dot"></div>
               </div>
-              <span class="online-name-text">${u.name || "مشترك"}</span>
+              <span class="online-name-text">${escapeHtmlSafe(u.name || "مشترك")}</span>
             </a>
           `;
         });
@@ -1603,13 +1571,13 @@
       const imgs = getPostImagesList(p);
       if (!imgs.length) return "";
       if (imgs.length === 1) {
-        return `<img src="${imgs[0]}" class="post-media-img" onclick="togglePostImgZoom(this)" alt="صورة المنشور">`;
+        return `<img src="${imgs[0]}" class="post-media-img" onclick="togglePostImgZoom(this)" alt="صورة المنشور" loading="lazy">`;
       }
 
       let html = `<div class="post-gallery-grid">`;
       let startIndex = 0;
       if (imgs.length % 2 === 1) {
-        html += `<img src="${imgs[0]}" class="post-media-img" style="margin-bottom:3px;" onclick="togglePostImgZoom(this)" alt="صورة">`;
+        html += `<img src="${imgs[0]}" class="post-media-img" style="margin-bottom:4px;" onclick="togglePostImgZoom(this)" alt="صورة" loading="lazy">`;
         startIndex = 1;
       }
 
@@ -1620,10 +1588,10 @@
         html += `
           <div class="post-gallery-row">
             <div class="post-gallery-cell">
-              ${second ? `<img src="${second}" class="post-gallery-thumb" onclick="togglePostImgZoom(this)" alt="صورة">` : ""}
+              ${second ? `<img src="${second}" class="post-gallery-thumb" onclick="togglePostImgZoom(this)" alt="صورة" loading="lazy">` : ""}
             </div>
             <div class="post-gallery-cell">
-              <img src="${first}" class="post-gallery-thumb" onclick="togglePostImgZoom(this)" alt="صورة">
+              <img src="${first}" class="post-gallery-thumb" onclick="togglePostImgZoom(this)" alt="صورة" loading="lazy">
             </div>
           </div>
         `;
@@ -1687,13 +1655,13 @@
                 </div>
               ` : ""}
 
-              <a href="profile.html?uid=${p.authorUid}">
+              <a href="profile.html?uid=${p.authorUid}" class="post-author-avatar-wrap">
                 <img src="${p.authorAvatar || 'male.jpg'}" class="post-author-img" alt="صورة">
               </a>
 
               <div class="post-author-info">
-                <a href="profile.html?uid=${p.authorUid}" class="post-author-name">${p.authorName || "مشترك"}</a>
-                <span class="rank-badge">${displayRank}</span>
+                <a href="profile.html?uid=${p.authorUid}" class="post-author-name">${escapeHtmlSafe(p.authorName || "مشترك")}</a>
+                <span class="rank-badge">${escapeHtmlSafe(displayRank)}</span>
                 <div class="post-time-sub">
                   <i class="fa-regular fa-clock"></i> ${SodfaLayout.formatTime(p.timestamp)}
                   ${p.edited ? `<span class="post-edited-tag">(معدّل)</span>` : ""}
@@ -1701,7 +1669,7 @@
               </div>
             </div>
 
-            ${p.text ? `<div class="post-text-body" style="color:${p.textColor || '#0f172a'};">${p.text}</div>` : ""}
+            ${p.text ? `<div class="post-text-body" style="color:${p.textColor || '#0f172a'};">${escapeHtmlSafe(p.text)}</div>` : ""}
             ${buildPostImagesGridHtml(p)}
 
             <div class="post-actions-table">
@@ -1814,6 +1782,7 @@
         timestamp: Date.now()
       });
       currentPostsPage = 1;
+      SodfaLayout.showToast("تمت مشاركة المنشور ✓");
     };
 
     window.deletePost = async (postId) => {
@@ -1821,9 +1790,7 @@
       if (menu) menu.classList.add("hidden");
       if (confirm("هل أنت متأكد من حذف هذا المنشور؟")) {
         await remove(ref(SodfaLayout.db, `posts/${postId}`));
-        if (SodfaLayout.showToast) {
-          SodfaLayout.showToast("تم حذف المنشور");
-        }
+        SodfaLayout.showToast("تم حذف المنشور");
       }
     };
 
@@ -1857,7 +1824,7 @@
     window.previewCommentImage = (postId) => {
       const fileInput = document.getElementById(`commentImageFile_${postId}`);
       const file = fileInput ? fileInput.files[0] : null;
-      if (file) {
+      if (file && file.type.startsWith("image/")) {
         commentImageFiles[postId] = file;
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -1925,7 +1892,7 @@
           });
           document.querySelectorAll(`.comment-rank-pill[data-uid="${uid}"]`).forEach((pill) => {
             if (!pill.getAttribute("data-has-rank")) {
-              pill.innerHTML = `${rank} <i class="fa-solid fa-star"></i>`;
+              pill.innerHTML = `${escapeHtmlSafe(rank)} <i class="fa-solid fa-star"></i>`;
             }
           });
         }
@@ -1935,7 +1902,10 @@
     }
 
     function loadComments(postId) {
-      onValue(ref(SodfaLayout.db, `posts/${postId}/comments`), (snap) => {
+      if (commentsListenersMap[postId]) {
+        commentsListenersMap[postId]();
+      }
+      commentsListenersMap[postId] = onValue(ref(SodfaLayout.db, `posts/${postId}/comments`), (snap) => {
         const listDiv = document.getElementById(`commentsList_${postId}`);
         if (!listDiv) return;
         if (!snap.exists()) {
@@ -1973,7 +1943,8 @@
           const cLikes = c.likes || {};
           const cLikesCount = Object.keys(cLikes).length;
           const isCommentLiked = !!cLikes[myUid];
-          const safeAuthorName = (c.authorName || "مشترك").replace(/'/g, "\'");
+          const safeAuthorName = escapeHtmlSafe(c.authorName || "مشترك");
+          const safeAuthorAttr = (c.authorName || "مشترك").replace(/'/g, "\\'");
 
           html += `
             <div class="comment-row-table" id="commentRow_${commentId}">
@@ -1981,13 +1952,13 @@
                 <div class="comment-bubble" id="commentBubble_${commentId}">
                   <div class="comment-head-line">
                     <span class="comment-rank-pill" data-uid="${c.authorUid}" ${hasRank ? 'data-has-rank="1"' : ''}>
-                      ${displayRank} <i class="fa-solid fa-star"></i>
+                      ${escapeHtmlSafe(displayRank)} <i class="fa-solid fa-star"></i>
                     </span>
-                    <a href="profile.html?uid=${c.authorUid}" class="comment-author">${c.authorName || "مشترك"}</a>
+                    <a href="profile.html?uid=${c.authorUid}" class="comment-author">${safeAuthorName}</a>
                   </div>
 
-                  ${c.text ? `<div class="comment-text-content">${c.text}</div>` : ""}
-                  ${c.imageUrl ? `<img src="${c.imageUrl}" class="comment-media-img" onclick="togglePostImgZoom(this)" alt="صورة التعليق">` : ""}
+                  ${c.text ? `<div class="comment-text-content">${escapeHtmlSafe(c.text)}</div>` : ""}
+                  ${c.imageUrl ? `<img src="${c.imageUrl}" class="comment-media-img" onclick="togglePostImgZoom(this)" alt="صورة التعليق" loading="lazy">` : ""}
 
                   ${cLikesCount > 0 ? `
                     <span class="comment-like-badge">
@@ -2004,7 +1975,7 @@
                   ` : ""}
                   <span class="comment-meta-action ${isCommentLiked ? 'liked-active' : ''}" onclick="toggleCommentLike('${postId}', '${commentId}', '${c.authorUid}')">إعجاب</span>
                   <span class="comment-meta-sep">·</span>
-                  <span class="comment-meta-action" onclick="replyToComment('${postId}', '${safeAuthorName}', '${c.authorUid || ''}')">رد</span>
+                  <span class="comment-meta-action" onclick="replyToComment('${postId}', '${safeAuthorAttr}', '${c.authorUid || ''}')">رد</span>
                   <span class="comment-meta-sep">·</span>
                   <span class="comment-meta-time">${SodfaLayout.formatTime(c.timestamp)} <i class="fa-regular fa-clock"></i></span>
                 </div>
@@ -2108,7 +2079,7 @@
           );
         }
       } catch (e) {
-        alert("تعذر إرسال التعليق: " + e.message);
+        SodfaLayout.showToast("تعذر إرسال التعليق: " + e.message);
       } finally {
         if (sendBtn) {
           sendBtn.disabled = false;
