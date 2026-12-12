@@ -647,7 +647,7 @@
       const detailsPageUrl = new URL(`upload-photo.html?id=${g.id}`, window.location.href).href;
       document.getElementById("detailPageUrl").value = detailsPageUrl;
       document.getElementById("detailDirectUrl").value = g.imageUrl;
-      document.getElementById("detailForumCode").value = `[url=${detailsPageUrl}][img]${g.imageUrl}[/img][/url]`;
+      document.getElementById("detailForumCode").value = `[img]${g.imageUrl}[/img]`;
       document.getElementById("detailHtmlCode").value = `<a href="${detailsPageUrl}" target="_blank"><img src="${g.imageUrl}" alt="${safeTitle}"></a>`;
 
       window.scrollTo({ top: 0, behavior: "smooth" });
