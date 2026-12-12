@@ -443,9 +443,9 @@
     <div id="layout-footer"></div>
   </div>
 
-  <script type="module" src="layout.js"></script>
   <script type="module">
-    const { ref, set, remove, onValue } = SodfaLayout.dbRefs;
+    import SodfaLayout from "./layout.js";
+    const { ref, set, update, remove, onValue } = SodfaLayout.dbRefs;
 
     let usersMap = {};
     let onlineMap = {};
@@ -568,7 +568,10 @@
       const filtered = allList.filter((u) => {
         if (currentFilter === "online" && !u.isOnline) return false;
         if (currentFilter === "staff" && !u.isStaff) return false;
-        if (currentFilter === "friends" && !myFriendsMap[u.uid]) return false;
+        if (currentFilter === "friends") {
+          const fr = myFriendsMap[u.uid];
+          if (!fr || (fr.status && fr.status !== "accepted")) return false;
+        }
 
         if (!query) return true;
         const name = (u.name || "").toLowerCase();
@@ -586,7 +589,24 @@
       for (let i = 0; i < filtered.length; i++) {
         const u = filtered[i];
         const isMe = u.uid === myUid;
-        const isFriend = !!myFriendsMap[u.uid];
+        const frObj = myFriendsMap[u.uid] || null;
+        const fStatus = frObj ? (frObj.status || "accepted") : "none";
+        let fBtnLabel = "صداقة";
+        let fBtnIcon = "fa-user-plus";
+        let fBtnCls = "";
+        if (fStatus === "accepted") {
+          fBtnLabel = "أصدقاء ✓";
+          fBtnIcon = "fa-user-check";
+          fBtnCls = "friend-active";
+        } else if (fStatus === "pending_sent") {
+          fBtnLabel = "بانتظار القبول";
+          fBtnIcon = "fa-clock";
+          fBtnCls = "ice";
+        } else if (fStatus === "pending_received") {
+          fBtnLabel = "قبول الصداقة";
+          fBtnIcon = "fa-check";
+          fBtnCls = "friend-active";
+        }
         const defaultPic = u.gender === "أنثى" ? "female.jpg" : "male.jpg";
         const avatar = u.avatar || defaultPic;
         const rankCls = getMemberRankClass(u.displayRank);
@@ -638,8 +658,8 @@
             ` : `
               <div class="m3d-actions-table">
                 <div class="m3d-action-cell">
-                  <button type="button" class="m3d-pill-btn ${isFriend ? 'friend-active' : ''}" onclick="toggleMemberFriend('${u.uid}')">
-                    <i class="fa-solid ${isFriend ? 'fa-user-check' : 'fa-user-plus'}"></i> ${isFriend ? "أصدقاء ✓" : "صداقة"}
+                  <button type="button" class="m3d-pill-btn ${fBtnCls}" onclick="toggleMemberFriend('${u.uid}')">
+                    <i class="fa-solid ${fBtnIcon}"></i> ${fBtnLabel}
                   </button>
                 </div>
                 <div class="m3d-action-cell">
@@ -667,34 +687,55 @@
       const targetUser = usersMap[targetUid];
       if (!targetUser) return;
 
-      const isAlreadyFriend = !!myFriendsMap[targetUid];
-      if (isAlreadyFriend) {
+      const frObj = myFriendsMap[targetUid] || null;
+      const fStatus = frObj ? (frObj.status || "accepted") : "none";
+
+      if (fStatus === "accepted") {
         if (!confirm(`هل تريد إزالة (${targetUser.name}) من قائمة أصدقائك؟`)) return;
         await remove(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`));
         await remove(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`));
         showMemberToast("تمت إزالة الصداقة");
+      } else if (fStatus === "pending_sent") {
+        if (!confirm(`هل تريد إلغاء طلب الصداقة المرسل إلى (${targetUser.name})؟`)) return;
+        await remove(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`));
+        await remove(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`));
+        showMemberToast("تم إلغاء طلب الصداقة");
+      } else if (fStatus === "pending_received") {
+        const now = Date.now();
+        await update(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), { status: "accepted", addedAt: now });
+        await update(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`), { status: "accepted", addedAt: now });
+        await SodfaLayout.sendNotification(
+          targetUid,
+          "friend",
+          `وافق ${SodfaLayout.userProfile.name} على طلب صداقتك`,
+          `profile.html?uid=${myUid}`
+        );
+        showMemberToast(`تم قبول طلب الصداقة من ${targetUser.name} ✓`);
       } else {
+        const now = Date.now();
         await set(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), {
           uid: targetUid,
           name: targetUser.name || "مشترك",
           avatar: targetUser.avatar || (targetUser.gender === "أنثى" ? "female.jpg" : "male.jpg"),
           rank: targetUser.rank || "عضو",
-          addedAt: Date.now()
+          status: "pending_sent",
+          addedAt: now
         });
         await set(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`), {
           uid: myUid,
           name: SodfaLayout.userProfile.name,
           avatar: SodfaLayout.userProfile.avatar || "male.jpg",
           rank: SodfaLayout.userProfile.rank || "عضو",
-          addedAt: Date.now()
+          status: "pending_received",
+          addedAt: now
         });
         await SodfaLayout.sendNotification(
           targetUid,
           "friend",
-          `أضافك ${SodfaLayout.userProfile.name} إلى قائمة أصدقائه`,
-          `profile.html?uid=${myUid}`
+          `أرسل لك ${SodfaLayout.userProfile.name} طلب صداقة`,
+          `user-friends.html?tab=requests`
         );
-        showMemberToast(`أصبحتم أصدقاء أنت و ${targetUser.name} ✓`);
+        showMemberToast(`تم إرسال طلب صداقة إلى ${targetUser.name} ✓`);
       }
     };
   </script>
