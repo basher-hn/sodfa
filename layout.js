@@ -201,8 +201,11 @@ const SodfaLayout = {
 
   renderVipCrown: function (userObj) {
     const t = this.getVipTierInfo(userObj);
-    if (!t || t.key !== "royal") return "";
-    return `<span class="vip-avatar-crown" title="حساب ملكي VIP">👑</span>`;
+    if (!t) return "";
+    if (t.key === "royal") return `<span class="vip-avatar-crown vip-crown-royal" title="حساب ملكي VIP">👑</span>`;
+    if (t.key === "diamond") return `<span class="vip-avatar-crown vip-crown-diamond" title="حساب ماسي VIP">💎</span>`;
+    if (t.key === "gold") return `<span class="vip-avatar-crown vip-crown-gold" title="حساب ذهبي VIP">⭐</span>`;
+    return "";
   },
 
   getCustomNameStyle: function (userObj) {
@@ -235,31 +238,44 @@ const SodfaLayout = {
     `;
   },
 
-  /* ===== نظام النقاط وأوسمة البرتقال المتطور ===== */
+  /* ===== نظام النقاط وشرائح برتقال مورانج التدريجي ===== */
   getOrangeLevel: function (points) {
     const pts = Math.max(0, Number(points) || 0);
-    const isVipOrange = pts >= 7500;
-    let fullOranges = 0;
-    let extraOranges = 0;
-    let rem = 0;
+    // كل 5 شرائح والسادسة تصير برتقالة كاملة، وكل 5 برتقالات والسادسة تصير برتقالة VIP (V)
+    // التدرج: سهل بالبداية (Lv.1-15) ثم يصعد تدريجياً للأيام والأسابيع والأشهر والسنين:
+    // الدورة 1 (لأول V): 100 نقطة/شريحة ← 600/برتقالة ← 3,600 لأول برتقالة VIP
+    // الدورة 2 (لثاني V): 300 نقطة/شريحة ← 1,800/برتقالة ← +10,800
+    // الدورة 3 (لثالث V): 800 نقطة/شريحة ← 4,800/برتقالة ← +28,800
+    // الدورة 4 (لرابع V): 2,000 نقطة/شريحة ← 12,000/برتقالة ← +72,000
+    // الدورة 5+ (للمدى الطويل بالسنين): 5,000 نقطة/شريحة ← 30,000/برتقالة ← +180,000
+    const sliceCosts = [100, 300, 800, 2000, 5000];
+    let rem = pts;
+    let vipOranges = 0;
+    let currentSliceCost = sliceCosts[0];
 
-    if (isVipOrange) {
-      const afterVip = pts - 7500;
-      extraOranges = Math.floor(afterVip / 1500);
-      rem = afterVip % 1500;
-    } else {
-      fullOranges = Math.floor(pts / 1500);
-      rem = pts % 1500;
+    while (true) {
+      currentSliceCost = sliceCosts[Math.min(vipOranges, sliceCosts.length - 1)];
+      const cycleCost = currentSliceCost * 36;
+      if (rem >= cycleCost) {
+        rem -= cycleCost;
+        vipOranges++;
+      } else {
+        break;
+      }
     }
 
-    let slices = 0;
-    if (rem >= 1250) slices = 5;
-    else if (rem >= 1000) slices = 4;
-    else if (rem >= 750) slices = 3;
-    else if (rem >= 500) slices = 2;
-    else if (rem >= 240) slices = 1;
+    const totalSlices = Math.floor(rem / currentSliceCost);
+    const fullOranges = Math.floor(totalSlices / 6);
+    const slices = totalSlices % 6;
 
-    return { points: pts, fullOranges, extraOranges, slices, isVipOrange };
+    return {
+      points: pts,
+      fullOranges,
+      vipOranges,
+      slices,
+      currentSliceCost,
+      isVipOrange: vipOranges > 0
+    };
   },
 
   isRedName: function (points) {
@@ -285,39 +301,58 @@ const SodfaLayout = {
 
   renderOrangeBadge: function (points) {
     const info = this.getOrangeLevel(points);
-    if (info.points < 240) return "";
+    if (info.points < 100) return "";
 
-    const sliceSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="15" height="15" title="شيف برتقال (${info.points} نقطة)"><path d="M3 14C3 18.97 7.03 23 12 23C16.97 23 21 18.97 21 14H3Z" fill="#ff8c00" stroke="#ea580c" stroke-width="1.5"/><path d="M5.5 14.8C6.3 18.2 8.9 20.5 12 20.5C15.1 20.5 17.7 18.2 18.5 14.8H5.5Z" fill="#ffb347"/><line x1="12" y1="14.5" x2="12" y2="20.5" stroke="#fff7ed" stroke-width="1.2"/><line x1="12" y1="14.5" x2="7.5" y2="18.8" stroke="#fff7ed" stroke-width="1.1"/><line x1="12" y1="14.5" x2="16.5" y2="18.8" stroke="#fff7ed" stroke-width="1.1"/></svg>`;
+    /* شريحة برتقال مورانج الكلاسيكية المائلة */
+    const sliceSvg = `<svg class="orange-badge-svg" viewBox="0 0 26 22" width="18" height="15" title="شريحة برتقال مورانج (${info.points} نقطة)">
+      <path d="M2.5 13.5 C4.5 20.5, 16.5 21.5, 23.5 11.5 L21.2 10.2 C15.2 18.2, 6.2 17.5, 4.6 12.2 Z" fill="#f59e0b" stroke="#d97706" stroke-width="0.9"/>
+      <path d="M4.6 12.2 C6.2 17.5, 15.2 18.2, 21.2 10.2 L12.8 11.4 Z" fill="#ff8c00"/>
+      <path d="M6.4 12.5 C7.8 15.8, 13.8 16.4, 18.8 11.2 L12.8 11.9 Z" fill="#ffb74d" opacity="0.85"/>
+      <line x1="12.8" y1="11.4" x2="8.8" y2="15.8" stroke="#fffbeb" stroke-width="1.1" stroke-linecap="round"/>
+      <line x1="12.8" y1="11.4" x2="13.2" y2="16.6" stroke="#fffbeb" stroke-width="1.1" stroke-linecap="round"/>
+      <line x1="12.8" y1="11.4" x2="17.6" y2="14.4" stroke="#fffbeb" stroke-width="1.1" stroke-linecap="round"/>
+    </svg>`;
 
-    const fullSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="16" height="16" title="برتقالة كاملة (${info.points} نقطة)"><circle cx="12" cy="13.5" r="8.5" fill="#ff8c00" stroke="#ea580c" stroke-width="1.3"/><circle cx="9.5" cy="10.5" r="2.2" fill="#ffd066" opacity="0.65"/><path d="M12 5C12 3 13.8 1.5 16 2C15.5 4 14 5.2 12 5Z" fill="#22c55e"/><path d="M12 5V3.5" stroke="#15803d" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+    const fullSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="16" height="16" title="برتقالة كاملة (${info.points} نقطة)"><circle cx="12" cy="13.5" r="8.5" fill="#ff8c00" stroke="#ea580c" stroke-width="1.3"/><circle cx="9.5" cy="10.5" r="2.2" fill="#ffd066" opacity="0.7"/><path d="M12 5C12 3 13.8 1.5 16 2C15.5 4 14 5.2 12 5Z" fill="#22c55e"/><path d="M12 5V3.5" stroke="#15803d" stroke-width="1.4" stroke-linecap="round"/></svg>`;
 
     const vipSvg = `<svg class="orange-badge-svg orange-vip-glow" viewBox="0 0 24 24" width="19" height="19" title="برتقالة VIP (${info.points} نقطة)"><circle cx="12" cy="13.5" r="9" fill="#ff7b00" stroke="#e11d48" stroke-width="1.6"/><path d="M12 4.5C12 2.5 14 1 16.5 1.8C15.8 3.8 14.2 5 12 4.5Z" fill="#16a34a"/><text x="12" y="17.2" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="900" font-family="Arial, sans-serif">V</text></svg>`;
 
     let html = `<span class="orange-badges-wrap" title="النقاط: ${info.points}">`;
-    if (info.isVipOrange) {
-      html += vipSvg;
-      const shownExtra = Math.min(info.extraOranges, 5);
-      for (let i = 0; i < shownExtra; i++) html += fullSvg;
-      if (info.extraOranges < 3) {
-        for (let j = 0; j < info.slices; j++) html += sliceSvg;
-      }
+    if (info.vipOranges > 5) {
+      html += `${vipSvg}<span class="orange-vip-mult">×${info.vipOranges}</span>`;
     } else {
-      for (let i = 0; i < info.fullOranges; i++) html += fullSvg;
-      for (let j = 0; j < info.slices; j++) html += sliceSvg;
+      for (let v = 0; v < info.vipOranges; v++) html += vipSvg;
     }
+    for (let i = 0; i < info.fullOranges; i++) html += fullSvg;
+    for (let j = 0; j < info.slices; j++) html += sliceSvg;
     html += `</span>`;
     return html;
   },
 
-  /* ===== نظام المستويات (من Lv.1 إلى Lv.100) ===== */
+  /* ===== نظام المستويات (Lv.1-15 سهل ← Lv.16-100 صعود تدريجي طويل الأمد) ===== */
   getLevelInfo: function (points) {
     const pts = Math.max(0, Number(points) || 0);
     let level = 1;
     let levelStartPts = 0;
-    let stepPts = 40;
+    let stepPts = 30;
 
     while (level < 100) {
-      stepPts = level < 15 ? (40 + (level - 1) * 20) : (350 + (level - 14) * 65);
+      if (level < 15) {
+        // من Lv.1 إلى Lv.15: سهل وسريع لتحفيز العضو الجديد
+        stepPts = 30 + (level - 1) * 15;
+      } else if (level < 30) {
+        // من Lv.15 إلى Lv.30: متوسط (أسابيع من التفاعل)
+        stepPts = 300 + (level - 15) * 120;
+      } else if (level < 55) {
+        // من Lv.30 إلى Lv.55: صعب تدريجياً (أشهر)
+        stepPts = 2100 + (level - 30) * 320;
+      } else if (level < 80) {
+        // من Lv.55 إلى Lv.80: متقدم جداً (عدة أشهر)
+        stepPts = 10100 + (level - 55) * 750;
+      } else {
+        // من Lv.80 إلى Lv.100: أسطوري (سنوات من التفاعل المستمر)
+        stepPts = 28850 + (level - 80) * 1800;
+      }
       if (pts >= levelStartPts + stepPts) {
         levelStartPts += stepPts;
         level++;
@@ -1606,26 +1641,72 @@ const SodfaLayout = {
           100% { background-position: 0% 50%; }
         }
 
-        /* ===== ستايلات الحسابات الملكية والرتب الـ 5 (3D زجاجي لامع) ===== */
-        .vip-frame-bronze  { background: linear-gradient(135deg, #f59e0b 0%, #92400e 100%) !important; box-shadow: 0 0 9px rgba(180, 83, 9, 0.55) !important; }
-        .vip-frame-silver  { background: linear-gradient(135deg, #f1f5f9 0%, #64748b 100%) !important; box-shadow: 0 0 10px rgba(100, 116, 139, 0.6) !important; }
-        .vip-frame-gold    { background: linear-gradient(135deg, #fef08a 0%, #ca8a04 100%) !important; box-shadow: 0 0 12px rgba(234, 179, 8, 0.72) !important; }
-        .vip-frame-diamond { background: linear-gradient(135deg, #7dd3fc 0%, #2563eb 50%, #a855f7 100%) !important; box-shadow: 0 0 14px rgba(56, 189, 248, 0.78) !important; }
+        /* ===== ستايلات إطارات وشارات الحسابات الـ VIP الخمسة (3D زجاجي لامع) ===== */
+        @keyframes vipGlowPulse {
+          0%   { box-shadow: 0 0 10px rgba(245, 158, 11, 0.65), 0 0 18px rgba(190, 18, 60, 0.35), inset 0 1px 2px #ffffff; }
+          50%  { box-shadow: 0 0 18px rgba(250, 204, 21, 0.95), 0 0 28px rgba(124, 58, 237, 0.55), inset 0 1px 3px #ffffff; }
+          100% { box-shadow: 0 0 10px rgba(245, 158, 11, 0.65), 0 0 18px rgba(190, 18, 60, 0.35), inset 0 1px 2px #ffffff; }
+        }
+
+        @keyframes vipDiamondShimmer {
+          0%   { box-shadow: 0 0 9px rgba(56, 189, 248, 0.65), inset 0 1px 2px #ffffff; }
+          50%  { box-shadow: 0 0 18px rgba(37, 99, 235, 0.88), 0 0 24px rgba(168, 85, 247, 0.45), inset 0 1px 3px #ffffff; }
+          100% { box-shadow: 0 0 9px rgba(56, 189, 248, 0.65), inset 0 1px 2px #ffffff; }
+        }
+
+        .orange-vip-mult {
+          display: inline-block;
+          vertical-align: middle;
+          background: linear-gradient(135deg, #e11d48, #b45309);
+          color: #ffffff;
+          font-size: 9px;
+          font-weight: 900;
+          padding: 1px 5px;
+          border-radius: 6px;
+          margin: 0 2px;
+          border: 1px solid rgba(255, 255, 255, 0.7);
+          line-height: 1.25;
+        }
+
+        .vip-frame-bronze  {
+          background: linear-gradient(145deg, #fbbf24 0%, #b45309 55%, #78350f 100%) !important;
+          border: 1.5px solid rgba(253, 230, 138, 0.85) !important;
+          box-shadow: 0 4px 12px rgba(180, 83, 9, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.7) !important;
+        }
+        .vip-frame-silver  {
+          background: linear-gradient(145deg, #ffffff 0%, #cbd5e1 48%, #475569 100%) !important;
+          border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+          box-shadow: 0 4px 13px rgba(100, 116, 139, 0.65), inset 0 1px 2px #ffffff !important;
+        }
+        .vip-frame-gold    {
+          background: linear-gradient(145deg, #fef9c3 0%, #facc15 45%, #b45309 100%) !important;
+          border: 1.5px solid #fef08a !important;
+          box-shadow: 0 5px 15px rgba(234, 179, 8, 0.75), inset 0 1px 2px #ffffff !important;
+        }
+        .vip-frame-diamond {
+          background: linear-gradient(145deg, #e0f2fe 0%, #38bdf8 40%, #2563eb 75%, #9333ea 100%) !important;
+          border: 1.5px solid #bae6fd !important;
+          animation: vipDiamondShimmer 2.8s ease-in-out infinite !important;
+        }
         .vip-frame-royal   {
-          background: linear-gradient(135deg, #fde047 0%, #e11d48 50%, #7c3aed 100%) !important;
-          box-shadow: 0 0 16px rgba(245, 158, 11, 0.88), inset 0 1px 2px #ffffff !important;
+          background: linear-gradient(145deg, #fef08a 0%, #f59e0b 30%, #e11d48 68%, #6d28d9 100%) !important;
+          border: 2px solid #fef08a !important;
+          animation: vipGlowPulse 2.4s ease-in-out infinite !important;
         }
 
         .vip-avatar-crown {
           position: absolute;
-          top: -11px;
-          left: -5px;
+          top: -12px;
+          left: -6px;
           z-index: 9;
           font-size: 13px;
           line-height: 1;
-          filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+          filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
           pointer-events: none;
         }
+        .vip-crown-royal   { font-size: 15px; top: -13px; left: -6px; }
+        .vip-crown-diamond { font-size: 12px; top: -10px; left: -5px; }
+        .vip-crown-gold    { font-size: 12px; top: -10px; left: -5px; }
 
         .vip-name-badge {
           display: inline-block;
