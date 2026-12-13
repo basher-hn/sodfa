@@ -833,16 +833,16 @@
                 <div class="vip-admin-heading">
                   <i class="fa-solid fa-crown"></i> باقة الحساب والأوسمة (برونزي ← ملكي)
                 </div>
+                <div style="margin-bottom:6px;">
+                  <select id="vipTierSelect_${u.uid}" class="rank-select">${tierOptionsHtml}</select>
+                </div>
                 <div class="promote-row-table">
                   <div class="promote-select-cell" style="padding-right:0;">
-                    <select id="vipTierSelect_${u.uid}" class="rank-select">${tierOptionsHtml}</select>
-                  </div>
-                  <div class="promote-select-cell" style="width:94px;">
                     <select id="vipDurSelect_${u.uid}" class="rank-select">${durOptionsHtml}</select>
                   </div>
-                  <div class="promote-btn-cell">
+                  <div class="promote-btn-cell" style="width:96px;">
                     <button type="button" class="admin-ctrl-btn ctrl-royal" onclick="adminApplyVipPackage('${u.uid}', '${safeNameAttr}')">
-                      <i class="fa-solid fa-wand-magic-sparkles"></i> تفعيل
+                      <i class="fa-solid fa-wand-magic-sparkles"></i> تفعيل الباقة
                     </button>
                   </div>
                 </div>
