@@ -238,43 +238,44 @@ const SodfaLayout = {
     `;
   },
 
-  /* ===== نظام النقاط وشرائح برتقال مورانج التدريجي ===== */
+  /* ===== نظام النقاط وشرائح برتقال مورانج المرتبط بالمستوى الأقصى Lv.100 ===== */
   getOrangeLevel: function (points) {
     const pts = Math.max(0, Number(points) || 0);
-    // كل 5 شرائح والسادسة تصير برتقالة كاملة، وكل 5 برتقالات والسادسة تصير برتقالة VIP (V)
-    // التدرج: سهل بالبداية (Lv.1-15) ثم يصعد تدريجياً للأيام والأسابيع والأشهر والسنين:
-    // الدورة 1 (لأول V): 100 نقطة/شريحة ← 600/برتقالة ← 3,600 لأول برتقالة VIP
-    // الدورة 2 (لثاني V): 300 نقطة/شريحة ← 1,800/برتقالة ← +10,800
-    // الدورة 3 (لثالث V): 800 نقطة/شريحة ← 4,800/برتقالة ← +28,800
-    // الدورة 4 (لرابع V): 2,000 نقطة/شريحة ← 12,000/برتقالة ← +72,000
-    // الدورة 5+ (للمدى الطويل بالسنين): 5,000 نقطة/شريحة ← 30,000/برتقالة ← +180,000
-    const sliceCosts = [100, 300, 800, 2000, 5000];
-    let rem = pts;
-    let vipOranges = 0;
-    let currentSliceCost = sliceCosts[0];
+    const lvlInfo = this.getLevelInfo(pts);
 
-    while (true) {
-      currentSliceCost = sliceCosts[Math.min(vipOranges, sliceCosts.length - 1)];
-      const cycleCost = currentSliceCost * 36;
-      if (rem >= cycleCost) {
-        rem -= cycleCost;
-        vipOranges++;
-      } else {
-        break;
-      }
+    // قبل بلوغ المستوى الأقصى (Lv.1 إلى Lv.99):
+    // تتوزع الـ 35 شريحة (حتى 5 برتقالات + 5 شرائح) تدريجياً مع المستويات:
+    // من Lv.1 إلى Lv.15 سهلة وسريعة، ثم تصعد الصعوبة تدريجياً حتى Lv.100
+    if (!lvlInfo.isMax) {
+      const totalSlices = Math.min(35, Math.floor(((lvlInfo.level - 1) * 36) / 99));
+      const fullOranges = Math.floor(totalSlices / 6);
+      const slices = totalSlices % 6;
+      return {
+        points: pts,
+        fullOranges,
+        vipOranges: 0,
+        slices,
+        isVipOrange: false
+      };
     }
 
-    const totalSlices = Math.floor(rem / currentSliceCost);
-    const fullOranges = Math.floor(totalSlices / 6);
-    const slices = totalSlices % 6;
+    // عند بلوغ المستوى الأقصى (Lv.100 = 1,563,885 نقطة):
+    // تتحول البرتقالة السادسة إلى أول برتقالة VIP (V)
+    // وبعدها تبدأ دورة جديدة بجانبها: شرائح (1 إلى 5) ← برتقالات كاملة (1 إلى 5) ← والسادسة تصير برتقالة VIP ثانية وهكذا
+    const extraPts = Math.max(0, pts - lvlInfo.levelStartPts);
+    const extraSliceCost = 5000; // كل 5,000 نقطة إضافية = شريحة ← 30,000 برتقالة ← 180,000 برتقالة VIP جديدة
+    const extraTotalSlices = Math.floor(extraPts / extraSliceCost);
+    const extraFullOranges = Math.floor(extraTotalSlices / 6);
+    const vipOranges = 1 + Math.floor(extraFullOranges / 6);
+    const fullOranges = extraFullOranges % 6;
+    const slices = extraTotalSlices % 6;
 
     return {
       points: pts,
       fullOranges,
       vipOranges,
       slices,
-      currentSliceCost,
-      isVipOrange: vipOranges > 0
+      isVipOrange: true
     };
   },
 
@@ -301,7 +302,7 @@ const SodfaLayout = {
 
   renderOrangeBadge: function (points) {
     const info = this.getOrangeLevel(points);
-    if (info.points < 100) return "";
+    if (info.vipOranges === 0 && info.fullOranges === 0 && info.slices === 0) return "";
 
     /* شريحة برتقال مورانج الكلاسيكية المائلة */
     const sliceSvg = `<svg class="orange-badge-svg" viewBox="0 0 26 22" width="18" height="15" title="شريحة برتقال مورانج (${info.points} نقطة)">
