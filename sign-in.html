@@ -11,75 +11,150 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 16px;
-      padding: 14px;
+      padding: 16px 14px;
       margin: 8px 6px 12px 6px;
       box-shadow:
         0 14px 30px rgba(15, 23, 42, 0.08),
         0 4px 10px rgba(2, 132, 199, 0.12),
         inset 0 2px 2px #ffffff;
-      text-align: right;
-    }
-
-    .auth-switch-track {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      background: rgba(221, 234, 248, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 13px;
-      padding: 4px;
-      margin-bottom: 12px;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
-    }
-
-    .auth-switch-cell {
-      display: table-cell;
-      vertical-align: middle;
       text-align: center;
     }
 
-    .auth-switch-tab {
-      display: block;
-      padding: 8px 6px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #475569;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .auth-switch-tab.active {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-    }
-
-    .auth-switch-tab i {
-      margin-left: 4px;
-    }
-
-    .auth-title-banner {
-      background: rgba(241, 247, 254, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-right: 4px solid #0284c7;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin: 6px 0 12px 0;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    .auth-welcome-head {
+      padding: 6px 4px 14px 4px;
     }
 
     .auth-title-main {
-      font-size: 15px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+
+    .auth-title-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .google-hero-btn {
+      display: table;
+      width: 100%;
+      padding: 11px 12px;
+      margin: 6px 0 12px 0;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow:
+        0 8px 20px rgba(2, 132, 199, 0.16),
+        0 2px 6px rgba(15, 23, 42, 0.06),
+        inset 0 2px 2px #ffffff;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .google-hero-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.15);
+    }
+
+    .google-hero-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .google-text-cell {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 14px;
       font-weight: 900;
       color: #0f172a;
     }
 
-    .auth-title-sub {
+    .google-logo-cell {
+      display: table-cell;
+      width: 40px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .google-logo-pill {
+      display: inline-block;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .google-logo-pill svg {
+      vertical-align: middle;
+      margin-top: -2px;
+    }
+
+    .trust-pills-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin: 4px 0 12px 0;
+      border-spacing: 5px 0;
+    }
+
+    .trust-pill-cell {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    .trust-pill-box {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 247, 254, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 11px;
+      padding: 7px 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #334155;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
+      white-space: nowrap;
+    }
+
+    .trust-pill-box i {
+      color: #0284c7;
+      margin-left: 3px;
       font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-      margin-top: 2px;
+    }
+
+    .legacy-toggle-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(2, 132, 199, 0.22);
+    }
+
+    .legacy-toggle-link {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0284c7;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(241, 247, 254, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+    }
+
+    .legacy-form-box {
+      margin-top: 12px;
+      padding: 12px 10px 8px 10px;
+      background: rgba(241, 247, 254, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 13px;
+      text-align: right;
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.05);
     }
 
     .auth-field-label {
@@ -87,14 +162,14 @@
       font-size: 11.5px;
       font-weight: 800;
       color: #0284c7;
-      margin: 8px 2px 4px 2px;
+      margin: 6px 2px 4px 2px;
       text-align: right;
     }
 
     .auth-input-box {
       display: table;
       width: 100%;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 11px;
       margin: 4px 0 8px 0;
@@ -133,7 +208,6 @@
       border: none;
       background: transparent;
       padding: 10px 8px;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 13px;
       font-weight: 600;
       color: #0f172a;
@@ -181,14 +255,13 @@
     .auth-submit-btn {
       display: block;
       width: 100%;
-      padding: 11px 8px;
-      margin: 6px 0;
+      padding: 10px 8px;
+      margin: 6px 0 2px 0;
       border: 1px solid rgba(255, 255, 255, 0.6);
       border-radius: 12px;
       background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 7px 16px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
@@ -204,70 +277,6 @@
       opacity: 0.65;
       cursor: not-allowed;
     }
-
-    .google-card-btn {
-      display: table;
-      width: 100%;
-      padding: 7px 10px;
-      margin: 6px 0;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff;
-      cursor: pointer;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-    }
-
-    .google-card-btn:active {
-      transform: scale(0.98);
-    }
-
-    .google-text-cell {
-      display: table-cell;
-      vertical-align: middle;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .google-logo-cell {
-      display: table-cell;
-      width: 36px;
-      vertical-align: middle;
-      text-align: center;
-    }
-
-    .google-logo-pill {
-      display: inline-block;
-      width: 30px;
-      height: 30px;
-      line-height: 30px;
-      border-radius: 9px;
-      background: #ffffff;
-      color: #ea4335;
-      font-size: 15px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
-    }
-
-    .auth-bottom-note {
-      margin-top: 12px;
-      padding: 9px;
-      background: rgba(241, 247, 254, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 11px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #64748b;
-    }
-
-    .auth-bottom-note a {
-      color: #0284c7;
-      font-weight: 900;
-      text-decoration: none;
-      margin-right: 4px;
-    }
   </style>
 </head>
 <body>
@@ -276,79 +285,80 @@
     <div id="layout-header"></div>
 
     <div class="auth-shell-3d">
-      <div class="auth-switch-track">
-        <div class="auth-switch-cell">
-          <a href="sign-up.html" class="auth-switch-tab">
-            إنشاء حساب جديد <i class="fa-solid fa-user-plus"></i>
-          </a>
-        </div>
-        <div class="auth-switch-cell">
-          <span class="auth-switch-tab active">
-            تسجيل الدخول <i class="fa-solid fa-right-to-bracket"></i>
-          </span>
-        </div>
+      <div class="auth-welcome-head">
+        <div class="auth-title-main">أهلاً بك في صدفة حلوة</div>
+        <div class="auth-title-sub">سجّل دخولك أو أنشئ حسابك الجديد بضغطة واحدة</div>
       </div>
 
-      <div class="auth-title-banner">
-        <div class="auth-title-main">
-          <i class="fa-solid fa-feather-pointed" style="color: #0284c7; margin-left: 5px;"></i> أهلاً بعودتك إلى صدفة حلوة
-        </div>
-        <div class="auth-title-sub">
-          سجّل دخولك لمتابعة الأصدقاء والدردشة والمنشورات
-        </div>
-      </div>
-
-      <label class="auth-field-label" for="loginEmail">البريد الإلكتروني</label>
-      <div class="auth-input-box">
-        <div class="auth-field-cell">
-          <input type="email" id="loginEmail" class="auth-clean-input" placeholder="أدخل بريدك الإلكتروني هنا..." onkeydown="if(event.key==='Enter'){submitLogin();}">
-        </div>
-        <div class="auth-icon-cell">
-          <span class="auth-icon-badge"><i class="fa-solid fa-envelope"></i></span>
-        </div>
-      </div>
-
-      <label class="auth-field-label" for="loginPass">كلمة المرور</label>
-      <div class="auth-input-box">
-        <div class="auth-eye-cell">
-          <button type="button" class="auth-eye-btn" onclick="toggleLoginPassView()" title="إظهار / إخفاء كلمة المرور">
-            <i class="fa-regular fa-eye" id="loginEyeIcon"></i>
-          </button>
-        </div>
-        <div class="auth-field-cell">
-          <input type="password" id="loginPass" class="auth-clean-input" placeholder="أدخل كلمة المرور..." onkeydown="if(event.key==='Enter'){submitLogin();}">
-        </div>
-        <div class="auth-icon-cell">
-          <span class="auth-icon-badge"><i class="fa-solid fa-lock"></i></span>
-        </div>
-      </div>
-
-      <div class="auth-forgot-row">
-        <a href="javascript:void(0)" class="auth-forgot-link" onclick="recoverPassword()">
-          <i class="fa-solid fa-circle-question"></i> نسيت كلمة المرور؟
-        </a>
-      </div>
-
-      <button type="button" id="loginBtn" class="auth-submit-btn" onclick="submitLogin()">
-        <i class="fa-solid fa-key" style="margin-left: 5px;"></i> دخول لحسابي الآن
-      </button>
-
-      <div class="auth-divider">
-        <span>أو الدخول السريع بضغطة واحدة</span>
-      </div>
-
-      <button type="button" class="google-card-btn" onclick="submitGoogleLogin()">
+      <button type="button" id="googleLoginBtn" class="google-hero-btn" onclick="submitGoogleLogin()">
         <span class="google-text-cell">المتابعة باستخدام حساب Google</span>
         <span class="google-logo-cell">
-          <span class="google-logo-pill"><i class="fa-brands fa-google"></i></span>
+          <span class="google-logo-pill">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44c-.28 1.49-1.12 2.75-2.38 3.6v2.98h3.85c2.25-2.07 3.58-5.12 3.58-8.61z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.98c-1.07.72-2.44 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.27v3.08C3.24 21.29 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.25 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.63H1.27C.46 8.24 0 10.07 0 12s.46 3.76 1.27 5.37l3.98-3.08z"/>
+              <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.71 1.27 6.63l3.98 3.08C6.2 6.87 8.86 4.75 12 4.75z"/>
+            </svg>
+          </span>
         </span>
       </button>
 
+      <div class="trust-pills-table">
+        <div class="trust-pill-cell">
+          <div class="trust-pill-box"><i class="fa-solid fa-shield-halved"></i> حماية عالية</div>
+        </div>
+        <div class="trust-pill-cell">
+          <div class="trust-pill-box"><i class="fa-solid fa-bolt"></i> دخول سريع</div>
+        </div>
+        <div class="trust-pill-cell">
+          <div class="trust-pill-box"><i class="fa-solid fa-lock"></i> بدون كلمة مرور</div>
+        </div>
+      </div>
+
       <div id="loginStatus" class="status-banner hidden"></div>
 
-      <div class="auth-bottom-note">
-        ليس لديك حساب بعد؟
-        <a href="sign-up.html">إنشاء حساب جديد مجاناً ←</a>
+      <div class="legacy-toggle-wrap">
+        <a href="javascript:void(0)" class="legacy-toggle-link" onclick="toggleLegacyLogin()">
+          <i class="fa-solid fa-envelope" style="margin-left: 4px;"></i> دخول الأعضاء القدامى بالبريد الإلكتروني
+        </a>
+      </div>
+
+      <div id="legacyLoginBox" class="legacy-form-box hidden">
+        <label class="auth-field-label" for="loginEmail">البريد الإلكتروني</label>
+        <div class="auth-input-box">
+          <div class="auth-field-cell">
+            <input type="email" id="loginEmail" class="auth-clean-input" placeholder="أدخل بريدك الإلكتروني هنا..." onkeydown="if(event.key==='Enter'){submitLogin();}">
+          </div>
+          <div class="auth-icon-cell">
+            <span class="auth-icon-badge"><i class="fa-solid fa-envelope"></i></span>
+          </div>
+        </div>
+
+        <label class="auth-field-label" for="loginPass">كلمة المرور</label>
+        <div class="auth-input-box">
+          <div class="auth-eye-cell">
+            <button type="button" class="auth-eye-btn" onclick="toggleLoginPassView()" title="إظهار / إخفاء كلمة المرور">
+              <i class="fa-regular fa-eye" id="loginEyeIcon"></i>
+            </button>
+          </div>
+          <div class="auth-field-cell">
+            <input type="password" id="loginPass" class="auth-clean-input" placeholder="أدخل كلمة المرور..." onkeydown="if(event.key==='Enter'){submitLogin();}">
+          </div>
+          <div class="auth-icon-cell">
+            <span class="auth-icon-badge"><i class="fa-solid fa-lock"></i></span>
+          </div>
+        </div>
+
+        <div class="auth-forgot-row">
+          <a href="javascript:void(0)" class="auth-forgot-link" onclick="recoverPassword()">
+            <i class="fa-solid fa-circle-question"></i> نسيت كلمة المرور؟
+          </a>
+        </div>
+
+        <button type="button" id="loginBtn" class="auth-submit-btn" onclick="submitLogin()">
+          <i class="fa-solid fa-key" style="margin-left: 5px;"></i> دخول لحسابي الآن
+        </button>
       </div>
     </div>
 
@@ -365,6 +375,11 @@
       el.innerText = text;
       el.classList.remove("hidden");
     }
+
+    window.toggleLegacyLogin = () => {
+      const box = document.getElementById("legacyLoginBox");
+      if (box) box.classList.toggle("hidden");
+    };
 
     window.toggleLoginPassView = () => {
       const input = document.getElementById("loginPass");
@@ -411,11 +426,14 @@
     };
 
     window.submitGoogleLogin = async () => {
+      const gBtn = document.getElementById("googleLoginBtn");
+      if (gBtn) gBtn.disabled = true;
       showStatus("جاري فتح قائمة حسابات Google...");
       try {
         await SodfaLayout.loginWithGoogle();
       } catch (e) {
-        showStatus("تعذر إكمال الدخول عبر Google، تأكد من تفعيله في Firebase");
+        if (gBtn) gBtn.disabled = false;
+        showStatus("تعذر إكمال الدخول عبر Google، تأكد من فتح الموقع بمتصفح Chrome أو Safari");
       }
     };
   </script>
