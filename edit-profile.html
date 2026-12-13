@@ -283,10 +283,12 @@
             <i class="fa-solid fa-crown" style="color:#d97706;"></i> تخصيص ملفك الملكي والمميز
           </div>
 
-          <div id="royalOnlyFields" class="hidden">
-            <div class="field-label-title" style="color:#7c3aed;">اللقب الملكي الخاص بملفك</div>
+          <div id="diamondTitleField" class="hidden">
+            <div class="field-label-title" style="color:#7c3aed;">اللقب الخاص بملفك (للماسي والملكي)</div>
             <input type="text" id="editRoyalTitleInput" class="glass-input" style="border-radius:6px;" maxlength="45" placeholder="مثال: أمير الكلمة / سيدة الذوق...">
+          </div>
 
+          <div id="royalOnlyFields" class="hidden">
             <div class="field-label-title" style="color:#7c3aed;">ثيم بطاقة بروفايلك الملكي</div>
             <select id="editProfileThemeSelect" class="glass-input" style="border-radius:6px; font-weight:800;">
               <option value="">الذهبي الملكي الافتراضي 👑</option>
@@ -299,8 +301,10 @@
           <div class="field-label-title">لون اسمك في الموقع</div>
           <div class="vip-color-row" id="vipNameColorSwatches"></div>
 
-          <div class="field-label-title">لون فقاعة دردشتك وتعليقاتك</div>
-          <div class="vip-color-row" id="vipBubbleColorSwatches"></div>
+          <div id="bubbleColorSection" class="hidden">
+            <div class="field-label-title">لون فقاعة دردشتك وتعليقاتك (للذهبي والماسي والملكي)</div>
+            <div class="vip-color-row" id="vipBubbleColorSwatches"></div>
+          </div>
         </div>
 
         <div id="editStatusBanner" class="status-banner hidden"></div>
@@ -533,18 +537,27 @@
       currentVipData = SodfaLayout.getUserVip(p);
       const studioCard = document.getElementById("vipCustomizationStudio");
       const royalFields = document.getElementById("royalOnlyFields");
+      const diamondTitleField = document.getElementById("diamondTitleField");
+      const bubbleColorSection = document.getElementById("bubbleColorSection");
 
       if (currentVipData && ["silver", "gold", "diamond", "royal"].includes(currentVipData.tier)) {
         studioCard.classList.remove("hidden");
         pickedNameColor = currentVipData.customNameColor || "";
         pickedBubbleColor = currentVipData.customBubbleColor || "";
 
-        if (currentVipData.tier === "royal") {
-          royalFields.classList.remove("hidden");
+        const hasBubble = ["gold", "diamond", "royal"].includes(currentVipData.tier);
+        const hasTitle = ["diamond", "royal"].includes(currentVipData.tier);
+        const hasRoyalTheme = currentVipData.tier === "royal";
+
+        bubbleColorSection.classList.toggle("hidden", !hasBubble);
+        diamondTitleField.classList.toggle("hidden", !hasTitle);
+        royalFields.classList.toggle("hidden", !hasRoyalTheme);
+
+        if (hasTitle) {
           document.getElementById("editRoyalTitleInput").value = currentVipData.royalTitle || "";
+        }
+        if (hasRoyalTheme) {
           document.getElementById("editProfileThemeSelect").value = currentVipData.profileTheme || "";
-        } else {
-          royalFields.classList.add("hidden");
         }
         renderVipColorSwatches();
       } else {
@@ -684,11 +697,15 @@
         if (currentVipData && currentVipData.active) {
           const updatedVip = {
             ...currentVipData,
-            customNameColor: pickedNameColor,
-            customBubbleColor: pickedBubbleColor
+            customNameColor: pickedNameColor
           };
-          if (currentVipData.tier === "royal") {
+          if (["gold", "diamond", "royal"].includes(currentVipData.tier)) {
+            updatedVip.customBubbleColor = pickedBubbleColor;
+          }
+          if (["diamond", "royal"].includes(currentVipData.tier)) {
             updatedVip.royalTitle = (document.getElementById("editRoyalTitleInput").value || "").trim();
+          }
+          if (currentVipData.tier === "royal") {
             updatedVip.profileTheme = document.getElementById("editProfileThemeSelect").value || "";
           }
           extraFields.vip = updatedVip;
