@@ -1,5 +1,5 @@
 /* layout.js - المحرك المركزي لموقع صدفة حلوة */
-/* ستايل Glass 3D الزجاجي اللامع الموحد + منظومة الحسابات الملكية (5 فئات) */
+/* ستايل Glass 3D الزجاجي اللامع الموحد بهوية تطبيقات الهواتف الذكية */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -81,82 +81,6 @@ const SodfaLayout = {
   _pendingFriendReqCount: 0,
   _pinnedAnnouncementData: null,
 
-  /* ===== منظومة الحسابات الملكية والترقية (5 فئات) ===== */
-  VIP_TIERS: {
-    bronze: {
-      key: "bronze",
-      name: "برونزي",
-      fullName: "الحساب البرونزي",
-      icon: "🥉",
-      bonusPoints: 0,
-      frameClass: "vip-frame-bronze",
-      badgeClass: "vip-badge-bronze",
-      bubbleClass: "vip-bubble-bronze",
-      photoClass: "vip-photo-bronze",
-      textClass: "vip-text-bronze"
-    },
-    silver: {
-      key: "silver",
-      name: "فضي",
-      fullName: "الحساب الفضي",
-      icon: "🥈",
-      bonusPoints: 0,
-      frameClass: "vip-frame-silver",
-      badgeClass: "vip-badge-silver",
-      bubbleClass: "vip-bubble-silver",
-      photoClass: "vip-photo-silver",
-      textClass: "vip-text-silver"
-    },
-    gold: {
-      key: "gold",
-      name: "ذهبي",
-      fullName: "الحساب الذهبي",
-      icon: "🥇",
-      bonusPoints: 0,
-      frameClass: "vip-frame-gold",
-      badgeClass: "vip-badge-gold",
-      bubbleClass: "vip-bubble-gold",
-      photoClass: "vip-photo-gold",
-      textClass: "vip-text-gold"
-    },
-    diamond: {
-      key: "diamond",
-      name: "ماسي",
-      fullName: "الحساب الماسي",
-      icon: "💎",
-      bonusPoints: 0,
-      frameClass: "vip-frame-diamond",
-      badgeClass: "vip-badge-diamond",
-      bubbleClass: "vip-bubble-diamond",
-      photoClass: "vip-photo-diamond",
-      textClass: "vip-text-diamond"
-    },
-    royal: {
-      key: "royal",
-      name: "VIP",
-      fullName: "الحساب الملكي VIP",
-      icon: "",
-      bonusPoints: 0,
-      frameClass: "vip-frame-royal",
-      badgeClass: "vip-badge-royal",
-      bubbleClass: "vip-bubble-royal",
-      photoClass: "vip-photo-royal",
-      textClass: "vip-text-royal"
-    }
-  },
-
-  VIP_MEDALS: {
-    bronze_star:   { label: "وسام البرونز",   icon: "🥉", cls: "medal-bronze" },
-    silver_shield: { label: "درع الفضة",      icon: "🥈", cls: "medal-silver" },
-    gold_crown:    { label: "تاج الذهب",      icon: "🥇", cls: "medal-gold" },
-    diamond_gem:   { label: "جوهرة الماس",    icon: "💎", cls: "medal-diamond" },
-    royal_king:    { label: "الوسام الملكي",  icon: "👑", cls: "medal-royal" },
-    top_active:    { label: "نجم التفاعل",    icon: "🔥", cls: "medal-fire" },
-    best_writer:   { label: "قلم مبدع",       icon: "✍️", cls: "medal-gold" },
-    old_member:    { label: "عضو عريق",       icon: "🏛️", cls: "medal-silver" },
-    vip_heart:     { label: "محبوب الأعضاء",  icon: "❤️", cls: "medal-royal" }
-  },
-
   navItems: [
     { key: "home", label: "الرئيسية", icon: "fa-house", url: "index.html" },
     { key: "online", label: "المتواجدون", icon: "fa-circle-dot", url: "online.html" },
@@ -164,8 +88,7 @@ const SodfaLayout = {
     { key: "chat", label: "الدردشة", icon: "fa-comments", url: "chat.html" },
     { key: "forums", label: "المنتديات", icon: "fa-newspaper", url: "forum.html" },
     { key: "friends", label: "الأصدقاء", icon: "fa-user-group", url: "user-friends.html" },
-    { key: "photos", label: "الصور", icon: "fa-images", url: "upload-photo.html" },
-    { key: "vip", label: "الملكي", icon: "fa-crown", url: "vip.html" }
+    { key: "photos", label: "الصور", icon: "fa-images", url: "upload-photo.html" }
   ],
 
   escapeHtmlSafe: function (str) {
@@ -177,304 +100,72 @@ const SodfaLayout = {
       .replace(/'/g, "&#39;");
   },
 
-  /* ===== دوال الحسابات الملكية والرتب الـ 5 ===== */
-  getUserVip: function (userObj) {
-    if (!userObj || !userObj.vip || typeof userObj.vip !== "object") return null;
-    const v = userObj.vip;
-    if (!v.active || !v.tier || !this.VIP_TIERS[v.tier]) return null;
-    if (v.expiresAt && Number(v.expiresAt) > 0 && Number(v.expiresAt) < Date.now()) {
-      return null;
-    }
-    return v;
-  },
-
-  getVipTierInfo: function (userObj) {
-    const v = this.getUserVip(userObj);
-    return v ? this.VIP_TIERS[v.tier] : null;
-  },
-
-  getVipFrameClass: function (userObj) {
-    const t = this.getVipTierInfo(userObj);
-    return t ? t.frameClass : "";
-  },
-
-  getVipBubbleClass: function (userObj) {
-    const t = this.getVipTierInfo(userObj);
-    return t ? t.bubbleClass : "";
-  },
-
-  getVipPhotoClass: function (userObj) {
-    const t = this.getVipTierInfo(userObj);
-    return t ? t.photoClass : "";
-  },
-
-  getVipTextClass: function (userObj) {
-    const t = this.getVipTierInfo(userObj);
-    return t ? t.textClass : "";
-  },
-
-  renderVipBadge: function (userObj) {
-    const t = this.getVipTierInfo(userObj);
-    if (!t) return "";
-    const labelText = t.icon ? `${t.icon} ${t.name}` : t.name;
-    return `<span class="vip-name-badge ${t.badgeClass}" title="${t.fullName}">${labelText}</span>`;
-  },
-
-  renderVipCrown: function (userObj) {
-    const t = this.getVipTierInfo(userObj);
-    if (!t || t.key !== "royal") return "";
-    return `<span class="vip-avatar-crown" title="حساب ملكي VIP">👑</span>`;
-  },
-
-  getCustomNameStyle: function (userObj) {
-    const v = this.getUserVip(userObj);
-    if (v && v.tier === "royal") {
-      if (v.customNameColor && /^#[0-9A-Fa-f]{6}$/.test(v.customNameColor)) {
-        return `color: ${v.customNameColor} !important; font-weight: 900; animation: sodfaFlameGlow 1.3s ease-in-out infinite alternate;`;
-      }
-      return "display: inline-block; background: linear-gradient(90deg, #ff2a00 0%, #ff9500 22%, #ffe600 45%, #ff0055 70%, #ff9500 88%, #ff2a00 100%) !important; background-size: 240% auto !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; color: transparent !important; animation: sodfaFireName 1.6s linear infinite, sodfaFlameGlow 1.1s ease-in-out infinite alternate !important; font-weight: 900 !important;";
-    }
-    if (v && v.customNameColor && /^#[0-9A-Fa-f]{6}$/.test(v.customNameColor)) {
-      return `color: ${v.customNameColor} !important; font-weight: 900;`;
-    }
-    if (v && v.tier === "diamond") {
-      return "color: #0284c7 !important; text-shadow: 0 0 8px rgba(56, 189, 248, 0.55); font-weight: 900;";
-    }
-    if (v && v.tier === "gold") {
-      return "color: #b45309 !important; text-shadow: 0 0 6px rgba(245, 158, 11, 0.45); font-weight: 900;";
-    }
-    return this.getNameColorStyle(userObj ? userObj.points : 0);
-  },
-
-  renderUserMedals: function (userObj) {
-    const v = this.getUserVip(userObj);
-    if (!v || !Array.isArray(v.medals) || !v.medals.length) return "";
-    let itemsHtml = "";
-    for (let i = 0; i < v.medals.length; i++) {
-      const mKey = v.medals[i];
-      const m = this.VIP_MEDALS[mKey];
-      if (!m) continue;
-      itemsHtml += `<span class="vip-medal-chip ${m.cls}">${m.icon} ${m.label}</span>`;
-    }
-    if (!itemsHtml) return "";
-    return `
-      <div class="vip-medals-panel">
-        <div class="vip-medals-title"><i class="fa-solid fa-medal"></i> أوسمة وشرف العضو</div>
-        <div>${itemsHtml}</div>
-      </div>
-    `;
-  },
-
-  /* ===== نظام النقاط وأوسمة البرتقال المتطور (دقيق ومتكامل للجوال) ===== */
-  ORANGE_CONFIG: {
-    SLICE_PTS: 250,
-    SLICES_PER_ORANGE: 6,
-    ORANGE_PTS: 1500,
-    ORANGES_PER_TIER: 6,
-    V_TIER_PTS: 9000,
-    VIP_TIER_PTS: 18000
-  },
-
-  ensureOrangeSvgDefs: function () {
-    if (typeof document === "undefined" || !document.body) return;
-    if (document.getElementById("sodfa-orange-svg-defs")) return;
-    const svgNS = "http://www.w3.org/2000/svg";
-    const holder = document.createElement("div");
-    holder.id = "sodfa-orange-svg-defs";
-    holder.setAttribute("aria-hidden", "true");
-    holder.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;";
-    holder.innerHTML = `
-      <svg xmlns="${svgNS}" width="0" height="0" focusable="false">
-        <defs>
-          <linearGradient id="odSliceOuter" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#ffb703"/>
-            <stop offset="55%" stop-color="#fb8500"/>
-            <stop offset="100%" stop-color="#c2410c"/>
-          </linearGradient>
-          <radialGradient id="odSliceInner" cx="50%" cy="20%" r="80%">
-            <stop offset="0%" stop-color="#fffbeb"/>
-            <stop offset="45%" stop-color="#fdba74"/>
-            <stop offset="100%" stop-color="#f97316"/>
-          </radialGradient>
-          <radialGradient id="odFullSphere" cx="35%" cy="28%" r="72%">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="32%" stop-color="#fb923c"/>
-            <stop offset="72%" stop-color="#ea580c"/>
-            <stop offset="100%" stop-color="#9a3412"/>
-          </radialGradient>
-          <radialGradient id="odVSphere" cx="35%" cy="28%" r="72%">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="30%" stop-color="#ff8c00"/>
-            <stop offset="74%" stop-color="#e11d48"/>
-            <stop offset="100%" stop-color="#881337"/>
-          </radialGradient>
-          <radialGradient id="odVipSphere" cx="32%" cy="24%" r="75%">
-            <stop offset="0%" stop-color="#fffbeb"/>
-            <stop offset="28%" stop-color="#facc15"/>
-            <stop offset="65%" stop-color="#f97316"/>
-            <stop offset="100%" stop-color="#9a3412"/>
-          </radialGradient>
-          <linearGradient id="odVipGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="38%" stop-color="#f59e0b"/>
-            <stop offset="68%" stop-color="#fffbeb"/>
-            <stop offset="100%" stop-color="#b45309"/>
-          </linearGradient>
-          <linearGradient id="odLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#4ade80"/>
-            <stop offset="100%" stop-color="#15803d"/>
-          </linearGradient>
-        </defs>
-      </svg>
-    `;
-    document.body.appendChild(holder);
-  },
-
+  /* ===== نظام النقاط وأوسمة البرتقال المتطور ===== */
   getOrangeLevel: function (points) {
-    const cfg = this.ORANGE_CONFIG;
-    const pts = Math.max(0, Math.floor(Number(points) || 0));
-    const SLICE_PTS = cfg.SLICE_PTS;           // 250 نقطة لكل شيف
-    const ORANGE_PTS = cfg.ORANGE_PTS;         // 1500 نقطة = 6 أشياف = برتقالة كاملة
-    const V_TIER_PTS = cfg.V_TIER_PTS;         // 9000 نقطة = 6 برتقالات = برتقالة V
-    const VIP_TIER_PTS = cfg.VIP_TIER_PTS;     // 18000 نقطة = برتقالة V + 6 برتقالات = برتقالة VIP
-    const CYCLE_PTS = ORANGE_PTS * cfg.ORANGES_PER_TIER; // 9000 نقطة لكل مرحلة
+    const pts = Math.max(0, Number(points) || 0);
+    const isVipOrange = pts >= 7500;
+    let fullOranges = 0;
+    let extraOranges = 0;
+    let rem = 0;
 
-    if (pts < SLICE_PTS) {
-      return {
-        points: pts,
-        stage: "none",
-        stageName: "قبل أول شيف",
-        summaryText: "0 أشياف",
-        fullOranges: 0,
-        extraOranges: 0,
-        slices: 0,
-        vipCycles: 0,
-        isVOrange: false,
-        isVipOrange: false,
-        nextSliceRemaining: SLICE_PTS - pts,
-        nextOrangeRemaining: ORANGE_PTS - pts,
-        nextStageName: "أول شيف برتقال",
-        nextStageRemaining: SLICE_PTS - pts,
-        stageProgressPct: Math.min(100, Math.round((pts / SLICE_PTS) * 100))
-      };
+    if (isVipOrange) {
+      const afterVip = pts - 7500;
+      extraOranges = Math.floor(afterVip / 1500);
+      rem = afterVip % 1500;
+    } else {
+      fullOranges = Math.floor(pts / 1500);
+      rem = pts % 1500;
     }
 
-    if (pts < V_TIER_PTS) {
-      const fullOranges = Math.floor(pts / ORANGE_PTS); // 0 إلى 5
-      const rem = pts % ORANGE_PTS;
-      const slices = Math.floor(rem / SLICE_PTS);       // 0 إلى 5
-      const parts = [];
-      if (fullOranges > 0) parts.push(`${fullOranges} برتقالة`);
-      if (slices > 0) parts.push(`${slices} شيف`);
+    let slices = 0;
+    if (rem >= 1250) slices = 5;
+    else if (rem >= 1000) slices = 4;
+    else if (rem >= 750) slices = 3;
+    else if (rem >= 500) slices = 2;
+    else if (rem >= 240) slices = 1;
 
-      return {
-        points: pts,
-        stage: "normal",
-        stageName: fullOranges > 0 ? "مرحلة البرتقال الكامل" : "مرحلة الأشياف",
-        summaryText: parts.join(" + ") || "0",
-        fullOranges: fullOranges,
-        extraOranges: 0,
-        slices: slices,
-        vipCycles: 0,
-        isVOrange: false,
-        isVipOrange: false,
-        nextSliceRemaining: SLICE_PTS - (rem % SLICE_PTS),
-        nextOrangeRemaining: ORANGE_PTS - rem,
-        nextStageName: "برتقالة V",
-        nextStageRemaining: V_TIER_PTS - pts,
-        stageProgressPct: Math.min(100, Math.round((pts / V_TIER_PTS) * 100))
-      };
-    }
-
-    if (pts < VIP_TIER_PTS) {
-      const afterV = pts - V_TIER_PTS;
-      const extraOranges = Math.floor(afterV / ORANGE_PTS); // 0 إلى 5
-      const rem = afterV % ORANGE_PTS;
-      const slices = Math.floor(rem / SLICE_PTS);           // 0 إلى 5
-      const parts = ["برتقالة V"];
-      if (extraOranges > 0) parts.push(`${extraOranges} برتقالة`);
-      if (slices > 0) parts.push(`${slices} شيف`);
-
-      return {
-        points: pts,
-        stage: "v",
-        stageName: "مرحلة برتقالة V",
-        summaryText: parts.join(" + "),
-        fullOranges: 0,
-        extraOranges: extraOranges,
-        slices: slices,
-        vipCycles: 0,
-        isVOrange: true,
-        isVipOrange: false,
-        nextSliceRemaining: SLICE_PTS - (rem % SLICE_PTS),
-        nextOrangeRemaining: ORANGE_PTS - rem,
-        nextStageName: "برتقالة VIP الملكية",
-        nextStageRemaining: VIP_TIER_PTS - pts,
-        stageProgressPct: Math.min(100, Math.round((afterV / CYCLE_PTS) * 100))
-      };
-    }
-
-    return {
-      points: pts,
-      stage: "vip",
-      stageName: "أعلى وسام: برتقالة VIP الملكية (ماكس 👑)",
-      summaryText: "برتقالة VIP (الحد الأقصى)",
-      fullOranges: 0,
-      extraOranges: 0,
-      slices: 0,
-      vipCycles: 1,
-      isVOrange: false,
-      isVipOrange: true,
-      isMaxOrange: true,
-      nextSliceRemaining: 0,
-      nextOrangeRemaining: 0,
-      nextStageName: "وصلت للحد الأقصى 👑",
-      nextStageRemaining: 0,
-      stageProgressPct: 100
-    };
+    return { points: pts, fullOranges, extraOranges, slices, isVipOrange };
   },
 
   isRedName: function (points) {
-    return (Number(points) || 0) >= this.ORANGE_CONFIG.V_TIER_PTS;
+    return (Number(points) || 0) >= 7500;
   },
 
   getNameColorStyle: function (points) {
     const pts = Number(points) || 0;
-    if (pts >= 18000) {
-      return "background: linear-gradient(90deg, #ff3b00, #ffb700, #e11d48, #ff7b00, #ff3b00); background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: sodfaFireName 1.8s linear infinite; filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.55)); font-weight: 900;";
+    if (pts >= 12000) {
+      return "background: linear-gradient(90deg, #ff3b00, #ffb700, #ff0040, #ff7b00, #ff3b00); background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: sodfaFireName 1.8s linear infinite; filter: drop-shadow(0 0 4px rgba(255, 69, 0, 0.55)); font-weight: 900;";
     }
-    if (pts >= 15000) {
+    if (pts >= 10500) {
       return "color: #ec4899 !important; text-shadow: 0 0 8px rgba(236, 72, 153, 0.35); font-weight: 900;";
     }
-    if (pts >= 12000) {
+    if (pts >= 9000) {
       return "color: #059669 !important; text-shadow: 0 0 7px rgba(16, 185, 129, 0.35); font-weight: 900;";
     }
-    if (pts >= 9000) {
+    if (pts >= 7500) {
       return "color: #e11d48 !important; font-weight: 900;";
     }
     return "";
   },
 
   renderOrangeBadge: function (points) {
-    this.ensureOrangeSvgDefs();
     const info = this.getOrangeLevel(points);
-    if (info.stage === "none") return "";
+    if (info.points < 240) return "";
 
-    const sliceSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="15" height="15" title="شيف برتقال (${info.points} نقطة)"><path d="M2.5 13C2.5 18.4 6.75 22.5 12 22.5C17.25 22.5 21.5 18.4 21.5 13H2.5Z" fill="url(#odSliceOuter)" stroke="#b45309" stroke-width="1.15"/><path d="M4.8 14C5.5 17.8 8.4 20.3 12 20.3C15.6 20.3 18.5 17.8 19.2 14H4.8Z" fill="url(#odSliceInner)"/><line x1="12" y1="13.8" x2="12" y2="20.2" stroke="#fff7ed" stroke-width="1.25" stroke-linecap="round"/><line x1="12" y1="13.8" x2="7.3" y2="18.6" stroke="#fff7ed" stroke-width="1.15" stroke-linecap="round"/><line x1="12" y1="13.8" x2="16.7" y2="18.6" stroke="#fff7ed" stroke-width="1.15" stroke-linecap="round"/><path d="M6.2 14.9C8.2 14.4 10.2 14.4 11.4 14.7" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/></svg>`;
+    const sliceSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="15" height="15" title="شيف برتقال (${info.points} نقطة)"><path d="M3 14C3 18.97 7.03 23 12 23C16.97 23 21 18.97 21 14H3Z" fill="#ff8c00" stroke="#ea580c" stroke-width="1.5"/><path d="M5.5 14.8C6.3 18.2 8.9 20.5 12 20.5C15.1 20.5 17.7 18.2 18.5 14.8H5.5Z" fill="#ffb347"/><line x1="12" y1="14.5" x2="12" y2="20.5" stroke="#fff7ed" stroke-width="1.2"/><line x1="12" y1="14.5" x2="7.5" y2="18.8" stroke="#fff7ed" stroke-width="1.1"/><line x1="12" y1="14.5" x2="16.5" y2="18.8" stroke="#fff7ed" stroke-width="1.1"/></svg>`;
 
-    const fullSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="16" height="16" title="برتقالة كاملة (${info.points} نقطة)"><circle cx="12" cy="13.8" r="8.3" fill="url(#odFullSphere)" stroke="#c2410c" stroke-width="1.05"/><ellipse cx="9.2" cy="10.4" rx="2.6" ry="1.5" transform="rotate(-28 9.2 10.4)" fill="#ffffff" opacity="0.58"/><path d="M12.2 5.4C12.3 3.2 14.4 1.6 17 2.2C16.2 4.3 14.4 5.6 12.2 5.4Z" fill="url(#odLeafGrad)" stroke="#166534" stroke-width="0.65"/><path d="M12 5.7V3.5" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+    const fullSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="16" height="16" title="برتقالة كاملة (${info.points} نقطة)"><circle cx="12" cy="13.5" r="8.5" fill="#ff8c00" stroke="#ea580c" stroke-width="1.3"/><circle cx="9.5" cy="10.5" r="2.2" fill="#ffd066" opacity="0.65"/><path d="M12 5C12 3 13.8 1.5 16 2C15.5 4 14 5.2 12 5Z" fill="#22c55e"/><path d="M12 5V3.5" stroke="#15803d" stroke-width="1.4" stroke-linecap="round"/></svg>`;
 
-    const vSvg = `<svg class="orange-badge-svg orange-v-glow" viewBox="0 0 24 24" width="20" height="20" title="برتقالة V (${info.points} نقطة)"><circle cx="12" cy="13.8" r="8.8" fill="url(#odVSphere)" stroke="#fde047" stroke-width="1.45"/><ellipse cx="8.8" cy="9.9" rx="2.7" ry="1.35" transform="rotate(-28 8.8 9.9)" fill="#ffffff" opacity="0.48"/><path d="M12.2 5C12.3 2.8 14.4 1.3 17.2 1.9C16.3 4 14.5 5.3 12.2 5Z" fill="url(#odLeafGrad)" stroke="#166534" stroke-width="0.65"/><path d="M12 5.3V3.2" stroke="#78350f" stroke-width="1.35" stroke-linecap="round"/><text x="12" y="17.8" text-anchor="middle" fill="#ffffff" stroke="#7f1d1d" stroke-width="0.55" paint-order="stroke" font-size="11.2" font-weight="900" font-family="Arial, sans-serif">V</text></svg>`;
+    const vipSvg = `<svg class="orange-badge-svg orange-vip-glow" viewBox="0 0 24 24" width="19" height="19" title="برتقالة VIP (${info.points} نقطة)"><circle cx="12" cy="13.5" r="9" fill="#ff7b00" stroke="#e11d48" stroke-width="1.6"/><path d="M12 4.5C12 2.5 14 1 16.5 1.8C15.8 3.8 14.2 5 12 4.5Z" fill="#16a34a"/><text x="12" y="17.2" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="900" font-family="Arial, sans-serif">V</text></svg>`;
 
-    const vipSvg = `<svg class="orange-badge-svg orange-vip-royal-glow" viewBox="0 0 26 26" width="24" height="24" title="برتقالة VIP الملكية (${info.points} نقطة)"><circle cx="13" cy="14.5" r="9.6" fill="url(#odVipSphere)" stroke="url(#odVipGoldRim)" stroke-width="1.8"/><circle cx="13" cy="14.5" r="8.2" fill="none" stroke="#ffffff" stroke-width="0.55" opacity="0.5"/><ellipse cx="9.6" cy="9.9" rx="3.1" ry="1.4" transform="rotate(-24 9.6 9.9)" fill="#ffffff" opacity="0.65"/><path d="M13.2 4.8C13.4 2.5 15.8 1.1 18.8 1.8C17.8 4 15.8 5.2 13.2 4.8Z" fill="url(#odLeafGrad)" stroke="#166534" stroke-width="0.65"/><path d="M13 5.1V2.9" stroke="#78350f" stroke-width="1.45" stroke-linecap="round"/><path d="M6.4 5.5L7.1 3.7L7.8 5.5L9.5 6.2L7.8 6.9L7.1 8.6L6.4 6.9L4.7 6.2Z" fill="#fef08a"/><rect x="4.8" y="11.3" width="16.4" height="7.4" rx="3.5" fill="rgba(124, 45, 18, 0.78)" stroke="#fef08a" stroke-width="0.75"/><text x="13" y="16.9" text-anchor="middle" fill="#fffbeb" font-size="6.1" font-weight="900" letter-spacing="0.45" font-family="Arial, sans-serif">VIP</text></svg>`;
-
-    let html = `<span class="orange-badges-wrap" title="${info.summaryText} • ${info.points} نقطة">`;
+    let html = `<span class="orange-badges-wrap" title="النقاط: ${info.points}">`;
     if (info.isVipOrange) {
       html += vipSvg;
-    } else if (info.isVOrange) {
-      html += vSvg;
-      for (let i = 0; i < info.extraOranges; i++) html += fullSvg;
-      for (let j = 0; j < info.slices; j++) html += sliceSvg;
+      const shownExtra = Math.min(info.extraOranges, 5);
+      for (let i = 0; i < shownExtra; i++) html += fullSvg;
+      if (info.extraOranges < 3) {
+        for (let j = 0; j < info.slices; j++) html += sliceSvg;
+      }
     } else {
       for (let i = 0; i < info.fullOranges; i++) html += fullSvg;
       for (let j = 0; j < info.slices; j++) html += sliceSvg;
@@ -483,49 +174,6 @@ const SodfaLayout = {
     return html;
   },
 
-  renderOrangeSummaryBox: function (points) {
-    const info = this.getOrangeLevel(points);
-    const badgeHtml = this.renderOrangeBadge(info.points);
-    const fillCls = info.isVipOrange ? "orange-fill-vip" : (info.isVOrange ? "orange-fill-v" : "orange-fill-normal");
-
-    return `
-      <div class="orange-progress-card">
-        <div class="orange-prog-head clearfix">
-          <span class="orange-prog-stage">
-            <i class="fa-solid fa-award" style="color:#ea580c; margin-left:4px;"></i> ${info.stageName}
-          </span>
-          <span class="orange-prog-summary">${info.summaryText}</span>
-        </div>
-
-        <div class="orange-prog-showcase">
-          ${badgeHtml || `<span style="font-size:11px; color:#64748b; font-weight:800;">اجمع ${this.ORANGE_CONFIG.SLICE_PTS} نقطة للحصول على أول شيف برتقال 🍊</span>`}
-        </div>
-
-        <div class="orange-prog-track">
-          <div class="orange-prog-fill ${fillCls}" style="width:${info.stageProgressPct}%;"></div>
-        </div>
-
-        <div class="orange-prog-foot">
-          ${info.isMaxOrange
-            ? `<strong>مبارك! وصلت إلى أعلى وسام في الموقع: برتقالة VIP الملكية (ماكس 👑)</strong>`
-            : `باقي <strong>${info.nextSliceRemaining}</strong> نقطة للشيف القادم &nbsp;•&nbsp; باقي <strong>${info.nextStageRemaining}</strong> نقطة إلى <strong>${info.nextStageName}</strong>`
-          }
-        </div>
-
-        <div class="orange-rules-table">
-          <div class="orange-rule-cell">
-            <div class="orange-rule-pill">6 أشياف = برتقالة<br><span>1,500 نقطة</span></div>
-          </div>
-          <div class="orange-rule-cell">
-            <div class="orange-rule-pill">6 برتقالات = V<br><span>9,000 نقطة</span></div>
-          </div>
-          <div class="orange-rule-cell">
-            <div class="orange-rule-pill rule-vip">V + 6 برتقالات = VIP<br><span>18,000 نقطة</span></div>
-          </div>
-        </div>
-      </div>
-    `;
-  },
 
   /* ===== نظام المستويات (من Lv.1 إلى Lv.100) ===== */
   getLevelInfo: function (points) {
@@ -1036,6 +684,8 @@ const SodfaLayout = {
           -webkit-tap-highlight-color: transparent;
         }
 
+        
+
         body {
           margin: 0;
           padding: 4px 6px 78px 6px;
@@ -1132,6 +782,7 @@ const SodfaLayout = {
           display: none !important;
         }
 
+        /* التصميم الزجاجي المجسم 3D العصري الموحد */
         .glass-box {
           background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
           backdrop-filter: blur(18px);
@@ -1146,6 +797,7 @@ const SodfaLayout = {
             inset 0 2px 2px #ffffff;
         }
 
+        /* ===== هيدر زجاجي فاخر ثلاثي الأبعاد ===== */
         .app-header-shell {
           position: relative;
           background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 245, 255, 0.86) 50%, rgba(224, 240, 255, 0.94) 100%);
@@ -1289,7 +941,9 @@ const SodfaLayout = {
           transition: transform 0.16s ease, box-shadow 0.16s ease;
         }
 
-        .app-icon-btn:active { transform: scale(0.93); }
+        .app-icon-btn:active {
+          transform: scale(0.93);
+        }
 
         .app-menu-btn {
           background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
@@ -1395,7 +1049,7 @@ const SodfaLayout = {
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
-          max-width: 155px;
+          max-width: 145px;
         }
 
         .app-user-rank-tag {
@@ -1433,7 +1087,9 @@ const SodfaLayout = {
         }
 
         .app-mini-pill-link:active,
-        .app-admin-quick-btn:active { transform: scale(0.95); }
+        .app-admin-quick-btn:active {
+          transform: scale(0.95);
+        }
 
         .app-mini-pill-link {
           background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
@@ -1465,7 +1121,9 @@ const SodfaLayout = {
           scrollbar-width: none;
         }
 
-        .app-nav-track::-webkit-scrollbar { display: none; }
+        .app-nav-track::-webkit-scrollbar {
+          display: none;
+        }
 
         .app-nav-pill {
           display: inline-flex;
@@ -1485,17 +1143,25 @@ const SodfaLayout = {
           transition: all 0.2s ease;
         }
 
-        .app-nav-pill i { font-size: 11.5px; color: #0284c7; }
+        .app-nav-pill i {
+          font-size: 11.5px;
+          color: #0284c7;
+        }
 
         .app-nav-pill.active {
           background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
           color: #ffffff;
           border-color: rgba(255, 255, 255, 0.65);
-          box-shadow: 0 6px 14px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+          box-shadow:
+            0 6px 14px rgba(2, 132, 199, 0.34),
+            inset 0 1px 1px rgba(255, 255, 255, 0.6);
         }
 
-        .app-nav-pill.active i { color: #ffffff; }
+        .app-nav-pill.active i {
+          color: #ffffff;
+        }
 
+        /* القائمة الجانبية 3D المتنقلة (Drawer) بدون flex */
         .drawer-overlay {
           position: fixed;
           top: 0;
@@ -1511,7 +1177,10 @@ const SodfaLayout = {
           transition: all 0.3s ease;
         }
 
-        .drawer-overlay.open { opacity: 1; visibility: visible; }
+        .drawer-overlay.open {
+          opacity: 1;
+          visibility: visible;
+        }
 
         .drawer-sidebar {
           position: fixed;
@@ -1529,7 +1198,9 @@ const SodfaLayout = {
           overflow-y: auto;
         }
 
-        .drawer-overlay.open .drawer-sidebar { right: 0; }
+        .drawer-overlay.open .drawer-sidebar {
+          right: 0;
+        }
 
         .drawer-header-table {
           display: table;
@@ -1539,8 +1210,18 @@ const SodfaLayout = {
           margin-bottom: 10px;
         }
 
-        .drawer-close-cell { display: table-cell; width: 36px; vertical-align: middle; text-align: left; }
-        .drawer-user-cell { display: table-cell; vertical-align: middle; text-align: right; }
+        .drawer-close-cell {
+          display: table-cell;
+          width: 36px;
+          vertical-align: middle;
+          text-align: left;
+        }
+
+        .drawer-user-cell {
+          display: table-cell;
+          vertical-align: middle;
+          text-align: right;
+        }
 
         .drawer-avatar {
           width: 44px;
@@ -1587,7 +1268,9 @@ const SodfaLayout = {
           cursor: pointer;
         }
 
-        .drawer-item:active { transform: scale(0.98); }
+        .drawer-item:active {
+          transform: scale(0.98);
+        }
 
         .drawer-item.active {
           background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
@@ -1606,23 +1289,21 @@ const SodfaLayout = {
           vertical-align: middle;
         }
 
-        .drawer-item.active i { color: #ffffff; }
+        .drawer-item.active i {
+          color: #ffffff;
+        }
 
         .drawer-item.admin-only {
           background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
           color: #ffffff;
           border: none;
         }
-        .drawer-item.admin-only i { color: #ffffff; }
 
-        .drawer-item.vip-drawer-btn {
-          background: linear-gradient(135deg, #7c3aed 0%, #be123c 55%, #d97706 100%);
+        .drawer-item.admin-only i {
           color: #ffffff;
-          border: 1px solid rgba(255, 215, 0, 0.55);
-          box-shadow: 0 5px 14px rgba(190, 18, 60, 0.28);
         }
-        .drawer-item.vip-drawer-btn i { color: #fde047; }
 
+        /* لوحة التحكم بالألوان السبعة */
         .color-studio-box {
           background: rgba(241, 247, 254, 0.9);
           border: 1px solid rgba(255, 255, 255, 0.95);
@@ -1632,7 +1313,12 @@ const SodfaLayout = {
           margin: 6px 0;
         }
 
-        .color-studio-title { font-size: 12px; font-weight: 800; color: #0284c7; margin-bottom: 6px; }
+        .color-studio-title {
+          font-size: 12px;
+          font-weight: 800;
+          color: #0284c7;
+          margin-bottom: 6px;
+        }
 
         .old-color-chip {
           display: inline-block;
@@ -1648,12 +1334,42 @@ const SodfaLayout = {
           vertical-align: top;
         }
 
-        .old-color-chip.selected-old { border: 2px solid #0284c7; }
-        .old-color-swatch { display: block; width: 100%; height: 20px; border-radius: 6px; border: 1px solid rgba(0, 0, 0, 0.12); margin-bottom: 3px; }
-        .old-color-hex { display: block; font-size: 9px; font-weight: 800; color: #0f172a; }
-        .new-color-dot-btn { display: inline-block; width: 24px; height: 24px; border-radius: 7px; margin: 2px; border: 1px solid rgba(0, 0, 0, 0.15); cursor: pointer; }
-        .new-color-dot-btn.picked-new { border: 2px solid #0f172a; box-shadow: 0 0 0 2px #38bdf8; }
+        .old-color-chip.selected-old {
+          border: 2px solid #0284c7;
+        }
 
+        .old-color-swatch {
+          display: block;
+          width: 100%;
+          height: 20px;
+          border-radius: 6px;
+          border: 1px solid rgba(0, 0, 0, 0.12);
+          margin-bottom: 3px;
+        }
+
+        .old-color-hex {
+          display: block;
+          font-size: 9px;
+          font-weight: 800;
+          color: #0f172a;
+        }
+
+        .new-color-dot-btn {
+          display: inline-block;
+          width: 24px;
+          height: 24px;
+          border-radius: 7px;
+          margin: 2px;
+          border: 1px solid rgba(0, 0, 0, 0.15);
+          cursor: pointer;
+        }
+
+        .new-color-dot-btn.picked-new {
+          border: 2px solid #0f172a;
+          box-shadow: 0 0 0 2px #38bdf8;
+        }
+
+        /* شريط التنقل السفلي الثابت للجوال (بدون flex) */
         .mobile-bottom-bar {
           position: fixed;
           bottom: 0;
@@ -1668,14 +1384,52 @@ const SodfaLayout = {
           z-index: 999;
         }
 
-        .bottom-bar-table { display: table; width: 100%; max-width: 500px; margin: 0 auto; table-layout: fixed; text-align: center; }
-        .bottom-tab-cell { display: table-cell; vertical-align: middle; }
-        .bottom-tab-item { display: block; text-decoration: none; color: #64748b; font-size: 10px; font-weight: 800; }
-        .bottom-tab-item i { display: inline-block; font-size: 15px; padding: 5px 12px; border-radius: 10px; margin-bottom: 2px; transition: all 0.2s; }
-        .bottom-tab-item span { display: block; }
-        .bottom-tab-item.active { color: #0284c7; }
-        .bottom-tab-item.active i { background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%); color: #ffffff; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3); }
+        .bottom-bar-table {
+          display: table;
+          width: 100%;
+          max-width: 500px;
+          margin: 0 auto;
+          table-layout: fixed;
+          text-align: center;
+        }
 
+        .bottom-tab-cell {
+          display: table-cell;
+          vertical-align: middle;
+        }
+
+        .bottom-tab-item {
+          display: block;
+          text-decoration: none;
+          color: #64748b;
+          font-size: 10px;
+          font-weight: 800;
+        }
+
+        .bottom-tab-item i {
+          display: inline-block;
+          font-size: 15px;
+          padding: 5px 12px;
+          border-radius: 10px;
+          margin-bottom: 2px;
+          transition: all 0.2s;
+        }
+
+        .bottom-tab-item span {
+          display: block;
+        }
+
+        .bottom-tab-item.active {
+          color: #0284c7;
+        }
+
+        .bottom-tab-item.active i {
+          background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+          color: #ffffff;
+          box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        }
+
+        /* حقول الإدخال والأزرار 3D المشتركة */
         .glass-input, .glass-textarea {
           display: block;
           width: 100%;
@@ -1693,7 +1447,10 @@ const SodfaLayout = {
           outline: none;
         }
 
-        .glass-textarea { min-height: 75px; resize: vertical; }
+        .glass-textarea {
+          min-height: 75px;
+          resize: vertical;
+        }
 
         .input-group-table {
           display: table;
@@ -1705,9 +1462,32 @@ const SodfaLayout = {
           box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
         }
 
-        .input-icon-cell { display: table-cell; width: 38px; text-align: center; vertical-align: middle; color: #0284c7; font-size: 14px; border-left: 1px solid rgba(2, 132, 199, 0.14); }
-        .input-field-cell { display: table-cell; vertical-align: middle; }
-        .clean-input { width: 100%; border: none; background: transparent; padding: 9px 10px; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 13px; color: #0f172a; text-align: right; outline: none; }
+        .input-icon-cell {
+          display: table-cell;
+          width: 38px;
+          text-align: center;
+          vertical-align: middle;
+          color: #0284c7;
+          font-size: 14px;
+          border-left: 1px solid rgba(2, 132, 199, 0.14);
+        }
+
+        .input-field-cell {
+          display: table-cell;
+          vertical-align: middle;
+        }
+
+        .clean-input {
+          width: 100%;
+          border: none;
+          background: transparent;
+          padding: 9px 10px;
+          font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+          font-size: 13px;
+          color: #0f172a;
+          text-align: right;
+          outline: none;
+        }
 
         .btn-3d {
           display: inline-block;
@@ -1726,13 +1506,50 @@ const SodfaLayout = {
           text-align: center;
           transition: transform 0.15s ease;
         }
-        .btn-3d:active { transform: scale(0.96); }
-        .btn-full { display: block; width: 100%; margin: 6px 0; padding: 10px 8px; font-size: 13px; }
-        .btn-soft { background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); color: #0284c7; border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff; }
-        .btn-emerald { background: linear-gradient(145deg, #34d399 0%, #059669 100%); color: #ffffff; box-shadow: 0 6px 14px rgba(5, 150, 105, 0.3); }
-        .btn-amber { background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%); color: #ffffff; box-shadow: 0 6px 14px rgba(217, 119, 6, 0.3); }
-        .btn-violet { background: linear-gradient(145deg, #a78bfa 0%, #7c3aed 100%); color: #ffffff; box-shadow: 0 6px 14px rgba(124, 58, 237, 0.3); }
-        .btn-danger { background: linear-gradient(145deg, #fb7185 0%, #e11d48 100%); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.55); box-shadow: 0 6px 14px rgba(225, 29, 72, 0.28); }
+
+        .btn-3d:active {
+          transform: scale(0.96);
+        }
+
+        .btn-full {
+          display: block;
+          width: 100%;
+          margin: 6px 0;
+          padding: 10px 8px;
+          font-size: 13px;
+        }
+
+        .btn-soft {
+          background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+          color: #0284c7;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+        }
+
+        .btn-emerald {
+          background: linear-gradient(145deg, #34d399 0%, #059669 100%);
+          color: #ffffff;
+          box-shadow: 0 6px 14px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-amber {
+          background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%);
+          color: #ffffff;
+          box-shadow: 0 6px 14px rgba(217, 119, 6, 0.3);
+        }
+
+        .btn-violet {
+          background: linear-gradient(145deg, #a78bfa 0%, #7c3aed 100%);
+          color: #ffffff;
+          box-shadow: 0 6px 14px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-danger {
+          background: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
+          color: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.55);
+          box-shadow: 0 6px 14px rgba(225, 29, 72, 0.28);
+        }
 
         .btn-google-3d {
           display: block;
@@ -1750,15 +1567,87 @@ const SodfaLayout = {
           box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
         }
 
-        .google-icon-badge { color: #ea4335; font-size: 15px; margin-left: 6px; vertical-align: middle; }
-        .auth-card { max-width: 440px; margin: 14px auto; padding: 14px; text-align: center; }
-        .auth-welcome-icon { display: inline-block; width: 52px; height: 52px; line-height: 52px; border-radius: 14px; margin: 6px; font-size: 22px; color: #ffffff; background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%); box-shadow: 0 8px 18px rgba(2, 132, 199, 0.35); }
-        .auth-divider { margin: 12px 0; padding: 4px; font-size: 11px; color: #64748b; border-bottom: 1px solid rgba(203, 213, 225, 0.7); line-height: 0.1em; }
-        .auth-divider span { background: #f1f7fe; padding: 0 10px; border-radius: 8px; }
-        .rank-badge { display: inline-block; background: rgba(2, 132, 199, 0.1); color: #0284c7; border: 1px solid rgba(2, 132, 199, 0.22); border-radius: 999px; padding: 2px 8px; margin: 1px 3px; font-size: 10px; font-weight: 800; }
-        .status-banner { background: rgba(241, 247, 254, 0.92); color: #0284c7; border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 12px; padding: 10px; margin: 6px 4px; font-size: 12px; text-align: center; font-weight: 800; box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05); }
-        .section-heading { display: block; font-size: 14px; font-weight: 900; color: #0f172a; padding: 6px 2px; margin: 4px; border-bottom: 1.5px dashed rgba(2, 132, 199, 0.22); }
-        .section-heading i { color: #0284c7; margin-left: 5px; }
+        .google-icon-badge {
+          color: #ea4335;
+          font-size: 15px;
+          margin-left: 6px;
+          vertical-align: middle;
+        }
+
+        .auth-card {
+          max-width: 440px;
+          margin: 14px auto;
+          padding: 14px;
+          text-align: center;
+        }
+
+        .auth-welcome-icon {
+          display: inline-block;
+          width: 52px;
+          height: 52px;
+          line-height: 52px;
+          border-radius: 14px;
+          margin: 6px;
+          font-size: 22px;
+          color: #ffffff;
+          background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+          box-shadow: 0 8px 18px rgba(2, 132, 199, 0.35);
+        }
+
+        .auth-divider {
+          margin: 12px 0;
+          padding: 4px;
+          font-size: 11px;
+          color: #64748b;
+          border-bottom: 1px solid rgba(203, 213, 225, 0.7);
+          line-height: 0.1em;
+        }
+
+        .auth-divider span {
+          background: #f1f7fe;
+          padding: 0 10px;
+          border-radius: 8px;
+        }
+
+        .rank-badge {
+          display: inline-block;
+          background: rgba(2, 132, 199, 0.1);
+          color: #0284c7;
+          border: 1px solid rgba(2, 132, 199, 0.22);
+          border-radius: 999px;
+          padding: 2px 8px;
+          margin: 1px 3px;
+          font-size: 10px;
+          font-weight: 800;
+        }
+
+        .status-banner {
+          background: rgba(241, 247, 254, 0.92);
+          color: #0284c7;
+          border: 1px solid rgba(255, 255, 255, 0.95);
+          border-radius: 12px;
+          padding: 10px;
+          margin: 6px 4px;
+          font-size: 12px;
+          text-align: center;
+          font-weight: 800;
+          box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
+        }
+
+        .section-heading {
+          display: block;
+          font-size: 14px;
+          font-weight: 900;
+          color: #0f172a;
+          padding: 6px 2px;
+          margin: 4px;
+          border-bottom: 1.5px dashed rgba(2, 132, 199, 0.22);
+        }
+
+        .section-heading i {
+          color: #0284c7;
+          margin-left: 5px;
+        }
 
         .site-pinned-banner {
           background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
@@ -1774,112 +1663,45 @@ const SodfaLayout = {
           line-height: 1.5;
         }
 
-        .site-pinned-badge { display: inline-block; background: rgba(255, 255, 255, 0.24); color: #ffffff; border-radius: 999px; padding: 2px 8px; font-size: 10px; margin-left: 6px; border: 1px solid rgba(255, 255, 255, 0.4); }
-        .footer-box { text-align: center; font-size: 11px; font-weight: 700; color: #64748b; }
-        .orange-badges-wrap { display: inline-block; vertical-align: middle; margin: 0 3px; line-height: 1; white-space: nowrap; }
-        .orange-badge-svg { display: inline-block; vertical-align: middle; margin: 0 1px; }
-        .orange-v-glow { filter: drop-shadow(0 2px 4px rgba(225, 29, 72, 0.45)); }
-        .orange-vip-royal-glow { filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.75)); animation: sodfaVipOrangePulse 2.4s ease-in-out infinite; }
-        .orange-vip-mult {
+        .site-pinned-badge {
           display: inline-block;
-          vertical-align: middle;
-          background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
-          color: #fffbeb;
-          border: 1px solid rgba(255, 255, 255, 0.75);
-          border-radius: 6px;
-          padding: 1px 4px;
-          margin: 0 2px;
-          font-size: 9px;
-          font-weight: 900;
-          line-height: 1.25;
-          box-shadow: 0 2px 5px rgba(180, 83, 9, 0.32);
-        }
-        @keyframes sodfaVipOrangePulse {
-          0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.65)); }
-          50% { filter: drop-shadow(0 0 8px rgba(234, 88, 12, 0.92)); }
-        }
-        .vip-red-name { color: #e11d48 !important; }
-
-        /* ===== بطاقة تقدم نظام البرتقال 3D الزجاجية ===== */
-        .orange-progress-card {
-          background: linear-gradient(145deg, rgba(255, 251, 235, 0.94), rgba(255, 247, 237, 0.86));
-          backdrop-filter: blur(14px);
-          -webkit-backdrop-filter: blur(14px);
-          border: 1px solid rgba(251, 146, 60, 0.45);
-          border-right: 4px solid #f97316;
-          border-radius: 6px;
-          padding: 8px;
-          margin: 6px 0;
-          box-shadow: 0 6px 16px rgba(234, 88, 12, 0.1), inset 0 1px 1px #ffffff;
-          text-align: right;
-        }
-        .orange-prog-head { font-size: 11.5px; font-weight: 900; margin-bottom: 6px; }
-        .orange-prog-stage { float: right; color: #c2410c; }
-        .orange-prog-summary {
-          float: left;
-          background: rgba(249, 115, 22, 0.12);
-          color: #9a3412;
-          border: 1px solid rgba(249, 115, 22, 0.25);
-          border-radius: 6px;
-          padding: 1px 7px;
+          background: rgba(255, 255, 255, 0.24);
+          color: #ffffff;
+          border-radius: 999px;
+          padding: 2px 8px;
           font-size: 10px;
-          font-weight: 800;
+          margin-left: 6px;
+          border: 1px solid rgba(255, 255, 255, 0.4);
         }
-        .orange-prog-showcase {
-          background: rgba(255, 255, 255, 0.82);
-          border: 1px solid rgba(255, 255, 255, 0.96);
-          border-radius: 6px;
-          padding: 8px 6px;
-          margin: 6px 0;
+
+        .footer-box {
           text-align: center;
-          box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
-        }
-        .orange-prog-track {
-          width: 100%;
-          height: 8px;
-          background: rgba(253, 186, 116, 0.35);
-          border-radius: 6px;
-          overflow: hidden;
-          box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.12);
-        }
-        .orange-prog-fill { height: 100%; border-radius: 6px; transition: width 0.5s ease; }
-        .orange-fill-normal { background: linear-gradient(90deg, #fbbf24 0%, #f97316 100%); }
-        .orange-fill-v { background: linear-gradient(90deg, #fb923c 0%, #e11d48 100%); }
-        .orange-fill-vip { background: linear-gradient(90deg, #fde047 0%, #f97316 50%, #be123c 100%); }
-        .orange-prog-foot {
-          font-size: 10.5px;
+          font-size: 11px;
           font-weight: 700;
           color: #64748b;
-          margin-top: 6px;
-          text-align: center;
-          line-height: 1.5;
         }
-        .orange-prog-foot strong { color: #c2410c; }
-        .orange-rules-table {
-          display: table;
-          width: 100%;
-          table-layout: fixed;
-          margin-top: 6px;
-          padding-top: 6px;
-          border-top: 1px dashed rgba(234, 88, 12, 0.22);
-          text-align: center;
+
+        .orange-badges-wrap {
+          display: inline-block;
+          vertical-align: middle;
+          margin: 0 3px;
+          line-height: 1;
         }
-        .orange-rule-cell { display: table-cell; padding: 2px; vertical-align: top; }
-        .orange-rule-pill {
-          background: rgba(255, 255, 255, 0.88);
-          border: 1px solid rgba(251, 146, 60, 0.3);
-          border-radius: 6px;
-          padding: 4px 2px;
-          font-size: 9px;
-          font-weight: 800;
-          color: #7c2d12;
-          line-height: 1.35;
+
+        .orange-badge-svg {
+          display: inline-block;
+          vertical-align: middle;
+          margin: 0 1px;
         }
-        .orange-rule-pill span { color: #ea580c; font-weight: 900; }
-        .orange-rule-pill.rule-vip {
-          background: linear-gradient(135deg, rgba(254, 240, 138, 0.55), rgba(255, 237, 213, 0.9));
-          border-color: rgba(245, 158, 11, 0.55);
+
+        .orange-vip-glow {
+          filter: drop-shadow(0 0 4px rgba(225, 29, 72, 0.55));
         }
+
+        .vip-red-name {
+          color: #e11d48 !important;
+        }
+
 
         body, input, textarea, button, select {
           font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif !important;
@@ -1924,154 +1746,6 @@ const SodfaLayout = {
           100% { background-position: 0% 50%; }
         }
 
-        /* ===== ستايلات الحسابات الملكية والرتب الـ 5 (3D زجاجي لامع) ===== */
-        .vip-frame-bronze  { background: linear-gradient(135deg, #f59e0b 0%, #92400e 100%) !important; box-shadow: 0 0 9px rgba(180, 83, 9, 0.55) !important; }
-        .vip-frame-silver  { background: linear-gradient(135deg, #f1f5f9 0%, #64748b 100%) !important; box-shadow: 0 0 10px rgba(100, 116, 139, 0.6) !important; }
-        .vip-frame-gold    { background: linear-gradient(135deg, #fef08a 0%, #ca8a04 100%) !important; box-shadow: 0 0 12px rgba(234, 179, 8, 0.72) !important; }
-        .vip-frame-diamond { background: linear-gradient(135deg, #7dd3fc 0%, #2563eb 50%, #a855f7 100%) !important; box-shadow: 0 0 14px rgba(56, 189, 248, 0.78) !important; }
-        .vip-frame-royal   {
-          background: linear-gradient(135deg, #fde047 0%, #e11d48 50%, #7c3aed 100%) !important;
-          box-shadow: 0 0 16px rgba(245, 158, 11, 0.88), inset 0 1px 2px #ffffff !important;
-        }
-
-        .vip-avatar-crown {
-          position: absolute;
-          top: -11px;
-          left: -5px;
-          z-index: 9;
-          font-size: 13px;
-          line-height: 1;
-          filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
-          pointer-events: none;
-        }
-
-        .vip-name-badge {
-          display: inline-block;
-          vertical-align: middle;
-          border-radius: 6px;
-          padding: 1px 6px;
-          margin: 0 3px;
-          font-size: 9.5px;
-          font-weight: 900;
-          line-height: 1.4;
-          border: 1px solid rgba(255, 255, 255, 0.75);
-          box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-          -webkit-background-clip: border-box !important;
-          background-clip: border-box !important;
-          animation: none !important;
-          filter: none !important;
-        }
-
-        .vip-badge-bronze  { background: linear-gradient(135deg, #d97706, #92400e) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
-        .vip-badge-silver  { background: linear-gradient(135deg, #94a3b8, #475569) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
-        .vip-badge-gold    { background: linear-gradient(135deg, #fde047, #ca8a04) !important; color: #1e293b !important; -webkit-text-fill-color: #1e293b !important; }
-        .vip-badge-diamond { background: linear-gradient(135deg, #38bdf8, #1d4ed8) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
-        .vip-badge-royal   {
-          background: transparent !important;
-          border: none !important;
-          box-shadow: none !important;
-          padding: 0 3px !important;
-          margin: 0 2px !important;
-          color: #d4af37 !important;
-          -webkit-text-fill-color: #d4af37 !important;
-          font-size: 11px !important;
-          font-weight: 900 !important;
-          letter-spacing: 0.6px;
-          text-shadow: 0 1px 2px rgba(180, 130, 0, 0.35);
-        }
-
-        /* فقاعات الدردشة والتعليقات للرتب الـ 5 */
-        .vip-bubble-bronze  { border-right: 4px solid #b45309 !important; }
-        .vip-bubble-silver  { border-right: 4px solid #64748b !important; background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%) !important; }
-        .vip-bubble-gold    { border-right: 4px solid #d97706 !important; background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%) !important; }
-        .vip-bubble-diamond { border-right: 4px solid #0284c7 !important; background: linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 100%) !important; box-shadow: 0 5px 15px rgba(14, 165, 233, 0.2) !important; }
-        @keyframes sodfaFlameGlow {
-          0%   { filter: drop-shadow(0 0 3px rgba(255, 102, 0, 0.7)) drop-shadow(0 -2px 5px rgba(255, 215, 0, 0.55)); }
-          100% { filter: drop-shadow(0 0 7px rgba(255, 45, 0, 0.95)) drop-shadow(0 -4px 9px rgba(255, 195, 0, 0.85)); }
-        }
-
-        .vip-bubble-royal   {
-          border: 1.5px solid rgba(245, 158, 11, 0.82) !important;
-          border-right: 4px solid #ea580c !important;
-          background: linear-gradient(145deg, rgba(255, 253, 244, 0.98) 0%, rgba(254, 243, 199, 0.92) 52%, rgba(255, 237, 213, 0.95) 100%) !important;
-          color: #451a03 !important;
-          box-shadow: 0 8px 22px rgba(217, 119, 6, 0.18), 0 0 12px rgba(251, 191, 36, 0.25), inset 0 2px 2px #ffffff !important;
-        }
-        .vip-bubble-royal .c3d-msg-body,
-        .vip-bubble-royal .post-text-body,
-        .vip-bubble-royal .t3d-content-well,
-        .vip-bubble-royal .comment-text-content {
-          color: #7c2d12 !important;
-          background: rgba(255, 255, 255, 0.88) !important;
-          border-color: rgba(245, 158, 11, 0.42) !important;
-          font-weight: 800 !important;
-        }
-        .vip-bubble-royal .f3d-topic-link {
-          color: #9a3412 !important;
-        }
-        .vip-bubble-royal .c3d-msg-time,
-        .vip-bubble-royal .post-time-sub,
-        .vip-bubble-royal .f3d-detail-line {
-          color: #b45309 !important;
-        }
-
-        /* إطارات صور الـ VIP الفخمة بكل الموقع */
-        .vip-photo-bronze  { border: 2.5px solid #b45309 !important; box-shadow: 0 6px 16px rgba(180, 83, 9, 0.35) !important; }
-        .vip-photo-silver  { border: 2.5px solid #94a3b8 !important; box-shadow: 0 6px 16px rgba(100, 116, 139, 0.4) !important; }
-        .vip-photo-gold    { border: 2.5px solid #f59e0b !important; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.48) !important; }
-        .vip-photo-diamond { border: 2.5px solid #38bdf8 !important; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.55) !important; }
-        .vip-photo-royal   {
-          border: 3px solid #facc15 !important;
-          box-shadow: 0 0 0 2px rgba(190, 18, 60, 0.65), 0 8px 24px rgba(245, 158, 11, 0.55) !important;
-        }
-
-        /* ستايل كتابة الـ VIP الفخمة */
-        .vip-text-bronze  { color: #78350f !important; font-weight: 800 !important; }
-        .vip-text-silver  { color: #334155 !important; font-weight: 800 !important; }
-        .vip-text-gold    { color: #92400e !important; font-weight: 800 !important; }
-        .vip-text-diamond { color: #0369a1 !important; font-weight: 800 !important; }
-        .vip-text-royal   { color: #9a3412 !important; font-weight: 800 !important; text-shadow: 0 1px 2px rgba(251, 191, 36, 0.35); }
-
-        /* صندوق الأوسمة 3D في الملف الشخصي */
-        .vip-medals-panel {
-          background: linear-gradient(145deg, rgba(255, 251, 235, 0.92), rgba(241, 247, 254, 0.88));
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          border: 1px solid rgba(245, 158, 11, 0.45);
-          border-radius: 6px;
-          padding: 8px;
-          margin: 6px 0;
-          box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08), inset 0 1px 1px #ffffff;
-          text-align: center;
-        }
-
-        .vip-medals-title {
-          font-size: 11.5px;
-          font-weight: 900;
-          color: #b45309;
-          margin-bottom: 6px;
-        }
-
-        .vip-medal-chip {
-          display: inline-block;
-          vertical-align: middle;
-          border-radius: 6px;
-          padding: 5px 8px;
-          margin: 3px;
-          font-size: 10.5px;
-          font-weight: 900;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.65);
-          box-shadow: 0 3px 8px rgba(15, 23, 42, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-        }
-
-        .medal-bronze  { background: linear-gradient(135deg, #d97706, #92400e); }
-        .medal-silver  { background: linear-gradient(135deg, #94a3b8, #475569); }
-        .medal-gold    { background: linear-gradient(135deg, #f59e0b, #b45309); }
-        .medal-diamond { background: linear-gradient(135deg, #38bdf8, #1d4ed8); }
-        .medal-royal   { background: linear-gradient(135deg, #7c3aed, #be123c, #d97706); }
-        .medal-fire    { background: linear-gradient(135deg, #f97316, #dc2626); }
-
         .sodfa-report-overlay {
           position: fixed;
           top: 0;
@@ -2103,7 +1777,6 @@ const SodfaLayout = {
       document.head.appendChild(style);
     }
 
-    SodfaLayout.ensureOrangeSvgDefs();
     SodfaLayout.applyColorReplacementsToPage();
   },
 
@@ -2501,8 +2174,9 @@ const SodfaLayout = {
 
     const userName = this.escapeHtmlSafe(this.userProfile ? this.userProfile.name : "مشترك");
     const userRank = this.escapeHtmlSafe(this.isAdmin() ? ((this.userProfile && this.userProfile.rank) ? this.userProfile.rank : "مدير الموقع") : ((this.userProfile && this.userProfile.rank) ? this.userProfile.rank : "عضو"));
-    const userAvatar = (this.userProfile && this.userProfile.avatar) ? this.userProfile.avatar : "male.jpg";
-    const vipFrameCls = this.getVipFrameClass(this.userProfile);
+    const userAvatar = (this.userProfile && this.userProfile.avatar)
+      ? this.userProfile.avatar
+      : "male.jpg";
 
     let navStripHtml = "";
     for (let i = 0; i < this.navItems.length; i++) {
@@ -2517,6 +2191,7 @@ const SodfaLayout = {
 
     headerTarget.innerHTML = `
       <div class="app-header-shell" dir="rtl">
+        <!-- الصف العلوي: هوية الموقع يميناً + أزرار التحكم السريعة يساراً -->
         <div class="app-top-bar">
           <a href="index.html" class="app-brand-link">
             <div class="app-brand-emblem">
@@ -2549,16 +2224,16 @@ const SodfaLayout = {
           </div>
         </div>
 
+        <!-- بطاقة العضو المصغرة + أدوات الوصول السريع -->
         <div class="app-user-strip">
           <a href="profile.html" class="app-user-link">
-            <div class="app-avatar-wrap ${vipFrameCls}">
-              ${this.renderVipCrown(this.userProfile)}
+            <div class="app-avatar-wrap">
               <img src="${userAvatar}" class="app-avatar-img" alt="avatar">
               ${this.renderLevelBadge(this.userProfile ? this.userProfile.points : 0)}
               <span class="app-avatar-dot"></span>
             </div>
             <div class="app-user-meta">
-              <span class="app-user-title" style="${this.getCustomNameStyle(this.userProfile)}">${userName} ${this.renderVipBadge(this.userProfile)} ${this.renderOrangeBadge(this.userProfile ? this.userProfile.points : 0)}</span>
+              <span class="app-user-title" style="${this.getNameColorStyle(this.userProfile ? this.userProfile.points : 0)}">${userName} ${this.renderOrangeBadge(this.userProfile ? this.userProfile.points : 0)}</span>
               <span class="app-user-rank-tag">
                 <i class="fa-solid fa-crown" style="font-size: 9px;"></i> ${userRank}
               </span>
@@ -2581,6 +2256,7 @@ const SodfaLayout = {
           </div>
         </div>
 
+        <!-- شريط التنقل المرن -->
         <div class="app-nav-track" id="appNavTrackContainer">
           ${navStripHtml}
         </div>
@@ -2588,6 +2264,7 @@ const SodfaLayout = {
 
       <div id="sitePinnedAnnouncementHost" class="hidden"></div>
 
+      <!-- القائمة الجانبية (Drawer) -->
       <div class="drawer-overlay" id="sideDrawerOverlay">
         <div class="drawer-sidebar">
           <div class="drawer-header-table">
@@ -2611,9 +2288,6 @@ const SodfaLayout = {
                 <i class="fa-solid fa-shield-halved"></i> لوحة الإدارة الخاصة
               </a>
             ` : ''}
-            <a href="vip.html" class="drawer-item vip-drawer-btn ${this.activePage === 'vip' ? 'active' : ''}">
-              <i class="fa-solid fa-crown"></i> الحسابات الملكية والترقية
-            </a>
             <a href="index.html" class="drawer-item ${this.activePage === 'home' ? 'active' : ''}">
               <i class="fa-solid fa-house"></i> الرئيسية
             </a>
@@ -2654,10 +2328,12 @@ const SodfaLayout = {
               <i class="fa-solid fa-bell"></i> الإشعارات
             </a>
 
+            <!-- زر تثبيت التطبيق على الهاتف -->
             <button type="button" class="drawer-item ${this.deferredInstallPrompt ? '' : 'hidden'}" id="pwaInstallDrawerBtn" style="color: #059669;" onclick="SodfaLayout.triggerPwaInstall()">
               <i class="fa-solid fa-mobile-screen-button" style="color: #059669;"></i> تثبيت تطبيق صدفة حلوة
             </button>
 
+            <!-- زر فتح/إغلاق لوحة التحكم بالألوان السبعة -->
             <button type="button" class="drawer-item" id="toggleSevenColorStudioBtn">
               <i class="fa-solid fa-palette"></i> تغيير ألوان الموقع (7 ألوان)
             </button>
