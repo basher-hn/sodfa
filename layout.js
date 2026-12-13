@@ -143,7 +143,7 @@ const SodfaLayout = {
   renderVipCrown: function (userObj) {
     const t = this.getVipTierInfo(userObj);
     if (!t || t.key !== "royal") return "";
-    return `<span class="vip-avatar-star" title="حساب ملكي VIP"><i class="fa-solid fa-star"></i></span>`;
+    return `<span class="vip-avatar-star" title="حساب ملكي VIP"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><defs><linearGradient id="sodfaStarGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#facc15"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" fill="url(#sodfaStarGold)" stroke="#92400e" stroke-width="1.3" stroke-linejoin="round"/></svg></span>`;
   },
 
   getCustomNameStyle: function (userObj) {
@@ -835,12 +835,10 @@ const SodfaLayout = {
         .vip-frame-royal   { background: linear-gradient(135deg,#fde047,#e11d48,#7c3aed) !important; }
 
         .vip-avatar-star {
-          position: absolute; bottom: 2px; right: 3px; z-index: 9;
+          position: absolute; bottom: 3px; right: 3px; z-index: 9;
           display: inline-flex; align-items: center; justify-content: center;
-          color: #facc15 !important; -webkit-text-fill-color: #facc15 !important;
-          font-size: 13px; line-height: 1; pointer-events: none;
-          -webkit-text-stroke: 0.6px #92400e;
-          filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .85)) drop-shadow(0 0 5px rgba(250, 204, 21, .85));
+          width: 12px; height: 12px; line-height: 1; pointer-events: none;
+          filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .85)) drop-shadow(0 0 4px rgba(250, 204, 21, .9));
         }
         .vip-verified-badge {
           display: inline-flex; align-items: center; justify-content: center;
@@ -1297,4 +1295,4 @@ const SodfaLayout = {
 };
 
 window.SodfaLayout = SodfaLayout;
-export default SodfaLayout;
+export default SodfaLayout;.
