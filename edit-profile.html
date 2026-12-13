@@ -1,294 +1,116 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>صدفة حلوة - تعديل الملف الشخصي</title>
+  <meta name="theme-color" content="#D6EBF3">
+  <title>تعديل الملف الشخصي • صدفة حلوة</title>
   <style>
     .edit-cover-box {
-      position: relative;
-      width: 100%;
-      height: 155px;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 2px solid #ffffff;
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.22);
-      text-align: center;
-      margin-top: 8px;
+      position: relative; width: 100%; height: 135px; border-radius: 11px; overflow: hidden;
+      border: 1.5px solid var(--border); background: var(--btn-3d); margin-top: 6px;
+      display: grid; place-items: center;
+    }
+    .edit-cover-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cover-change-btn {
+      position: relative; z-index: 2; background: rgba(255, 255, 255, .92); color: var(--turquoise);
+      border: 1px solid #fff; border-radius: 9px; padding: 7px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, .2);
+    }
+    .cover-remove-btn {
+      position: absolute; top: 8px; left: 8px; z-index: 3; background: #e11d48; color: #fff;
+      border: 1px solid rgba(255, 255, 255, .7); border-radius: 7px; padding: 4px 8px; font-size: 10px; font-weight: 800; cursor: pointer;
     }
 
-    .edit-cover-preview {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .edit-av-wrap { position: relative; margin-top: -40px; text-align: center; z-index: 4; }
+    .edit-av-frame {
+      display: inline-block; width: 80px; height: 80px; border-radius: 14px; padding: 3px;
+      background: linear-gradient(135deg, var(--slate), var(--turquoise));
+      box-shadow: 0 6px 16px rgba(28, 53, 66, .25);
     }
+    .edit-av-img { width: 100%; height: 100%; border-radius: 11px; object-fit: cover; border: 2px solid #fff; display: block; background: #fff; }
 
-    .change-cover-overlay-btn {
-      position: absolute;
-      top: 38px;
-      left: 0;
-      right: 0;
-      width: 180px;
-      margin: 0 auto;
-      background: rgba(255, 255, 255, 0.94);
-      color: #0284c7;
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      border-radius: 6px;
-      padding: 8px;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
-    }
+    .field-lbl { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: var(--turquoise); margin: 10px 2px 4px; }
+    body.dark .field-lbl { color: #79ceff; }
 
-    .remove-cover-corner-btn {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 10.5px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.32);
-    }
+    .gender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; background: var(--glass); border: 1px solid var(--border); border-radius: 10px; }
+    .gender-pill { text-align: center; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; color: var(--muted); }
+    .gender-pill.active { background: var(--btn-3d); color: #fff; box-shadow: var(--btn-shadow); }
 
-    .edit-avatar-center-wrap {
-      position: relative;
-      margin-top: -46px;
-      text-align: center;
-    }
+    .emoji-strip { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .emoji-chip { padding: 3px 8px; background: var(--glass); border: 1px solid var(--border); border-radius: 7px; font-size: 14px; cursor: pointer; }
 
-    .edit-avatar-frame {
-      display: inline-block;
-      width: 88px;
-      height: 88px;
-      border-radius: 6px;
-      padding: 3px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28);
+    .vip-studio {
+      background: rgba(255, 251, 235, .65); border: 1px solid rgba(245, 158, 11, .5);
+      border-right: 4px solid #d97706; border-radius: 10px; padding: 10px; margin: 10px 0;
     }
-
-    .edit-avatar-img {
-      width: 100%;
-      height: 100%;
-      border-radius: 4px;
-      object-fit: cover;
-      display: block;
-      border: 2px solid #ffffff;
-      background: #ffffff;
-    }
-
-    .field-label-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: #0284c7;
-      margin: 8px 2px 4px 2px;
-      text-align: right;
-    }
-
-    .auto-detect-mini-btn {
-      display: inline-block;
-      padding: 4px 10px;
-      margin: 0;
-      border-radius: 6px;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0284c7;
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 10.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .gender-row-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      background: rgba(221, 234, 248, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 6px;
-      padding: 4px;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
-    }
-
-    .gender-row-cell {
-      display: table-cell;
-      padding: 2px;
-    }
-
-    .gender-toggle-pill {
-      display: block;
-      text-align: center;
-      padding: 8px 6px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      background: transparent;
-      color: #475569;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-    }
-
-    .gender-toggle-pill.active {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.65);
-      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-    }
-
-    .bio-emoji-strip {
-      margin: 6px 0;
-      text-align: right;
-    }
-
-    .bio-emoji-chip {
-      display: inline-block;
-      padding: 4px 8px;
-      margin: 2px;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 6px;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    /* ===== استوديو التخصيص الملكي والمميز 3D الزجاجي ===== */
-    .vip-studio-card {
-      background: linear-gradient(145deg, rgba(255, 251, 235, 0.96), rgba(241, 247, 254, 0.9));
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      border-right: 4px solid #d97706;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 8px 0;
-      box-shadow: 0 8px 20px rgba(180, 83, 9, 0.12), inset 0 1px 1px #ffffff;
-    }
-
-    .vip-color-row {
-      margin: 6px 0;
-      text-align: right;
-    }
-
-    .vip-swatch-btn {
-      display: inline-block;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      margin: 2px;
-      cursor: pointer;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
-      vertical-align: middle;
-    }
-
-    .vip-swatch-btn.active-swatch {
-      border: 2px solid #0f172a;
-      box-shadow: 0 0 0 2px #f59e0b;
-    }
+    body.dark .vip-studio { background: rgba(180, 83, 9, .15); }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 8px; }
+    .swatch-btn { width: 25px; height: 25px; border-radius: 7px; cursor: pointer; border: 1.5px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,.18); display: grid; place-items: center; font-size: 11px; }
+    .swatch-btn.active { border: 2px solid var(--text); box-shadow: 0 0 0 2px #f59e0b; }
   </style>
 </head>
 <body>
-
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
     <div id="editProfileWrapper" class="hidden">
       <div class="glass-box">
-        <div class="section-heading">
-          <i class="fa-solid fa-pen-to-square"></i> تعديل الملف الشخصي
-        </div>
+        <div class="section-heading"><i class="fa-solid fa-pen-to-square"></i> تعديل الملف الشخصي</div>
 
         <div class="edit-cover-box">
           <img id="editCoverPreview" src="" alt="غلاف" class="edit-cover-preview hidden">
-          <button type="button" id="removeCoverBtn" class="remove-cover-corner-btn hidden" onclick="removeCoverPhoto()">
-            <i class="fa-solid fa-trash"></i> إزالة الغلاف
-          </button>
+          <button type="button" id="removeCoverBtn" class="cover-remove-btn hidden" onclick="removeCoverPhoto()"><i class="fa-solid fa-trash"></i> إزالة</button>
           <input type="file" id="coverFileInput" accept="image/*" class="hidden" onchange="previewSelectedCover()">
-          <button type="button" class="change-cover-overlay-btn" onclick="document.getElementById('coverFileInput').click()">
-            <i class="fa-solid fa-camera"></i> تغيير صورة الغلاف
-          </button>
+          <button type="button" class="cover-change-btn" onclick="document.getElementById('coverFileInput').click()"><i class="fa-solid fa-camera"></i> تغيير الغلاف</button>
         </div>
 
-        <div class="edit-avatar-center-wrap">
-          <div class="edit-avatar-frame" id="editAvatarFrame">
-            <img id="editAvatarPreview" src="male.jpg" alt="صورة شخصية" class="edit-avatar-img">
+        <div class="edit-av-wrap">
+          <div class="edit-av-frame" id="editAvatarFrame">
+            <img id="editAvatarPreview" src="male.jpg" alt="صورة شخصية" class="edit-av-img">
           </div>
-          <div style="margin-top: 8px;">
+          <div style="margin-top:6px;">
             <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="previewSelectedAvatar()">
-            <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('avatarFileInput').click()">
-              <i class="fa-solid fa-camera"></i> تغيير الصورة الشخصية
-            </button>
+            <button type="button" class="btn-3d btn-soft" onclick="document.getElementById('avatarFileInput').click()"><i class="fa-solid fa-camera"></i> تغيير الصورة الشخصية</button>
           </div>
         </div>
 
-        <div class="field-label-title">الاسم المستعار</div>
-        <div class="input-group-table">
-          <div class="input-icon-cell"><i class="fa-solid fa-user-pen"></i></div>
-          <div class="input-field-cell">
-            <input type="text" id="editNameInput" class="clean-input" placeholder="اكتب اسمك المستعار">
-          </div>
+        <div class="field-lbl"><span>الاسم المستعار</span></div>
+        <input type="text" id="editNameInput" class="glass-input" placeholder="اكتب اسمك المستعار">
+
+        <div class="field-lbl">
+          <span>الدولة</span>
+          <button type="button" class="btn-3d btn-soft" style="padding:3px 8px;font-size:10px;margin:0;" onclick="detectUserCountryAuto(true)"><i class="fa-solid fa-location-crosshairs"></i> كشف تلقائي</button>
+        </div>
+        <input type="text" id="editCityInput" class="glass-input" placeholder="مثال: العراق">
+
+        <div class="field-lbl"><span>الجنس</span></div>
+        <div class="gender-grid">
+          <div id="editGenderMale" class="gender-pill active" onclick="setEditGender('ذكر')"><i class="fa-solid fa-mars"></i> ذكر</div>
+          <div id="editGenderFemale" class="gender-pill" onclick="setEditGender('أنثى')"><i class="fa-solid fa-venus"></i> أنثى</div>
         </div>
 
-        <div class="field-label-title clearfix">
-          <span style="float: right; padding-top: 3px;">الدولة (تلقائية أو قابلة للتعديل)</span>
-          <button type="button" class="auto-detect-mini-btn" style="float: left;" onclick="detectUserCountryAuto(true)">
-            <i class="fa-solid fa-location-crosshairs"></i> كشف تلقائي
-          </button>
-        </div>
-        <div class="input-group-table">
-          <div class="input-icon-cell" id="editCityFlagIcon">🇮🇶</div>
-          <div class="input-field-cell">
-            <input type="text" id="editCityInput" class="clean-input" placeholder="يتم تحديد الدولة تلقائياً..." oninput="updateLiveFlagPreview()">
-          </div>
-        </div>
-
-        <div class="field-label-title">الجنس</div>
-        <div class="gender-row-table">
-          <div class="gender-row-cell">
-            <div id="editGenderMale" class="gender-toggle-pill active" onclick="setEditGender('ذكر')">
-              <i class="fa-solid fa-mars"></i> ذكر
-            </div>
-          </div>
-          <div class="gender-row-cell">
-            <div id="editGenderFemale" class="gender-toggle-pill" onclick="setEditGender('أنثى')">
-              <i class="fa-solid fa-venus"></i> أنثى
-            </div>
-          </div>
-        </div>
-
-        <div class="field-label-title">نبذة عني</div>
+        <div class="field-lbl"><span>نبذة عني</span></div>
         <textarea id="editBioInput" class="glass-textarea" placeholder="اكتب نبذة قصيرة عنك..."></textarea>
-        <div class="bio-emoji-strip">
-          <span class="bio-emoji-chip" onclick="appendBioEmoji('🌹')">🌹</span>
-          <span class="bio-emoji-chip" onclick="appendBioEmoji('✨')">✨</span>
-          <span class="bio-emoji-chip" onclick="appendBioEmoji('❤️')">❤️</span>
-          <span class="bio-emoji-chip" onclick="appendBioEmoji('🕊️')">🕊️</span>
-          <span class="bio-emoji-chip" onclick="appendBioEmoji('🌸')">🌸</span>
-          <span class="bio-emoji-chip" onclick="appendBioEmoji('😊')">😊</span>
+        <div class="emoji-strip">
+          <span class="emoji-chip" onclick="appendBioEmoji('🌹')">🌹</span>
+          <span class="emoji-chip" onclick="appendBioEmoji('✨')">✨</span>
+          <span class="emoji-chip" onclick="appendBioEmoji('❤️')">❤️</span>
+          <span class="emoji-chip" onclick="appendBioEmoji('🕊️')">🕊️</span>
+          <span class="emoji-chip" onclick="appendBioEmoji('🌸')">🌸</span>
+          <span class="emoji-chip" onclick="appendBioEmoji('😊')">😊</span>
         </div>
 
-        <!-- استوديو تخصيص الحساب الملكي والمميز -->
-        <div id="vipCustomizationStudio" class="vip-studio-card hidden">
-          <div class="section-heading" style="color:#b45309; border-bottom-color:rgba(217,119,6,0.25);">
-            <i class="fa-solid fa-crown" style="color:#d97706;"></i> تخصيص ملفك الملكي والمميز
-          </div>
+        <!-- استوديو تخصيص الحسابات الملكية VIP -->
+        <div id="vipCustomizationStudio" class="vip-studio hidden">
+          <div class="section-heading" style="color:#d97706;"><i class="fa-solid fa-crown"></i> تخصيص ملفك الملكي والمميز (VIP)</div>
 
           <div id="royalOnlyFields" class="hidden">
-            <div class="field-label-title" style="color:#7c3aed;">اللقب الملكي الخاص بملفك</div>
-            <input type="text" id="editRoyalTitleInput" class="glass-input" style="border-radius:6px;" maxlength="45" placeholder="مثال: أمير الكلمة / سيدة الذوق...">
+            <div class="field-lbl" style="color:#9333ea;"><span>اللقب الملكي الخاص</span></div>
+            <input type="text" id="editRoyalTitleInput" class="glass-input" maxlength="45" placeholder="مثال: أمير الكلمة / سيدة الذوق...">
 
-            <div class="field-label-title" style="color:#7c3aed;">ثيم بطاقة بروفايلك الملكي</div>
-            <select id="editProfileThemeSelect" class="glass-input" style="border-radius:6px; font-weight:800;">
+            <div class="field-lbl" style="color:#9333ea;"><span>ثيم بطاقة بروفايلك الملكي</span></div>
+            <select id="editProfileThemeSelect" class="glass-input">
               <option value="">الذهبي الملكي الافتراضي 👑</option>
               <option value="theme-royal-ruby">الياقوتي الملكي 🌹</option>
               <option value="theme-royal-emerald">الزمردي الملكي 🌿</option>
@@ -296,41 +118,25 @@
             </select>
           </div>
 
-          <div class="field-label-title">لون اسمك في الموقع</div>
-          <div class="vip-color-row" id="vipNameColorSwatches"></div>
+          <div class="field-lbl"><span>لون اسمك في الموقع</span></div>
+          <div class="swatch-row" id="vipNameColorSwatches"></div>
 
-          <div class="field-label-title">لون فقاعة دردشتك وتعليقاتك</div>
-          <div class="vip-color-row" id="vipBubbleColorSwatches"></div>
+          <div class="field-lbl"><span>لون فقاعة دردشتك وتعليقاتك</span></div>
+          <div class="swatch-row" id="vipBubbleColorSwatches"></div>
         </div>
 
         <div id="editStatusBanner" class="status-banner hidden"></div>
 
-        <div style="text-align: center; margin-top: 10px;">
-          <button type="button" id="saveProfileBtn" class="btn-3d" style="padding: 10px 22px; font-size: 13px;" onclick="saveProfileChanges()">
-            <i class="fa-solid fa-circle-check"></i> حفظ التغييرات
-          </button>
-          <a href="profile.html" class="btn-3d btn-soft" style="padding: 10px 16px;">
-            <i class="fa-solid fa-arrow-left"></i> رجوع للملف
-          </a>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+          <button type="button" id="saveProfileBtn" class="btn-3d" style="margin:0;" onclick="saveProfileChanges()"><i class="fa-solid fa-circle-check"></i> حفظ التغييرات</button>
+          <a href="profile.html" class="btn-3d btn-soft" style="margin:0;"><i class="fa-solid fa-arrow-left"></i> رجوع للملف</a>
         </div>
       </div>
 
       <div class="glass-box">
-        <div class="section-heading">
-          <i class="fa-solid fa-shield-halved"></i> بيانات الحساب والأمان
-        </div>
-        <div class="field-label-title">البريد الإلكتروني المسجل</div>
-        <div class="input-group-table">
-          <div class="input-icon-cell"><i class="fa-solid fa-envelope"></i></div>
-          <div class="input-field-cell">
-            <input type="text" id="accountEmailReadonly" class="clean-input" readonly style="color: #64748b;">
-          </div>
-        </div>
-        <div style="text-align: left; margin-top: 8px;">
-          <button type="button" id="resetPassBtn" class="btn-3d btn-soft" onclick="sendAccountPasswordReset()">
-            <i class="fa-solid fa-key"></i> إرسال رابط تغيير كلمة المرور
-          </button>
-        </div>
+        <div class="section-heading"><i class="fa-solid fa-shield-halved"></i> بيانات الحساب والأمان</div>
+        <input type="text" id="accountEmailReadonly" class="glass-input" readonly style="opacity:.75;">
+        <button type="button" id="resetPassBtn" class="btn-3d btn-soft btn-full" onclick="sendAccountPasswordReset()"><i class="fa-solid fa-key"></i> إرسال رابط تغيير كلمة المرور</button>
       </div>
     </div>
 
@@ -340,113 +146,10 @@
   <script type="module">
     import SodfaLayout from "./layout.js";
 
-    let currentGender = "ذكر";
-    let newAvatarFile = null;
-    let newCoverFile = null;
-    let existingAvatarUrl = "male.jpg";
-    let existingCoverUrl = "";
-    let currentVipData = null;
-    let pickedNameColor = "";
-    let pickedBubbleColor = "";
-
-    const VIP_COLOR_PALETTE = [
-      "", "#0284c7", "#7c3aed", "#be123c", "#059669",
-      "#d97706", "#ec4899", "#2563eb", "#0f172a"
-    ];
-
-    const COUNTRY_BY_CODE = {
-      "IQ": { name: "العراق", flag: "🇮🇶" },
-      "EG": { name: "مصر", flag: "🇪🇬" },
-      "SA": { name: "السعودية", flag: "🇸🇦" },
-      "JO": { name: "الأردن", flag: "🇯🇴" },
-      "AE": { name: "الإمارات", flag: "🇦🇪" },
-      "KW": { name: "الكويت", flag: "🇰🇼" },
-      "LB": { name: "لبنان", flag: "🇱🇧" },
-      "PS": { name: "فلسطين", flag: "🇵🇸" },
-      "QA": { name: "قطر", flag: "🇶🇦" },
-      "BH": { name: "البحرين", flag: "🇧🇭" },
-      "OM": { name: "عمان", flag: "🇴🇲" },
-      "YE": { name: "اليمن", flag: "🇾🇪" },
-      "SY": { name: "سوريا", flag: "🇸🇾" },
-      "MA": { name: "المغرب", flag: "🇲🇦" },
-      "DZ": { name: "الجزائر", flag: "🇩🇿" },
-      "TN": { name: "تونس", flag: "🇹🇳" },
-      "LY": { name: "ليبيا", flag: "🇱🇾" },
-      "SD": { name: "السودان", flag: "🇸🇩" },
-      "TR": { name: "تركيا", flag: "🇹🇷" },
-      "US": { name: "أمريكا", flag: "🇺🇸" },
-      "GB": { name: "بريطانيا", flag: "🇬🇧" },
-      "DE": { name: "ألمانيا", flag: "🇩🇪" },
-      "FR": { name: "فرنسا", flag: "🇫🇷" },
-      "CA": { name: "كندا", flag: "🇨🇦" }
-    };
-
-    function codeToFlag(code) {
-      const cc = String(code || "").toUpperCase().trim();
-      if (cc.length !== 2) return "🌍";
-      return String.fromCodePoint(127397 + cc.charCodeAt(0)) + String.fromCodePoint(127397 + cc.charCodeAt(1));
-    }
-
-    function detectFlagForCountryName(text) {
-      const clean = String(text || "").trim();
-      for (const code in COUNTRY_BY_CODE) {
-        const item = COUNTRY_BY_CODE[code];
-        if (clean.indexOf(item.name) !== -1 || clean.toUpperCase() === code) {
-          return item.flag;
-        }
-      }
-      return "🌍";
-    }
-
-    window.updateLiveFlagPreview = () => {
-      const val = document.getElementById("editCityInput").value;
-      document.getElementById("editCityFlagIcon").innerText = detectFlagForCountryName(val);
-    };
-
-    window.detectUserCountryAuto = async (forceRefresh) => {
-      const cityInput = document.getElementById("editCityInput");
-      const flagEl = document.getElementById("editCityFlagIcon");
-      const cacheKey = "sodfa_auto_country_v1";
-
-      if (!forceRefresh) {
-        try {
-          const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
-          if (cached && cached.name && (Date.now() - (cached.ts || 0) < 86400000)) {
-            cityInput.value = cached.name;
-            flagEl.innerText = cached.flag || "🌍";
-            return;
-          }
-        } catch (e) {}
-      }
-
-      try {
-        const res = await fetch("https://ipwho.is/");
-        const data = await res.json();
-        if (data && data.success && data.country_code) {
-          const code = String(data.country_code).toUpperCase();
-          const mapped = COUNTRY_BY_CODE[code];
-          const countryName = mapped ? mapped.name : (data.country || "العراق");
-          const countryFlag = mapped ? mapped.flag : codeToFlag(code);
-
-          cityInput.value = countryName;
-          flagEl.innerText = countryFlag;
-
-          try {
-            localStorage.setItem(cacheKey, JSON.stringify({
-              name: countryName,
-              flag: countryFlag,
-              ts: Date.now()
-            }));
-          } catch (e) {}
-          if (forceRefresh) SodfaLayout.showToast("تم تحديد دولتك تلقائياً: " + countryName);
-        }
-      } catch (e) {
-        if (!cityInput.value.trim()) {
-          cityInput.value = "العراق";
-          flagEl.innerText = "🇮🇶";
-        }
-      }
-    };
+    let currentGender = "ذكر", newAvatarFile = null, newCoverFile = null;
+    let existingAvatarUrl = "male.jpg", existingCoverUrl = "";
+    let currentVipData = null, pickedNameColor = "", pickedBubbleColor = "";
+    const PALETTE = ["", "#0284c7", "#7c3aed", "#be123c", "#059669", "#d97706", "#ec4899", "#2563eb", "#0f172a"];
 
     SodfaLayout.init({
       pageType: "app",
@@ -454,278 +157,137 @@
       onReady: (profile) => {
         document.getElementById("editProfileWrapper").classList.remove("hidden");
         populateCurrentProfile(profile || {});
-        if (!profile || !profile.city) {
-          detectUserCountryAuto(false);
-        }
       }
     });
 
     function renderVipColorSwatches() {
-      const nameBox = document.getElementById("vipNameColorSwatches");
-      const bubbleBox = document.getElementById("vipBubbleColorSwatches");
-      if (!nameBox || !bubbleBox) return;
-
-      let nHtml = `<span class="vip-swatch-btn ${!pickedNameColor ? "active-swatch" : ""}" style="background:#e2e8f0; color:#0f172a; font-size:9px; line-height:22px; text-align:center;" title="تلقائي" onclick="selectVipNameColor('')">↺</span>`;
-      let bHtml = `<span class="vip-swatch-btn ${!pickedBubbleColor ? "active-swatch" : ""}" style="background:#e2e8f0; color:#0f172a; font-size:9px; line-height:22px; text-align:center;" title="تلقائي" onclick="selectVipBubbleColor('')">↺</span>`;
-
-      for (let i = 1; i < VIP_COLOR_PALETTE.length; i++) {
-        const c = VIP_COLOR_PALETTE[i];
-        nHtml += `<span class="vip-swatch-btn ${pickedNameColor === c ? "active-swatch" : ""}" style="background:${c};" title="${c}" onclick="selectVipNameColor('${c}')"></span>`;
-        bHtml += `<span class="vip-swatch-btn ${pickedBubbleColor === c ? "active-swatch" : ""}" style="background:${c};" title="${c}" onclick="selectVipBubbleColor('${c}')"></span>`;
-      }
-
-      nameBox.innerHTML = nHtml;
-      bubbleBox.innerHTML = bHtml;
+      const nBox = document.getElementById("vipNameColorSwatches"), bBox = document.getElementById("vipBubbleColorSwatches");
+      nBox.innerHTML = PALETTE.map((c) => `<span class="swatch-btn ${pickedNameColor === c ? "active" : ""}" style="background:${c || '#e2e8f0'};color:#0f172a;" onclick="selectVipNameColor('${c}')">${c ? "" : "↺"}</span>`).join("");
+      bBox.innerHTML = PALETTE.map((c) => `<span class="swatch-btn ${pickedBubbleColor === c ? "active" : ""}" style="background:${c || '#e2e8f0'};color:#0f172a;" onclick="selectVipBubbleColor('${c}')">${c ? "" : "↺"}</span>`).join("");
     }
-
-    window.selectVipNameColor = (hex) => {
-      pickedNameColor = hex;
-      renderVipColorSwatches();
-    };
-
-    window.selectVipBubbleColor = (hex) => {
-      pickedBubbleColor = hex;
-      renderVipColorSwatches();
-    };
+    window.selectVipNameColor = (c) => { pickedNameColor = c; renderVipColorSwatches(); };
+    window.selectVipBubbleColor = (c) => { pickedBubbleColor = c; renderVipColorSwatches(); };
 
     function populateCurrentProfile(p) {
       currentGender = p.gender || "ذكر";
-      const defaultAvatar = currentGender === "أنثى" ? "female.jpg" : "male.jpg";
-      existingAvatarUrl = (p.avatar && String(p.avatar).trim()) ? String(p.avatar).trim() : defaultAvatar;
-      existingCoverUrl = (p.coverUrl && String(p.coverUrl).trim()) ? String(p.coverUrl).trim() : "";
+      const defAv = currentGender === "أنثى" ? "female.jpg" : "male.jpg";
+      existingAvatarUrl = (p.avatar && String(p.avatar).trim()) ? p.avatar : defAv;
+      existingCoverUrl = (p.coverUrl && String(p.coverUrl).trim()) ? p.coverUrl : "";
 
-      const avatarFrame = document.getElementById("editAvatarFrame");
-      if (avatarFrame) {
-        avatarFrame.className = "edit-avatar-frame " + SodfaLayout.getVipFrameClass(p);
-      }
-
-      const avatarImg = document.getElementById("editAvatarPreview");
-      avatarImg.onerror = () => {
-        avatarImg.onerror = null;
-        avatarImg.src = defaultAvatar;
-      };
-      avatarImg.src = existingAvatarUrl;
-
-      const covImg = document.getElementById("editCoverPreview");
-      const remBtn = document.getElementById("removeCoverBtn");
+      document.getElementById("editAvatarFrame").className = "edit-av-frame " + SodfaLayout.getVipFrameClass(p);
+      document.getElementById("editAvatarPreview").src = existingAvatarUrl;
       if (existingCoverUrl) {
-        covImg.onerror = () => {
-          covImg.onerror = null;
-          covImg.classList.add("hidden");
-          remBtn.classList.add("hidden");
-        };
-        covImg.src = existingCoverUrl;
-        covImg.classList.remove("hidden");
-        remBtn.classList.remove("hidden");
-      } else {
-        covImg.classList.add("hidden");
-        remBtn.classList.add("hidden");
+        document.getElementById("editCoverPreview").src = existingCoverUrl;
+        document.getElementById("editCoverPreview").classList.remove("hidden");
+        document.getElementById("removeCoverBtn").classList.remove("hidden");
       }
 
-      const cityVal = p.city || "";
       document.getElementById("editNameInput").value = p.name || "";
-      document.getElementById("editCityInput").value = cityVal;
-      document.getElementById("editCityFlagIcon").innerText = cityVal ? detectFlagForCountryName(cityVal) : "🇮🇶";
+      document.getElementById("editCityInput").value = p.city || "العراق";
       document.getElementById("editBioInput").value = p.bio || "";
       document.getElementById("accountEmailReadonly").value = p.email || (SodfaLayout.currentUser && SodfaLayout.currentUser.email) || "";
       setEditGender(currentGender);
 
       currentVipData = SodfaLayout.getUserVip(p);
-      const studioCard = document.getElementById("vipCustomizationStudio");
-      const royalFields = document.getElementById("royalOnlyFields");
-
+      const studio = document.getElementById("vipCustomizationStudio"), royalF = document.getElementById("royalOnlyFields");
       if (currentVipData && ["silver", "gold", "diamond", "royal"].includes(currentVipData.tier)) {
-        studioCard.classList.remove("hidden");
+        studio.classList.remove("hidden");
         pickedNameColor = currentVipData.customNameColor || "";
         pickedBubbleColor = currentVipData.customBubbleColor || "";
-
         if (currentVipData.tier === "royal") {
-          royalFields.classList.remove("hidden");
+          royalF.classList.remove("hidden");
           document.getElementById("editRoyalTitleInput").value = currentVipData.royalTitle || "";
           document.getElementById("editProfileThemeSelect").value = currentVipData.profileTheme || "";
-        } else {
-          royalFields.classList.add("hidden");
         }
         renderVipColorSwatches();
-      } else {
-        studioCard.classList.add("hidden");
       }
     }
 
-    window.appendBioEmoji = (emoji) => {
-      const bioEl = document.getElementById("editBioInput");
-      if (bioEl) {
-        bioEl.value += emoji;
-        bioEl.focus();
-      }
-    };
-
-    window.setEditGender = (gender) => {
-      currentGender = gender;
-      document.getElementById("editGenderMale").classList.toggle("active", gender === "ذكر");
-      document.getElementById("editGenderFemale").classList.toggle("active", gender === "أنثى");
-
-      if (!newAvatarFile && (existingAvatarUrl === "male.jpg" || existingAvatarUrl === "female.jpg" || !existingAvatarUrl)) {
-        existingAvatarUrl = gender === "أنثى" ? "female.jpg" : "male.jpg";
+    window.appendBioEmoji = (em) => { document.getElementById("editBioInput").value += em; };
+    window.setEditGender = (g) => {
+      currentGender = g;
+      document.getElementById("editGenderMale").classList.toggle("active", g === "ذكر");
+      document.getElementById("editGenderFemale").classList.toggle("active", g === "أنثى");
+      if (!newAvatarFile && (existingAvatarUrl === "male.jpg" || existingAvatarUrl === "female.jpg")) {
+        existingAvatarUrl = g === "أنثى" ? "female.jpg" : "male.jpg";
         document.getElementById("editAvatarPreview").src = existingAvatarUrl;
       }
     };
 
+    window.detectUserCountryAuto = async () => {
+      try {
+        const res = await fetch("https://ipwho.is/");
+        const d = await res.json();
+        if (d && d.success && d.country) {
+          document.getElementById("editCityInput").value = d.country_code === "IQ" ? "العراق" : d.country;
+          SodfaLayout.showToast("تم تحديد الدولة ✓");
+        }
+      } catch (e) {}
+    };
+
     window.previewSelectedAvatar = () => {
-      const input = document.getElementById("avatarFileInput");
-      const file = input.files[0];
-      if (!file) return;
-      if (!file.type.startsWith("image/")) {
-        SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
-        input.value = "";
-        return;
-      }
-      if (file.size > 15 * 1024 * 1024) {
-        SodfaLayout.showToast("حجم الصورة كبير جداً (الحد الأقصى 15MB)");
-        input.value = "";
-        return;
-      }
-      newAvatarFile = file;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        document.getElementById("editAvatarPreview").src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+      const f = document.getElementById("avatarFileInput").files[0];
+      if (!f || !f.type.startsWith("image/")) return;
+      newAvatarFile = f;
+      const r = new FileReader();
+      r.onload = (e) => { document.getElementById("editAvatarPreview").src = e.target.result; };
+      r.readAsDataURL(f);
     };
 
     window.previewSelectedCover = () => {
-      const input = document.getElementById("coverFileInput");
-      const file = input.files[0];
-      if (!file) return;
-      if (!file.type.startsWith("image/")) {
-        SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
-        input.value = "";
-        return;
-      }
-      if (file.size > 15 * 1024 * 1024) {
-        SodfaLayout.showToast("حجم صورة الغلاف كبير جداً (الحد الأقصى 15MB)");
-        input.value = "";
-        return;
-      }
-      newCoverFile = file;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const covImg = document.getElementById("editCoverPreview");
-        covImg.src = e.target.result;
-        covImg.classList.remove("hidden");
+      const f = document.getElementById("coverFileInput").files[0];
+      if (!f || !f.type.startsWith("image/")) return;
+      newCoverFile = f;
+      const r = new FileReader();
+      r.onload = (e) => {
+        document.getElementById("editCoverPreview").src = e.target.result;
+        document.getElementById("editCoverPreview").classList.remove("hidden");
         document.getElementById("removeCoverBtn").classList.remove("hidden");
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(f);
     };
 
     window.removeCoverPhoto = () => {
-      newCoverFile = null;
-      existingCoverUrl = "";
+      newCoverFile = null; existingCoverUrl = "";
       document.getElementById("coverFileInput").value = "";
-      document.getElementById("editCoverPreview").src = "";
       document.getElementById("editCoverPreview").classList.add("hidden");
       document.getElementById("removeCoverBtn").classList.add("hidden");
     };
 
     window.saveProfileChanges = async () => {
       const newName = document.getElementById("editNameInput").value.trim();
-      let newCity = document.getElementById("editCityInput").value.trim();
-      if (!newCity) {
-        await detectUserCountryAuto(false);
-        newCity = document.getElementById("editCityInput").value.trim() || "العراق";
-      }
+      const newCity = document.getElementById("editCityInput").value.trim() || "العراق";
       const newBio = document.getElementById("editBioInput").value.trim();
-      const statusEl = document.getElementById("editStatusBanner");
-      const saveBtn = document.getElementById("saveProfileBtn");
+      const statusEl = document.getElementById("editStatusBanner"), btn = document.getElementById("saveProfileBtn");
+      if (!newName) { statusEl.innerText = "يرجى إدخال الاسم المستعار"; statusEl.classList.remove("hidden"); return; }
 
-      if (!newName) {
-        statusEl.innerText = "يرجى إدخال الاسم المستعار قبل الحفظ";
-        statusEl.classList.remove("hidden");
-        return;
-      }
-
-      if (!SodfaLayout.currentUser || !SodfaLayout.currentUser.uid) {
-        statusEl.innerText = "تعذر التحقق من الجلسة، يرجى إعادة تسجيل الدخول";
-        statusEl.classList.remove("hidden");
-        return;
-      }
-
-      saveBtn.disabled = true;
-      statusEl.innerText = "جاري رفع الصور ومزامنة التعديلات في جميع صفحات الموقع...";
-      statusEl.classList.remove("hidden");
-
+      btn.disabled = true; statusEl.innerText = "جاري الحفظ..."; statusEl.classList.remove("hidden");
       try {
-        let finalAvatar = existingAvatarUrl;
-        let finalCover = existingCoverUrl;
-
-        if (newAvatarFile) {
-          const uploadedAvatar = await SodfaLayout.uploadToImgBB(newAvatarFile);
-          if (!uploadedAvatar || !String(uploadedAvatar).startsWith("http")) {
-            throw new Error("لم يتم استلام رابط صحيح للصورة الشخصية من منصة رفع الصور");
-          }
-          finalAvatar = String(uploadedAvatar).trim();
-        }
-
-        if (newCoverFile) {
-          const uploadedCover = await SodfaLayout.uploadToImgBB(newCoverFile);
-          if (!uploadedCover || !String(uploadedCover).startsWith("http")) {
-            throw new Error("لم يتم استلام رابط صحيح لصورة الغلاف من منصة رفع الصور");
-          }
-          finalCover = String(uploadedCover).trim();
-        }
-
-        const extraFields = {
-          city: newCity,
-          gender: currentGender,
-          bio: newBio,
-          coverUrl: finalCover
-        };
-
+        let finalAv = newAvatarFile ? await SodfaLayout.uploadToImgBB(newAvatarFile) : existingAvatarUrl;
+        let finalCov = newCoverFile ? await SodfaLayout.uploadToImgBB(newCoverFile) : existingCoverUrl;
+        const extra = { city: newCity, gender: currentGender, bio: newBio, coverUrl: finalCov };
         if (currentVipData && currentVipData.active) {
-          const updatedVip = {
-            ...currentVipData,
-            customNameColor: pickedNameColor,
-            customBubbleColor: pickedBubbleColor
-          };
+          extra.vip = { ...currentVipData, customNameColor: pickedNameColor, customBubbleColor: pickedBubbleColor };
           if (currentVipData.tier === "royal") {
-            updatedVip.royalTitle = (document.getElementById("editRoyalTitleInput").value || "").trim();
-            updatedVip.profileTheme = document.getElementById("editProfileThemeSelect").value || "";
+            extra.vip.royalTitle = document.getElementById("editRoyalTitleInput").value.trim();
+            extra.vip.profileTheme = document.getElementById("editProfileThemeSelect").value;
           }
-          extraFields.vip = updatedVip;
         }
-
-        const uid = SodfaLayout.currentUser.uid;
-        await SodfaLayout.syncUserEverywhere(uid, newName, finalAvatar, extraFields);
-
-        existingAvatarUrl = finalAvatar;
-        existingCoverUrl = finalCover;
-        newAvatarFile = null;
-        newCoverFile = null;
-
-        statusEl.innerText = "تم حفظ التغييرات ومزامنة ملفك الشخصي بنجاح ✓";
+        await SodfaLayout.syncUserEverywhere(SodfaLayout.currentUser.uid, newName, finalAv, extra);
         SodfaLayout.showToast("تم حفظ التعديلات بنجاح ✓");
-        setTimeout(() => {
-          window.location.replace("profile.html");
-        }, 900);
+        setTimeout(() => window.location.replace("profile.html"), 750);
       } catch (err) {
-        saveBtn.disabled = false;
-        statusEl.innerText = "حدث خطأ أثناء الحفظ: " + (err && err.message ? err.message : "خطأ غير معروف");
+        btn.disabled = false; statusEl.innerText = "خطأ أثناء الحفظ: " + err.message;
       }
     };
 
     window.sendAccountPasswordReset = async () => {
       const email = (SodfaLayout.currentUser && SodfaLayout.currentUser.email) || "";
       if (!email) return;
-      const btn = document.getElementById("resetPassBtn");
-      btn.disabled = true;
       try {
         await SodfaLayout.authHelpers.sendPasswordResetEmail(SodfaLayout.auth, email);
-        SodfaLayout.showToast("تم إرسال رابط تغيير كلمة المرور إلى بريدك الإلكتروني ✓");
-      } catch (e) {
-        SodfaLayout.showToast("تعذر إرسال الرابط: " + e.message);
-      } finally {
-        btn.disabled = false;
-      }
+        SodfaLayout.showToast("تم إرسال رابط تغيير كلمة المرور ✓");
+      } catch (e) { SodfaLayout.showToast("تعذر الإرسال"); }
     };
   </script>
 </body>
