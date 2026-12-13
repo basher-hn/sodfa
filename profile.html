@@ -23,144 +23,102 @@
       text-align: right;
     }
 
-    /* ===== تدرج تصاميم البروفايل للرتب الـ VIP الخمسة (من البرونزي إلى الملكي الفخم) ===== */
-    /* 1. البرونزي (Bronze) */
-    .profile-hero-card.vip-prof-bronze {
-      background: linear-gradient(155deg, rgba(255, 251, 235, 0.97) 0%, rgba(254, 215, 170, 0.42) 100%);
-      border: 1.5px solid rgba(180, 83, 9, 0.55);
-      box-shadow: 0 12px 26px rgba(180, 83, 9, 0.14), inset 0 2px 2px #ffffff;
-    }
-    .vip-prof-bronze .profile-cover-frame { border-color: rgba(217, 119, 6, 0.65); }
-    .vip-prof-bronze .prof-level-fill { background: linear-gradient(90deg, #f59e0b 0%, #92400e 100%); }
-
-    /* 2. الفضي (Silver) */
-    .profile-hero-card.vip-prof-silver {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(226, 232, 240, 0.72) 55%, rgba(241, 245, 249, 0.95) 100%);
-      border: 1.5px solid rgba(100, 116, 139, 0.65);
-      box-shadow: 0 12px 28px rgba(71, 85, 105, 0.16), inset 0 2px 3px #ffffff;
-    }
-    .vip-prof-silver .profile-cover-frame { border-color: #cbd5e1; }
-    .vip-prof-silver .prof-level-fill { background: linear-gradient(90deg, #94a3b8 0%, #475569 100%); }
-
-    /* 3. الذهبي (Gold) */
-    .profile-hero-card.vip-prof-gold {
-      background: linear-gradient(155deg, rgba(255, 253, 235, 0.98) 0%, rgba(254, 240, 138, 0.48) 55%, rgba(255, 251, 235, 0.95) 100%);
-      border: 1.5px solid rgba(234, 179, 8, 0.8);
-      box-shadow: 0 14px 30px rgba(202, 138, 4, 0.2), 0 0 14px rgba(250, 204, 21, 0.22), inset 0 2px 3px #ffffff;
-    }
-    .vip-prof-gold .profile-cover-frame { border-color: #facc15; box-shadow: 0 8px 18px rgba(202, 138, 4, 0.25); }
-    .vip-prof-gold .prof-level-fill { background: linear-gradient(90deg, #fde047 0%, #d97706 100%); }
-    .vip-prof-gold .profile-bio-text, .vip-prof-gold .prof-level-card { border-color: rgba(234, 179, 8, 0.35); }
-
-    /* 4. الماسي (Diamond) */
-    .profile-hero-card.vip-prof-diamond {
-      background: linear-gradient(155deg, rgba(240, 249, 255, 0.99) 0%, rgba(186, 230, 253, 0.55) 48%, rgba(237, 233, 254, 0.94) 100%);
-      border: 1.5px solid rgba(56, 189, 248, 0.88);
-      box-shadow: 0 14px 32px rgba(2, 132, 199, 0.22), 0 0 18px rgba(56, 189, 248, 0.28), inset 0 2px 3px #ffffff;
-    }
-    .vip-prof-diamond .profile-cover-frame { border-color: #7dd3fc; background: linear-gradient(145deg, #0284c7 0%, #2563eb 55%, #7c3aed 100%); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28); }
-    .vip-prof-diamond .prof-level-fill { background: linear-gradient(90deg, #38bdf8 0%, #2563eb 55%, #9333ea 100%); }
-    .vip-prof-diamond .profile-avatar-box { width: 86px; height: 86px; }
-    .vip-prof-diamond .profile-bio-text, .vip-prof-diamond .prof-level-card { border-color: rgba(56, 189, 248, 0.42); background: rgba(255, 255, 255, 0.88); }
-
-    /* 5. الملكي VIP (Royal — أفخم بروفايل بالموقع) */
-    .profile-hero-card.vip-prof-royal,
+    /* ===== بصمة البروفايل الملكي الفخم (مختلف كلياً عن الباقين) ===== */
     .profile-hero-card.royal-profile-card {
-      background: linear-gradient(155deg, rgba(255, 252, 230, 0.99) 0%, rgba(254, 240, 138, 0.52) 40%, rgba(252, 231, 243, 0.72) 72%, rgba(237, 233, 254, 0.96) 100%);
-      border: 2px solid rgba(245, 158, 11, 0.92);
+      background: linear-gradient(155deg, #13111c 0%, #24132e 52%, #1a1523 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.85);
       box-shadow:
-        0 16px 36px rgba(180, 83, 9, 0.26),
-        0 0 24px rgba(245, 158, 11, 0.32),
-        inset 0 2px 3px #ffffff;
+        0 16px 36px rgba(15, 23, 42, 0.42),
+        0 0 22px rgba(245, 158, 11, 0.32),
+        inset 0 1px 2px rgba(254, 240, 138, 0.3);
+      color: #fef3c7;
     }
 
     .profile-hero-card.theme-royal-ruby {
-      background: linear-gradient(155deg, rgba(255, 241, 242, 0.99) 0%, rgba(254, 205, 211, 0.62) 52%, rgba(255, 251, 235, 0.95) 100%);
-      border-color: rgba(225, 29, 72, 0.78);
+      background: linear-gradient(155deg, #1f0c14 0%, #3b0f22 52%, #1a0c12 100%);
+      border-color: rgba(251, 113, 133, 0.85);
     }
 
     .profile-hero-card.theme-royal-emerald {
-      background: linear-gradient(155deg, rgba(236, 253, 245, 0.99) 0%, rgba(167, 243, 208, 0.58) 52%, rgba(255, 251, 235, 0.95) 100%);
-      border-color: rgba(5, 150, 105, 0.78);
+      background: linear-gradient(155deg, #071e19 0%, #0d362c 52%, #071a15 100%);
+      border-color: rgba(52, 211, 153, 0.85);
     }
 
     .profile-hero-card.theme-royal-sapphire {
-      background: linear-gradient(155deg, rgba(239, 246, 255, 0.99) 0%, rgba(191, 219, 254, 0.6) 52%, rgba(237, 233, 254, 0.95) 100%);
-      border-color: rgba(37, 99, 235, 0.78);
+      background: linear-gradient(155deg, #0b1429 0%, #172a54 52%, #0a1224 100%);
+      border-color: rgba(56, 189, 248, 0.85);
     }
 
-    .vip-prof-royal .profile-cover-frame { border: 2px solid #facc15; background: linear-gradient(145deg, #581c87 0%, #be123c 55%, #d97706 100%); box-shadow: 0 10px 22px rgba(190, 18, 60, 0.28); }
-    .vip-prof-royal .profile-avatar-box { width: 90px; height: 90px; margin-top: -6px; }
-    .vip-prof-royal .prof-level-fill { background: linear-gradient(90deg, #f59e0b 0%, #be123c 52%, #7c3aed 100%); }
-    .vip-prof-royal .profile-bio-text, .vip-prof-royal .prof-level-card { background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(245, 158, 11, 0.42); }
+    .royal-profile-card .profile-main-name { color: #fef08a; }
+    .royal-profile-card .profile-info-pill {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fef3c7;
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+    .royal-profile-card .profile-info-pill i { color: #facc15; }
+    .royal-profile-card .profile-bio-text {
+      background: rgba(15, 23, 42, 0.55);
+      color: #fef3c7;
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+    .royal-profile-card .prof-level-card {
+      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(250, 204, 21, 0.38);
+      color: #fef3c7;
+    }
+    .royal-profile-card .prof-level-sub { color: #fde68a; }
+    .royal-profile-card .orange-progress-card {
+      background: rgba(30, 20, 15, 0.68);
+      border-color: rgba(250, 204, 21, 0.5);
+    }
+    .royal-profile-card .orange-prog-stage,
+    .royal-profile-card .orange-prog-foot { color: #fde68a; }
+    .royal-profile-card .orange-prog-showcase {
+      background: rgba(15, 23, 42, 0.6);
+      border-color: rgba(250, 204, 21, 0.3);
+    }
+    .royal-profile-card .orange-rule-pill {
+      background: rgba(15, 23, 42, 0.65);
+      color: #fef3c7;
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+    .royal-profile-card .vip-medals-panel {
+      background: rgba(15, 23, 42, 0.58);
+      border-color: rgba(250, 204, 21, 0.5);
+    }
+    .royal-profile-card .vip-medals-title { color: #fde047; }
 
-    /* ===== شريط التاج العلوي المتدرج حسب الباقة ===== */
-    .vip-tier-ribbon {
-      border: 1px solid rgba(255, 255, 255, 0.65);
+    .royal-banner-ribbon {
+      background: linear-gradient(90deg, #7c3aed 0%, #be123c 50%, #d97706 100%);
+      color: #fef08a;
+      border: 1px solid rgba(254, 240, 138, 0.7);
       border-radius: 6px;
       padding: 8px;
       margin: 0 0 8px 0;
       font-size: 12px;
       font-weight: 900;
       text-align: center;
-      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      letter-spacing: 0.4px;
+      box-shadow: 0 5px 14px rgba(190, 18, 60, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
     }
-
-    .ribbon-bronze  { background: linear-gradient(90deg, #b45309 0%, #d97706 50%, #92400e 100%); color: #fef3c7; }
-    .ribbon-silver  { background: linear-gradient(90deg, #475569 0%, #94a3b8 50%, #475569 100%); color: #ffffff; }
-    .ribbon-gold    { background: linear-gradient(90deg, #b45309 0%, #facc15 50%, #ca8a04 100%); color: #1e293b; }
-    .ribbon-diamond { background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 50%, #7c3aed 100%); color: #ffffff; }
-    .ribbon-royal   {
-      background: linear-gradient(90deg, #581c87 0%, #be123c 45%, #d97706 75%, #581c87 100%);
-      background-size: 220% auto;
-      animation: sodfaFireName 3s linear infinite;
-      color: #fef08a;
-      font-size: 12.5px;
-      box-shadow: 0 6px 18px rgba(190, 18, 60, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.6);
-    }
-
-    /* ===== شريط بطاقة مزايا VIP المختصرة داخل البروفايل ===== */
-    .vip-showcase-strip {
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(245, 158, 11, 0.42);
-      border-radius: 6px;
-      padding: 6px;
-      margin: 6px 0;
-      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07), inset 0 1px 1px #ffffff;
-    }
-
-    .vip-showcase-table { display: table; width: 100%; table-layout: fixed; text-align: center; }
-    .vip-showcase-cell { display: table-cell; padding: 2px; vertical-align: middle; }
-
-    .vip-mini-gem {
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      border: 1px solid rgba(2, 132, 199, 0.16);
-      border-radius: 6px;
-      padding: 6px 4px;
-      margin: 0 2px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-    }
-
-    .vip-gem-val { font-size: 11px; font-weight: 900; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .vip-gem-lbl { font-size: 9.5px; font-weight: 800; color: #64748b; margin-top: 2px; }
 
     .royal-custom-title-pill {
       display: inline-block;
-      background: linear-gradient(135deg, #fef08a 0%, #fde68a 100%);
-      color: #7c2d12;
-      border: 1px solid rgba(217, 119, 6, 0.55);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(190, 18, 60, 0.28));
+      color: #fef08a;
+      border: 1px solid rgba(250, 204, 21, 0.65);
       border-radius: 6px;
-      padding: 3px 8px;
-      margin: 4px 0 2px 0;
+      padding: 3px 12px;
+      margin: 4px 0;
       font-size: 11px;
       font-weight: 900;
-      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.18), inset 0 1px 0 #ffffff;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.22);
     }
 
     .profile-cover-frame {
       position: relative;
       width: 100%;
-      height: 150px;
+      height: 145px;
       border-radius: 6px;
       overflow: hidden;
       border: 2px solid #ffffff;
@@ -169,8 +127,8 @@
     }
 
     .royal-profile-card .profile-cover-frame {
-      border-color: rgba(250, 204, 21, 0.9);
-      background: linear-gradient(145deg, #7c3aed 0%, #be123c 55%, #d97706 100%);
+      border-color: rgba(250, 204, 21, 0.92);
+      background: linear-gradient(145deg, #581c87 0%, #9f1239 55%, #b45309 100%);
     }
 
     .profile-cover-img {
@@ -185,8 +143,8 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 48px;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.42), transparent);
+      height: 52px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.55), transparent);
       pointer-events: none;
     }
 
@@ -204,22 +162,24 @@
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
     }
 
+    /* ===== تخطيط الهوية الوسطي المرتب 100% بدون خربطة ===== */
     .profile-identity-row {
       position: relative;
-      padding: 4px 6px 2px 6px;
-      margin-top: -44px;
+      padding: 0 6px 6px 6px;
+      margin-top: -46px;
+      text-align: center;
     }
 
     .profile-avatar-box {
       position: relative;
-      float: right;
-      width: 84px;
-      height: 84px;
+      display: inline-block;
+      width: 88px;
+      height: 88px;
       border-radius: 6px;
       padding: 3px;
-      margin-left: 12px;
+      margin: 0 auto 6px auto;
       background: linear-gradient(135deg, #38bdf8, #818cf8);
-      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
     }
 
     .profile-avatar-img {
@@ -246,21 +206,27 @@
     }
 
     .profile-details-box {
-      padding-top: 48px;
-      text-align: right;
-      overflow: hidden;
+      padding-top: 2px;
+      text-align: center;
     }
 
     .profile-main-name {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 900;
       color: #0f172a;
-      margin-bottom: 4px;
-      line-height: 1.35;
+      margin: 2px 0 4px 0;
+      line-height: 1.4;
+    }
+
+    .profile-orange-line {
+      margin: 4px 0 6px 0;
+      text-align: center;
     }
 
     .profile-meta-pills {
-      line-height: 1.85;
+      margin-top: 6px;
+      line-height: 1.9;
+      text-align: center;
     }
 
     .profile-rank-pill {
@@ -269,9 +235,9 @@
       color: #0284c7;
       border: 1px solid rgba(2, 132, 199, 0.24);
       border-radius: 6px;
-      padding: 2px 9px;
+      padding: 3px 10px;
       margin: 2px;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
     }
 
@@ -286,9 +252,9 @@
       color: #334155;
       border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 6px;
-      padding: 2px 9px;
+      padding: 3px 10px;
       margin: 2px;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
     }
@@ -729,7 +695,9 @@
 
     <div id="profilePageWrapper" class="hidden">
       <div class="profile-hero-card" id="profileHeroCard">
-        <div id="vipTierRibbon" class="vip-tier-ribbon hidden"></div>
+        <div id="royalProfileRibbon" class="royal-banner-ribbon hidden">
+          <i class="fa-solid fa-crown"></i> الجناح الملكي الخاص • VIP
+        </div>
 
         <div class="profile-cover-frame" id="profileCoverFrame">
           <img id="profileCoverImg" src="" alt="صورة الغلاف" class="profile-cover-img hidden">
@@ -750,6 +718,7 @@
           <div class="profile-details-box">
             <div class="profile-main-name" id="profileDisplayName">المشترك</div>
             <div id="profileRoyalTitleSlot" class="hidden"></div>
+            <div id="profileOrangeLineSlot" class="profile-orange-line"></div>
             <div class="profile-meta-pills">
               <span class="profile-rank-pill" id="profileRankBadge">
                 <i class="fa-solid fa-crown"></i> عضو
@@ -760,30 +729,6 @@
               <span class="profile-info-pill" id="profileGenderBadge">
                 <i class="fa-solid fa-mars"></i> ذكر
               </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- شريط معلومات العضوية VIP -->
-        <div id="vipShowcaseStrip" class="vip-showcase-strip hidden">
-          <div class="vip-showcase-table">
-            <div class="vip-showcase-cell">
-              <div class="vip-mini-gem">
-                <div class="vip-gem-val" id="vipTierVal">👑 ملكي</div>
-                <div class="vip-gem-lbl">فئة العضوية</div>
-              </div>
-            </div>
-            <div class="vip-showcase-cell">
-              <div class="vip-mini-gem">
-                <div class="vip-gem-val" id="vipMedalsVal">0 وسام</div>
-                <div class="vip-gem-lbl">الأوسمة</div>
-              </div>
-            </div>
-            <div class="vip-showcase-cell">
-              <div class="vip-mini-gem">
-                <div class="vip-gem-val" id="vipExpiryVal">دائم ♾️</div>
-                <div class="vip-gem-lbl">الصلاحية</div>
-              </div>
             </div>
           </div>
         </div>
@@ -805,6 +750,9 @@
           </div>
           <div class="prof-level-sub" id="profLevelSub">جاري حساب المستوى...</div>
         </div>
+
+        <!-- بطاقة تقدم نظام البرتقال والأشياف 3D -->
+        <div id="profileOrangeProgressSlot"></div>
 
         <div class="profile-bio-text" id="profileBioText">
           أهلاً بكم في ملفي الشخصي على موقع صدفة حلوة
@@ -1083,53 +1031,19 @@
 
         const pts = Number(viewedProfile.points) || 0;
         const vipObj = SodfaLayout.getUserVip(viewedProfile);
-        const tierInfo = SodfaLayout.getVipTierInfo(viewedProfile);
-        const activeTier = vipObj ? vipObj.tier : "";
+        const isRoyal = !!(vipObj && vipObj.tier === "royal");
 
         const heroCard = document.getElementById("profileHeroCard");
         heroCard.className = "profile-hero-card";
-        if (activeTier) {
-          heroCard.classList.add("vip-prof-" + activeTier);
-          if (activeTier === "royal") {
-            heroCard.classList.add("royal-profile-card");
-            if (vipObj.profileTheme && /^theme-royal-[a-z]+$/.test(vipObj.profileTheme)) {
-              heroCard.classList.add(vipObj.profileTheme);
-            }
+        if (isRoyal) {
+          heroCard.classList.add("royal-profile-card");
+          if (vipObj.profileTheme && /^theme-royal-[a-z]+$/.test(vipObj.profileTheme)) {
+            heroCard.classList.add(vipObj.profileTheme);
           }
         }
 
-        const ribbonTexts = {
-          bronze:  "🥉 العضوية البرونزية المميزة • صدفة حلوة",
-          silver:  "🥈 العضوية الفضية اللامعة • صدفة حلوة",
-          gold:    "🥇 العضوية الذهبية الفاخرة • VIP",
-          diamond: "💎 العضوية الماسية المتألقة • VIP",
-          royal:   "👑 الجناح الملكي الخاص • ROYAL VIP 👑"
-        };
-
-        const ribbon = document.getElementById("vipTierRibbon");
-        if (ribbon) {
-          if (activeTier && ribbonTexts[activeTier]) {
-            ribbon.className = "vip-tier-ribbon ribbon-" + activeTier;
-            ribbon.innerHTML = ribbonTexts[activeTier];
-          } else {
-            ribbon.className = "vip-tier-ribbon hidden";
-            ribbon.innerHTML = "";
-          }
-        }
-
-        const showcaseStrip = document.getElementById("vipShowcaseStrip");
-        if (showcaseStrip) {
-          showcaseStrip.classList.toggle("hidden", !activeTier);
-          if (activeTier && tierInfo) {
-            const medalsCount = Array.isArray(vipObj.medals) ? vipObj.medals.length : 0;
-            const expLabel = vipObj.expiresAt
-              ? new Date(Number(vipObj.expiresAt)).toLocaleDateString("ar-IQ", { day: "numeric", month: "short" })
-              : "دائم ♾️";
-            document.getElementById("vipTierVal").innerText = `${tierInfo.icon} ${tierInfo.name}`;
-            document.getElementById("vipMedalsVal").innerText = `${medalsCount} وسام`;
-            document.getElementById("vipExpiryVal").innerText = expLabel;
-          }
-        }
+        const ribbon = document.getElementById("royalProfileRibbon");
+        if (ribbon) ribbon.classList.toggle("hidden", !isRoyal);
 
         const avatarBox = document.getElementById("profileAvatarBox");
         avatarBox.className = "profile-avatar-box " + SodfaLayout.getVipFrameClass(viewedProfile);
@@ -1138,14 +1052,20 @@
         if (crownSlot) crownSlot.innerHTML = SodfaLayout.renderVipCrown(viewedProfile);
 
         const nameEl = document.getElementById("profileDisplayName");
-        nameEl.innerHTML = `${escapeHtmlSafe(viewedProfile.name || "مشترك")} ${SodfaLayout.renderVipBadge(viewedProfile)} ${SodfaLayout.renderOrangeBadge(pts)}`;
-        nameEl.setAttribute("style", SodfaLayout.getCustomNameStyle(viewedProfile) || "");
+        nameEl.innerHTML = `<span style="${SodfaLayout.getCustomNameStyle(viewedProfile) || ""}">${escapeHtmlSafe(viewedProfile.name || "مشترك")}</span> ${SodfaLayout.renderVipBadge(viewedProfile)}`;
+
+        const orangeLineSlot = document.getElementById("profileOrangeLineSlot");
+        if (orangeLineSlot) {
+          const oBadge = SodfaLayout.renderOrangeBadge(pts);
+          orangeLineSlot.innerHTML = oBadge;
+          orangeLineSlot.classList.toggle("hidden", !oBadge);
+        }
 
         const royalTitleSlot = document.getElementById("profileRoyalTitleSlot");
         if (royalTitleSlot) {
-          if ((activeTier === "royal" || activeTier === "diamond") && vipObj.royalTitle) {
+          if (isRoyal && vipObj.royalTitle) {
             royalTitleSlot.className = "royal-custom-title-pill";
-            royalTitleSlot.innerHTML = `<i class="fa-solid ${activeTier === 'royal' ? 'fa-crown' : 'fa-gem'}" style="margin-left:3px;"></i> ${escapeHtmlSafe(vipObj.royalTitle)}`;
+            royalTitleSlot.innerHTML = `<i class="fa-solid fa-crown" style="margin-left:3px;"></i> ${escapeHtmlSafe(vipObj.royalTitle)}`;
           } else {
             royalTitleSlot.className = "hidden";
             royalTitleSlot.innerHTML = "";
@@ -1160,6 +1080,9 @@
         const lvlInfo = SodfaLayout.getLevelInfo(pts);
         const lvlSlot = document.getElementById("profileLevelBadgeSlot");
         if (lvlSlot) lvlSlot.innerHTML = SodfaLayout.renderLevelBadge(pts);
+
+        const orangeSlot = document.getElementById("profileOrangeProgressSlot");
+        if (orangeSlot) orangeSlot.innerHTML = SodfaLayout.renderOrangeSummaryBox(pts);
 
         const lvlTitle = document.getElementById("profLevelTitle");
         if (lvlTitle) lvlTitle.innerHTML = `<i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> المستوى Lv.${lvlInfo.level}`;
@@ -1378,8 +1301,9 @@
     function buildProfPostImagesHtml(p) {
       const imgs = getPostImagesList(p);
       if (!imgs.length) return "";
+      const vipPhotoCls = SodfaLayout.getVipPhotoClass(viewedProfile);
       if (imgs.length === 1) {
-        return `<img src="${escapeHtmlSafe(imgs[0])}" class="prof-post-img" onclick="toggleProfileImgZoom(this)" onerror="this.style.display='none'" alt="صورة" loading="lazy">`;
+        return `<img src="${escapeHtmlSafe(imgs[0])}" class="prof-post-img ${vipPhotoCls}" onclick="toggleProfileImgZoom(this)" onerror="this.style.display='none'" alt="صورة" loading="lazy">`;
       }
       let html = "";
       let startIdx = 0;
@@ -1434,8 +1358,10 @@
           const commentsCount = p.comments ? Object.keys(p.comments).length : 0;
           const canDelete = (p.authorUid === myUid) || canModerate;
 
+          const vipPostCardCls = SodfaLayout.getVipBubbleClass(viewedProfile);
+          const vipPostTextCls = SodfaLayout.getVipTextClass(viewedProfile);
           html += `
-            <div class="prof-post-card">
+            <div class="prof-post-card ${vipPostCardCls}">
               <div class="clearfix" style="margin-bottom: 6px; border-bottom: 1px dashed rgba(2,132,199,0.18); padding-bottom: 5px;">
                 <span style="float:right; font-size:10px; color:#64748b; font-weight:700;">
                   <i class="fa-regular fa-clock" style="color:#0284c7;"></i> ${SodfaLayout.formatTime(p.timestamp)}
@@ -1447,7 +1373,7 @@
                 ` : ""}
               </div>
 
-              ${p.text ? `<div style="font-size:13px; font-weight:600; line-height:1.65; color:${p.textColor || '#0f172a'}; white-space:pre-wrap;">${escapeHtmlSafe(p.text)}</div>` : ""}
+              ${p.text ? `<div class="${vipPostTextCls}" style="font-size:13px; font-weight:600; line-height:1.65; color:${p.textColor || '#0f172a'}; white-space:pre-wrap;">${escapeHtmlSafe(p.text)}</div>` : ""}
               ${buildProfPostImagesHtml(p)}
 
               <div class="prof-post-footer-table">
@@ -1524,7 +1450,7 @@
             const likesCount = g.likes ? Object.keys(g.likes).length : 0;
             return `
               <a href="upload-photo.html?id=${g.id}" class="prof-photo-card">
-                <img src="${escapeHtmlSafe(g.imageUrl)}" class="prof-photo-thumb" onerror="this.src='male.jpg'" alt="صورة" loading="lazy">
+                <img src="${escapeHtmlSafe(g.imageUrl)}" class="prof-photo-thumb ${SodfaLayout.getVipPhotoClass(viewedProfile)}" onerror="this.src='male.jpg'" alt="صورة" loading="lazy">
                 <div class="prof-photo-title">${escapeHtmlSafe(g.title || "صورة")}</div>
                 <div class="prof-photo-meta">
                   <i class="fa-solid fa-heart" style="color:#e11d48;"></i> ${likesCount}

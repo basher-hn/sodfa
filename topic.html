@@ -497,9 +497,9 @@
             <div class="clear"></div>
           </div>
 
-          <div class="t3d-content-well" style="color:${t.textColor || '#2c3e50'};">
+          <div class="t3d-content-well ${SodfaLayout.getVipTextClass(liveU)}" style="color:${t.textColor || '#2c3e50'};">
             ${parseBBCode(tBody)}
-            ${t.imageUrl ? `<img src="${t.imageUrl}" onclick="toggleTopicImgZoom(this)" title="اضغط للتكبير" />` : ""}
+            ${t.imageUrl ? `<img src="${t.imageUrl}" class="${SodfaLayout.getVipPhotoClass(liveU)}" onclick="toggleTopicImgZoom(this)" title="اضغط للتكبير" />` : ""}
           </div>
 
           <div class="t3d-interact-table">
@@ -793,7 +793,7 @@
               <div class="clear"></div>
             </div>
 
-            <div class="t3d-content-well" style="color:${r.textColor || '#2c3e50'};">${parseBBCode(r.text)}</div>
+            <div class="t3d-content-well ${SodfaLayout.getVipTextClass(liveU)}" style="color:${r.textColor || '#2c3e50'};">${parseBBCode(r.text)}</div>
 
             <div class="t3d-interact-table">
               <div class="t3d-interact-cell">

@@ -858,8 +858,8 @@
                 </div>
               ` : ""}
 
-              ${m.text ? `<div class="c3d-msg-body" style="color:${m.textColor || '#0f172a'};">${safeTextHtml}</div>` : ""}
-              ${m.imageUrl ? `<img src="${m.imageUrl}" class="c3d-msg-photo" onclick="toggleChatImgZoom(this)" alt="صورة" loading="lazy" />` : ""}
+              ${m.text ? `<div class="c3d-msg-body ${SodfaLayout.getVipTextClass(liveU)}" style="color:${m.textColor || '#0f172a'};">${safeTextHtml}</div>` : ""}
+              ${m.imageUrl ? `<img src="${m.imageUrl}" class="c3d-msg-photo ${SodfaLayout.getVipPhotoClass(liveU)}" onclick="toggleChatImgZoom(this)" alt="صورة" loading="lazy" />` : ""}
 
               <div class="wa-msg-footer clearfix">
                 <span class="c3d-msg-time">

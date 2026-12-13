@@ -1310,17 +1310,18 @@
       }
     };
 
-    function buildPostImagesGridHtml(p) {
+    function buildPostImagesGridHtml(p, liveU) {
+      const vipPhotoCls = SodfaLayout.getVipPhotoClass(liveU);
       const imgs = getPostImagesList(p);
       if (!imgs.length) return "";
       if (imgs.length === 1) {
-        return `<img src="${imgs[0]}" class="post-media-img" onclick="togglePostImgZoom(this)" alt="صورة المنشور" loading="lazy">`;
+        return `<img src="${imgs[0]}" class="post-media-img ${vipPhotoCls}" onclick="togglePostImgZoom(this)" alt="صورة المنشور" loading="lazy">`;
       }
 
       let html = `<div class="post-gallery-grid">`;
       let startIndex = 0;
       if (imgs.length % 2 === 1) {
-        html += `<img src="${imgs[0]}" class="post-media-img" style="margin-bottom:4px;" onclick="togglePostImgZoom(this)" alt="صورة" loading="lazy">`;
+        html += `<img src="${imgs[0]}" class="post-media-img ${vipPhotoCls}" style="margin-bottom:4px;" onclick="togglePostImgZoom(this)" alt="صورة" loading="lazy">`;
         startIndex = 1;
       }
 
@@ -1331,10 +1332,10 @@
         html += `
           <div class="post-gallery-row">
             <div class="post-gallery-cell">
-              ${second ? `<img src="${second}" class="post-gallery-thumb" onclick="togglePostImgZoom(this)" alt="صورة" loading="lazy">` : ""}
+              ${second ? `<img src="${second}" class="post-gallery-thumb ${vipPhotoCls}" onclick="togglePostImgZoom(this)" alt="صورة" loading="lazy">` : ""}
             </div>
             <div class="post-gallery-cell">
-              <img src="${first}" class="post-gallery-thumb" onclick="togglePostImgZoom(this)" alt="صورة" loading="lazy">
+              <img src="${first}" class="post-gallery-thumb ${vipPhotoCls}" onclick="togglePostImgZoom(this)" alt="صورة" loading="lazy">
             </div>
           </div>
         `;
@@ -1421,8 +1422,8 @@
               </div>
             </div>
 
-            ${p.text ? `<div class="post-text-body" style="color:${p.textColor || '#0f172a'};">${escapeHtmlSafe(p.text)}</div>` : ""}
-            ${buildPostImagesGridHtml(p)}
+            ${p.text ? `<div class="post-text-body ${SodfaLayout.getVipTextClass(liveU)}" style="color:${p.textColor || '#0f172a'};">${escapeHtmlSafe(p.text)}</div>` : ""}
+            ${buildPostImagesGridHtml(p, liveU)}
 
             <div class="post-actions-table">
               <div class="post-action-cell">

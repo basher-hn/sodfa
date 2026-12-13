@@ -635,11 +635,11 @@
 
     const VIP_TIER_OPTIONS = [
       { key: "none",    label: "بدون باقة (إلغاء)" },
-      { key: "bronze",  label: "🥉 برونزي (+500 نقطة)" },
-      { key: "silver",  label: "🥈 فضي (+1,200 نقطة)" },
-      { key: "gold",    label: "🥇 ذهبي (+2,500 نقطة)" },
-      { key: "diamond", label: "💎 ماسي (+5,000 نقطة)" },
-      { key: "royal",   label: "👑 ملكي VIP (+10,000 نقطة)" }
+      { key: "bronze",  label: "🥉 برونزي (مدفوع)" },
+      { key: "silver",  label: "🥈 فضي (مدفوع)" },
+      { key: "gold",    label: "🥇 ذهبي (مدفوع)" },
+      { key: "diamond", label: "💎 ماسي (مدفوع)" },
+      { key: "royal",   label: "👑 ملكي VIP (مدفوع)" }
     ];
 
     const DURATION_OPTIONS = [
@@ -808,7 +808,12 @@
                 <div class="admin-user-sub">
                   <i class="fa-regular fa-envelope" style="margin-left:3px;"></i> ${escapeHtmlSafe(u.email || "بدون بريد")}
                   &nbsp;•&nbsp;
+                  <strong style="color:#0284c7;">Lv.${SodfaLayout.getLevelInfo(u.points).level}</strong>
+                  &nbsp;•&nbsp;
                   <strong style="color:#ea580c;"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> ${Number(u.points) || 0} نقطة</strong>
+                  <div style="margin-top:2px; color:#9a3412; font-size:10px; font-weight:800;">
+                    🍊 ${SodfaLayout.getOrangeLevel(u.points).stageName} (${SodfaLayout.getOrangeLevel(u.points).summaryText})
+                  </div>
                 </div>
               </div>
             </div>
@@ -819,7 +824,7 @@
                   <i class="fa-solid fa-star" style="color:#f59e0b; margin-left:3px;"></i> النقاط:
                 </div>
                 <div class="promote-select-cell">
-                  <input type="number" min="0" id="pointsInput_${u.uid}" class="rank-select" value="${Number(u.points) || 0}" placeholder="عدد النقاط">
+                  <input type="number" min="0" id="pointsInput_${u.uid}" class="rank-select" value="${Number(u.points) || 0}" placeholder="عدد النقاط" oninput="adminPreviewPoints('${u.uid}')">
                 </div>
                 <div class="promote-btn-cell">
                   <button type="button" class="admin-ctrl-btn ctrl-unban" onclick="adminUpdatePoints('${u.uid}', '${safeNameAttr}')">
@@ -827,22 +832,25 @@
                   </button>
                 </div>
               </div>
+              <div id="pointsPreview_${u.uid}" style="font-size:10px; font-weight:800; color:#475569; margin:4px 0 6px 0; padding:5px 8px; background:rgba(255,255,255,0.85); border:1px solid rgba(251,146,60,0.3); border-radius:6px; text-align:right;">
+                معاينة: <strong style="color:#0284c7;">Lv.${SodfaLayout.getLevelInfo(u.points).level}</strong> • ${SodfaLayout.getOrangeLevel(u.points).summaryText} ${SodfaLayout.renderOrangeBadge(u.points)}
+              </div>
 
               <!-- قسم الحساب الملكي والأوسمة (برونزي ← ملكي) -->
               <div class="vip-admin-box">
                 <div class="vip-admin-heading">
                   <i class="fa-solid fa-crown"></i> باقة الحساب والأوسمة (برونزي ← ملكي)
                 </div>
-                <div style="margin-bottom:6px;">
-                  <select id="vipTierSelect_${u.uid}" class="rank-select">${tierOptionsHtml}</select>
-                </div>
                 <div class="promote-row-table">
                   <div class="promote-select-cell" style="padding-right:0;">
+                    <select id="vipTierSelect_${u.uid}" class="rank-select">${tierOptionsHtml}</select>
+                  </div>
+                  <div class="promote-select-cell" style="width:94px;">
                     <select id="vipDurSelect_${u.uid}" class="rank-select">${durOptionsHtml}</select>
                   </div>
-                  <div class="promote-btn-cell" style="width:96px;">
+                  <div class="promote-btn-cell">
                     <button type="button" class="admin-ctrl-btn ctrl-royal" onclick="adminApplyVipPackage('${u.uid}', '${safeNameAttr}')">
-                      <i class="fa-solid fa-wand-magic-sparkles"></i> تفعيل الباقة
+                      <i class="fa-solid fa-wand-magic-sparkles"></i> تفعيل
                     </button>
                   </div>
                 </div>
@@ -937,12 +945,7 @@
         if (!tierInfo) return;
 
         const expiresAt = days > 0 ? (Date.now() + days * 86400000) : 0;
-        const currentPts = Number(targetUser.points) || 0;
-        const shouldAddBonus = prevVip.tier !== tierKey || !prevVip.active;
-        const nextPts = shouldAddBonus ? (currentPts + (tierInfo.bonusPoints || 0)) : currentPts;
-
         await update(ref(SodfaLayout.db, "users/" + uid), {
-          points: nextPts,
           vip: {
             active: true,
             tier: tierKey,
@@ -958,7 +961,7 @@
         await SodfaLayout.sendNotification(
           uid,
           "system",
-          `مبارك! تم تفعيل (${tierInfo.fullName}) ${tierInfo.icon} لحسابك` + (shouldAddBonus ? ` مع +${tierInfo.bonusPoints} نقطة` : ""),
+          `مبارك! تم تفعيل (${tierInfo.fullName}) ${tierInfo.icon} لحسابك بنجاح`,
           "profile.html"
         );
 
@@ -1229,6 +1232,16 @@
       await remove(ref(SodfaLayout.db, "siteSettings/announcement"));
       document.getElementById("pinnedAnnouncementInput").value = "";
       showToast("تم إخفاء الإعلان المثبت");
+    };
+
+    window.adminPreviewPoints = (uid) => {
+      const inp = document.getElementById(`pointsInput_${uid}`);
+      const prev = document.getElementById(`pointsPreview_${uid}`);
+      if (!inp || !prev) return;
+      const pts = Math.max(0, parseInt(inp.value, 10) || 0);
+      const lvl = SodfaLayout.getLevelInfo(pts).level;
+      const org = SodfaLayout.getOrangeLevel(pts);
+      prev.innerHTML = `معاينة: <strong style="color:#0284c7;">Lv.${lvl}</strong> • ${org.summaryText} ${SodfaLayout.renderOrangeBadge(pts)}`;
     };
 
     window.adminUpdatePoints = async (uid, name) => {

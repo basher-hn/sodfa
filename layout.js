@@ -88,50 +88,60 @@ const SodfaLayout = {
       name: "برونزي",
       fullName: "الحساب البرونزي",
       icon: "🥉",
-      bonusPoints: 500,
+      bonusPoints: 0,
       frameClass: "vip-frame-bronze",
       badgeClass: "vip-badge-bronze",
-      bubbleClass: "vip-bubble-bronze"
+      bubbleClass: "vip-bubble-bronze",
+      photoClass: "vip-photo-bronze",
+      textClass: "vip-text-bronze"
     },
     silver: {
       key: "silver",
       name: "فضي",
       fullName: "الحساب الفضي",
       icon: "🥈",
-      bonusPoints: 1200,
+      bonusPoints: 0,
       frameClass: "vip-frame-silver",
       badgeClass: "vip-badge-silver",
-      bubbleClass: "vip-bubble-silver"
+      bubbleClass: "vip-bubble-silver",
+      photoClass: "vip-photo-silver",
+      textClass: "vip-text-silver"
     },
     gold: {
       key: "gold",
       name: "ذهبي",
       fullName: "الحساب الذهبي",
       icon: "🥇",
-      bonusPoints: 2500,
+      bonusPoints: 0,
       frameClass: "vip-frame-gold",
       badgeClass: "vip-badge-gold",
-      bubbleClass: "vip-bubble-gold"
+      bubbleClass: "vip-bubble-gold",
+      photoClass: "vip-photo-gold",
+      textClass: "vip-text-gold"
     },
     diamond: {
       key: "diamond",
       name: "ماسي",
       fullName: "الحساب الماسي",
       icon: "💎",
-      bonusPoints: 5000,
+      bonusPoints: 0,
       frameClass: "vip-frame-diamond",
       badgeClass: "vip-badge-diamond",
-      bubbleClass: "vip-bubble-diamond"
+      bubbleClass: "vip-bubble-diamond",
+      photoClass: "vip-photo-diamond",
+      textClass: "vip-text-diamond"
     },
     royal: {
       key: "royal",
       name: "ملكي",
       fullName: "الحساب الملكي VIP",
       icon: "👑",
-      bonusPoints: 10000,
+      bonusPoints: 0,
       frameClass: "vip-frame-royal",
       badgeClass: "vip-badge-royal",
-      bubbleClass: "vip-bubble-royal"
+      bubbleClass: "vip-bubble-royal",
+      photoClass: "vip-photo-royal",
+      textClass: "vip-text-royal"
     }
   },
 
@@ -193,6 +203,16 @@ const SodfaLayout = {
     return t ? t.bubbleClass : "";
   },
 
+  getVipPhotoClass: function (userObj) {
+    const t = this.getVipTierInfo(userObj);
+    return t ? t.photoClass : "";
+  },
+
+  getVipTextClass: function (userObj) {
+    const t = this.getVipTierInfo(userObj);
+    return t ? t.textClass : "";
+  },
+
   renderVipBadge: function (userObj) {
     const t = this.getVipTierInfo(userObj);
     if (!t) return "";
@@ -201,11 +221,8 @@ const SodfaLayout = {
 
   renderVipCrown: function (userObj) {
     const t = this.getVipTierInfo(userObj);
-    if (!t) return "";
-    if (t.key === "royal") return `<span class="vip-avatar-crown vip-crown-royal" title="حساب ملكي VIP">👑</span>`;
-    if (t.key === "diamond") return `<span class="vip-avatar-crown vip-crown-diamond" title="حساب ماسي VIP">💎</span>`;
-    if (t.key === "gold") return `<span class="vip-avatar-crown vip-crown-gold" title="حساب ذهبي VIP">⭐</span>`;
-    return "";
+    if (!t || t.key !== "royal") return "";
+    return `<span class="vip-avatar-crown" title="حساب ملكي VIP">👑</span>`;
   },
 
   getCustomNameStyle: function (userObj) {
@@ -214,7 +231,13 @@ const SodfaLayout = {
       return `color: ${v.customNameColor} !important; font-weight: 900;`;
     }
     if (v && v.tier === "royal") {
-      return "background: linear-gradient(90deg, #d97706, #be123c, #7c3aed, #d97706); background-size: 240% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: sodfaFireName 2.2s linear infinite; font-weight: 900;";
+      return "background: linear-gradient(90deg, #ff4500, #ffd700, #ff0055, #ff8c00, #ffd700); background-size: 260% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: sodfaFireName 1.7s linear infinite; filter: drop-shadow(0 0 5px rgba(255, 115, 0, 0.72)); font-weight: 900;";
+    }
+    if (v && v.tier === "diamond") {
+      return "color: #0284c7 !important; text-shadow: 0 0 8px rgba(56, 189, 248, 0.55); font-weight: 900;";
+    }
+    if (v && v.tier === "gold") {
+      return "color: #b45309 !important; text-shadow: 0 0 6px rgba(245, 158, 11, 0.45); font-weight: 900;";
     }
     return this.getNameColorStyle(userObj ? userObj.points : 0);
   },
@@ -238,89 +261,230 @@ const SodfaLayout = {
     `;
   },
 
-  /* ===== نظام النقاط وشرائح برتقال مورانج المرتبط بالمستوى الأقصى Lv.100 ===== */
-  getOrangeLevel: function (points) {
-    const pts = Math.max(0, Number(points) || 0);
-    const lvlInfo = this.getLevelInfo(pts);
+  /* ===== نظام النقاط وأوسمة البرتقال المتطور (دقيق ومتكامل للجوال) ===== */
+  ORANGE_CONFIG: {
+    SLICE_PTS: 250,
+    SLICES_PER_ORANGE: 6,
+    ORANGE_PTS: 1500,
+    ORANGES_PER_TIER: 6,
+    V_TIER_PTS: 9000,
+    VIP_TIER_PTS: 18000
+  },
 
-    // قبل بلوغ المستوى الأقصى (Lv.1 إلى Lv.99):
-    // تتوزع الـ 35 شريحة (حتى 5 برتقالات + 5 شرائح) تدريجياً مع المستويات:
-    // من Lv.1 إلى Lv.15 سهلة وسريعة، ثم تصعد الصعوبة تدريجياً حتى Lv.100
-    if (!lvlInfo.isMax) {
-      const totalSlices = Math.min(35, Math.floor(((lvlInfo.level - 1) * 36) / 99));
-      const fullOranges = Math.floor(totalSlices / 6);
-      const slices = totalSlices % 6;
+  ensureOrangeSvgDefs: function () {
+    if (typeof document === "undefined" || !document.body) return;
+    if (document.getElementById("sodfa-orange-svg-defs")) return;
+    const svgNS = "http://www.w3.org/2000/svg";
+    const holder = document.createElement("div");
+    holder.id = "sodfa-orange-svg-defs";
+    holder.setAttribute("aria-hidden", "true");
+    holder.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;";
+    holder.innerHTML = `
+      <svg xmlns="${svgNS}" width="0" height="0" focusable="false">
+        <defs>
+          <linearGradient id="odSliceOuter" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffb703"/>
+            <stop offset="55%" stop-color="#fb8500"/>
+            <stop offset="100%" stop-color="#c2410c"/>
+          </linearGradient>
+          <radialGradient id="odSliceInner" cx="50%" cy="20%" r="80%">
+            <stop offset="0%" stop-color="#fffbeb"/>
+            <stop offset="45%" stop-color="#fdba74"/>
+            <stop offset="100%" stop-color="#f97316"/>
+          </radialGradient>
+          <radialGradient id="odFullSphere" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="32%" stop-color="#fb923c"/>
+            <stop offset="72%" stop-color="#ea580c"/>
+            <stop offset="100%" stop-color="#9a3412"/>
+          </radialGradient>
+          <radialGradient id="odVSphere" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="30%" stop-color="#ff8c00"/>
+            <stop offset="74%" stop-color="#e11d48"/>
+            <stop offset="100%" stop-color="#881337"/>
+          </radialGradient>
+          <radialGradient id="odVipSphere" cx="32%" cy="24%" r="75%">
+            <stop offset="0%" stop-color="#fffbeb"/>
+            <stop offset="28%" stop-color="#facc15"/>
+            <stop offset="65%" stop-color="#f97316"/>
+            <stop offset="100%" stop-color="#9a3412"/>
+          </radialGradient>
+          <linearGradient id="odVipGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="38%" stop-color="#f59e0b"/>
+            <stop offset="68%" stop-color="#fffbeb"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+          <linearGradient id="odLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4ade80"/>
+            <stop offset="100%" stop-color="#15803d"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    `;
+    document.body.appendChild(holder);
+  },
+
+  getOrangeLevel: function (points) {
+    const cfg = this.ORANGE_CONFIG;
+    const pts = Math.max(0, Math.floor(Number(points) || 0));
+    const SLICE_PTS = cfg.SLICE_PTS;           // 250 نقطة لكل شيف
+    const ORANGE_PTS = cfg.ORANGE_PTS;         // 1500 نقطة = 6 أشياف = برتقالة كاملة
+    const V_TIER_PTS = cfg.V_TIER_PTS;         // 9000 نقطة = 6 برتقالات = برتقالة V
+    const VIP_TIER_PTS = cfg.VIP_TIER_PTS;     // 18000 نقطة = برتقالة V + 6 برتقالات = برتقالة VIP
+    const CYCLE_PTS = ORANGE_PTS * cfg.ORANGES_PER_TIER; // 9000 نقطة لكل مرحلة
+
+    if (pts < SLICE_PTS) {
       return {
         points: pts,
-        fullOranges,
-        vipOranges: 0,
-        slices,
-        isVipOrange: false
+        stage: "none",
+        stageName: "قبل أول شيف",
+        summaryText: "0 أشياف",
+        fullOranges: 0,
+        extraOranges: 0,
+        slices: 0,
+        vipCycles: 0,
+        isVOrange: false,
+        isVipOrange: false,
+        nextSliceRemaining: SLICE_PTS - pts,
+        nextOrangeRemaining: ORANGE_PTS - pts,
+        nextStageName: "أول شيف برتقال",
+        nextStageRemaining: SLICE_PTS - pts,
+        stageProgressPct: Math.min(100, Math.round((pts / SLICE_PTS) * 100))
       };
     }
 
-    // عند بلوغ المستوى الأقصى (Lv.100 = 1,563,885 نقطة):
-    // تتحول البرتقالة السادسة إلى أول برتقالة VIP (V)
-    // وبعدها تبدأ دورة جديدة بجانبها: شرائح (1 إلى 5) ← برتقالات كاملة (1 إلى 5) ← والسادسة تصير برتقالة VIP ثانية وهكذا
-    const extraPts = Math.max(0, pts - lvlInfo.levelStartPts);
-    const extraSliceCost = 5000; // كل 5,000 نقطة إضافية = شريحة ← 30,000 برتقالة ← 180,000 برتقالة VIP جديدة
-    const extraTotalSlices = Math.floor(extraPts / extraSliceCost);
-    const extraFullOranges = Math.floor(extraTotalSlices / 6);
-    const vipOranges = 1 + Math.floor(extraFullOranges / 6);
-    const fullOranges = extraFullOranges % 6;
-    const slices = extraTotalSlices % 6;
+    if (pts < V_TIER_PTS) {
+      const fullOranges = Math.floor(pts / ORANGE_PTS); // 0 إلى 5
+      const rem = pts % ORANGE_PTS;
+      const slices = Math.floor(rem / SLICE_PTS);       // 0 إلى 5
+      const parts = [];
+      if (fullOranges > 0) parts.push(`${fullOranges} برتقالة`);
+      if (slices > 0) parts.push(`${slices} شيف`);
+
+      return {
+        points: pts,
+        stage: "normal",
+        stageName: fullOranges > 0 ? "مرحلة البرتقال الكامل" : "مرحلة الأشياف",
+        summaryText: parts.join(" + ") || "0",
+        fullOranges: fullOranges,
+        extraOranges: 0,
+        slices: slices,
+        vipCycles: 0,
+        isVOrange: false,
+        isVipOrange: false,
+        nextSliceRemaining: SLICE_PTS - (rem % SLICE_PTS),
+        nextOrangeRemaining: ORANGE_PTS - rem,
+        nextStageName: "برتقالة V",
+        nextStageRemaining: V_TIER_PTS - pts,
+        stageProgressPct: Math.min(100, Math.round((pts / V_TIER_PTS) * 100))
+      };
+    }
+
+    if (pts < VIP_TIER_PTS) {
+      const afterV = pts - V_TIER_PTS;
+      const extraOranges = Math.floor(afterV / ORANGE_PTS); // 0 إلى 5
+      const rem = afterV % ORANGE_PTS;
+      const slices = Math.floor(rem / SLICE_PTS);           // 0 إلى 5
+      const parts = ["برتقالة V"];
+      if (extraOranges > 0) parts.push(`${extraOranges} برتقالة`);
+      if (slices > 0) parts.push(`${slices} شيف`);
+
+      return {
+        points: pts,
+        stage: "v",
+        stageName: "مرحلة برتقالة V",
+        summaryText: parts.join(" + "),
+        fullOranges: 0,
+        extraOranges: extraOranges,
+        slices: slices,
+        vipCycles: 0,
+        isVOrange: true,
+        isVipOrange: false,
+        nextSliceRemaining: SLICE_PTS - (rem % SLICE_PTS),
+        nextOrangeRemaining: ORANGE_PTS - rem,
+        nextStageName: "برتقالة VIP الملكية",
+        nextStageRemaining: VIP_TIER_PTS - pts,
+        stageProgressPct: Math.min(100, Math.round((afterV / CYCLE_PTS) * 100))
+      };
+    }
+
+    const afterVip = pts - VIP_TIER_PTS;
+    const vipCycles = 1 + Math.floor(afterVip / CYCLE_PTS);
+    const inCycle = afterVip % CYCLE_PTS;
+    const extraOranges = Math.floor(inCycle / ORANGE_PTS); // 0 إلى 5
+    const rem = inCycle % ORANGE_PTS;
+    const slices = Math.floor(rem / SLICE_PTS);            // 0 إلى 5
+    const parts = [vipCycles > 1 ? `برتقالة VIP ×${vipCycles}` : "برتقالة VIP"];
+    if (extraOranges > 0) parts.push(`${extraOranges} برتقالة`);
+    if (slices > 0) parts.push(`${slices} شيف`);
 
     return {
       points: pts,
-      fullOranges,
-      vipOranges,
-      slices,
-      isVipOrange: true
+      stage: "vip",
+      stageName: "مرحلة برتقالة VIP الملكية",
+      summaryText: parts.join(" + "),
+      fullOranges: 0,
+      extraOranges: extraOranges,
+      slices: slices,
+      vipCycles: vipCycles,
+      isVOrange: false,
+      isVipOrange: true,
+      nextSliceRemaining: SLICE_PTS - (rem % SLICE_PTS),
+      nextOrangeRemaining: ORANGE_PTS - rem,
+      nextStageName: `برتقالة VIP ×${vipCycles + 1}`,
+      nextStageRemaining: CYCLE_PTS - inCycle,
+      stageProgressPct: Math.min(100, Math.round((inCycle / CYCLE_PTS) * 100))
     };
   },
 
   isRedName: function (points) {
-    return (Number(points) || 0) >= 7500;
+    return (Number(points) || 0) >= this.ORANGE_CONFIG.V_TIER_PTS;
   },
 
   getNameColorStyle: function (points) {
     const pts = Number(points) || 0;
-    if (pts >= 12000) {
-      return "background: linear-gradient(90deg, #ff3b00, #ffb700, #ff0040, #ff7b00, #ff3b00); background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: sodfaFireName 1.8s linear infinite; filter: drop-shadow(0 0 4px rgba(255, 69, 0, 0.55)); font-weight: 900;";
+    if (pts >= 18000) {
+      return "background: linear-gradient(90deg, #ff3b00, #ffb700, #e11d48, #ff7b00, #ff3b00); background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: sodfaFireName 1.8s linear infinite; filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.55)); font-weight: 900;";
     }
-    if (pts >= 10500) {
+    if (pts >= 15000) {
       return "color: #ec4899 !important; text-shadow: 0 0 8px rgba(236, 72, 153, 0.35); font-weight: 900;";
     }
-    if (pts >= 9000) {
+    if (pts >= 12000) {
       return "color: #059669 !important; text-shadow: 0 0 7px rgba(16, 185, 129, 0.35); font-weight: 900;";
     }
-    if (pts >= 7500) {
+    if (pts >= 9000) {
       return "color: #e11d48 !important; font-weight: 900;";
     }
     return "";
   },
 
   renderOrangeBadge: function (points) {
+    this.ensureOrangeSvgDefs();
     const info = this.getOrangeLevel(points);
-    if (info.vipOranges === 0 && info.fullOranges === 0 && info.slices === 0) return "";
+    if (info.stage === "none") return "";
 
-    /* شريحة برتقال مورانج الكلاسيكية المائلة */
-    const sliceSvg = `<svg class="orange-badge-svg" viewBox="0 0 26 22" width="18" height="15" title="شريحة برتقال مورانج (${info.points} نقطة)">
-      <path d="M2.5 13.5 C4.5 20.5, 16.5 21.5, 23.5 11.5 L21.2 10.2 C15.2 18.2, 6.2 17.5, 4.6 12.2 Z" fill="#f59e0b" stroke="#d97706" stroke-width="0.9"/>
-      <path d="M4.6 12.2 C6.2 17.5, 15.2 18.2, 21.2 10.2 L12.8 11.4 Z" fill="#ff8c00"/>
-      <path d="M6.4 12.5 C7.8 15.8, 13.8 16.4, 18.8 11.2 L12.8 11.9 Z" fill="#ffb74d" opacity="0.85"/>
-      <line x1="12.8" y1="11.4" x2="8.8" y2="15.8" stroke="#fffbeb" stroke-width="1.1" stroke-linecap="round"/>
-      <line x1="12.8" y1="11.4" x2="13.2" y2="16.6" stroke="#fffbeb" stroke-width="1.1" stroke-linecap="round"/>
-      <line x1="12.8" y1="11.4" x2="17.6" y2="14.4" stroke="#fffbeb" stroke-width="1.1" stroke-linecap="round"/>
-    </svg>`;
+    const sliceSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="15" height="15" title="شيف برتقال (${info.points} نقطة)"><path d="M2.5 13C2.5 18.4 6.75 22.5 12 22.5C17.25 22.5 21.5 18.4 21.5 13H2.5Z" fill="url(#odSliceOuter)" stroke="#b45309" stroke-width="1.15"/><path d="M4.8 14C5.5 17.8 8.4 20.3 12 20.3C15.6 20.3 18.5 17.8 19.2 14H4.8Z" fill="url(#odSliceInner)"/><line x1="12" y1="13.8" x2="12" y2="20.2" stroke="#fff7ed" stroke-width="1.25" stroke-linecap="round"/><line x1="12" y1="13.8" x2="7.3" y2="18.6" stroke="#fff7ed" stroke-width="1.15" stroke-linecap="round"/><line x1="12" y1="13.8" x2="16.7" y2="18.6" stroke="#fff7ed" stroke-width="1.15" stroke-linecap="round"/><path d="M6.2 14.9C8.2 14.4 10.2 14.4 11.4 14.7" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" opacity="0.75"/></svg>`;
 
-    const fullSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="16" height="16" title="برتقالة كاملة (${info.points} نقطة)"><circle cx="12" cy="13.5" r="8.5" fill="#ff8c00" stroke="#ea580c" stroke-width="1.3"/><circle cx="9.5" cy="10.5" r="2.2" fill="#ffd066" opacity="0.7"/><path d="M12 5C12 3 13.8 1.5 16 2C15.5 4 14 5.2 12 5Z" fill="#22c55e"/><path d="M12 5V3.5" stroke="#15803d" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+    const fullSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="16" height="16" title="برتقالة كاملة (${info.points} نقطة)"><circle cx="12" cy="13.8" r="8.3" fill="url(#odFullSphere)" stroke="#c2410c" stroke-width="1.05"/><ellipse cx="9.2" cy="10.4" rx="2.6" ry="1.5" transform="rotate(-28 9.2 10.4)" fill="#ffffff" opacity="0.58"/><path d="M12.2 5.4C12.3 3.2 14.4 1.6 17 2.2C16.2 4.3 14.4 5.6 12.2 5.4Z" fill="url(#odLeafGrad)" stroke="#166534" stroke-width="0.65"/><path d="M12 5.7V3.5" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/></svg>`;
 
-    const vipSvg = `<svg class="orange-badge-svg orange-vip-glow" viewBox="0 0 28 28" width="22" height="22" title="برتقالة VIP (${info.points} نقطة)"><circle cx="14" cy="15.5" r="10.2" fill="#ff7b00" stroke="#e11d48" stroke-width="1.6"/><circle cx="10.5" cy="11.2" r="2.2" fill="#ffd066" opacity="0.45"/><path d="M14 5.2C14 2.8 16.2 1.2 19 2C18.2 4.2 16.4 5.6 14 5.2Z" fill="#16a34a"/><path d="M14 5.2V3.6" stroke="#15803d" stroke-width="1.4" stroke-linecap="round"/><text x="14" y="18.6" text-anchor="middle" fill="#ffffff" font-size="7.8" font-weight="900" font-family="Arial, sans-serif" letter-spacing="0.4">VIP</text></svg>`;
+    const vSvg = `<svg class="orange-badge-svg orange-v-glow" viewBox="0 0 24 24" width="20" height="20" title="برتقالة V (${info.points} نقطة)"><circle cx="12" cy="13.8" r="8.8" fill="url(#odVSphere)" stroke="#fde047" stroke-width="1.45"/><ellipse cx="8.8" cy="9.9" rx="2.7" ry="1.35" transform="rotate(-28 8.8 9.9)" fill="#ffffff" opacity="0.48"/><path d="M12.2 5C12.3 2.8 14.4 1.3 17.2 1.9C16.3 4 14.5 5.3 12.2 5Z" fill="url(#odLeafGrad)" stroke="#166534" stroke-width="0.65"/><path d="M12 5.3V3.2" stroke="#78350f" stroke-width="1.35" stroke-linecap="round"/><text x="12" y="17.8" text-anchor="middle" fill="#ffffff" stroke="#7f1d1d" stroke-width="0.55" paint-order="stroke" font-size="11.2" font-weight="900" font-family="Arial, sans-serif">V</text></svg>`;
 
-    let html = `<span class="orange-badges-wrap" title="النقاط: ${info.points}">`;
+    const vipSvg = `<svg class="orange-badge-svg orange-vip-royal-glow" viewBox="0 0 26 26" width="24" height="24" title="برتقالة VIP الملكية (${info.points} نقطة)"><circle cx="13" cy="14.5" r="9.6" fill="url(#odVipSphere)" stroke="url(#odVipGoldRim)" stroke-width="1.8"/><circle cx="13" cy="14.5" r="8.2" fill="none" stroke="#ffffff" stroke-width="0.55" opacity="0.5"/><ellipse cx="9.6" cy="9.9" rx="3.1" ry="1.4" transform="rotate(-24 9.6 9.9)" fill="#ffffff" opacity="0.65"/><path d="M13.2 4.8C13.4 2.5 15.8 1.1 18.8 1.8C17.8 4 15.8 5.2 13.2 4.8Z" fill="url(#odLeafGrad)" stroke="#166534" stroke-width="0.65"/><path d="M13 5.1V2.9" stroke="#78350f" stroke-width="1.45" stroke-linecap="round"/><path d="M6.4 5.5L7.1 3.7L7.8 5.5L9.5 6.2L7.8 6.9L7.1 8.6L6.4 6.9L4.7 6.2Z" fill="#fef08a"/><rect x="4.8" y="11.3" width="16.4" height="7.4" rx="3.5" fill="rgba(124, 45, 18, 0.78)" stroke="#fef08a" stroke-width="0.75"/><text x="13" y="16.9" text-anchor="middle" fill="#fffbeb" font-size="6.1" font-weight="900" letter-spacing="0.45" font-family="Arial, sans-serif">VIP</text></svg>`;
+
+    let html = `<span class="orange-badges-wrap" title="${info.summaryText} • ${info.points} نقطة">`;
     if (info.isVipOrange) {
       html += vipSvg;
+      if (info.vipCycles > 1) {
+        html += `<span class="orange-vip-mult">×${info.vipCycles}</span>`;
+      }
+      for (let i = 0; i < info.extraOranges; i++) html += fullSvg;
+      for (let j = 0; j < info.slices; j++) html += sliceSvg;
+    } else if (info.isVOrange) {
+      html += vSvg;
+      for (let i = 0; i < info.extraOranges; i++) html += fullSvg;
+      for (let j = 0; j < info.slices; j++) html += sliceSvg;
     } else {
       for (let i = 0; i < info.fullOranges; i++) html += fullSvg;
       for (let j = 0; j < info.slices; j++) html += sliceSvg;
@@ -329,30 +493,57 @@ const SodfaLayout = {
     return html;
   },
 
-  /* ===== نظام المستويات (Lv.1-15 سهل ← Lv.16-100 صعود تدريجي طويل الأمد) ===== */
+  renderOrangeSummaryBox: function (points) {
+    const info = this.getOrangeLevel(points);
+    const badgeHtml = this.renderOrangeBadge(info.points);
+    const fillCls = info.isVipOrange ? "orange-fill-vip" : (info.isVOrange ? "orange-fill-v" : "orange-fill-normal");
+
+    return `
+      <div class="orange-progress-card">
+        <div class="orange-prog-head clearfix">
+          <span class="orange-prog-stage">
+            <i class="fa-solid fa-award" style="color:#ea580c; margin-left:4px;"></i> ${info.stageName}
+          </span>
+          <span class="orange-prog-summary">${info.summaryText}</span>
+        </div>
+
+        <div class="orange-prog-showcase">
+          ${badgeHtml || `<span style="font-size:11px; color:#64748b; font-weight:800;">اجمع ${this.ORANGE_CONFIG.SLICE_PTS} نقطة للحصول على أول شيف برتقال 🍊</span>`}
+        </div>
+
+        <div class="orange-prog-track">
+          <div class="orange-prog-fill ${fillCls}" style="width:${info.stageProgressPct}%;"></div>
+        </div>
+
+        <div class="orange-prog-foot">
+          باقي <strong>${info.nextSliceRemaining}</strong> نقطة للشيف القادم &nbsp;•&nbsp;
+          باقي <strong>${info.nextStageRemaining}</strong> نقطة إلى <strong>${info.nextStageName}</strong>
+        </div>
+
+        <div class="orange-rules-table">
+          <div class="orange-rule-cell">
+            <div class="orange-rule-pill">6 أشياف = برتقالة<br><span>1,500 نقطة</span></div>
+          </div>
+          <div class="orange-rule-cell">
+            <div class="orange-rule-pill">6 برتقالات = V<br><span>9,000 نقطة</span></div>
+          </div>
+          <div class="orange-rule-cell">
+            <div class="orange-rule-pill rule-vip">V + 6 برتقالات = VIP<br><span>18,000 نقطة</span></div>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  /* ===== نظام المستويات (من Lv.1 إلى Lv.100) ===== */
   getLevelInfo: function (points) {
     const pts = Math.max(0, Number(points) || 0);
     let level = 1;
     let levelStartPts = 0;
-    let stepPts = 30;
+    let stepPts = 40;
 
     while (level < 100) {
-      if (level < 15) {
-        // من Lv.1 إلى Lv.15: سهل وسريع لتحفيز العضو الجديد
-        stepPts = 30 + (level - 1) * 15;
-      } else if (level < 30) {
-        // من Lv.15 إلى Lv.30: متوسط (أسابيع من التفاعل)
-        stepPts = 300 + (level - 15) * 120;
-      } else if (level < 55) {
-        // من Lv.30 إلى Lv.55: صعب تدريجياً (أشهر)
-        stepPts = 2100 + (level - 30) * 320;
-      } else if (level < 80) {
-        // من Lv.55 إلى Lv.80: متقدم جداً (عدة أشهر)
-        stepPts = 10100 + (level - 55) * 750;
-      } else {
-        // من Lv.80 إلى Lv.100: أسطوري (سنوات من التفاعل المستمر)
-        stepPts = 28850 + (level - 80) * 1800;
-      }
+      stepPts = level < 15 ? (40 + (level - 1) * 20) : (350 + (level - 14) * 65);
       if (pts >= levelStartPts + stepPts) {
         levelStartPts += stepPts;
         level++;
@@ -1593,10 +1784,110 @@ const SodfaLayout = {
 
         .site-pinned-badge { display: inline-block; background: rgba(255, 255, 255, 0.24); color: #ffffff; border-radius: 999px; padding: 2px 8px; font-size: 10px; margin-left: 6px; border: 1px solid rgba(255, 255, 255, 0.4); }
         .footer-box { text-align: center; font-size: 11px; font-weight: 700; color: #64748b; }
-        .orange-badges-wrap { display: inline-block; vertical-align: middle; margin: 0 3px; line-height: 1; }
+        .orange-badges-wrap { display: inline-block; vertical-align: middle; margin: 0 3px; line-height: 1; white-space: nowrap; }
         .orange-badge-svg { display: inline-block; vertical-align: middle; margin: 0 1px; }
-        .orange-vip-glow { filter: drop-shadow(0 0 4px rgba(225, 29, 72, 0.55)); }
+        .orange-v-glow { filter: drop-shadow(0 2px 4px rgba(225, 29, 72, 0.45)); }
+        .orange-vip-royal-glow { filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.75)); animation: sodfaVipOrangePulse 2.4s ease-in-out infinite; }
+        .orange-vip-mult {
+          display: inline-block;
+          vertical-align: middle;
+          background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+          color: #fffbeb;
+          border: 1px solid rgba(255, 255, 255, 0.75);
+          border-radius: 6px;
+          padding: 1px 4px;
+          margin: 0 2px;
+          font-size: 9px;
+          font-weight: 900;
+          line-height: 1.25;
+          box-shadow: 0 2px 5px rgba(180, 83, 9, 0.32);
+        }
+        @keyframes sodfaVipOrangePulse {
+          0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.65)); }
+          50% { filter: drop-shadow(0 0 8px rgba(234, 88, 12, 0.92)); }
+        }
         .vip-red-name { color: #e11d48 !important; }
+
+        /* ===== بطاقة تقدم نظام البرتقال 3D الزجاجية ===== */
+        .orange-progress-card {
+          background: linear-gradient(145deg, rgba(255, 251, 235, 0.94), rgba(255, 247, 237, 0.86));
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          border: 1px solid rgba(251, 146, 60, 0.45);
+          border-right: 4px solid #f97316;
+          border-radius: 6px;
+          padding: 8px;
+          margin: 6px 0;
+          box-shadow: 0 6px 16px rgba(234, 88, 12, 0.1), inset 0 1px 1px #ffffff;
+          text-align: right;
+        }
+        .orange-prog-head { font-size: 11.5px; font-weight: 900; margin-bottom: 6px; }
+        .orange-prog-stage { float: right; color: #c2410c; }
+        .orange-prog-summary {
+          float: left;
+          background: rgba(249, 115, 22, 0.12);
+          color: #9a3412;
+          border: 1px solid rgba(249, 115, 22, 0.25);
+          border-radius: 6px;
+          padding: 1px 7px;
+          font-size: 10px;
+          font-weight: 800;
+        }
+        .orange-prog-showcase {
+          background: rgba(255, 255, 255, 0.82);
+          border: 1px solid rgba(255, 255, 255, 0.96);
+          border-radius: 6px;
+          padding: 8px 6px;
+          margin: 6px 0;
+          text-align: center;
+          box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
+        }
+        .orange-prog-track {
+          width: 100%;
+          height: 8px;
+          background: rgba(253, 186, 116, 0.35);
+          border-radius: 6px;
+          overflow: hidden;
+          box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.12);
+        }
+        .orange-prog-fill { height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+        .orange-fill-normal { background: linear-gradient(90deg, #fbbf24 0%, #f97316 100%); }
+        .orange-fill-v { background: linear-gradient(90deg, #fb923c 0%, #e11d48 100%); }
+        .orange-fill-vip { background: linear-gradient(90deg, #fde047 0%, #f97316 50%, #be123c 100%); }
+        .orange-prog-foot {
+          font-size: 10.5px;
+          font-weight: 700;
+          color: #64748b;
+          margin-top: 6px;
+          text-align: center;
+          line-height: 1.5;
+        }
+        .orange-prog-foot strong { color: #c2410c; }
+        .orange-rules-table {
+          display: table;
+          width: 100%;
+          table-layout: fixed;
+          margin-top: 6px;
+          padding-top: 6px;
+          border-top: 1px dashed rgba(234, 88, 12, 0.22);
+          text-align: center;
+        }
+        .orange-rule-cell { display: table-cell; padding: 2px; vertical-align: top; }
+        .orange-rule-pill {
+          background: rgba(255, 255, 255, 0.88);
+          border: 1px solid rgba(251, 146, 60, 0.3);
+          border-radius: 6px;
+          padding: 4px 2px;
+          font-size: 9px;
+          font-weight: 800;
+          color: #7c2d12;
+          line-height: 1.35;
+        }
+        .orange-rule-pill span { color: #ea580c; font-weight: 900; }
+        .orange-rule-pill.rule-vip {
+          background: linear-gradient(135deg, rgba(254, 240, 138, 0.55), rgba(255, 237, 213, 0.9));
+          border-color: rgba(245, 158, 11, 0.55);
+        }
 
         body, input, textarea, button, select {
           font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif !important;
@@ -1641,72 +1932,26 @@ const SodfaLayout = {
           100% { background-position: 0% 50%; }
         }
 
-        /* ===== ستايلات إطارات وشارات الحسابات الـ VIP الخمسة (3D زجاجي لامع) ===== */
-        @keyframes vipGlowPulse {
-          0%   { box-shadow: 0 0 10px rgba(245, 158, 11, 0.65), 0 0 18px rgba(190, 18, 60, 0.35), inset 0 1px 2px #ffffff; }
-          50%  { box-shadow: 0 0 18px rgba(250, 204, 21, 0.95), 0 0 28px rgba(124, 58, 237, 0.55), inset 0 1px 3px #ffffff; }
-          100% { box-shadow: 0 0 10px rgba(245, 158, 11, 0.65), 0 0 18px rgba(190, 18, 60, 0.35), inset 0 1px 2px #ffffff; }
-        }
-
-        @keyframes vipDiamondShimmer {
-          0%   { box-shadow: 0 0 9px rgba(56, 189, 248, 0.65), inset 0 1px 2px #ffffff; }
-          50%  { box-shadow: 0 0 18px rgba(37, 99, 235, 0.88), 0 0 24px rgba(168, 85, 247, 0.45), inset 0 1px 3px #ffffff; }
-          100% { box-shadow: 0 0 9px rgba(56, 189, 248, 0.65), inset 0 1px 2px #ffffff; }
-        }
-
-        .orange-vip-mult {
-          display: inline-block;
-          vertical-align: middle;
-          background: linear-gradient(135deg, #e11d48, #b45309);
-          color: #ffffff;
-          font-size: 9px;
-          font-weight: 900;
-          padding: 1px 5px;
-          border-radius: 6px;
-          margin: 0 2px;
-          border: 1px solid rgba(255, 255, 255, 0.7);
-          line-height: 1.25;
-        }
-
-        .vip-frame-bronze  {
-          background: linear-gradient(145deg, #fbbf24 0%, #b45309 55%, #78350f 100%) !important;
-          border: 1.5px solid rgba(253, 230, 138, 0.85) !important;
-          box-shadow: 0 4px 12px rgba(180, 83, 9, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.7) !important;
-        }
-        .vip-frame-silver  {
-          background: linear-gradient(145deg, #ffffff 0%, #cbd5e1 48%, #475569 100%) !important;
-          border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
-          box-shadow: 0 4px 13px rgba(100, 116, 139, 0.65), inset 0 1px 2px #ffffff !important;
-        }
-        .vip-frame-gold    {
-          background: linear-gradient(145deg, #fef9c3 0%, #facc15 45%, #b45309 100%) !important;
-          border: 1.5px solid #fef08a !important;
-          box-shadow: 0 5px 15px rgba(234, 179, 8, 0.75), inset 0 1px 2px #ffffff !important;
-        }
-        .vip-frame-diamond {
-          background: linear-gradient(145deg, #e0f2fe 0%, #38bdf8 40%, #2563eb 75%, #9333ea 100%) !important;
-          border: 1.5px solid #bae6fd !important;
-          animation: vipDiamondShimmer 2.8s ease-in-out infinite !important;
-        }
+        /* ===== ستايلات الحسابات الملكية والرتب الـ 5 (3D زجاجي لامع) ===== */
+        .vip-frame-bronze  { background: linear-gradient(135deg, #f59e0b 0%, #92400e 100%) !important; box-shadow: 0 0 9px rgba(180, 83, 9, 0.55) !important; }
+        .vip-frame-silver  { background: linear-gradient(135deg, #f1f5f9 0%, #64748b 100%) !important; box-shadow: 0 0 10px rgba(100, 116, 139, 0.6) !important; }
+        .vip-frame-gold    { background: linear-gradient(135deg, #fef08a 0%, #ca8a04 100%) !important; box-shadow: 0 0 12px rgba(234, 179, 8, 0.72) !important; }
+        .vip-frame-diamond { background: linear-gradient(135deg, #7dd3fc 0%, #2563eb 50%, #a855f7 100%) !important; box-shadow: 0 0 14px rgba(56, 189, 248, 0.78) !important; }
         .vip-frame-royal   {
-          background: linear-gradient(145deg, #fef08a 0%, #f59e0b 30%, #e11d48 68%, #6d28d9 100%) !important;
-          border: 2px solid #fef08a !important;
-          animation: vipGlowPulse 2.4s ease-in-out infinite !important;
+          background: linear-gradient(135deg, #fde047 0%, #e11d48 50%, #7c3aed 100%) !important;
+          box-shadow: 0 0 16px rgba(245, 158, 11, 0.88), inset 0 1px 2px #ffffff !important;
         }
 
         .vip-avatar-crown {
           position: absolute;
-          top: -12px;
-          left: -6px;
+          top: -11px;
+          left: -5px;
           z-index: 9;
           font-size: 13px;
           line-height: 1;
-          filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+          filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
           pointer-events: none;
         }
-        .vip-crown-royal   { font-size: 15px; top: -13px; left: -6px; }
-        .vip-crown-diamond { font-size: 12px; top: -10px; left: -5px; }
-        .vip-crown-gold    { font-size: 12px; top: -10px; left: -5px; }
 
         .vip-name-badge {
           display: inline-block;
@@ -1739,11 +1984,43 @@ const SodfaLayout = {
         .vip-bubble-gold    { border-right: 4px solid #d97706 !important; background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%) !important; }
         .vip-bubble-diamond { border-right: 4px solid #0284c7 !important; background: linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 100%) !important; box-shadow: 0 5px 15px rgba(14, 165, 233, 0.2) !important; }
         .vip-bubble-royal   {
-          border: 1.5px solid rgba(245, 158, 11, 0.72) !important;
-          border-right: 4px solid #be123c !important;
-          background: linear-gradient(145deg, #fffbeb 0%, #fce7f3 55%, #ede9fe 100%) !important;
-          box-shadow: 0 6px 18px rgba(190, 18, 60, 0.18), inset 0 1px 1px #ffffff !important;
+          border: 1.5px solid rgba(245, 158, 11, 0.85) !important;
+          border-right: 4px solid #f59e0b !important;
+          background: linear-gradient(145deg, #1e1b2e 0%, #2a1833 55%, #171726 100%) !important;
+          color: #fef3c7 !important;
+          box-shadow: 0 8px 22px rgba(15, 23, 42, 0.35), 0 0 12px rgba(245, 158, 11, 0.28), inset 0 1px 1px rgba(254, 240, 138, 0.25) !important;
         }
+        .vip-bubble-royal .c3d-msg-body,
+        .vip-bubble-royal .post-text-body,
+        .vip-bubble-royal .t3d-content-well,
+        .vip-bubble-royal .comment-text-content,
+        .vip-bubble-royal .f3d-topic-link {
+          color: #fef3c7 !important;
+          background: rgba(15, 23, 42, 0.45) !important;
+          border-color: rgba(245, 158, 11, 0.35) !important;
+        }
+        .vip-bubble-royal .c3d-msg-time,
+        .vip-bubble-royal .post-time-sub,
+        .vip-bubble-royal .f3d-detail-line {
+          color: #fcd34d !important;
+        }
+
+        /* إطارات صور الـ VIP الفخمة بكل الموقع */
+        .vip-photo-bronze  { border: 2.5px solid #b45309 !important; box-shadow: 0 6px 16px rgba(180, 83, 9, 0.35) !important; }
+        .vip-photo-silver  { border: 2.5px solid #94a3b8 !important; box-shadow: 0 6px 16px rgba(100, 116, 139, 0.4) !important; }
+        .vip-photo-gold    { border: 2.5px solid #f59e0b !important; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.48) !important; }
+        .vip-photo-diamond { border: 2.5px solid #38bdf8 !important; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.55) !important; }
+        .vip-photo-royal   {
+          border: 3px solid #facc15 !important;
+          box-shadow: 0 0 0 2px rgba(190, 18, 60, 0.65), 0 8px 24px rgba(245, 158, 11, 0.55) !important;
+        }
+
+        /* ستايل كتابة الـ VIP الفخمة */
+        .vip-text-bronze  { color: #78350f !important; font-weight: 800 !important; }
+        .vip-text-silver  { color: #334155 !important; font-weight: 800 !important; }
+        .vip-text-gold    { color: #92400e !important; font-weight: 800 !important; }
+        .vip-text-diamond { color: #0369a1 !important; font-weight: 800 !important; }
+        .vip-text-royal   { color: #fef08a !important; font-weight: 800 !important; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55); }
 
         /* صندوق الأوسمة 3D في الملف الشخصي */
         .vip-medals-panel {
@@ -1816,6 +2093,7 @@ const SodfaLayout = {
       document.head.appendChild(style);
     }
 
+    SodfaLayout.ensureOrangeSvgDefs();
     SodfaLayout.applyColorReplacementsToPage();
   },
 
