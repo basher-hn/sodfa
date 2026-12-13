@@ -6,223 +6,434 @@
   <meta name="theme-color" content="#D6EBF3">
   <title>الملف الشخصي • صدفة حلوة</title>
   <style>
-    /* ===== بطاقة البروفايل الرئيسية ===== */
-    .prof-hero-card {
+    /* ===== الشريط الملكي العلوي ===== */
+    .royal-ribbon {
       position: relative;
       overflow: hidden;
-      background: var(--card);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
+      background: linear-gradient(90deg, #7c5cbf 0%, #b57b70 48%, #d49b4b 100%);
+      color: #fffbeb;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 12px;
+      padding: 8px 12px;
       margin: 6px 0 10px;
-      box-shadow: var(--shadow);
-    }
-
-    /* ===== ثيمات البروفايل الملكي VIP ===== */
-    .prof-hero-card.royal-profile-card {
-      border: 1.5px solid rgba(245, 158, 11, .8);
-      background: linear-gradient(155deg, rgba(255, 253, 245, .96), rgba(254, 243, 199, .78), rgba(255, 241, 242, .9));
-      box-shadow: 0 12px 28px rgba(217, 119, 6, .18), var(--shadow);
-    }
-    body.dark .prof-hero-card.royal-profile-card {
-      background: linear-gradient(155deg, rgba(46, 36, 20, .94), rgba(62, 34, 24, .92), rgba(34, 28, 46, .94));
-      border-color: rgba(250, 204, 21, .65);
-    }
-    .prof-hero-card.theme-royal-ruby {
-      background: linear-gradient(155deg, rgba(255, 247, 248, .96), rgba(254, 226, 226, .82), rgba(255, 251, 235, .92));
-      border-color: rgba(244, 63, 94, .75);
-    }
-    body.dark .prof-hero-card.theme-royal-ruby {
-      background: linear-gradient(155deg, rgba(64, 20, 32, .94), rgba(44, 18, 28, .94));
-    }
-    .prof-hero-card.theme-royal-emerald {
-      background: linear-gradient(155deg, rgba(240, 253, 244, .96), rgba(209, 250, 229, .82), rgba(255, 251, 235, .92));
-      border-color: rgba(16, 185, 129, .75);
-    }
-    body.dark .prof-hero-card.theme-royal-emerald {
-      background: linear-gradient(155deg, rgba(16, 52, 42, .94), rgba(14, 38, 34, .94));
-    }
-    .prof-hero-card.theme-royal-sapphire {
-      background: linear-gradient(155deg, rgba(240, 249, 255, .96), rgba(219, 234, 254, .82), rgba(255, 251, 235, .92));
-      border-color: rgba(56, 189, 248, .8);
-    }
-    body.dark .prof-hero-card.theme-royal-sapphire {
-      background: linear-gradient(155deg, rgba(18, 42, 68, .94), rgba(15, 30, 52, .94));
-    }
-
-    .royal-ribbon {
-      background: linear-gradient(90deg, #7c3aed 0%, #be123c 50%, #d97706 100%);
-      color: #fef08a;
-      border: 1px solid rgba(254, 240, 138, .65);
-      border-radius: 9px;
-      padding: 6px 10px;
-      margin-bottom: 8px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(190, 18, 60, .28);
+      letter-spacing: .3px;
+      box-shadow: 0 8px 18px rgba(180, 120, 60, .25), inset 0 1px 1px rgba(255, 255, 255, .55);
     }
-
-    /* ===== الغلاف ===== */
-    .prof-cover {
-      position: relative;
-      width: 100%;
-      height: 135px;
-      border-radius: 11px;
-      overflow: hidden;
-      background: var(--btn-3d);
-      border: 1.5px solid var(--border);
-      box-shadow: 0 6px 16px rgba(68, 127, 152, .2);
-    }
-    .royal-profile-card .prof-cover {
-      border-color: rgba(250, 204, 21, .85);
-      background: linear-gradient(135deg, #581c87, #9f1239 55%, #b45309);
-    }
-    .prof-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .prof-cover-fade {
-      position: absolute; inset: auto 0 0 0; height: 48px;
-      background: linear-gradient(to top, rgba(15, 23, 42, .45), transparent);
+    .royal-ribbon::before {
+      content: "👑";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-12deg);
+      font-size: 20px;
+      opacity: .18;
       pointer-events: none;
     }
-    .prof-online-pill {
-      position: absolute; top: 8px; left: 8px;
-      background: rgba(255, 255, 255, .92); color: #059669;
-      border-radius: 99px; padding: 3px 9px; font-size: 9.5px; font-weight: 900;
-      display: inline-flex; align-items: center; gap: 4px;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, .16);
-    }
-    .prof-cover-oranges {
-      position: absolute; bottom: 7px; right: 7px; z-index: 3;
-      background: rgba(255, 255, 255, .86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, .92); border-radius: 99px;
-      padding: 2px 7px; display: inline-flex; align-items: center; gap: 2px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, .2);
-    }
-    body.dark .prof-cover-oranges {
-      background: rgba(23, 43, 60, .82); border-color: rgba(255, 255, 255, .2);
+    .royal-ribbon::after {
+      content: "👑";
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%) rotate(12deg);
+      font-size: 20px;
+      opacity: .18;
+      pointer-events: none;
     }
 
-    /* ===== الهوية الوسطية ===== */
+    /* ===== الغلاف الفخم ===== */
+    .prof-cover-wrap {
+      position: relative;
+      width: 100%;
+      height: 145px;
+      border-radius: 15px;
+      overflow: hidden;
+      background: var(--btn-3d);
+      border: 1.5px solid rgba(255, 255, 255, .92);
+      box-shadow: 0 10px 24px rgba(28, 53, 66, .16), inset 0 1px 2px rgba(255, 255, 255, .8);
+    }
+    .royal-mode .prof-cover-wrap {
+      border-color: rgba(250, 204, 21, .75);
+      box-shadow: 0 10px 26px rgba(217, 119, 6, .22), inset 0 1px 2px rgba(255, 255, 255, .8);
+    }
+    .prof-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .prof-cover-fade {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 55px;
+      background: linear-gradient(to top, rgba(15, 23, 42, .42), transparent);
+      pointer-events: none;
+    }
+
+    .prof-online-pill {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      z-index: 3;
+      background: rgba(255, 255, 255, .86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #1c3542;
+      border: 1px solid rgba(255, 255, 255, .95);
+      border-radius: 99px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, .14);
+    }
+    .prof-online-pill i { color: #10b981; font-size: 7px; }
+    body.dark .prof-online-pill {
+      background: rgba(23, 43, 60, .82);
+      color: #e7f4ff;
+      border-color: rgba(255, 255, 255, .2);
+    }
+
+    .prof-cover-oranges {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      z-index: 3;
+      background: rgba(28, 38, 48, .55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: 99px;
+      padding: 3px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+    }
+
+    /* ===== الهوية الوسطية (الصورة + الاسم + اللقب + المعلومات) ===== */
     .prof-identity {
       position: relative;
-      margin-top: -42px;
+      margin-top: -46px;
       text-align: center;
-      padding: 0 4px 4px;
+      padding: 0 6px 6px;
+      z-index: 5;
     }
     .prof-av-box {
       position: relative;
       display: inline-block;
-      width: 82px;
-      height: 82px;
-      border-radius: 15px;
+      width: 86px;
+      height: 86px;
+      border-radius: 16px;
       padding: 3px;
       background: linear-gradient(135deg, var(--slate), var(--turquoise));
-      box-shadow: 0 8px 20px rgba(28, 53, 66, .25);
+      box-shadow: 0 10px 24px rgba(28, 53, 66, .24);
     }
     .prof-av-img {
-      width: 100%; height: 100%; border-radius: 12px; object-fit: cover;
-      border: 2px solid #fff; display: block; background: #fff; cursor: pointer;
+      width: 100%;
+      height: 100%;
+      border-radius: 13px;
+      object-fit: cover;
+      border: 2px solid #fff;
+      display: block;
+      background: #fff;
+      cursor: pointer;
     }
     .prof-live-dot {
-      position: absolute; bottom: -2px; left: -2px; width: 14px; height: 14px;
-      border-radius: 50%; background: #10b981; border: 2.5px solid #fff;
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2.5px solid #fff;
       box-shadow: 0 0 8px rgba(16, 185, 129, .8);
+      z-index: 8;
     }
 
     .prof-name {
-      font-size: 16.5px; font-weight: 900; color: var(--text);
-      margin: 6px 0 2px; line-height: 1.3;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+      margin: 7px 0 3px;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
+
     .royal-title-pill {
-      display: inline-block;
-      background: linear-gradient(135deg, rgba(254, 243, 199, .95), rgba(255, 237, 213, .95));
-      color: #9a3412; border: 1px solid rgba(245, 158, 11, .6);
-      border-radius: 99px; padding: 2px 11px; margin: 3px 0; font-size: 10.5px; font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(180deg, #fef3c7 0%, #f3d08a 100%);
+      color: #78350f;
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 99px;
+      padding: 3px 14px;
+      margin: 3px 0 5px;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, .22), inset 0 1px 1px #fff;
     }
-    .prof-orange-line { margin: 4px 0; }
+    body.dark .royal-title-pill {
+      background: linear-gradient(180deg, #b45309 0%, #78350f 100%);
+      color: #fef08a;
+      border-color: rgba(250, 204, 21, .5);
+    }
 
     .prof-meta-chips {
-      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-      gap: 5px; margin-top: 6px;
-    }
-    .prof-rank-chip {
-      padding: 2px 9px; border-radius: 99px; font-size: 10px; font-weight: 800;
-      background: rgba(68, 127, 152, .14); color: var(--turquoise); border: 1px solid var(--border);
-    }
-    body.dark .prof-rank-chip { color: #79ceff; }
-    .prof-rank-chip.rank-manager { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); color: #fff; border: 0; }
-    .prof-rank-chip.rank-admin   { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; border: 0; }
-    .prof-rank-chip.rank-mod     { background: linear-gradient(135deg, #10b981, #047857); color: #fff; border: 0; }
-    .prof-rank-chip.rank-vip     { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border: 0; }
-
-    .prof-info-chip {
-      padding: 2px 9px; border-radius: 99px; font-size: 10px; font-weight: 800;
-      background: var(--glass); color: var(--text); border: 1px solid var(--border);
-    }
-
-    /* ===== شريط المستوى والنبذة والأزرار ===== */
-    .prof-level-box {
-      background: var(--glass); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 10px; margin: 8px 0 6px;
-    }
-    .prof-level-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 900; margin-bottom: 5px; }
-    .prof-level-track { width: 100%; height: 7px; background: var(--platinum); border-radius: 99px; overflow: hidden; }
-    body.dark .prof-level-track { background: rgba(255, 255, 255, .14); }
-    .prof-level-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--slate), var(--turquoise)); transition: width .4s ease; }
-    .prof-level-sub { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 4px; text-align: center; }
-
-    .prof-bio {
-      background: var(--glass); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 10px; margin: 6px 0;
-      font-size: 12px; font-weight: 600; line-height: 1.6; color: var(--text); text-align: right;
-    }
-
-    .prof-actions {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
-      padding-top: 8px; border-top: 1px dashed rgba(68, 127, 152, .25);
-    }
-    .prof-actions .btn-3d { flex: 1; min-width: 95px; margin: 0; }
-
-    /* ===== الإحصائيات الـ 4 ===== */
-    .prof-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
       gap: 6px;
-      margin: 8px 0;
+      margin-top: 4px;
     }
-    .stat-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 4px; text-align: center; cursor: pointer; box-shadow: var(--shadow);
+    .prof-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, .78);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 10px rgba(68, 127, 152, .12), inset 0 1px 1px #fff;
+    }
+    body.dark .prof-chip {
+      background: rgba(35, 57, 76, .9);
+      color: var(--text);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
+    }
+    .prof-chip i { color: var(--turquoise); font-size: 10px; }
+    body.dark .prof-chip i { color: #79ceff; }
+
+    /* ===== بطاقة المستوى الزجاجية الفخمة ===== */
+    .prof-level-card {
+      background: rgba(255, 255, 255, .66);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, .95);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+      box-shadow: 0 8px 20px rgba(68, 127, 152, .14), inset 0 1px 2px #fff;
+    }
+    .royal-mode .prof-level-card {
+      border-color: rgba(245, 195, 100, .7);
+      box-shadow: 0 8px 22px rgba(217, 119, 6, .14), inset 0 1px 2px #fff;
+    }
+    body.dark .prof-level-card {
+      background: rgba(35, 57, 76, .88);
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+    .prof-level-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 900;
+      margin-bottom: 7px;
+    }
+    .prof-level-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(218, 222, 225, .75);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .85);
+    }
+    body.dark .prof-level-track { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .1); }
+    .prof-level-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #629BB5 0%, #7dd3fc 42%, #f59e0b 100%);
+      transition: width .45s ease;
+    }
+    .prof-level-sub {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* ===== بطاقة النبذة مع شارة الوسام العلوية المتداخلة ===== */
+    .prof-bio-wrap {
+      position: relative;
+      margin: 14px 0 10px;
+    }
+    .prof-medal-pill {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      white-space: nowrap;
+      background: linear-gradient(180deg, #ffffff 0%, #e6f2f7 100%);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, .96);
+      border-radius: 99px;
+      padding: 3px 12px;
+      font-size: 10px;
+      font-weight: 900;
+      box-shadow: 0 4px 10px rgba(68, 127, 152, .16);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    body.dark .prof-medal-pill {
+      background: linear-gradient(180deg, #2c4c68 0%, #1d354a 100%);
+      color: #e7f4ff;
+      border-color: rgba(255, 255, 255, .2);
+    }
+    .prof-bio-box {
+      background: rgba(255, 255, 255, .64);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .94);
+      border-radius: 13px;
+      padding: 18px 12px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--text);
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(68, 127, 152, .12), inset 0 1px 2px #fff;
+    }
+    body.dark .prof-bio-box {
+      background: rgba(35, 57, 76, .88);
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== أزرار التحكم الثلاثة الفخمة ===== */
+    .prof-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 10px 0;
+    }
+    .prof-act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 6px;
+      border-radius: 11px;
+      font-size: 11px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffffff 0%, #e4f0f6 100%);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, .95);
+      box-shadow: 0 5px 12px rgba(68, 127, 152, .15), inset 0 1px 1px #fff;
       transition: transform .14s ease;
     }
-    .stat-card:active { transform: translateY(1.5px); }
-    .stat-card.active-stat { background: var(--btn-3d); color: #fff; box-shadow: var(--btn-shadow); }
-    .stat-card.active-stat .stat-val,
-    .stat-card.active-stat .stat-lbl,
-    .stat-card.active-stat .stat-ico { color: #fff; }
-    .stat-ico { font-size: 12px; color: var(--turquoise); margin-bottom: 2px; }
-    body.dark .stat-ico { color: #79ceff; }
-    .stat-val { font-size: 14.5px; font-weight: 900; color: var(--text); line-height: 1.15; }
-    .stat-lbl { font-size: 9.5px; font-weight: 800; color: var(--muted); margin-top: 1px; }
+    .prof-act-btn:active { transform: translateY(1.5px); }
+    body.dark .prof-act-btn {
+      background: linear-gradient(180deg, #2c4c68 0%, #1c3448 100%);
+      color: #e7f4ff;
+      border-color: rgba(255, 255, 255, .16);
+    }
+    .prof-act-btn.gold-btn {
+      background: linear-gradient(180deg, #f6d58e 0%, #d4a045 100%);
+      color: #451a03;
+      border-color: rgba(255, 245, 200, .9);
+      box-shadow: 0 6px 14px rgba(212, 160, 69, .34), inset 0 1px 1px rgba(255, 255, 255, .75);
+    }
+    .prof-act-btn.primary-btn {
+      background: var(--btn-3d);
+      color: #fff;
+      box-shadow: var(--btn-shadow);
+    }
+    .prof-act-btn.emerald-btn {
+      background: linear-gradient(145deg, #34d399, #059669);
+      color: #fff;
+    }
+    .prof-act-btn.danger-btn {
+      background: linear-gradient(145deg, #fb7185, #e11d48);
+      color: #fff;
+    }
 
-    /* ===== التبويبات والمحتوى ===== */
+    /* ===== شريط الإحصائيات الموحد (4 أعمدة) ===== */
+    .prof-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(255, 255, 255, .66);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, .95);
+      border-radius: 13px;
+      padding: 9px 4px;
+      margin: 10px 0;
+      box-shadow: 0 8px 20px rgba(68, 127, 152, .14), inset 0 1px 2px #fff;
+    }
+    body.dark .prof-stats-bar {
+      background: rgba(35, 57, 76, .88);
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+    .stat-col {
+      text-align: center;
+      border-left: 1px solid rgba(98, 155, 181, .28);
+      padding: 2px 4px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background .15s ease;
+    }
+    .stat-col:last-child { border-left: 0; }
+    .stat-col.active-stat { background: rgba(68, 127, 152, .14); }
+    body.dark .stat-col.active-stat { background: rgba(121, 206, 255, .14); }
+    .stat-lbl { display: block; font-size: 10px; font-weight: 800; color: var(--muted); }
+    .stat-val { display: block; font-size: 15px; font-weight: 900; color: var(--text); margin-top: 2px; }
+
+    /* ===== قسم المحتوى (المنشورات / الصور / المنتدى / الأصدقاء) ===== */
     .prof-tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-      background: var(--glass); border: 1px solid var(--border); border-radius: 10px;
-      padding: 4px; margin-bottom: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 8px;
     }
     .prof-tab-btn {
-      padding: 7px 2px; border-radius: 8px; border: 0; background: transparent;
-      color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer;
+      padding: 7px 2px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
     }
     .prof-tab-btn.active { background: var(--btn-3d); color: #fff; box-shadow: var(--btn-shadow); }
 
-    /* منشورات ومواضيع وصور وأصدقاء */
     .prof-item-card {
-      background: var(--glass); border: 1px solid var(--border); border-right: 3.5px solid var(--turquoise);
-      border-radius: 10px; padding: 9px; margin: 7px 0; text-align: right; text-decoration: none; display: block; color: var(--text);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-right: 3.5px solid var(--turquoise);
+      border-radius: 10px;
+      padding: 9px;
+      margin: 7px 0;
+      text-align: right;
+      text-decoration: none;
+      display: block;
+      color: var(--text);
     }
     .prof-post-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 8px; margin: 6px 0; display: block; cursor: pointer; }
     .prof-post-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 6px 0; }
@@ -231,8 +442,14 @@
 
     .photos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .photo-card {
-      display: block; background: var(--glass); border: 1px solid var(--border); border-radius: 10px;
-      padding: 6px; text-decoration: none; color: var(--text); text-align: center;
+      display: block;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      text-decoration: none;
+      color: var(--text);
+      text-align: center;
     }
     .photo-thumb { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; display: block; }
     .photo-title { font-size: 11px; font-weight: 800; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -251,13 +468,17 @@
     <div id="layout-header"></div>
 
     <div id="profilePageWrapper" class="hidden">
-      <section class="prof-hero-card" id="profileHeroCard">
-        <div id="royalProfileRibbon" class="royal-ribbon hidden"><i class="fa-solid fa-crown"></i> الجناح الملكي الخاص • VIP</div>
+      <!-- الشريط الملكي -->
+      <div id="royalProfileRibbon" class="royal-ribbon hidden">
+        <i class="fa-solid fa-crown" style="margin-left:5px;color:#fde047;"></i> الجناح الملكي الخاص • VIP
+      </div>
 
-        <div class="prof-cover">
+      <!-- الغلاف + الهوية -->
+      <div id="profileHeroSection">
+        <div class="prof-cover-wrap">
           <img id="profileCoverImg" src="" alt="غلاف" class="prof-cover-img hidden">
           <div class="prof-cover-fade"></div>
-          <span class="prof-online-pill hidden" id="profileOnlineBadge"><i class="fa-solid fa-circle" style="font-size:7px;"></i> متصل الآن</span>
+          <span class="prof-online-pill hidden" id="profileOnlineBadge"><i class="fa-solid fa-circle"></i> متصل الآن</span>
           <div id="profileOrangeLineSlot" class="prof-cover-oranges hidden"></div>
         </div>
 
@@ -273,51 +494,52 @@
           <div id="profileRoyalTitleSlot" class="hidden"></div>
 
           <div class="prof-meta-chips">
-            <span class="prof-rank-chip" id="profileRankBadge">عضو</span>
-            <span class="prof-info-chip" id="profileCityBadge">العراق 🇮🇶</span>
-            <span class="prof-info-chip" id="profileGenderBadge"><i class="fa-solid fa-mars"></i> ذكر</span>
+            <span class="prof-chip" id="profileRankBadge"><i class="fa-solid fa-crown"></i> عضو</span>
+            <span class="prof-chip" id="profileCityBadge">العراق 🇮🇶</span>
+            <span class="prof-chip" id="profileGenderBadge"><i class="fa-solid fa-mars"></i> ذكر</span>
           </div>
         </div>
 
+        <!-- صندوق الأوسمة الإضافية إن وجدت -->
         <div id="profileMedalsSlot"></div>
 
-        <div class="prof-level-box">
+        <!-- بطاقة المستوى والنقاط -->
+        <div class="prof-level-card">
           <div class="prof-level-top">
-            <span style="color:var(--turquoise);" id="profLevelTitle"><i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> المستوى Lv.1</span>
-            <span style="color:#ea580c;" id="profilePointsBadge"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> 0 نقطة</span>
+            <span id="profLevelTitle"><i class="fa-solid fa-bolt" style="color:#f59e0b;margin-left:4px;"></i> المستوى Lv.1</span>
+            <span style="color:#b45309;" id="profilePointsBadge"><i class="fa-solid fa-star" style="color:#f59e0b;margin-left:3px;"></i> 0 نقطة</span>
           </div>
           <div class="prof-level-track"><div class="prof-level-fill" id="profLevelFill"></div></div>
           <div class="prof-level-sub" id="profLevelSub">جاري حساب المستوى...</div>
         </div>
 
-        <div id="profileOrangeProgressSlot"></div>
-
-        <div class="prof-bio" id="profileBioText">أهلاً بكم في ملفي الشخصي على موقع صدفة حلوة</div>
-
-        <div id="profileActionButtons" class="prof-actions"></div>
-      </section>
-
-      <!-- الإحصائيات الـ 4 -->
-      <div class="prof-stats-grid">
-        <div class="stat-card active-stat" id="statCardPosts" onclick="switchProfileTab('posts')">
-          <div class="stat-ico"><i class="fa-regular fa-file-lines"></i></div>
-          <div class="stat-val" id="profPostsCount">0</div>
-          <div class="stat-lbl">المنشورات</div>
+        <!-- بطاقة النبذة مع كبسولة أعلى وسام -->
+        <div class="prof-bio-wrap">
+          <div class="prof-medal-pill" id="profOrangeStagePill">🍊 جاري التحميل...</div>
+          <div class="prof-bio-box" id="profileBioText">أهلاً بكم في ملفي الشخصي على موقع صدفة حلوة</div>
         </div>
-        <div class="stat-card" id="statCardPhotos" onclick="switchProfileTab('photos')">
-          <div class="stat-ico"><i class="fa-regular fa-image"></i></div>
-          <div class="stat-val" id="profPhotosCount">0</div>
-          <div class="stat-lbl">الصور</div>
+
+        <!-- أزرار التحكم -->
+        <div id="profileActionButtons" class="prof-actions-grid"></div>
+      </div>
+
+      <!-- شريط الإحصائيات الـ 4 الموحد -->
+      <div class="prof-stats-bar">
+        <div class="stat-col active-stat" id="statCardPosts" onclick="switchProfileTab('posts')">
+          <span class="stat-lbl">المنشورات</span>
+          <strong class="stat-val" id="profPostsCount">0</strong>
         </div>
-        <div class="stat-card" id="statCardTopics" onclick="switchProfileTab('topics')">
-          <div class="stat-ico"><i class="fa-solid fa-layer-group"></i></div>
-          <div class="stat-val" id="profTopicsCount">0</div>
-          <div class="stat-lbl">المنتدى</div>
+        <div class="stat-col" id="statCardPhotos" onclick="switchProfileTab('photos')">
+          <span class="stat-lbl">الصور</span>
+          <strong class="stat-val" id="profPhotosCount">0</strong>
         </div>
-        <div class="stat-card" id="statCardFriends" onclick="switchProfileTab('friends')">
-          <div class="stat-ico"><i class="fa-solid fa-user-group"></i></div>
-          <div class="stat-val" id="profFriendsCount">0</div>
-          <div class="stat-lbl">الأصدقاء</div>
+        <div class="stat-col" id="statCardTopics" onclick="switchProfileTab('topics')">
+          <span class="stat-lbl">المنتدى</span>
+          <strong class="stat-val" id="profTopicsCount">0</strong>
+        </div>
+        <div class="stat-col" id="statCardFriends" onclick="switchProfileTab('friends')">
+          <span class="stat-lbl">الأصدقاء</span>
+          <strong class="stat-val" id="profFriendsCount">0</strong>
         </div>
       </div>
 
@@ -373,14 +595,6 @@
       }
     });
 
-    function getRankStyleClass(rank) {
-      if (rank === "المدير" || rank === "مدير الموقع") return "rank-manager";
-      if (rank === "أداري" || rank === "أدارية") return "rank-admin";
-      if (rank === "مشرف" || rank === "مشرفة") return "rank-mod";
-      if (rank === "عضو مميز") return "rank-vip";
-      return "";
-    }
-
     window.toggleProfileImgZoom = (imgEl) => { imgEl.classList.toggle("zoom-overlay-img"); document.body.style.overflow = imgEl.classList.contains("zoom-overlay-img") ? "hidden" : "auto"; };
 
     window.switchProfileTab = (tab) => {
@@ -420,39 +634,42 @@
         const vipObj = SodfaLayout.getUserVip(viewedProfile);
         const isRoyal = !!(vipObj && vipObj.tier === "royal");
 
-        const heroCard = document.getElementById("profileHeroCard");
-        heroCard.className = "prof-hero-card";
-        if (isRoyal) {
-          heroCard.classList.add("royal-profile-card");
-          if (vipObj.profileTheme && /^theme-royal-[a-z]+$/.test(vipObj.profileTheme)) heroCard.classList.add(vipObj.profileTheme);
-        }
+        document.getElementById("profileHeroSection").classList.toggle("royal-mode", isRoyal);
         document.getElementById("royalProfileRibbon").classList.toggle("hidden", !isRoyal);
         document.getElementById("profileAvatarBox").className = "prof-av-box " + SodfaLayout.getVipFrameClass(viewedProfile);
         document.getElementById("profileCrownSlot").innerHTML = SodfaLayout.renderVipCrown(viewedProfile);
-        document.getElementById("profileDisplayName").innerHTML = `<span style="${SodfaLayout.getCustomNameStyle(viewedProfile)}">${escapeHtmlSafe(viewedProfile.name || "مشترك")}</span> ${SodfaLayout.renderVipBadge(viewedProfile)}`;
+        document.getElementById("profileDisplayName").innerHTML = `<span>${escapeHtmlSafe(viewedProfile.name || "مشترك")}</span> ${SodfaLayout.renderVipBadge(viewedProfile)}`;
 
         const oSlot = document.getElementById("profileOrangeLineSlot");
         const oBadge = SodfaLayout.renderOrangeBadge(pts);
-        oSlot.innerHTML = oBadge; oSlot.classList.toggle("hidden", !oBadge);
+        oSlot.innerHTML = oBadge;
+        oSlot.classList.toggle("hidden", !oBadge);
 
         const rtSlot = document.getElementById("profileRoyalTitleSlot");
-        if (isRoyal && vipObj.royalTitle) { rtSlot.className = "royal-title-pill"; rtSlot.innerHTML = `<i class="fa-solid fa-crown"></i> ${escapeHtmlSafe(vipObj.royalTitle)}`; }
-        else { rtSlot.className = "hidden"; rtSlot.innerHTML = ""; }
+        if (isRoyal && vipObj.royalTitle) {
+          rtSlot.className = "royal-title-pill";
+          rtSlot.innerHTML = `<i class="fa-solid fa-crown"></i> ${escapeHtmlSafe(vipObj.royalTitle)}`;
+        } else {
+          rtSlot.className = "hidden";
+          rtSlot.innerHTML = "";
+        }
 
         document.getElementById("profileMedalsSlot").innerHTML = SodfaLayout.renderUserMedals(viewedProfile);
         document.getElementById("profileLevelBadgeSlot").innerHTML = SodfaLayout.renderLevelBadge(pts);
-        document.getElementById("profileOrangeProgressSlot").innerHTML = SodfaLayout.renderOrangeSummaryBox(pts);
 
         const lvl = SodfaLayout.getLevelInfo(pts);
-        document.getElementById("profLevelTitle").innerHTML = `<i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> المستوى Lv.${lvl.level}`;
-        document.getElementById("profilePointsBadge").innerHTML = `<i class="fa-solid fa-star" style="color:#f59e0b;"></i> ${pts} نقطة`;
+        document.getElementById("profLevelTitle").innerHTML = `<i class="fa-solid fa-bolt" style="color:#f59e0b;margin-left:4px;"></i> المستوى Lv.${lvl.level}`;
+        document.getElementById("profilePointsBadge").innerHTML = `<i class="fa-solid fa-star" style="color:#f59e0b;margin-left:3px;"></i> ${pts} نقطة`;
         document.getElementById("profLevelFill").style.width = lvl.progressPct + "%";
-        document.getElementById("profLevelSub").innerText = lvl.isMax ? "وصلت لأقصى مستوى (Lv.100) 👑" : `التقدم ${lvl.progressPct}% • باقي ${lvl.remainingPts} نقطة للمستوى Lv.${lvl.level + 1}`;
+        document.getElementById("profLevelSub").innerText = lvl.isMax
+          ? "👑 وصلت لأقصى مستوى (Lv.100) 👑"
+          : `التقدم ${lvl.progressPct}% • باقي ${lvl.remainingPts} نقطة للمستوى Lv.${lvl.level + 1}`;
+
+        const orgInfo = SodfaLayout.getOrangeLevel(pts);
+        document.getElementById("profOrangeStagePill").innerHTML = `🍊 ${escapeHtmlSafe(orgInfo.stageName)}`;
 
         const rank = viewedUid === SodfaLayout.ADMIN_UID ? (viewedProfile.rank || "مدير الموقع") : (viewedProfile.rank || "عضو");
-        const rEl = document.getElementById("profileRankBadge");
-        rEl.className = "prof-rank-chip " + getRankStyleClass(rank);
-        rEl.innerHTML = `<i class="fa-solid fa-crown" style="font-size:8.5px;margin-left:3px;"></i> ${escapeHtmlSafe(rank)}`;
+        document.getElementById("profileRankBadge").innerHTML = `<i class="fa-solid fa-crown"></i> ${escapeHtmlSafe(rank)}`;
 
         const city = viewedProfile.city || "العراق";
         document.getElementById("profileCityBadge").innerHTML = `${escapeHtmlSafe(city)} ${getCountryFlag(city)}`;
@@ -489,20 +706,20 @@
       const box = document.getElementById("profileActionButtons");
       if (isOwn) {
         box.innerHTML = `
-          <a href="edit-profile.html" class="btn-3d"><i class="fa-solid fa-pen-to-square"></i> تعديل الملف</a>
-          <a href="vip.html" class="btn-3d btn-amber"><i class="fa-solid fa-crown"></i> الترقية VIP</a>
-          <a href="photos.html" class="btn-3d btn-soft"><i class="fa-solid fa-camera"></i> رفع صورة</a>`;
+          <a href="edit-profile.html" class="prof-act-btn"><i class="fa-solid fa-pen-to-square"></i> تعديل الملف</a>
+          <a href="vip.html" class="prof-act-btn gold-btn"><i class="fa-solid fa-crown"></i> الترقية VIP</a>
+          <a href="photos.html" class="prof-act-btn"><i class="fa-solid fa-camera"></i> رفع صورة</a>`;
         return;
       }
-      let fBtn = `<button type="button" class="btn-3d btn-emerald" onclick="handleFriendAction('send')"><i class="fa-solid fa-user-plus"></i> إضافة صديق</button>`;
-      if (friendStatus === "accepted") fBtn = `<button type="button" class="btn-3d btn-soft" onclick="handleFriendAction('unfriend')"><i class="fa-solid fa-user-check"></i> أصدقاء ✓</button>`;
-      else if (friendStatus === "pending_sent") fBtn = `<button type="button" class="btn-3d btn-amber" onclick="handleFriendAction('cancel')"><i class="fa-solid fa-clock"></i> بانتظار القبول</button>`;
-      else if (friendStatus === "pending_received") fBtn = `<button type="button" class="btn-3d btn-emerald" onclick="handleFriendAction('accept')"><i class="fa-solid fa-check"></i> قبول</button><button type="button" class="btn-3d btn-danger" onclick="handleFriendAction('reject')"><i class="fa-solid fa-xmark"></i> رفض</button>`;
+      let fBtn = `<button type="button" class="prof-act-btn emerald-btn" onclick="handleFriendAction('send')"><i class="fa-solid fa-user-plus"></i> صداقة</button>`;
+      if (friendStatus === "accepted") fBtn = `<button type="button" class="prof-act-btn" onclick="handleFriendAction('unfriend')"><i class="fa-solid fa-user-check"></i> أصدقاء ✓</button>`;
+      else if (friendStatus === "pending_sent") fBtn = `<button type="button" class="prof-act-btn gold-btn" onclick="handleFriendAction('cancel')"><i class="fa-solid fa-clock"></i> بانتظار</button>`;
+      else if (friendStatus === "pending_received") fBtn = `<button type="button" class="prof-act-btn emerald-btn" onclick="handleFriendAction('accept')"><i class="fa-solid fa-check"></i> قبول</button>`;
 
       box.innerHTML = `
-        <a href="messages.html?uid=${viewedUid}" class="btn-3d"><i class="fa-solid fa-envelope"></i> مراسلة</a>
+        <a href="messages.html?uid=${viewedUid}" class="prof-act-btn primary-btn"><i class="fa-solid fa-envelope"></i> مراسلة</a>
         ${fBtn}
-        ${viewedUid !== SodfaLayout.ADMIN_UID ? `<button type="button" class="btn-3d ${isBlockedByMe ? 'btn-emerald' : 'btn-danger'}" onclick="toggleProfileBlock()"><i class="fa-solid ${isBlockedByMe ? 'fa-unlock' : 'fa-ban'}"></i> ${isBlockedByMe ? 'فك الحظر' : 'حظر'}</button>` : ""}
+        ${viewedUid !== SodfaLayout.ADMIN_UID ? `<button type="button" class="prof-act-btn ${isBlockedByMe ? 'emerald-btn' : 'danger-btn'}" onclick="toggleProfileBlock()"><i class="fa-solid ${isBlockedByMe ? 'fa-unlock' : 'fa-ban'}"></i> ${isBlockedByMe ? 'فك الحظر' : 'حظر'}</button>` : `<a href="index.html" class="prof-act-btn"><i class="fa-solid fa-house"></i> الرئيسية</a>`}
       `;
     }
 
