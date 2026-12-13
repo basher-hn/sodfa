@@ -78,6 +78,101 @@
     }
     .royal-profile-card .vip-medals-title { color: #b45309; }
 
+    /* ===== تعميم الفخامة الملكية الفاتحة على كامل صفحة البروفايل (إحصائيات + تبويبات + أزرار + بطاقات) ===== */
+    .royal-profile-page .glass-box {
+      background: linear-gradient(150deg, rgba(255, 253, 245, 0.97) 0%, rgba(254, 243, 199, 0.62) 55%, rgba(255, 247, 237, 0.94) 100%) !important;
+      border: 1.5px solid rgba(245, 158, 11, 0.65) !important;
+      box-shadow: 0 12px 26px rgba(217, 119, 6, 0.14), inset 0 2px 2px #ffffff !important;
+      border-radius: 6px !important;
+    }
+
+    .royal-profile-page .stat-glass-card {
+      background: linear-gradient(145deg, rgba(255, 254, 248, 0.98), rgba(254, 243, 199, 0.72)) !important;
+      border: 1px solid rgba(245, 158, 11, 0.45) !important;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.1), inset 0 1px 1px #ffffff !important;
+    }
+
+    .royal-profile-page .stat-glass-card.active-stat {
+      border-bottom: 3px solid #d97706 !important;
+      background: linear-gradient(145deg, #fffbeb, #fde68a) !important;
+    }
+
+    .royal-profile-page .stat-card-icon {
+      background: rgba(245, 158, 11, 0.16) !important;
+      color: #b45309 !important;
+    }
+
+    .royal-profile-page .stat-card-value { color: #7c2d12 !important; }
+    .royal-profile-page .stat-card-title { color: #92400e !important; }
+
+    .royal-profile-page .profile-tabs-track {
+      background: rgba(254, 243, 199, 0.78) !important;
+      border: 1px solid rgba(245, 158, 11, 0.42) !important;
+    }
+
+    .royal-profile-page .profile-tab-btn { color: #92400e !important; }
+
+    .royal-profile-page .profile-tab-btn.active {
+      background: linear-gradient(145deg, #f59e0b 0%, #d97706 55%, #b45309 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.7) !important;
+      box-shadow: 0 5px 12px rgba(217, 119, 6, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6) !important;
+    }
+
+    .royal-profile-page .profile-actions-bar {
+      border-top-color: rgba(245, 158, 11, 0.35) !important;
+    }
+
+    .royal-profile-page .profile-actions-bar .btn-3d {
+      background: linear-gradient(145deg, #f59e0b 0%, #d97706 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.65) !important;
+      box-shadow: 0 5px 12px rgba(217, 119, 6, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.55) !important;
+    }
+
+    .royal-profile-page .profile-actions-bar .btn-3d.btn-soft {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+      color: #9a3412 !important;
+      border-color: rgba(245, 158, 11, 0.45) !important;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.14) !important;
+    }
+
+    .royal-profile-page .prof-mini-pill {
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%) !important;
+      color: #92400e !important;
+      border: 1px solid rgba(245, 158, 11, 0.4) !important;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.1) !important;
+    }
+
+    .royal-profile-page .prof-mini-pill.liked {
+      background: linear-gradient(145deg, #f59e0b 0%, #ea580c 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.65) !important;
+      box-shadow: 0 5px 12px rgba(234, 88, 12, 0.32) !important;
+    }
+
+    .royal-profile-page .prof-photo-card,
+    .royal-profile-page .prof-topic-card,
+    .royal-profile-page .prof-friend-card {
+      background: linear-gradient(145deg, rgba(255, 253, 245, 0.98), rgba(254, 243, 199, 0.72)) !important;
+      border: 1px solid rgba(245, 158, 11, 0.48) !important;
+      border-right: 4px solid #d97706 !important;
+    }
+
+    .royal-profile-page .prof-topic-pill {
+      background: rgba(245, 158, 11, 0.15) !important;
+      color: #9a3412 !important;
+    }
+
+    .royal-profile-page .prof-friend-visit-btn {
+      background: linear-gradient(145deg, #f59e0b 0%, #d97706 100%) !important;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3) !important;
+    }
+
+    .royal-profile-page .prof-level-fill {
+      background: linear-gradient(90deg, #facc15 0%, #f59e0b 55%, #ea580c 100%) !important;
+    }
+
     .royal-banner-ribbon {
       background: linear-gradient(90deg, #7c3aed 0%, #be123c 50%, #d97706 100%);
       color: #fef08a;
@@ -1023,8 +1118,10 @@
         const vipObj = SodfaLayout.getUserVip(viewedProfile);
         const isRoyal = !!(vipObj && vipObj.tier === "royal");
 
+        const pageWrap = document.getElementById("profilePageWrapper");
         const heroCard = document.getElementById("profileHeroCard");
         heroCard.className = "profile-hero-card";
+        if (pageWrap) pageWrap.classList.toggle("royal-profile-page", isRoyal);
         if (isRoyal) {
           heroCard.classList.add("royal-profile-card");
           if (vipObj.profileTheme && /^theme-royal-[a-z]+$/.test(vipObj.profileTheme)) {
