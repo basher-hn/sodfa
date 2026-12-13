@@ -1,1 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الحسابات الملكية والترقية • صدفة حلوة</title>
+  <style>
+    .clear { clear: both; }
 
+    /* ===== ترويسة صفحة الحسابات الملكية 3D الزجاجية ===== */
+    .vip-hero-banner {
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 215, 0, 0.55);
+      border-radius: 6px;
+      padding: 14px 10px;
+      margin: 6px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .vip-hero-crown {
+      display: inline-block;
+      width: 48px;
+      height: 48px;
+      line-height: 48px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #fde047 0%, #d97706 100%);
+      color: #1e1b4b;
+      font-size: 22px;
+      margin: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.45), inset 0 1px 2px #ffffff;
+    }
+
+    .vip-hero-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fef08a;
+      margin: 4px 0;
+    }
+
+    .vip-hero-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e0f2fe;
+      line-height: 1.6;
+    }
+
+    /* ===== بطاقة حالة حساب العضو الحالي ===== */
+    .vip-my-status {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.88));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-right: 4px solid #0284c7;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08), inset 0 1px 1px #ffffff;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    /* ===== بطاقة الباقة الواحدة 3D الزجاجية ===== */
+    .vip-tier-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.88));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09), inset 0 2px 2px #ffffff;
+      text-align: right;
+    }
+
+    .vip-tier-card.tier-bronze { border-right: 4px solid #b45309; }
+    .vip-tier-card.tier-silver { border-right: 4px solid #64748b; }
+    .vip-tier-card.tier-gold   { border-right: 4px solid #d97706; }
+    .vip-tier-card.tier-diamond { border-right: 4px solid #0284c7; }
+    .vip-tier-card.tier-royal {
+      border: 1.5px solid rgba(245, 158, 11, 0.75);
+      border-right: 4px solid #d97706;
+      background: linear-gradient(145deg, rgba(255, 251, 235, 0.96), rgba(254, 243, 199, 0.88));
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.22), inset 0 2px 2px #ffffff;
+    }
+
+    .vip-tier-head {
+      border-radius: 6px;
+      padding: 8px;
+      margin: 0 0 8px 0;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 900;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .head-bronze  { background: linear-gradient(135deg, #d97706 0%, #92400e 100%); }
+    .head-silver  { background: linear-gradient(135deg, #94a3b8 0%, #475569 100%); }
+    .head-gold    { background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%); color: #1e293b; }
+    .head-diamond { background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%); }
+    .head-royal   { background: linear-gradient(135deg, #7c3aed 0%, #be123c 55%, #d97706 100%); }
+
+    .vip-points-tag {
+      float: left;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 10.5px;
+      font-weight: 900;
+    }
+
+    .head-gold .vip-points-tag {
+      background: rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.2);
+    }
+
+    /* ===== معاينة حية للشكل داخل البطاقة ===== */
+    .vip-preview-box {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+
+    .vip-preview-table {
+      display: table;
+      width: 100%;
+    }
+
+    .vip-preview-avatar-cell {
+      display: table-cell;
+      width: 58px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .vip-preview-info-cell {
+      display: table-cell;
+      vertical-align: middle;
+      padding-right: 8px;
+      text-align: right;
+    }
+
+    .vip-demo-avatar {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .vip-demo-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
+      object-fit: cover;
+      display: block;
+      border: 1.5px solid #ffffff;
+    }
+
+    .demo-frame-bronze  { background: linear-gradient(135deg, #f59e0b, #92400e); box-shadow: 0 0 8px rgba(180, 83, 9, 0.45); }
+    .demo-frame-silver  { background: linear-gradient(135deg, #e2e8f0, #64748b); box-shadow: 0 0 8px rgba(100, 116, 139, 0.5); }
+    .demo-frame-gold    { background: linear-gradient(135deg, #fef08a, #ca8a04); box-shadow: 0 0 10px rgba(234, 179, 8, 0.65); }
+    .demo-frame-diamond { background: linear-gradient(135deg, #7dd3fc, #2563eb, #a855f7); box-shadow: 0 0 12px rgba(56, 189, 248, 0.7); }
+    .demo-frame-royal   { background: linear-gradient(135deg, #fde047, #e11d48, #7c3aed); box-shadow: 0 0 14px rgba(245, 158, 11, 0.8); }
+
+    .demo-crown-top {
+      position: absolute;
+      top: -10px;
+      left: -6px;
+      font-size: 14px;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+    }
+
+    .vip-perks-list {
+      margin: 6px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .vip-perks-list li {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e293b;
+      padding: 4px 2px;
+      border-bottom: 1px dashed rgba(2, 132, 199, 0.16);
+    }
+
+    .vip-perks-list li:last-child {
+      border-bottom: none;
+    }
+
+    .vip-perks-list li i {
+      color: #059669;
+      margin-left: 5px;
+    }
+
+    .vip-order-btn {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0 0 0;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .vip-order-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div class="site-wrapper">
+    <div id="layout-header"></div>
+
+    <div id="vipPageWrapper" class="hidden">
+      <div class="vip-hero-banner">
+        <div class="vip-hero-crown"><i class="fa-solid fa-crown"></i></div>
+        <div class="vip-hero-title">متجر الحسابات الملكية والترقية</div>
+        <div class="vip-hero-sub">
+          ميّز حسابك بإطارات 3D، شارات بصف الاسم، أوسمة حصرية، ألوان دردشة وتعليقات خاصة، وبروفايل ملكي متكامل
+        </div>
+      </div>
+
+      <div id="myVipStatusCard" class="vip-my-status">
+        جاري فحص حالة حسابك...
+      </div>
+
+      <div id="vipTiersContainer"></div>
+    </div>
+
+    <div id="layout-footer"></div>
+  </div>
+
+  <script type="module">
+    import SodfaLayout from "./layout.js";
+    const { ref, push, set } = SodfaLayout.dbRefs;
+
+    const TIERS_SHOWCASE = [
+      {
+        key: "bronze",
+        name: "الحساب البرونزي",
+        icon: "🥉",
+        headCls: "head-bronze",
+        frameCls: "demo-frame-bronze",
+        badgeStyle: "background:linear-gradient(135deg,#d97706,#92400e);color:#fff;",
+        bonusPoints: 500,
+        perks: [
+          "إطار برونزي 3D لامع حول صورتك الشخصية",
+          "شارة [🥉 برونزي] تظهر بصف اسمك بكل الموقع",
+          "وسام العضو البرونزي في صندوق أوسمة ملفك الشخصي",
+          "إضافة +500 نقطة هدية فورية لرفع مستواك",
+          "حد جانبي برونزي مميز لرسائلك بالدردشة العامة"
+        ]
+      },
+      {
+        key: "silver",
+        name: "الحساب الفضي",
+        icon: "🥈",
+        headCls: "head-silver",
+        frameCls: "demo-frame-silver",
+        badgeStyle: "background:linear-gradient(135deg,#94a3b8,#475569);color:#fff;",
+        bonusPoints: 1200,
+        perks: [
+          "إطار فضي معدني متوهج 3D حول صورتك",
+          "شارة [🥈 فضي] بصف اسمك في الدردشة والمنتدى والمنشورات",
+          "وسام العضو الفضي في ملفك الشخصي",
+          "إضافة +1,200 نقطة هدية لرفع مستواك سريعاً",
+          "فقاعة دردشة فضية ناعمة + إمكانية اختيار لون اسمك"
+        ]
+      },
+      {
+        key: "gold",
+        name: "الحساب الذهبي",
+        icon: "🥇",
+        headCls: "head-gold",
+        frameCls: "demo-frame-gold",
+        badgeStyle: "background:linear-gradient(135deg,#fde047,#ca8a04);color:#1e293b;",
+        bonusPoints: 2500,
+        perks: [
+          "إطار ذهبي 3D بلمعة فاخرة حول صورتك",
+          "شارة [🥇 ذهبي] لامعة بصف اسمك بكل الأقسام",
+          "أوسمة ذهبية حصرية تعرض بملفك الشخصي",
+          "إضافة +2,500 نقطة هدية فورية",
+          "فقاعة دردشة وتعليقات ذهبية + تخصيص لون بطاقة بروفايلك"
+        ]
+      },
+      {
+        key: "diamond",
+        name: "الحساب الماسي",
+        icon: "💎",
+        headCls: "head-diamond",
+        frameCls: "demo-frame-diamond",
+        badgeStyle: "background:linear-gradient(135deg,#38bdf8,#1d4ed8);color:#fff;",
+        bonusPoints: 5000,
+        perks: [
+          "إطار كريستالي ماسي 3D متوهج حول صورتك",
+          "شارة [💎 ماسي] متألقة بصف اسمك",
+          "أوسمة ماسية فاخرة في صندوق الأوسمة",
+          "إضافة +5,000 نقطة هدية فورية لقفزة قوية بالمستوى",
+          "فقاعة دردشة وتعليقات ماسية + اسم متوهج وتخصيص البروفايل"
+        ]
+      },
+      {
+        key: "royal",
+        name: "الحساب الملكي VIP",
+        icon: "👑",
+        headCls: "head-royal",
+        frameCls: "demo-frame-royal",
+        badgeStyle: "background:linear-gradient(135deg,#7c3aed,#be123c,#d97706);color:#fff;",
+        bonusPoints: 10000,
+        isRoyal: true,
+        perks: [
+          "بروفايل ملكي مختلف كلياً عن جميع المستخدمين",
+          "إطار ملكي 3D مع تاج ذهبي فوق صورتك + شارة [👑 ملكي] متحركة",
+          "دردشة بلون وتصميم ملكي مختلف + تعليقات وردود ملكية مميزة",
+          "صلاحية كاملة لتعديل وتخصيص ألوان ملفك ولقبك الخاص من (تعديل الملف)",
+          "إضافة +10,000 نقطة هدية + أوسمة ملكية حصرية"
+        ]
+      }
+    ];
+
+    SodfaLayout.init({
+      pageType: "app",
+      activePage: "vip",
+      onReady: (profile) => {
+        document.getElementById("vipPageWrapper").classList.remove("hidden");
+        renderMyVipStatus(profile || {});
+        renderTiersList(profile || {});
+      }
+    });
+
+    function renderMyVipStatus(p) {
+      const box = document.getElementById("myVipStatusCard");
+      const vip = p.vip || null;
+      const isActive = vip && vip.active && (!vip.expiresAt || vip.expiresAt > Date.now());
+
+      if (isActive) {
+        const tierObj = TIERS_SHOWCASE.find((t) => t.key === vip.tier) || TIERS_SHOWCASE[0];
+        const expText = vip.expiresAt
+          ? "ينتهي في: " + SodfaLayout.formatTime(vip.expiresAt)
+          : "اشتراك دائم ♾️";
+        box.innerHTML = `
+          <i class="fa-solid fa-crown" style="color:#d97706; margin-left:5px;"></i>
+          حسابك الحالي: <strong style="color:#0284c7;">${tierObj.icon} ${tierObj.name}</strong>
+          <div style="font-size:10.5px; color:#64748b; margin-top:4px;">${expText}</div>
+        `;
+      } else {
+        box.innerHTML = `
+          <i class="fa-solid fa-circle-info" style="color:#0284c7; margin-left:5px;"></i>
+          حسابك الحالي: <strong>عضو عادي</strong> — اختر الباقة المناسبة واضغط «طلب الترقية» للتواصل الفوري مع الإدارة.
+        `;
+      }
+    }
+
+    function renderTiersList(profile) {
+      const container = document.getElementById("vipTiersContainer");
+      const myName = SodfaLayout.escapeHtmlSafe(profile.name || "مشترك");
+      const myAvatar = profile.avatar || "male.jpg";
+      let html = "";
+
+      for (let i = 0; i < TIERS_SHOWCASE.length; i++) {
+        const t = TIERS_SHOWCASE[i];
+        let perksHtml = "";
+        for (let j = 0; j < t.perks.length; j++) {
+          perksHtml += `<li><i class="fa-solid fa-circle-check"></i> ${t.perks[j]}</li>`;
+        }
+
+        html += `
+          <div class="vip-tier-card tier-${t.key}">
+            <div class="vip-tier-head ${t.headCls} clearfix">
+              <span>${t.icon} ${t.name}</span>
+              <span class="vip-points-tag">+${t.bonusPoints} نقطة</span>
+            </div>
+
+            <div class="vip-preview-box">
+              <div class="vip-preview-table">
+                <div class="vip-preview-avatar-cell">
+                  <div class="vip-demo-avatar ${t.frameCls}">
+                    ${t.isRoyal ? `<span class="demo-crown-top">👑</span>` : ""}
+                    <img src="${myAvatar}" alt="معاينة" />
+                  </div>
+                </div>
+                <div class="vip-preview-info-cell">
+                  <div style="font-size:13px; font-weight:900; color:#0f172a;">
+                    ${myName}
+                    <span style="display:inline-block; padding:2px 7px; border-radius:6px; font-size:10px; font-weight:800; margin-right:4px; ${t.badgeStyle}">${t.icon} ${t.name.replace("الحساب ", "")}</span>
+                  </div>
+                  <div style="font-size:10.5px; color:#64748b; margin-top:3px; font-weight:700;">
+                    معاينة شكل اسمك وإطارك بعد الترقية
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <ul class="vip-perks-list">${perksHtml}</ul>
+
+            <button type="button" class="vip-order-btn ${t.headCls}" onclick="requestVipUpgrade('${t.key}', '${t.name}')">
+              <i class="fa-solid fa-paper-plane"></i> طلب ترقية إلى ${t.name}
+            </button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    window.requestVipUpgrade = async (tierKey, tierName) => {
+      const myUid = SodfaLayout.currentUser.uid;
+      const adminUid = SodfaLayout.ADMIN_UID;
+
+      if (myUid === adminUid) {
+        SodfaLayout.showToast("أنت مدير الموقع — يمكنك تفعيل الباقات من لوحة الإدارة مباشرة");
+        window.location.href = "admin.html";
+        return;
+      }
+
+      if (!confirm(`هل تريد إرسال طلب ترقية حسابك إلى (${tierName}) والتواصل مع الإدارة؟`)) return;
+
+      try {
+        const roomId = [myUid, adminUid].sort().join("_");
+        const msgRef = push(ref(SodfaLayout.db, "privateMessages/" + roomId));
+        await set(msgRef, {
+          id: msgRef.key,
+          senderUid: myUid,
+          senderName: SodfaLayout.userProfile.name,
+          senderAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
+          receiverUid: adminUid,
+          text: `مرحباً إدارة صدفة حلوة 🌹\nأرغب بترقية حسابي إلى (${tierName}). يرجى تزويدي بتفاصيل التفعيل.`,
+          read: false,
+          timestamp: Date.now()
+        });
+
+        await SodfaLayout.sendNotification(
+          adminUid,
+          "system",
+          `طلب ترقية جديد: (${SodfaLayout.userProfile.name}) يطلب ${tierName}`,
+          `messages.html?uid=${myUid}`
+        );
+
+        SodfaLayout.showToast("تم إرسال طلبك للإدارة، جاري فتح المحادثة...");
+        setTimeout(() => {
+          window.location.href = `messages.html?uid=${adminUid}`;
+        }, 700);
+      } catch (e) {
+        SodfaLayout.showToast("تعذر إرسال الطلب: " + e.message);
+      }
+    };
+  </script>
+</body>
+</html>
