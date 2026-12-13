@@ -34,7 +34,9 @@ const firebaseConfig = {
   appId: "1:166176049283:android:f9c1974d8d40f239db73b6"
 };
 
-const IMGBB_API_KEY = "667663e1005fafc2386b8866e7849219";
+const SUPABASE_URL = "https://iobdsrydhjjgitjhduhn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_B0a3DxPYVxhs6qELZS65wQ_0sv3SBIn";
+const SUPABASE_BUCKET = "images";
 const ADMIN_UID = "GdIb2SnM1MN8uihnSjh7r6Pf8sx1";
 const PALETTE_STORAGE_KEY = "sodfa_seven_colors_map_v1";
 
@@ -2452,18 +2454,40 @@ const SodfaLayout = {
   },
 
   uploadToImgBB: async function (file) {
-    const formData = new FormData();
-    formData.append("image", file);
-
-    const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
-      method: "POST",
-      body: formData
-    });
-    const data = await response.json();
-    if (data && data.success) {
-      return data.data.url;
+    if (!file) throw new Error("لم يتم اختيار ملف");
+    const extMatch = (file.name || "").match(/\.([a-zA-Z0-9]+)$/);
+    let ext = extMatch ? extMatch[1].toLowerCase() : "jpg";
+    if (!["jpg", "jpeg", "png", "gif", "webp"].includes(ext)) {
+      if (file.type === "image/png") ext = "png";
+      else if (file.type === "image/gif") ext = "gif";
+      else if (file.type === "image/webp") ext = "webp";
+      else ext = "jpg";
     }
-    throw new Error("فشل رفع الصورة");
+    const uniqueName = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}.${ext}`;
+
+    const response = await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${uniqueName}`, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${SUPABASE_KEY}`,
+        "Content-Type": file.type || "image/jpeg",
+        "x-upsert": "true"
+      },
+      body: file
+    });
+
+    if (!response.ok) {
+      let errMsg = "فشل رفع الصورة";
+      try {
+        const errData = await response.json();
+        if (errData && (errData.message || errData.error)) {
+          errMsg = errData.message || errData.error;
+        }
+      } catch (e) {}
+      throw new Error(errMsg);
+    }
+
+    return `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/${uniqueName}`;
   },
 
   sendNotification: async function (targetUid, type, text, linkUrl) {
