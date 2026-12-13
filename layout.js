@@ -133,9 +133,9 @@ const SodfaLayout = {
     },
     royal: {
       key: "royal",
-      name: "ملكي",
+      name: "VIP",
       fullName: "الحساب الملكي VIP",
-      icon: "👑",
+      icon: "❄️",
       bonusPoints: 0,
       frameClass: "vip-frame-royal",
       badgeClass: "vip-badge-royal",
@@ -1953,20 +1953,25 @@ const SodfaLayout = {
           font-size: 9.5px;
           font-weight: 900;
           line-height: 1.4;
-          border: 1px solid rgba(255, 255, 255, 0.65);
-          box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+          border: 1px solid rgba(255, 255, 255, 0.75);
+          box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+          -webkit-background-clip: border-box !important;
+          background-clip: border-box !important;
+          animation: none !important;
+          filter: none !important;
         }
 
-        .vip-badge-bronze  { background: linear-gradient(135deg, #d97706, #92400e); color: #ffffff; }
-        .vip-badge-silver  { background: linear-gradient(135deg, #94a3b8, #475569); color: #ffffff; }
-        .vip-badge-gold    { background: linear-gradient(135deg, #fde047, #ca8a04); color: #1e293b; }
-        .vip-badge-diamond { background: linear-gradient(135deg, #38bdf8, #1d4ed8); color: #ffffff; }
+        .vip-badge-bronze  { background: linear-gradient(135deg, #d97706, #92400e) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+        .vip-badge-silver  { background: linear-gradient(135deg, #94a3b8, #475569) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+        .vip-badge-gold    { background: linear-gradient(135deg, #fde047, #ca8a04) !important; color: #1e293b !important; -webkit-text-fill-color: #1e293b !important; }
+        .vip-badge-diamond { background: linear-gradient(135deg, #38bdf8, #1d4ed8) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
         .vip-badge-royal   {
-          background: linear-gradient(90deg, #7c3aed, #be123c, #d97706, #7c3aed);
-          background-size: 220% auto;
-          animation: sodfaFireName 2.4s linear infinite;
-          color: #fef08a;
-          box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+          background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 55%, #bae6fd 100%) !important;
+          color: #0369a1 !important;
+          -webkit-text-fill-color: #0369a1 !important;
+          border: 1px solid rgba(255, 255, 255, 0.98) !important;
+          box-shadow: 0 3px 10px rgba(56, 189, 248, 0.42), inset 0 1px 2px #ffffff !important;
+          letter-spacing: 0.5px;
         }
 
         /* فقاعات الدردشة والتعليقات للرتب الـ 5 */
