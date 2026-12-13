@@ -137,13 +137,13 @@ const SodfaLayout = {
   renderVipBadge: function (userObj) {
     const t = this.getVipTierInfo(userObj);
     if (!t) return "";
-    return `<span class="vip-name-badge ${t.badgeClass}" title="${t.fullName}">${t.icon} ${t.name}</span>`;
+    return `<span class="vip-verified-badge" title="${t.fullName}"><i class="fa-solid fa-check"></i></span>`;
   },
 
   renderVipCrown: function (userObj) {
     const t = this.getVipTierInfo(userObj);
     if (!t || t.key !== "royal") return "";
-    return `<span class="vip-avatar-crown" title="حساب ملكي VIP">👑</span>`;
+    return `<span class="vip-avatar-star" title="حساب ملكي VIP"><i class="fa-solid fa-star"></i></span>`;
   },
 
   getCustomNameStyle: function (userObj) {
@@ -810,9 +810,9 @@ const SodfaLayout = {
         .orange-prog-foot { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 5px; text-align: center; }
 
         .sodfa-lvl-badge {
-          position: absolute; top: -4px; right: -4px; z-index: 6; padding: 1px 4px; border-radius: 5px;
-          font-size: 8px; font-weight: 900; line-height: 1.25; color: #fff; border: 1px solid #fff;
-          box-shadow: 0 2px 5px rgba(0,0,0,0.25); pointer-events: none;
+          position: absolute; top: 3px; left: 3px; z-index: 6; padding: 1px 4px; border-radius: 4px;
+          font-size: 6.5px; font-weight: 900; line-height: 1.15; color: #fff; border: 1px solid rgba(255,255,255,.85);
+          box-shadow: 0 1px 4px rgba(0,0,0,0.3); pointer-events: none; letter-spacing: .1px;
         }
         .sodfa-lvl-badge.lvl-t1 { background: linear-gradient(135deg,#38bdf8,#0284c7); }
         .sodfa-lvl-badge.lvl-t2 { background: linear-gradient(135deg,#34d399,#059669); }
@@ -834,7 +834,22 @@ const SodfaLayout = {
         .vip-frame-diamond { background: linear-gradient(135deg,#7dd3fc,#2563eb,#a855f7) !important; }
         .vip-frame-royal   { background: linear-gradient(135deg,#fde047,#e11d48,#7c3aed) !important; }
 
-        .vip-avatar-crown { position: absolute; top: -10px; left: -4px; z-index: 9; font-size: 12px; pointer-events: none; }
+        .vip-avatar-star {
+          position: absolute; bottom: 3px; right: 3px; z-index: 9;
+          width: 15px; height: 15px; border-radius: 50%;
+          display: inline-flex; align-items: center; justify-content: center;
+          background: linear-gradient(135deg, #fde047 0%, #f59e0b 65%, #d97706 100%);
+          color: #fff; font-size: 8px; border: 1px solid #fff;
+          box-shadow: 0 2px 6px rgba(217, 119, 6, .65); pointer-events: none;
+        }
+        .vip-verified-badge {
+          display: inline-flex; align-items: center; justify-content: center;
+          vertical-align: middle; width: 15px; height: 15px; border-radius: 50%;
+          background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+          color: #fff; font-size: 8.5px; margin: 0 3px;
+          border: 1px solid rgba(255,255,255,.85);
+          box-shadow: 0 2px 6px rgba(2, 132, 199, .38);
+        }
         .vip-name-badge { display: inline-block; vertical-align: middle; border-radius: 5px; padding: 1px 5px; margin: 0 2px; font-size: 9px; font-weight: 900; border: 1px solid rgba(255,255,255,.6); }
         .vip-badge-bronze  { background: linear-gradient(135deg,#d97706,#92400e); color: #fff; }
         .vip-badge-silver  { background: linear-gradient(135deg,#94a3b8,#475569); color: #fff; }
