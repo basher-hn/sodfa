@@ -1,227 +1,417 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>الحسابات الملكية والترقية • صدفة حلوة</title>
+  <meta name="theme-color" content="#D6EBF3" />
+  <title>باقات الترقية الملكية VIP • صدفة حلوة</title>
   <style>
-    .clear { clear: both; }
-
-    /* ===== ترويسة صفحة الحسابات الملكية 3D الزجاجية ===== */
-    .vip-hero-banner {
-      background: linear-gradient(145deg, #f59e0b 0%, #ea580c 52%, #be123c 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 215, 0, 0.55);
-      border-radius: 6px;
-      padding: 14px 10px;
-      margin: 6px;
-      text-align: center;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.35);
-    }
-
-    .vip-hero-crown {
-      display: inline-block;
-      width: 48px;
-      height: 48px;
-      line-height: 48px;
-      border-radius: 6px;
-      background: linear-gradient(145deg, #fde047 0%, #d97706 100%);
-      color: #1e1b4b;
-      font-size: 22px;
-      margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.45), inset 0 1px 2px #ffffff;
-    }
-
-    .vip-hero-title {
-      font-size: 16px;
-      font-weight: 900;
-      color: #fef08a;
-      margin: 4px 0;
-    }
-
-    .vip-hero-sub {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #e0f2fe;
-      line-height: 1.6;
-    }
-
-    /* ===== بطاقة حالة حساب العضو الحالي ===== */
-    .vip-my-status {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.88));
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-right: 4px solid #0284c7;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08), inset 0 1px 1px #ffffff;
-      text-align: right;
-      font-size: 12px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    /* ===== بطاقة الباقة الواحدة 3D الزجاجية ===== */
-    .vip-tier-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.88));
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09), inset 0 2px 2px #ffffff;
-      text-align: right;
-    }
-
-    .vip-tier-card.tier-bronze { border-right: 4px solid #b45309; }
-    .vip-tier-card.tier-silver { border-right: 4px solid #64748b; }
-    .vip-tier-card.tier-gold   { border-right: 4px solid #d97706; }
-    .vip-tier-card.tier-diamond { border-right: 4px solid #0284c7; }
-    .vip-tier-card.tier-royal {
-      border: 1.5px solid rgba(245, 158, 11, 0.75);
-      border-right: 4px solid #d97706;
-      background: linear-gradient(145deg, rgba(255, 251, 235, 0.96), rgba(254, 243, 199, 0.88));
-      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.22), inset 0 2px 2px #ffffff;
-    }
-
-    .vip-tier-head {
-      border-radius: 6px;
-      padding: 8px;
-      margin: 0 0 8px 0;
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 900;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.55);
-    }
-
-    .head-bronze  { background: linear-gradient(135deg, #d97706 0%, #92400e 100%); }
-    .head-silver  { background: linear-gradient(135deg, #94a3b8 0%, #475569 100%); }
-    .head-gold    { background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%); color: #1e293b; }
-    .head-diamond { background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%); }
-    .head-royal   { background: linear-gradient(135deg, #7c3aed 0%, #be123c 55%, #d97706 100%); }
-
-    .vip-points-tag {
-      float: left;
-      background: rgba(255, 255, 255, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 10.5px;
-      font-weight: 900;
-    }
-
-    .head-gold .vip-points-tag {
-      background: rgba(15, 23, 42, 0.14);
-      color: #0f172a;
-      border-color: rgba(15, 23, 42, 0.2);
-    }
-
-    /* ===== معاينة حية للشكل داخل البطاقة ===== */
-    .vip-preview-box {
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
-    }
-
-    .vip-preview-table {
-      display: table;
-      width: 100%;
-    }
-
-    .vip-preview-avatar-cell {
-      display: table-cell;
-      width: 58px;
-      vertical-align: middle;
-      text-align: center;
-    }
-
-    .vip-preview-info-cell {
-      display: table-cell;
-      vertical-align: middle;
-      padding-right: 8px;
-      text-align: right;
-    }
-
-    .vip-demo-avatar {
+    /* ===== الهيرو العلوي المتناسق مع هوية الموقع ===== */
+    .vip-hero {
       position: relative;
-      display: inline-block;
-      width: 48px;
-      height: 48px;
-      border-radius: 6px;
-      padding: 2px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(214, 235, 243, .92), rgba(185, 219, 225, .84));
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 12px;
+      margin: 6px 0 10px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    body.dark .vip-hero {
+      background: linear-gradient(145deg, #27445e, #1a3145);
+    }
+    .vip-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--gloss);
+      pointer-events: none;
+    }
+    .vip-hero-icon {
+      position: relative;
+      z-index: 1;
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 7px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--vip-grad);
+      color: #fff;
+      font-size: 18px;
+      border: 1.5px solid rgba(255, 255, 255, .85);
+      box-shadow: 0 6px 16px rgba(234, 88, 12, .35);
+    }
+    .vip-hero-title {
+      position: relative;
+      z-index: 1;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--turquoise);
+      margin-bottom: 3px;
+    }
+    body.dark .vip-hero-title { color: var(--text); }
+    .vip-hero-sub {
+      position: relative;
+      z-index: 1;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 340px;
+      margin: 0 auto;
     }
 
-    .vip-demo-avatar img {
+    /* ===== شريط حالة الاشتراك الحالي ===== */
+    .vip-status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      margin: 8px 0;
+      box-shadow: var(--shadow);
+    }
+    .vip-status-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .vip-status-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: rgba(68, 127, 152, .14);
+      color: var(--turquoise);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    body.dark .vip-status-dot { background: rgba(121, 206, 255, .14); color: #79ceff; }
+    .vip-status-text strong { display: block; font-size: 12px; font-weight: 900; color: var(--text); }
+    .vip-status-text span { display: block; font-size: 10px; font-weight: 700; color: var(--muted); }
+    .vip-status-pill {
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 900;
+      background: rgba(68, 127, 152, .14);
+      color: var(--turquoise);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vip-status-pill.active {
+      background: var(--vip-grad);
+      color: #fff;
+      border-color: rgba(255, 255, 255, .65);
+    }
+
+    /* ===== شريط اختيار الباقة (Tabs سريعة ومرتبة) ===== */
+    .tier-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin: 10px 0 8px;
+      padding: 4px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      box-shadow: var(--shadow);
+    }
+    .tier-tab {
+      padding: 7px 2px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .tier-tab span.t-ico {
+      display: block;
+      font-size: 15px;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .tier-tab.active {
+      background: var(--btn-3d);
+      color: #fff;
+      border-color: var(--border);
+      box-shadow: var(--btn-shadow);
+    }
+    .tier-tab.active.is-royal {
+      background: var(--vip-grad);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, .38);
+    }
+
+    /* ===== بطاقة الباقة المختارة الفخمة ===== */
+    .vip-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      margin: 8px 0 10px;
+      box-shadow: var(--shadow);
+    }
+    .vip-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--tier-bar, var(--turquoise));
+    }
+
+    .vip-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed rgba(68, 127, 152, .25);
+    }
+    .vip-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .vip-card-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      color: #fff;
+      background: var(--tier-bar, var(--btn-3d));
+      border: 1px solid rgba(255, 255, 255, .7);
+      box-shadow: 0 5px 12px rgba(28, 53, 66, .18);
+      flex-shrink: 0;
+    }
+    .vip-card-title h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .vip-card-title small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .vip-cycle-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #fff;
+      background: var(--tier-bar, var(--btn-3d));
+      border: 1px solid rgba(255, 255, 255, .55);
+      white-space: nowrap;
+    }
+
+    /* ===== معاينة حية مدمجة لشكل العضو ===== */
+    .live-preview-wrap {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      margin-bottom: 10px;
+    }
+    .live-preview-lbl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .live-bubble {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, .62);
+      border: 1px solid var(--border);
+    }
+    body.dark .live-bubble {
+      background: rgba(18, 35, 49, .65);
+    }
+    .demo-av {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .demo-av img {
       width: 100%;
       height: 100%;
-      border-radius: 4px;
+      border-radius: 7px;
       object-fit: cover;
+      border: 1.5px solid #fff;
       display: block;
-      border: 1.5px solid #ffffff;
     }
-
-    .demo-frame-bronze  { background: linear-gradient(135deg, #f59e0b, #92400e); box-shadow: 0 0 8px rgba(180, 83, 9, 0.45); }
-    .demo-frame-silver  { background: linear-gradient(135deg, #e2e8f0, #64748b); box-shadow: 0 0 8px rgba(100, 116, 139, 0.5); }
-    .demo-frame-gold    { background: linear-gradient(135deg, #fef08a, #ca8a04); box-shadow: 0 0 10px rgba(234, 179, 8, 0.65); }
-    .demo-frame-diamond { background: linear-gradient(135deg, #7dd3fc, #2563eb, #a855f7); box-shadow: 0 0 12px rgba(56, 189, 248, 0.7); }
-    .demo-frame-royal   { background: linear-gradient(135deg, #fde047, #e11d48, #7c3aed); box-shadow: 0 0 14px rgba(245, 158, 11, 0.8); }
-
-    .demo-crown-top {
+    .demo-crown {
       position: absolute;
       top: -10px;
-      left: -6px;
-      font-size: 14px;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+      left: -4px;
+      font-size: 12px;
+    }
+    .demo-info { flex: 1; min-width: 0; }
+    .demo-name-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+    .demo-msg {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3px;
+      line-height: 1.45;
     }
 
-    .vip-perks-list {
-      margin: 6px 0;
-      padding: 0;
+    /* ===== قائمة المميزات المرتبة ===== */
+    .perks-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--turquoise);
+      margin: 4px 0 6px;
+    }
+    body.dark .perks-title { color: #79ceff; }
+    .perks-list {
       list-style: none;
+      margin: 0 0 10px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
-
-    .vip-perks-list li {
+    .perks-list li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .45);
+      border: 1px solid var(--border);
       font-size: 11.5px;
       font-weight: 700;
-      color: #1e293b;
-      padding: 4px 2px;
-      border-bottom: 1px dashed rgba(2, 132, 199, 0.16);
+      color: var(--text);
+    }
+    body.dark .perks-list li {
+      background: rgba(255, 255, 255, .05);
+    }
+    .perks-list li i {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(16, 185, 129, .15);
+      color: #10b981;
+      font-size: 10px;
+      flex-shrink: 0;
     }
 
-    .vip-perks-list li:last-child {
-      border-bottom: none;
+    /* ===== اختيار طريقة الدفع وزر التفعيل ===== */
+    .pay-section {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      margin-bottom: 10px;
+    }
+    .pay-lbl {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .pay-opt {
+      padding: 7px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #D6EBF3, #DADEE1);
+      color: var(--text);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    body.dark .pay-opt {
+      background: linear-gradient(180deg, #2c4c68, #192f42);
+      color: var(--text);
+    }
+    .pay-opt.active {
+      background: var(--btn-3d);
+      color: #fff;
+      box-shadow: var(--btn-shadow);
     }
 
-    .vip-perks-list li i {
-      color: #059669;
-      margin-left: 5px;
-    }
-
-    .vip-order-btn {
-      display: block;
+    .vip-cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       width: 100%;
-      padding: 8px;
-      margin: 6px 0 0 0;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      background: var(--tier-bar, var(--btn-3d));
+      color: #fff;
       font-size: 12.5px;
       font-weight: 900;
       cursor: pointer;
-      text-align: center;
-      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      box-shadow: 0 6px 16px rgba(28, 53, 66, .22);
+      transition: transform .14s ease;
     }
+    .vip-cta-btn:active { transform: translateY(1.5px); }
 
-    .vip-order-btn:active {
-      transform: scale(0.98);
+    .vip-note {
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -230,47 +420,32 @@
     <div id="layout-header"></div>
 
     <div id="vipPageWrapper" class="hidden">
-      <div class="vip-hero-banner">
-        <div class="vip-hero-crown"><i class="fa-solid fa-crown"></i></div>
-        <div class="vip-hero-title">متجر الحسابات الملكية والترقية</div>
+      <!-- الترويسة -->
+      <section class="vip-hero">
+        <div class="vip-hero-icon"><i class="fa-solid fa-crown"></i></div>
+        <div class="vip-hero-title">باقات الترقية الملكية VIP</div>
         <div class="vip-hero-sub">
-          ميّز حسابك بإطارات 3D، شارات بصف الاسم، أوسمة حصرية، ألوان دردشة وتعليقات خاصة، وبروفايل ملكي متكامل
+          اشتراكات شهرية رسمية تمنحك حضوراً مميزاً، إطارات فاخرة، أوسمة حصرية، وتخصيص كامل لملفك ودردشتك
         </div>
-      </div>
+      </section>
 
-      <div id="myVipStatusCard" class="vip-my-status">
-        جاري فحص حالة حسابك...
-      </div>
-
-      <div class="vip-my-status" style="border-right-color:#f59e0b;">
-        <div style="font-size:12.5px; font-weight:900; color:#b45309; margin-bottom:6px;">
-          <i class="fa-solid fa-wallet" style="margin-left:4px;"></i> طرق الدفع المتوفرة لتفعيل الـ VIP
-        </div>
-        <div style="display:table; width:100%; table-layout:fixed; text-align:center; margin-bottom:6px;">
-          <div style="display:table-cell; padding:2px;">
-            <button type="button" id="payBtnZainCash" class="vip-order-btn head-diamond" style="margin:0; padding:7px 2px; font-size:11px;" onclick="selectVipPayment('زين كاش (ZainCash)')">
-              💳 زين كاش
-            </button>
-          </div>
-          <div style="display:table-cell; padding:2px;">
-            <button type="button" id="payBtnAsia" class="vip-order-btn head-royal" style="margin:0; padding:7px 2px; font-size:11px; opacity:0.72;" onclick="selectVipPayment('رصيد آسياسيل')">
-              📱 رصيد آسيا
-            </button>
-          </div>
-          <div style="display:table-cell; padding:2px;">
-            <button type="button" id="payBtnZain" class="vip-order-btn head-bronze" style="margin:0; padding:7px 2px; font-size:11px; opacity:0.72;" onclick="selectVipPayment('رصيد زين العراق')">
-              📱 رصيد زين
-            </button>
+      <!-- حالة حسابك الحالي -->
+      <div class="vip-status-strip" id="myVipStatusCard">
+        <div class="vip-status-left">
+          <div class="vip-status-dot"><i class="fa-solid fa-user-shield"></i></div>
+          <div class="vip-status-text">
+            <strong>جاري فحص حالة حسابك...</strong>
+            <span>انتظر لحظة</span>
           </div>
         </div>
-        <div style="font-size:10.5px; color:#475569; font-weight:700; line-height:1.5;">
-          طريقة الدفع المختارة: <strong id="selectedPaymentLabel" style="color:#0284c7;">زين كاش (ZainCash)</strong>
-          <br>
-          <span style="color:#059669;">ملاحظة: اللفل والنقاط والأشياف بالمجهود والتفاعل فقط، وتفعيل الـ VIP مدفوع للفخامة والمزايا الحصرية.</span>
-        </div>
+        <span class="vip-status-pill">عضو</span>
       </div>
 
-      <div id="vipTiersContainer"></div>
+      <!-- أزرار التنقل بين الباقات الخمس -->
+      <div class="tier-tabs" id="tierTabsBar"></div>
+
+      <!-- بطاقة الباقة المختارة -->
+      <div id="activeTierCardHost"></div>
     </div>
 
     <div id="layout-footer"></div>
@@ -280,86 +455,105 @@
     import SodfaLayout from "./layout.js";
     const { ref, push, set } = SodfaLayout.dbRefs;
 
-    const TIERS_SHOWCASE = [
+    let currentProfile = {};
+    let selectedTierKey = "royal";
+    let selectedPayment = "زين كاش (ZainCash)";
+
+    const TIERS = [
       {
         key: "bronze",
+        short: "برونزي",
         name: "الحساب البرونزي",
+        sub: "بداية التميّز في صدفة حلوة",
         icon: "🥉",
-        headCls: "head-bronze",
-        frameCls: "demo-frame-bronze",
-        badgeStyle: "background:linear-gradient(135deg,#d97706,#92400e);color:#fff;",
-        bonusPoints: 500,
+        bar: "linear-gradient(135deg, #d97706, #92400e)",
+        frameCls: "vip-frame-bronze",
+        badgeCls: "vip-badge-bronze",
+        bubbleCls: "vip-bubble-bronze",
+        nameStyle: "color:#b45309;",
         perks: [
-          "إطار برونزي 3D لامع حول صورتك الشخصية",
-          "شارة [🥉 برونزي] تظهر بصف اسمك بكل الموقع",
-          "وسام العضو البرونزي في صندوق أوسمة ملفك الشخصي",
-          "إطار برونزي فاخر لصورك المرفوعة ومنشوراتك",
-          "حد جانبي برونزي مميز لرسائلك بالدردشة العامة"
+          "إطار برونزي لامع حول صورتك الشخصية بكل الموقع",
+          "شارة [🥉 برونزي] تظهر بصف اسمك في الدردشة والمنشورات",
+          "وسام العضو البرونزي في صندوق الأوسمة بملفك",
+          "حد جانبي برونزي مميز لرسائلك في الدردشة العامة",
+          "إطار برونزي خاص لصورك المرفوعة في المعرض"
         ]
       },
       {
         key: "silver",
+        short: "فضي",
         name: "الحساب الفضي",
+        sub: "أناقة معدنية وتخصيص للألوان",
         icon: "🥈",
-        headCls: "head-silver",
-        frameCls: "demo-frame-silver",
-        badgeStyle: "background:linear-gradient(135deg,#94a3b8,#475569);color:#fff;",
-        bonusPoints: 1200,
+        bar: "linear-gradient(135deg, #94a3b8, #475569)",
+        frameCls: "vip-frame-silver",
+        badgeCls: "vip-badge-silver",
+        bubbleCls: "vip-bubble-silver",
+        nameStyle: "color:#475569;",
         perks: [
-          "إطار فضي معدني متوهج 3D حول صورتك",
-          "شارة [🥈 فضي] بصف اسمك في الدردشة والمنتدى والمنشورات",
-          "وسام العضو الفضي في ملفك الشخصي",
-          "إطار فضي لامع لصورك ومواضيعك في المنتدى",
-          "فقاعة دردشة فضية ناعمة + إمكانية اختيار لون اسمك"
+          "إطار فضي معدني متوهج حول صورتك الشخصية",
+          "شارة [🥈 فضي] بصف اسمك في جميع الأقسام",
+          "وسام درع الفضة الحصري في ملفك الشخصي",
+          "صلاحية تغيير لون اسمك ولون فقاعة دردشتك من تعديل الملف",
+          "تميّز لرسائلك وتعليقاتك بفقاعة فضية ناعمة"
         ]
       },
       {
         key: "gold",
+        short: "ذهبي",
         name: "الحساب الذهبي",
+        sub: "فخامة ذهبية وحضور لافت",
         icon: "🥇",
-        headCls: "head-gold",
-        frameCls: "demo-frame-gold",
-        badgeStyle: "background:linear-gradient(135deg,#fde047,#ca8a04);color:#1e293b;",
-        bonusPoints: 2500,
+        bar: "linear-gradient(135deg, #f59e0b, #b45309)",
+        frameCls: "vip-frame-gold",
+        badgeCls: "vip-badge-gold",
+        bubbleCls: "vip-bubble-gold",
+        nameStyle: "color:#b45309; text-shadow:0 0 6px rgba(245,158,11,.35);",
         perks: [
-          "إطار ذهبي 3D بلمعة فاخرة حول صورتك",
-          "شارة [🥇 ذهبي] لامعة بصف اسمك بكل الأقسام",
-          "أوسمة ذهبية حصرية تعرض بملفك الشخصي",
-          "إطار ذهبي 3D لصورك ومنشوراتك في البروفايل والرئيسية",
-          "فقاعة دردشة وتعليقات ذهبية + تخصيص لون بطاقة بروفايلك"
+          "إطار ذهبي 3D بلمعة فاخرة حول صورتك الشخصية",
+          "شارة [🥇 ذهبي] لامعة بصف اسمك بكل الموقع",
+          "أوسمة ذهبية حصرية تعرض في بروفايلك",
+          "اسم بلون ذهبي متوهج + حرية تخصيص الألوان",
+          "فقاعة دردشة وتعليقات ذهبية مميزة عن البقية"
         ]
       },
       {
         key: "diamond",
+        short: "ماسي",
         name: "الحساب الماسي",
+        sub: "تألّق كريستالي لأبرز الأعضاء",
         icon: "💎",
-        headCls: "head-diamond",
-        frameCls: "demo-frame-diamond",
-        badgeStyle: "background:linear-gradient(135deg,#38bdf8,#1d4ed8);color:#fff;",
-        bonusPoints: 5000,
+        bar: "linear-gradient(135deg, #38bdf8, #1d4ed8)",
+        frameCls: "vip-frame-diamond",
+        badgeCls: "vip-badge-diamond",
+        bubbleCls: "vip-bubble-diamond",
+        nameStyle: "color:#0284c7; text-shadow:0 0 7px rgba(56,189,248,.45);",
         perks: [
-          "إطار كريستالي ماسي 3D متوهج حول صورتك",
-          "شارة [💎 ماسي] متألقة بصف اسمك",
-          "أوسمة ماسية فاخرة في صندوق الأوسمة",
-          "إطار ماسي متوهج لصورك وكتابتك في الدردشة والمنتدى",
-          "فقاعة دردشة وتعليقات ماسية + اسم متوهج وتخصيص البروفايل"
+          "إطار كريستالي ماسي متوهج حول صورتك الشخصية",
+          "شارة [💎 ماسي] متألقة بصف اسمك بكل الأقسام",
+          "أوسمة جوهرة الماس الفاخرة في ملفك الشخصي",
+          "اسم ماسي متوهج + تخصيص ألوان الدردشة والاسم",
+          "تميّز كامل لصورك ومنشوراتك ومواضيعك في المنتدى"
         ]
       },
       {
         key: "royal",
+        short: "ملكي",
         name: "الحساب الملكي VIP",
+        sub: "أعلى فئة • بروفايل ملكي متكامل",
         icon: "👑",
-        headCls: "head-royal",
-        frameCls: "demo-frame-royal",
-        badgeStyle: "background:linear-gradient(135deg,#7c3aed,#be123c,#d97706);color:#fff;",
-        bonusPoints: 10000,
+        bar: "linear-gradient(135deg, #7c3aed 0%, #be123c 55%, #d97706 100%)",
+        frameCls: "vip-frame-royal",
+        badgeCls: "vip-badge-royal",
+        bubbleCls: "vip-bubble-royal",
+        nameStyle: "display:inline-block;background:linear-gradient(90deg,#ff2a00,#ff9500,#ffe600,#ff0055,#ff2a00);background-size:240% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:sodfaFireName 1.6s linear infinite;",
         isRoyal: true,
         perks: [
-          "بروفايل ملكي مختلف كلياً عن جميع المستخدمين",
-          "إطار ملكي 3D مع تاج ذهبي فوق صورتك + شارة [👑 ملكي] متحركة",
-          "دردشة بلون وتصميم ملكي مختلف + تعليقات وردود ملكية مميزة",
-          "صلاحية كاملة لتعديل وتخصيص ألوان ملفك ولقبك الخاص من (تعديل الملف)",
-          "اسم بلهب ناري واضح + إطارات ملكية لصورك ومنشوراتك بكل الموقع"
+          "بروفايل ملكي مختلف كلياً مع ثيمات خاصة (ذهبي، ياقوتي، زمردي، لازوردي)",
+          "إطار ملكي مع تاج ذهبي فوق صورتك + شارة [👑 ملكي] متحركة",
+          "اسم بلهب ناري متحرك + لقب ملكي خاص تكتبه بنفسك",
+          "فقاعة دردشة وتعليقات ملكية فاخرة تميزك في كل مكان",
+          "تخصيص كامل لألوان اسمك ودردشتك وملفك من (تعديل الملف)"
         ]
       }
     ];
@@ -368,125 +562,153 @@
       pageType: "app",
       activePage: "vip",
       onReady: (profile) => {
+        currentProfile = profile || {};
         document.getElementById("vipPageWrapper").classList.remove("hidden");
-        renderMyVipStatus(profile || {});
-        renderTiersList(profile || {});
+        renderMyVipStatus(currentProfile);
+        renderTierTabs();
+        renderActiveTierCard();
       }
     });
 
     function renderMyVipStatus(p) {
       const box = document.getElementById("myVipStatusCard");
-      const vip = p.vip || null;
-      const isActive = vip && vip.active && (!vip.expiresAt || vip.expiresAt > Date.now());
-
-      if (isActive) {
-        const tierObj = TIERS_SHOWCASE.find((t) => t.key === vip.tier) || TIERS_SHOWCASE[0];
-        const expText = vip.expiresAt
-          ? "ينتهي في: " + SodfaLayout.formatTime(vip.expiresAt)
+      const vip = SodfaLayout.getUserVip(p);
+      if (vip) {
+        const t = TIERS.find((x) => x.key === vip.tier) || TIERS[0];
+        const exp = vip.expiresAt && Number(vip.expiresAt) > 0
+          ? "صالح لغاية: " + SodfaLayout.formatTime(vip.expiresAt)
           : "اشتراك دائم ♾️";
         box.innerHTML = `
-          <i class="fa-solid fa-crown" style="color:#d97706; margin-left:5px;"></i>
-          حسابك الحالي: <strong style="color:#0284c7;">${tierObj.icon} ${tierObj.name}</strong>
-          <div style="font-size:10.5px; color:#64748b; margin-top:4px;">${expText}</div>
+          <div class="vip-status-left">
+            <div class="vip-status-dot" style="background:${t.bar};color:#fff;">${t.icon}</div>
+            <div class="vip-status-text">
+              <strong>${t.name}</strong>
+              <span>${exp}</span>
+            </div>
+          </div>
+          <span class="vip-status-pill active">مفعّل ✓</span>
         `;
       } else {
         box.innerHTML = `
-          <i class="fa-solid fa-circle-info" style="color:#0284c7; margin-left:5px;"></i>
-          حسابك الحالي: <strong>عضو عادي</strong> — اختر الباقة المناسبة واضغط «طلب الترقية» للتواصل الفوري مع الإدارة.
-        `;
-      }
-    }
-
-    function renderTiersList(profile) {
-      const container = document.getElementById("vipTiersContainer");
-      const myName = SodfaLayout.escapeHtmlSafe(profile.name || "مشترك");
-      const myAvatar = profile.avatar || "male.jpg";
-      let html = "";
-
-      for (let i = 0; i < TIERS_SHOWCASE.length; i++) {
-        const t = TIERS_SHOWCASE[i];
-        let perksHtml = "";
-        for (let j = 0; j < t.perks.length; j++) {
-          perksHtml += `<li><i class="fa-solid fa-circle-check"></i> ${t.perks[j]}</li>`;
-        }
-
-        html += `
-          <div class="vip-tier-card tier-${t.key}">
-            <div class="vip-tier-head ${t.headCls} clearfix">
-              <span>${t.icon} ${t.name}</span>
-              <span class="vip-points-tag">تفعيل مدفوع 💳</span>
+          <div class="vip-status-left">
+            <div class="vip-status-dot"><i class="fa-solid fa-user"></i></div>
+            <div class="vip-status-text">
+              <strong>حسابك الحالي: عضو عادي</strong>
+              <span>اختر باقتك الشهرية بالأسفل للتفعيل الفوري</span>
             </div>
-
-            <div class="vip-preview-box">
-              <div style="font-size:10.5px; font-weight:900; color:#b45309; margin-bottom:6px; border-bottom:1px dashed rgba(245,158,11,0.3); padding-bottom:4px;">
-                <i class="fa-solid fa-eye" style="margin-left:3px;"></i> مشاهدة حية لشكل حسابك قبل التفعيل:
-              </div>
-
-              <!-- 1. معاينة الاسم والإطار والدردشة -->
-              <div class="vip-bubble-${t.key}" style="border-radius:6px; padding:8px; margin:4px 0; border:1px solid rgba(255,255,255,0.9);">
-                <div class="vip-preview-table">
-                  <div class="vip-preview-avatar-cell">
-                    <div class="vip-demo-avatar ${t.frameCls}">
-                      ${t.isRoyal ? `<span class="demo-crown-top">👑</span>` : ""}
-                      <img src="${myAvatar}" alt="معاينة" />
-                    </div>
-                  </div>
-                  <div class="vip-preview-info-cell">
-                    <div style="font-size:13px; font-weight:900;">
-                      <span style="${t.isRoyal ? 'display:inline-block; background:linear-gradient(90deg,#ff2a00,#ff9500,#ffe600,#ff0055,#ff2a00); background-size:240% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:sodfaFireName 1.6s linear infinite, sodfaFlameGlow 1.1s ease-in-out infinite alternate;' : (t.key === 'diamond' ? 'color:#0284c7; text-shadow:0 0 6px rgba(56,189,248,0.5);' : (t.key === 'gold' ? 'color:#b45309;' : 'color:#0f172a;'))}">${myName}</span>
-                      <span style="display:inline-block; padding:2px 7px; border-radius:6px; font-size:9.5px; font-weight:800; margin-right:4px; ${t.badgeStyle}">${t.icon} ${t.name.replace("الحساب ", "")}</span>
-                    </div>
-                    <div class="vip-text-${t.key}" style="font-size:11.5px; margin-top:4px; background:rgba(255,255,255,0.78); padding:5px 7px; border-radius:6px;">
-                      مرحباً بالجميع في صدفة حلوة 🌹 هكذا ستظهر كتابتك بالدردشة والمنشورات!
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 2. معاينة إطار الصور المرفوعة -->
-              <div style="margin-top:6px; text-align:center;">
-                <div style="font-size:10px; font-weight:800; color:#64748b; margin-bottom:4px;">معاينة إطار صورك المرفوعة:</div>
-                <img src="${myAvatar}" class="vip-photo-${t.key}" style="width:68px; height:68px; object-fit:cover; border-radius:6px; display:inline-block;" alt="معاينة الإطار" />
-              </div>
-            </div>
-
-            <ul class="vip-perks-list">${perksHtml}</ul>
-
-            <button type="button" class="vip-order-btn ${t.headCls}" onclick="requestVipUpgrade('${t.key}', '${t.name}')">
-              <i class="fa-solid fa-paper-plane"></i> طلب ترقية إلى ${t.name}
-            </button>
           </div>
+          <span class="vip-status-pill">غير مشترك</span>
         `;
       }
-
-      container.innerHTML = html;
     }
 
-    let selectedPaymentMethod = "زين كاش (ZainCash)";
-    window.selectVipPayment = (methodName) => {
-      selectedPaymentMethod = methodName;
-      const lbl = document.getElementById("selectedPaymentLabel");
-      if (lbl) lbl.innerText = methodName;
-      const b1 = document.getElementById("payBtnZainCash");
-      const b2 = document.getElementById("payBtnAsia");
-      const b3 = document.getElementById("payBtnZain");
-      if (b1) b1.style.opacity = methodName.includes("زين كاش") ? "1" : "0.65";
-      if (b2) b2.style.opacity = methodName.includes("آسياسيل") ? "1" : "0.65";
-      if (b3) b3.style.opacity = methodName.includes("زين العراق") ? "1" : "0.65";
+    function renderTierTabs() {
+      const bar = document.getElementById("tierTabsBar");
+      bar.innerHTML = TIERS.map((t) => `
+        <button type="button" class="tier-tab ${t.key === selectedTierKey ? "active" : ""} ${t.isRoyal ? "is-royal" : ""}" onclick="selectVipTier('${t.key}')">
+          <span class="t-ico">${t.icon}</span>
+          ${t.short}
+        </button>
+      `).join("");
+    }
+
+    window.selectVipTier = (key) => {
+      selectedTierKey = key;
+      renderTierTabs();
+      renderActiveTierCard();
     };
+
+    window.selectVipPayment = (method) => {
+      selectedPayment = method;
+      renderActiveTierCard();
+    };
+
+    function renderActiveTierCard() {
+      const host = document.getElementById("activeTierCardHost");
+      const t = TIERS.find((x) => x.key === selectedTierKey) || TIERS[4];
+      const myName = SodfaLayout.escapeHtmlSafe(currentProfile.name || "مشترك");
+      const myAvatar = currentProfile.avatar || (currentProfile.gender === "أنثى" ? "female.jpg" : "male.jpg");
+
+      const payMethods = [
+        { id: "زين كاش (ZainCash)", label: "💳 زين كاش" },
+        { id: "رصيد آسياسيل", label: "📱 آسياسيل" },
+        { id: "رصيد زين العراق", label: "📱 زين العراق" }
+      ];
+
+      host.innerHTML = `
+        <section class="vip-card" style="--tier-bar:${t.bar};">
+          <div class="vip-card-head">
+            <div class="vip-card-title">
+              <div class="vip-card-emblem">${t.icon}</div>
+              <div>
+                <h3>${t.name}</h3>
+                <small>${t.sub}</small>
+              </div>
+            </div>
+            <span class="vip-cycle-pill">اشتراك شهري</span>
+          </div>
+
+          <!-- معاينة حية لشكل الحساب -->
+          <div class="live-preview-wrap">
+            <div class="live-preview-lbl">
+              <span><i class="fa-solid fa-eye" style="margin-left:4px;color:var(--turquoise);"></i> معاينة حية لحسابك</span>
+              <span>الدردشة والمنشورات</span>
+            </div>
+            <div class="live-bubble ${t.bubbleCls}">
+              <div class="demo-av ${t.frameCls}">
+                ${t.isRoyal ? `<span class="demo-crown">👑</span>` : ""}
+                <img src="${myAvatar}" alt="معاينة" />
+              </div>
+              <div class="demo-info">
+                <div class="demo-name-line">
+                  <span style="${t.nameStyle}">${myName}</span>
+                  <span class="vip-name-badge ${t.badgeCls}">${t.icon} ${t.short}</span>
+                </div>
+                <div class="demo-msg">أهلاً بالجميع في صدفة حلوة 🌹 هكذا سيظهر اسمك ورسائلك!</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- مميزات الباقة -->
+          <div class="perks-title"><i class="fa-solid fa-sparkles" style="margin-left:4px;"></i> مميزات ${t.name}:</div>
+          <ul class="perks-list">
+            ${t.perks.map((pk) => `<li><i class="fa-solid fa-check"></i><span>${pk}</span></li>`).join("")}
+          </ul>
+
+          <!-- طريقة الدفع -->
+          <div class="pay-section">
+            <div class="pay-lbl">
+              <span><i class="fa-solid fa-wallet" style="margin-left:4px;color:var(--turquoise);"></i> طريقة الدفع:</span>
+              <span style="color:var(--turquoise);font-size:10.5px;">${selectedPayment}</span>
+            </div>
+            <div class="pay-grid">
+              ${payMethods.map((m) => `
+                <button type="button" class="pay-opt ${selectedPayment === m.id ? "active" : ""}" onclick="selectVipPayment('${m.id}')">${m.label}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- زر طلب التفعيل -->
+          <button type="button" class="vip-cta-btn" onclick="requestVipUpgrade('${t.key}', '${t.name}')">
+            <i class="fa-solid fa-paper-plane"></i> طلب تفعيل ${t.name} الآن
+          </button>
+
+          <div class="vip-note">
+            يتم التفعيل مباشرة من قبل الإدارة بعد تأكيد التحويل • اللفل والنقاط بالمجهود والتفاعل فقط
+          </div>
+        </section>
+      `;
+    }
 
     window.requestVipUpgrade = async (tierKey, tierName) => {
       const myUid = SodfaLayout.currentUser.uid;
       const adminUid = SodfaLayout.ADMIN_UID;
-
       if (myUid === adminUid) {
-        SodfaLayout.showToast("أنت مدير الموقع — يمكنك تفعيل الباقات من لوحة الإدارة مباشرة");
+        SodfaLayout.showToast("أنت مدير الموقع — فعّل الباقات من لوحة الإدارة");
         window.location.href = "admin.html";
         return;
       }
-
-      if (!confirm(`هل تريد إرسال طلب ترقية حسابك إلى (${tierName}) والتواصل مع الإدارة؟`)) return;
-
+      if (!confirm(`إرسال طلب تفعيل (${tierName}) اشتراك شهري عبر (${selectedPayment}) للإدارة؟`)) return;
       try {
         const roomId = [myUid, adminUid].sort().join("_");
         const msgRef = push(ref(SodfaLayout.db, "privateMessages/" + roomId));
@@ -496,22 +718,13 @@
           senderName: SodfaLayout.userProfile.name,
           senderAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
           receiverUid: adminUid,
-          text: `مرحباً إدارة صدفة حلوة 🌹\nأرغب بتفعيل (${tierName}) عبر: ${selectedPaymentMethod}.\nيرجى تزويدي بتفاصيل التحويل والتفعيل.`,
+          text: `مرحباً إدارة صدفة حلوة 🌹\nأرغب بتفعيل (${tierName}) اشتراك شهري عبر: ${selectedPayment}.\nيرجى تزويدي بتفاصيل التحويل والتفعيل.`,
           read: false,
           timestamp: Date.now()
         });
-
-        await SodfaLayout.sendNotification(
-          adminUid,
-          "system",
-          `طلب ترقية جديد: (${SodfaLayout.userProfile.name}) يطلب ${tierName}`,
-          `messages.html?uid=${myUid}`
-        );
-
+        await SodfaLayout.sendNotification(adminUid, "system", `طلب ترقية VIP: (${SodfaLayout.userProfile.name}) يطلب ${tierName}`, `messages.html?uid=${myUid}`);
         SodfaLayout.showToast("تم إرسال طلبك للإدارة، جاري فتح المحادثة...");
-        setTimeout(() => {
-          window.location.href = `messages.html?uid=${adminUid}`;
-        }, 700);
+        setTimeout(() => { window.location.href = `messages.html?uid=${adminUid}`; }, 650);
       } catch (e) {
         SodfaLayout.showToast("تعذر إرسال الطلب: " + e.message);
       }
