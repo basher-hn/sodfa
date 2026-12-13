@@ -11,324 +11,125 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 16px;
-      padding: 14px;
+      padding: 16px 14px;
       margin: 8px 6px 12px 6px;
       box-shadow:
         0 14px 30px rgba(15, 23, 42, 0.08),
         0 4px 10px rgba(2, 132, 199, 0.12),
         inset 0 2px 2px #ffffff;
-      text-align: right;
-    }
-
-    .auth-switch-track {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      background: rgba(221, 234, 248, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 13px;
-      padding: 4px;
-      margin-bottom: 12px;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
-    }
-
-    .auth-switch-cell {
-      display: table-cell;
-      vertical-align: middle;
       text-align: center;
     }
 
-    .auth-switch-tab {
-      display: block;
-      padding: 8px 6px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #475569;
-      text-decoration: none;
-      transition: all 0.2s ease;
+    .auth-welcome-head {
+      padding: 6px 4px 14px 4px;
     }
 
-    .auth-switch-tab.active {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-    }
-
-    .auth-switch-tab i {
-      margin-left: 4px;
-    }
-
-    .reg-avatar-card {
-      display: table;
-      width: 100%;
-      background: rgba(241, 247, 254, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 13px;
-      padding: 10px;
-      margin: 6px 0 12px 0;
-      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.05);
-    }
-
-    .reg-avatar-info-cell {
-      display: table-cell;
-      vertical-align: middle;
-      text-align: right;
-      padding-left: 8px;
-    }
-
-    .reg-avatar-img-cell {
-      display: table-cell;
-      width: 70px;
-      vertical-align: middle;
-      text-align: center;
-    }
-
-    .reg-avatar-frame {
-      position: relative;
-      display: inline-block;
-      width: 64px;
-      height: 64px;
-      padding: 2px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.24);
-      cursor: pointer;
-    }
-
-    .reg-avatar-img {
-      width: 100%;
-      height: 100%;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1.5px solid #ffffff;
-      display: block;
-    }
-
-    .reg-avatar-cam-dot {
-      position: absolute;
-      bottom: -3px;
-      left: -3px;
-      width: 22px;
-      height: 22px;
-      line-height: 22px;
-      border-radius: 8px;
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      font-size: 9.5px;
-      text-align: center;
-      border: 1.5px solid #ffffff;
-    }
-
-    .reg-photo-pick-btn {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 6px 11px;
-      border-radius: 9px;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0284c7;
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .auth-field-label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #0284c7;
-      margin: 8px 2px 4px 2px;
-      text-align: right;
-    }
-
-    .auth-input-box {
-      display: table;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 11px;
-      margin: 4px 0 7px 0;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06), 0 3px 10px rgba(15, 23, 42, 0.04);
-    }
-
-    .auth-input-box:focus-within {
-      border-color: rgba(2, 132, 199, 0.45);
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05), 0 0 0 3px rgba(56, 189, 248, 0.18);
-    }
-
-    .auth-eye-cell {
-      display: table-cell;
-      width: 38px;
-      vertical-align: middle;
-      text-align: center;
-    }
-
-    .auth-eye-btn {
-      background: transparent;
-      border: none;
-      color: #64748b;
-      font-size: 13px;
-      cursor: pointer;
-      padding: 6px;
-      outline: none;
-    }
-
-    .auth-field-cell {
-      display: table-cell;
-      vertical-align: middle;
-    }
-
-    .auth-clean-input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      padding: 10px 8px;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: #0f172a;
-      text-align: right;
-      outline: none;
-    }
-
-    .auth-clean-input::placeholder {
-      color: #94a3b8;
-      font-weight: 600;
-    }
-
-    .auth-icon-cell {
-      display: table-cell;
-      width: 40px;
-      vertical-align: middle;
-      text-align: center;
-      border-right: 1px solid rgba(2, 132, 199, 0.14);
-    }
-
-    .auth-icon-badge {
-      display: inline-block;
-      width: 28px;
-      height: 28px;
-      line-height: 28px;
-      border-radius: 8px;
-      background: rgba(2, 132, 199, 0.1);
-      color: #0284c7;
-      font-size: 12.5px;
-    }
-
-    .gender-choice-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      margin: 4px 0 10px 0;
-      background: rgba(221, 234, 248, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 13px;
-      padding: 4px;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
-    }
-
-    .gender-choice-cell {
-      display: table-cell;
-      padding: 2px;
-    }
-
-    .gender-option-card {
-      display: block;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 9px 6px;
-      text-align: center;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 800;
-      color: #475569;
-      transition: all 0.2s ease;
-    }
-
-    .gender-option-card.selected {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.65);
-      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-    }
-
-    .gender-option-card i {
-      margin-left: 5px;
-    }
-
-    .auth-submit-btn {
-      display: block;
-      width: 100%;
-      padding: 11px 8px;
-      margin: 6px 0;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 12px;
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 13.5px;
+    .auth-title-main {
+      font-size: 18px;
       font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+
+    .auth-title-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .google-hero-btn {
+      display: table;
+      width: 100%;
+      padding: 11px 12px;
+      margin: 6px 0 12px 0;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow:
+        0 8px 20px rgba(2, 132, 199, 0.16),
+        0 2px 6px rgba(15, 23, 42, 0.06),
+        inset 0 2px 2px #ffffff;
       cursor: pointer;
-      box-shadow: 0 7px 16px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-      text-align: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .auth-submit-btn:active {
+    .google-hero-btn:active {
       transform: scale(0.98);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.15);
     }
 
-    .auth-submit-btn:disabled {
+    .google-hero-btn:disabled {
       opacity: 0.65;
       cursor: not-allowed;
-    }
-
-    .google-card-btn {
-      display: table;
-      width: 100%;
-      padding: 7px 10px;
-      margin: 6px 0;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff;
-      cursor: pointer;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
     }
 
     .google-text-cell {
       display: table-cell;
       vertical-align: middle;
       text-align: center;
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 900;
       color: #0f172a;
     }
 
     .google-logo-cell {
       display: table-cell;
-      width: 36px;
+      width: 40px;
       vertical-align: middle;
       text-align: center;
     }
 
     .google-logo-pill {
       display: inline-block;
-      width: 30px;
-      height: 30px;
-      line-height: 30px;
-      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      border-radius: 10px;
       background: #ffffff;
-      color: #ea4335;
-      font-size: 15px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .google-logo-pill svg {
+      vertical-align: middle;
+      margin-top: -2px;
+    }
+
+    .trust-pills-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin: 4px 0 12px 0;
+      border-spacing: 5px 0;
+    }
+
+    .trust-pill-cell {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    .trust-pill-box {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 247, 254, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 11px;
+      padding: 7px 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #334155;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
+      white-space: nowrap;
+    }
+
+    .trust-pill-box i {
+      color: #0284c7;
+      margin-left: 3px;
+      font-size: 11px;
     }
 
     .auth-bottom-note {
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 9px;
       background: rgba(241, 247, 254, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.95);
@@ -353,110 +154,42 @@
     <div id="layout-header"></div>
 
     <div class="auth-shell-3d">
-      <div class="auth-switch-track">
-        <div class="auth-switch-cell">
-          <span class="auth-switch-tab active">
-            إنشاء حساب جديد <i class="fa-solid fa-user-plus"></i>
+      <div class="auth-welcome-head">
+        <div class="auth-title-main">إنشاء حساب في صدفة حلوة</div>
+        <div class="auth-title-sub">التسجيل متاح حصراً عبر حساب Google لحماية الأعضاء ومنع الحسابات الوهمية</div>
+      </div>
+
+      <button type="button" id="googleRegBtn" class="google-hero-btn" onclick="handleGoogleRegister()">
+        <span class="google-text-cell">التسجيل السريع بحساب Google</span>
+        <span class="google-logo-cell">
+          <span class="google-logo-pill">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44c-.28 1.49-1.12 2.75-2.38 3.6v2.98h3.85c2.25-2.07 3.58-5.12 3.58-8.61z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.98c-1.07.72-2.44 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.27v3.08C3.24 21.29 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.25 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.63H1.27C.46 8.24 0 10.07 0 12s.46 3.76 1.27 5.37l3.98-3.08z"/>
+              <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.71 1.27 6.63l3.98 3.08C6.2 6.87 8.86 4.75 12 4.75z"/>
+            </svg>
           </span>
-        </div>
-        <div class="auth-switch-cell">
-          <a href="sign-in.html" class="auth-switch-tab">
-            تسجيل الدخول <i class="fa-solid fa-right-to-bracket"></i>
-          </a>
-        </div>
-      </div>
+        </span>
+      </button>
 
-      <div class="reg-avatar-card">
-        <div class="reg-avatar-info-cell">
-          <div style="font-size: 13px; font-weight: 900; color: #0f172a;">
-            الصورة الشخصية <span style="font-size: 10.5px; color: #64748b; font-weight: 600;">(اختياري)</span>
-          </div>
-          <div style="font-size: 10.5px; color: #64748b; margin-top: 2px;">
-            تُعيّن صورة افتراضية تلقائياً حسب الجنس
-          </div>
-          <input type="file" id="regAvatarFile" accept="image/*" class="hidden" onchange="previewCustomRegAvatar()">
-          <button type="button" class="reg-photo-pick-btn" onclick="document.getElementById('regAvatarFile').click()">
-            <i class="fa-solid fa-camera" style="margin-left: 4px;"></i> اختيار صورة من الأستوديو
-          </button>
+      <div class="trust-pills-table">
+        <div class="trust-pill-cell">
+          <div class="trust-pill-box"><i class="fa-solid fa-shield-halved"></i> حماية عالية</div>
         </div>
-
-        <div class="reg-avatar-img-cell">
-          <div class="reg-avatar-frame" onclick="document.getElementById('regAvatarFile').click()" title="اضغط لتغيير الصورة">
-            <img id="registerAvatarPreview" src="male.jpg" alt="صورة" class="reg-avatar-img">
-            <span class="reg-avatar-cam-dot"><i class="fa-solid fa-camera"></i></span>
-          </div>
+        <div class="trust-pill-cell">
+          <div class="trust-pill-box"><i class="fa-solid fa-bolt"></i> دخول سريع</div>
         </div>
-      </div>
-
-      <label class="auth-field-label" for="regName">الاسم المستعار</label>
-      <div class="auth-input-box">
-        <div class="auth-field-cell">
-          <input type="text" id="regName" class="auth-clean-input" placeholder="اكتب اسمك المستعار الذي سيظهر للأعضاء...">
-        </div>
-        <div class="auth-icon-cell">
-          <span class="auth-icon-badge"><i class="fa-solid fa-user"></i></span>
-        </div>
-      </div>
-
-      <label class="auth-field-label" for="regEmail">البريد الإلكتروني</label>
-      <div class="auth-input-box">
-        <div class="auth-field-cell">
-          <input type="email" id="regEmail" class="auth-clean-input" placeholder="أدخل بريدك الإلكتروني...">
-        </div>
-        <div class="auth-icon-cell">
-          <span class="auth-icon-badge"><i class="fa-solid fa-envelope"></i></span>
-        </div>
-      </div>
-
-      <label class="auth-field-label" for="regPassword">كلمة المرور</label>
-      <div class="auth-input-box">
-        <div class="auth-eye-cell">
-          <button type="button" class="auth-eye-btn" onclick="toggleRegPassView()" title="إظهار / إخفاء كلمة المرور">
-            <i class="fa-regular fa-eye" id="regEyeIcon"></i>
-          </button>
-        </div>
-        <div class="auth-field-cell">
-          <input type="password" id="regPassword" class="auth-clean-input" placeholder="6 أحرف أو أكثر..." onkeydown="if(event.key==='Enter'){handleRegister();}">
-        </div>
-        <div class="auth-icon-cell">
-          <span class="auth-icon-badge"><i class="fa-solid fa-lock"></i></span>
-        </div>
-      </div>
-
-      <label class="auth-field-label">الجنس</label>
-      <div class="gender-choice-table">
-        <div class="gender-choice-cell">
-          <div id="genderFemaleBtn" class="gender-option-card" onclick="selectGender('أنثى')">
-            <i class="fa-solid fa-venus"></i> أنثى
-          </div>
-        </div>
-        <div class="gender-choice-cell">
-          <div id="genderMaleBtn" class="gender-option-card selected" onclick="selectGender('ذكر')">
-            <i class="fa-solid fa-mars"></i> ذكر
-          </div>
+        <div class="trust-pill-cell">
+          <div class="trust-pill-box"><i class="fa-solid fa-lock"></i> بدون كلمة مرور</div>
         </div>
       </div>
 
       <div id="regStatusBanner" class="status-banner hidden"></div>
 
-      <button type="button" id="registerBtn" class="auth-submit-btn" onclick="handleRegister()">
-        <i class="fa-solid fa-circle-check" style="margin-left: 5px;"></i> إتمام التسجيل والدخول
-      </button>
-
-      <div class="auth-divider">
-        <span>أو التسجيل السريع بضغطة واحدة</span>
-      </div>
-
-      <button type="button" class="google-card-btn" onclick="handleGoogleRegister()">
-        <span class="google-text-cell">المتابعة عبر حساب Google</span>
-        <span class="google-logo-cell">
-          <span class="google-logo-pill"><i class="fa-brands fa-google"></i></span>
-        </span>
-      </button>
-
       <div class="auth-bottom-note">
-        لديك حساب بالفعل؟
-        <a href="sign-in.html">تسجيل الدخول الآن ←</a>
+        لديك حساب قديم بالبريد الإلكتروني؟
+        <a href="sign-in.html">تسجيل الدخول من هنا ←</a>
       </div>
     </div>
 
@@ -466,83 +199,19 @@
   <script type="module">
     import SodfaLayout from "./layout.js";
 
-    let selectedGender = "ذكر";
-    let customAvatarFile = null;
-
     SodfaLayout.init({ pageType: "auth" });
 
-    window.toggleRegPassView = () => {
-      const input = document.getElementById("regPassword");
-      const icon = document.getElementById("regEyeIcon");
-      if (input.type === "password") {
-        input.type = "text";
-        icon.className = "fa-regular fa-eye-slash";
-      } else {
-        input.type = "password";
-        icon.className = "fa-regular fa-eye";
-      }
-    };
-
-    window.selectGender = (gender) => {
-      selectedGender = gender;
-      document.getElementById("genderMaleBtn").classList.toggle("selected", gender === "ذكر");
-      document.getElementById("genderFemaleBtn").classList.toggle("selected", gender === "أنثى");
-
-      if (!customAvatarFile) {
-        document.getElementById("registerAvatarPreview").src = gender === "أنثى" ? "female.jpg" : "male.jpg";
-      }
-    };
-
-    window.previewCustomRegAvatar = () => {
-      const input = document.getElementById("regAvatarFile");
-      const file = input.files[0];
-      if (!file) return;
-      if (!file.type.startsWith("image/")) {
-        SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
-        input.value = "";
-        return;
-      }
-      customAvatarFile = file;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        document.getElementById("registerAvatarPreview").src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    };
-
-    window.handleRegister = async () => {
-      const name = document.getElementById("regName").value.trim();
-      const email = document.getElementById("regEmail").value.trim();
-      const password = document.getElementById("regPassword").value;
-      const statusEl = document.getElementById("regStatusBanner");
-      const btn = document.getElementById("registerBtn");
-
-      if (!name || !email || password.length < 6) {
-        statusEl.innerText = "يرجى إدخال الاسم والبريد وكلمة مرور لا تقل عن 6 أحرف";
-        statusEl.classList.remove("hidden");
-        return;
-      }
-
-      btn.disabled = true;
-      statusEl.innerText = "جاري إنشاء الحساب وإرسال رسالة الترحيب من الإدارة...";
-      statusEl.classList.remove("hidden");
-
-      try {
-        await SodfaLayout.register(name, email, password, selectedGender, customAvatarFile);
-      } catch (err) {
-        btn.disabled = false;
-        statusEl.innerText = "تعذر إنشاء الحساب: " + err.message;
-      }
-    };
-
     window.handleGoogleRegister = async () => {
+      const btn = document.getElementById("googleRegBtn");
       const statusEl = document.getElementById("regStatusBanner");
+      if (btn) btn.disabled = true;
       statusEl.innerText = "جاري الاتصال بحساب Google...";
       statusEl.classList.remove("hidden");
       try {
         await SodfaLayout.loginWithGoogle();
       } catch (err) {
-        statusEl.innerText = "فشل الدخول عبر Google: " + err.message;
+        if (btn) btn.disabled = false;
+        statusEl.innerText = "فشل الدخول عبر Google، تأكد من فتح الموقع بمتصفح Chrome أو Safari";
       }
     };
   </script>
