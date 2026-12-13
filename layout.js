@@ -316,16 +316,15 @@ const SodfaLayout = {
 
     const fullSvg = `<svg class="orange-badge-svg" viewBox="0 0 24 24" width="16" height="16" title="برتقالة كاملة (${info.points} نقطة)"><circle cx="12" cy="13.5" r="8.5" fill="#ff8c00" stroke="#ea580c" stroke-width="1.3"/><circle cx="9.5" cy="10.5" r="2.2" fill="#ffd066" opacity="0.7"/><path d="M12 5C12 3 13.8 1.5 16 2C15.5 4 14 5.2 12 5Z" fill="#22c55e"/><path d="M12 5V3.5" stroke="#15803d" stroke-width="1.4" stroke-linecap="round"/></svg>`;
 
-    const vipSvg = `<svg class="orange-badge-svg orange-vip-glow" viewBox="0 0 24 24" width="19" height="19" title="برتقالة VIP (${info.points} نقطة)"><circle cx="12" cy="13.5" r="9" fill="#ff7b00" stroke="#e11d48" stroke-width="1.6"/><path d="M12 4.5C12 2.5 14 1 16.5 1.8C15.8 3.8 14.2 5 12 4.5Z" fill="#16a34a"/><text x="12" y="17.2" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="900" font-family="Arial, sans-serif">V</text></svg>`;
+    const vipSvg = `<svg class="orange-badge-svg orange-vip-glow" viewBox="0 0 28 28" width="22" height="22" title="برتقالة VIP (${info.points} نقطة)"><circle cx="14" cy="15.5" r="10.2" fill="#ff7b00" stroke="#e11d48" stroke-width="1.6"/><circle cx="10.5" cy="11.2" r="2.2" fill="#ffd066" opacity="0.45"/><path d="M14 5.2C14 2.8 16.2 1.2 19 2C18.2 4.2 16.4 5.6 14 5.2Z" fill="#16a34a"/><path d="M14 5.2V3.6" stroke="#15803d" stroke-width="1.4" stroke-linecap="round"/><text x="14" y="18.6" text-anchor="middle" fill="#ffffff" font-size="7.8" font-weight="900" font-family="Arial, sans-serif" letter-spacing="0.4">VIP</text></svg>`;
 
     let html = `<span class="orange-badges-wrap" title="النقاط: ${info.points}">`;
-    if (info.vipOranges > 5) {
-      html += `${vipSvg}<span class="orange-vip-mult">×${info.vipOranges}</span>`;
+    if (info.isVipOrange) {
+      html += vipSvg;
     } else {
-      for (let v = 0; v < info.vipOranges; v++) html += vipSvg;
+      for (let i = 0; i < info.fullOranges; i++) html += fullSvg;
+      for (let j = 0; j < info.slices; j++) html += sliceSvg;
     }
-    for (let i = 0; i < info.fullOranges; i++) html += fullSvg;
-    for (let j = 0; j < info.slices; j++) html += sliceSvg;
     html += `</span>`;
     return html;
   },
