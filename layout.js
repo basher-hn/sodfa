@@ -135,7 +135,7 @@ const SodfaLayout = {
       key: "royal",
       name: "VIP",
       fullName: "الحساب الملكي VIP",
-      icon: "❄️",
+      icon: "",
       bonusPoints: 0,
       frameClass: "vip-frame-royal",
       badgeClass: "vip-badge-royal",
@@ -216,7 +216,8 @@ const SodfaLayout = {
   renderVipBadge: function (userObj) {
     const t = this.getVipTierInfo(userObj);
     if (!t) return "";
-    return `<span class="vip-name-badge ${t.badgeClass}" title="${t.fullName}">${t.icon} ${t.name}</span>`;
+    const labelText = t.icon ? `${t.icon} ${t.name}` : t.name;
+    return `<span class="vip-name-badge ${t.badgeClass}" title="${t.fullName}">${labelText}</span>`;
   },
 
   renderVipCrown: function (userObj) {
@@ -1966,12 +1967,17 @@ const SodfaLayout = {
         .vip-badge-gold    { background: linear-gradient(135deg, #fde047, #ca8a04) !important; color: #1e293b !important; -webkit-text-fill-color: #1e293b !important; }
         .vip-badge-diamond { background: linear-gradient(135deg, #38bdf8, #1d4ed8) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
         .vip-badge-royal   {
-          background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 55%, #bae6fd 100%) !important;
-          color: #0369a1 !important;
-          -webkit-text-fill-color: #0369a1 !important;
-          border: 1px solid rgba(255, 255, 255, 0.98) !important;
-          box-shadow: 0 3px 10px rgba(56, 189, 248, 0.42), inset 0 1px 2px #ffffff !important;
-          letter-spacing: 0.5px;
+          background: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
+          padding: 0 3px !important;
+          margin: 0 2px !important;
+          color: #d4af37 !important;
+          -webkit-text-fill-color: #d4af37 !important;
+          font-size: 11px !important;
+          font-weight: 900 !important;
+          letter-spacing: 0.6px;
+          text-shadow: 0 1px 2px rgba(180, 130, 0, 0.35);
         }
 
         /* فقاعات الدردشة والتعليقات للرتب الـ 5 */
