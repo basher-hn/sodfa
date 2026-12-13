@@ -1,1008 +1,130 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#D6EBF3" />
   <title>المنتديات • صدفة حلوة</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 8px 6px 80px 6px;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #e8f1fb 0%, #f4f8fd 50%, #e1eef9 100%);
-      color: #0f172a;
-      text-align: right;
-    }
-
-    .clear { clear: both; }
-
-    /* ===== حاويات وألواح 3D زجاجية لامعة ===== */
-    .et3d-panel,
-    .f3d-glass-panel,
-    .t3d-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-radius: 16px;
-      padding: 12px;
-      margin: 8px 6px 12px 6px;
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow:
-        0 14px 30px rgba(15, 23, 42, 0.08),
-        0 4px 10px rgba(2, 132, 199, 0.12),
-        inset 0 2px 2px #ffffff;
-      text-align: right;
-    }
-
-    .et3d-gloss-bar,
-    .f3d-gloss-header,
-    .t3d-gloss-bar,
-    .admin-hero-banner {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      padding: 10px 12px;
-      border-radius: 13px;
-      font-size: 13.5px;
-      font-weight: 900;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow:
-        0 8px 18px rgba(2, 132, 199, 0.32),
-        inset 0 1px 1px rgba(255, 255, 255, 0.65);
-    }
-
-    .et3d-gloss-bar {
-      margin-bottom: 10px;
-    }
-
-    .admin-hero-banner {
-      margin: 8px 6px 12px 6px;
-    }
-
-    .admin-hero-title {
-      font-size: 14.5px;
-      font-weight: 900;
-    }
-
-    .admin-hero-sub {
-      font-size: 10.5px;
-      color: rgba(255, 255, 255, 0.92);
-      margin-top: 3px;
-      font-weight: 600;
-    }
-
-    .f3d-count-pill {
-      float: left;
-      background: rgba(255, 255, 255, 0.24);
-      color: #ffffff;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-    }
-
-    .et3d-label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #0284c7;
-      margin: 8px 0 4px 0;
-    }
-
-    .et3d-input,
-    .et3d-textarea,
-    .f3d-input,
-    .f3d-textarea,
-    .t3d-textarea {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 12px;
-      padding: 9px 11px;
-      margin: 6px 0;
-      font-size: 13px;
-      font-weight: 700;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      color: #0f172a;
-      text-align: right;
-      unicode-bidi: plaintext;
-      outline: none;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06), 0 3px 10px rgba(15, 23, 42, 0.04);
-    }
-
-    .et3d-textarea {
-      height: 155px;
-      line-height: 1.65;
-      resize: vertical;
-    }
-
-    .f3d-textarea {
-      height: 120px;
-      line-height: 1.6;
-      resize: vertical;
-    }
-
-    .t3d-textarea {
-      height: 92px;
-      line-height: 1.6;
-      resize: vertical;
-    }
-
-    .f3d-search-box {
-      display: table;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 12px;
-      margin: 10px 0 8px 0;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05), inset 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-
-    .f3d-search-clear-cell {
-      display: table-cell;
-      width: 34px;
-      vertical-align: middle;
-      text-align: center;
-    }
-
-    .f3d-search-clear-btn {
-      background: transparent;
-      border: none;
-      color: #94a3b8;
-      font-size: 12px;
-      cursor: pointer;
-      padding: 6px;
-    }
-
-    .f3d-search-field-cell {
-      display: table-cell;
-      vertical-align: middle;
-    }
-
-    .f3d-search-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      padding: 9px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      color: #0f172a;
-      text-align: right;
-      outline: none;
-    }
-
-    .f3d-search-icon-cell {
-      display: table-cell;
-      width: 38px;
-      vertical-align: middle;
-      text-align: center;
-      color: #0284c7;
-      font-size: 13px;
-      border-right: 1px solid rgba(148, 163, 184, 0.25);
-    }
-
-    .f3d-create-btn,
-    .et3d-btn-primary,
-    .t3d-btn-primary {
-      display: block;
-      width: 100%;
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff !important;
-      padding: 10px;
-      margin: 8px 0 4px 0;
-      border-radius: 12px;
-      text-align: center;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 13px;
-      font-weight: 900;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 7px 16px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.65);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .f3d-create-btn {
-      width: calc(100% - 12px);
-      margin: 8px 6px 12px 6px;
-    }
-
-    .f3d-create-btn:active,
-    .et3d-btn-primary:active,
-    .t3d-btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    .et3d-btn-glass {
-      display: block;
-      width: 100%;
-      padding: 9px 8px;
-      margin-top: 8px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0284c7 !important;
-      font-size: 12.5px;
-      font-weight: 800;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-    }
-
-    .f3d-tabs-table,
-    .admin-tabs-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      text-align: center;
-      margin-top: 6px;
-      background: rgba(221, 234, 248, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 13px;
-      padding: 3px;
-    }
-
-    .f3d-tab-cell,
-    .admin-tab-cell {
-      display: table-cell;
-      padding: 2px;
-    }
-
-    .f3d-tab,
-    .admin-tab-btn {
-      display: block;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.78);
-      color: #334155;
-      padding: 7px 2px;
-      border-radius: 10px;
-      text-align: center;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 10.5px;
-      font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
-      cursor: pointer;
-    }
-
-    .f3d-tab.active,
-    .admin-tab-btn.active {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.65);
-      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-    }
-
-    .et3d-toolbar-strip,
-    .f3d-toolbar-strip,
-    .t3d-toolbar-strip {
-      background: rgba(226, 236, 247, 0.65);
-      border-radius: 12px;
-      padding: 6px;
-      margin: 6px 0;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
-      text-align: center;
-    }
-
-    .et3d-tool-btn,
-    .f3d-tool-btn,
-    .t3d-tool-btn {
-      display: inline-block;
-      position: relative;
-      width: 34px;
-      height: 34px;
-      line-height: 32px;
-      text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0284c7 !important;
-      border-radius: 10px;
-      margin: 2px;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-      cursor: pointer;
-      vertical-align: middle;
-    }
-
-    .et3d-popup-box,
-    .f3d-popup-box,
-    .t3d-popup-box {
-      position: absolute;
-      bottom: 42px;
-      right: 0;
-      width: 186px;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      border-radius: 13px;
-      padding: 8px;
-      z-index: 200;
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
-      text-align: center;
-      line-height: normal;
-    }
-
-    .et3d-color-dot,
-    .f3d-color-dot,
-    .t3d-color-dot {
-      display: inline-block;
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      margin: 3px;
-      cursor: pointer;
-      border: 1.5px solid #ffffff;
-    }
-
-    .et3d-smiley-btn,
-    .f3d-smiley-btn,
-    .t3d-smiley-btn {
-      display: inline-block;
-      font-size: 16px;
-      padding: 3px;
-      cursor: pointer;
-    }
-
-    .f3d-topic-row,
-    .t3d-author-box,
-    .admin-item-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(236, 245, 255, 0.89));
-      border-radius: 15px;
-      padding: 10px;
-      margin: 8px 6px;
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-right: 4px solid #0284c7;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07), inset 0 1px 1px #ffffff;
-      text-align: right;
-    }
-
-    .t3d-author-box,
-    .admin-item-card {
-      margin: 8px 0;
-    }
-
-    .admin-item-card.banned-card {
-      border-right-color: #e11d48;
-      background: linear-gradient(145deg, rgba(255, 245, 247, 0.96), rgba(255, 228, 230, 0.88));
-    }
-
-    .f3d-avatar-frame,
-    .t3d-avatar-frame,
-    .admin-avatar-frame {
-      position: relative;
-      width: 50px;
-      height: 50px;
-      padding: 2px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      border-radius: 13px;
-      float: right;
-      margin-left: 10px;
-      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.22);
-    }
-
-    .admin-avatar-frame {
-      display: inline-block;
-      float: none;
-      margin-left: 0;
-      width: 46px;
-      height: 46px;
-    }
-
-    .f3d-avatar-frame img,
-    .t3d-avatar-frame img,
-    .admin-avatar-img {
-      width: 100%;
-      height: 100%;
-      border-radius: 11px;
-      object-fit: cover;
-      border: 1.5px solid #ffffff;
-      display: block;
-      background: #ffffff;
-    }
-
-    .f3d-online-dot,
-    .t3d-online-dot,
-    .admin-online-dot {
-      position: absolute;
-      bottom: -2px;
-      left: -2px;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #10b981;
-      border: 2px solid #ffffff;
-    }
-
-    .f3d-topic-info {
-      overflow: hidden;
-      text-align: right;
-    }
-
-    .f3d-topic-link {
-      display: block;
-      font-size: 14px;
-      font-weight: 900;
-      color: #0f172a;
-      line-height: 1.4;
-      margin-bottom: 4px;
-      text-decoration: none;
-    }
-
-    .f3d-detail-line {
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-      line-height: 1.55;
-    }
-
-    .f3d-rank-tag,
-    .t3d-rank-pill,
-    .rank-pill-custom {
-      display: inline-block;
-      background: rgba(2, 132, 199, 0.12);
-      color: #0284c7;
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(2, 132, 199, 0.22);
-      margin-right: 4px;
-      vertical-align: middle;
-    }
-
-    .f3d-rank-tag.rank-manager,
-    .t3d-rank-pill.rank-manager,
-    .rank-manager {
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .f3d-rank-tag.rank-admin,
-    .t3d-rank-pill.rank-admin,
-    .rank-admin {
-      background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .f3d-rank-tag.rank-mod,
-    .t3d-rank-pill.rank-mod,
-    .rank-mod {
-      background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .f3d-rank-tag.rank-vip,
-    .t3d-rank-pill.rank-vip,
-    .rank-vip {
-      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .f3d-bottom-strip {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(148, 163, 184, 0.25);
-      text-align: right;
-    }
-
-    .f3d-stat-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.85);
-      color: #0f172a;
-      padding: 4px 9px;
-      border-radius: 9px;
-      font-size: 10.5px;
-      font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-      margin-left: 4px;
-    }
-
-    .f3d-read-pill {
-      float: left;
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff !important;
-      padding: 5px 11px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
-      text-decoration: none;
-    }
-
-    .f3d-del-mini,
-    .mini-pill-btn {
-      display: inline-block;
-      width: 29px;
-      height: 29px;
-      line-height: 29px;
-      text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #e11d48 !important;
-      border-radius: 9px;
-      font-size: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-      float: left;
-      margin-right: 4px;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .t3d-content-well {
-      background: rgba(255, 255, 255, 0.8);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #0f172a;
-      line-height: 1.75;
-      word-wrap: break-word;
-      unicode-bidi: plaintext;
-      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.05);
-    }
-
-    .t3d-content-well img {
-      max-width: 100%;
-      border-radius: 12px;
-      margin: 8px 0;
-      display: block;
-      border: 2px solid #ffffff;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
-      cursor: pointer;
-    }
-
-    .quote-block-3d {
-      background: rgba(241, 247, 254, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-right: 3px solid #0284c7;
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin: 6px 0;
-      font-size: 12px;
-      color: #475569;
-    }
-
-    .t3d-interact-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    .t3d-interact-cell {
-      display: table-cell;
-      padding: 2px 3px;
-    }
-
-    .t3d-interact-btn {
-      display: block;
-      width: 100%;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0284c7;
-      padding: 7px 4px;
-      border-radius: 10px;
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-      cursor: pointer;
-    }
-
-    .t3d-interact-btn.liked-state {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32);
-    }
-
-    .admin-stats-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      margin: 4px 0;
-      text-align: center;
-    }
-
-    .admin-stat-cell {
-      display: table-cell;
-      padding: 2px 3px;
-    }
-
-    .admin-stat-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 12px;
-      padding: 8px 3px;
-      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-    }
-
-    .admin-stat-icon {
-      display: inline-block;
-      width: 24px;
-      height: 24px;
-      line-height: 24px;
-      border-radius: 8px;
-      background: rgba(2, 132, 199, 0.12);
-      color: #0284c7;
-      font-size: 11px;
-      margin-bottom: 2px;
-    }
-
-    .admin-stat-num {
-      font-size: 14.5px;
-      font-weight: 900;
-      color: #0f172a;
-    }
-
-    .admin-stat-lbl {
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #64748b;
-      margin-top: 2px;
-    }
-
-    .admin-filter-box {
-      background: rgba(241, 247, 254, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      border-radius: 13px;
-      padding: 8px;
-      margin: 8px 0;
-    }
-
-    .admin-filter-pills {
-      margin-top: 6px;
-      text-align: right;
-    }
-
-    .filter-chip {
-      display: inline-block;
-      padding: 4px 10px;
-      margin: 2px;
-      border-radius: 999px;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 10.5px;
-      font-weight: 800;
-      cursor: pointer;
-      background: rgba(255, 255, 255, 0.85);
-      color: #475569;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-    }
-
-    .filter-chip.active {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .admin-user-table,
-    .promote-row-table,
-    .member-actions-table,
-    .content-row-table {
-      display: table;
-      width: 100%;
-    }
-
-    .member-actions-table {
-      table-layout: fixed;
-    }
-
-    .admin-user-avatar-cell {
-      display: table-cell;
-      width: 52px;
-      vertical-align: top;
-      text-align: center;
-    }
-
-    .admin-user-info-cell {
-      display: table-cell;
-      vertical-align: top;
-      padding-right: 8px;
-      text-align: right;
-    }
-
-    .admin-user-name-link {
-      font-weight: 900;
-      font-size: 13.5px;
-      color: #0284c7;
-      text-decoration: none;
-      vertical-align: middle;
-    }
-
-    .admin-user-sub {
-      font-size: 10.5px;
-      color: #64748b;
-      margin-top: 3px;
-      font-weight: 600;
-      word-break: break-all;
-    }
-
-    .ban-status-badge {
-      display: inline-block;
-      background: #e11d48;
-      color: #ffffff;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 9.5px;
-      font-weight: 800;
-      margin-right: 3px;
-    }
-
-    .member-controls-panel {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(148, 163, 184, 0.25);
-    }
-
-    .promote-row-table {
-      margin-bottom: 6px;
-    }
-
-    .promote-label-cell {
-      display: table-cell;
-      width: 82px;
-      vertical-align: middle;
-      font-size: 11px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .promote-select-cell {
-      display: table-cell;
-      vertical-align: middle;
-      padding: 0 4px;
-    }
-
-    .promote-btn-cell {
-      display: table-cell;
-      width: 76px;
-      vertical-align: middle;
-      text-align: left;
-    }
-
-    .rank-select {
-      display: block;
-      width: 100%;
-      padding: 7px 8px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      background: rgba(255, 255, 255, 0.9);
-      color: #0f172a;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 11.5px;
-      font-weight: 800;
-      outline: none;
-      text-align: right;
-    }
-
-    .member-action-cell {
-      display: table-cell;
-      padding: 2px;
-    }
-
-    .admin-ctrl-btn {
-      display: block;
-      width: 100%;
-      padding: 7px 4px;
-      border-radius: 10px;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 10.5px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
-    }
-
-    .ctrl-promote {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .ctrl-msg {
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0284c7;
-    }
-
-    .ctrl-ban {
-      background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .ctrl-unban {
-      background: linear-gradient(145deg, #34d399 0%, #059669 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .ctrl-delete {
-      background: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .content-info-cell {
-      display: table-cell;
-      vertical-align: middle;
-      text-align: right;
-      padding-left: 8px;
-    }
-
-    .content-del-cell {
-      display: table-cell;
-      width: 68px;
-      vertical-align: middle;
-      text-align: left;
-    }
-
-    .photo-thumb-cell {
-      display: table-cell;
-      width: 54px;
-      vertical-align: middle;
-      text-align: center;
-    }
-
-    .admin-toast-bar {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(145deg, #34d399 0%, #059669 100%);
-      color: #ffffff;
-      padding: 8px 16px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 800;
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
-      z-index: 2000;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-    }
-
-    .zoom-overlay-img {
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      max-width: none !important;
-      object-fit: contain !important;
-      background: rgba(15, 23, 42, 0.95) !important;
-      z-index: 99999 !important;
-      margin: 0 !important;
-      border: none !important;
-      border-radius: 0 !important;
-    }
+    .forum-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: var(--btn-3d); color: #fff; padding: 9px 11px; border-radius: 9px;
+      font-size: 13px; font-weight: 900; border: 1px solid var(--border); box-shadow: var(--btn-shadow);
+    }
+    .forum-count { background: rgba(255, 255, 255, .22); color: #fff; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
+
+    .forum-search-wrap { position: relative; margin: 8px 0; }
+    .forum-search-wrap i { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: var(--turquoise); font-size: 12px; }
+    .forum-search-input {
+      width: 100%; padding: 8px 32px 8px 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--glass); color: var(--text); font-size: 12px; font-weight: 700; outline: 0;
+    }
+
+    .forum-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: var(--glass); border: 1px solid var(--border); border-radius: 9px; padding: 4px; }
+    .forum-tab { padding: 7px 2px; border-radius: 7px; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
+    .forum-tab.active { background: var(--btn-3d); color: #fff; box-shadow: var(--btn-shadow); }
+
+    .toolbar-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; background: var(--glass); border: 1px solid var(--border); border-radius: 9px; padding: 6px; margin: 6px 0; }
+    .tool-btn { position: relative; width: 32px; height: 32px; border-radius: 8px; display: inline-grid; place-items: center; background: var(--card); color: var(--turquoise); border: 1px solid var(--border); cursor: pointer; font-size: 13px; text-decoration: none; }
+    .popup-box { position: absolute; bottom: 38px; right: 0; width: 185px; background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 9px; padding: 6px; z-index: 200; box-shadow: var(--shadow); text-align: center; }
+    .color-dot { display: inline-block; width: 22px; height: 22px; border-radius: 6px; margin: 2px; cursor: pointer; border: 1.5px solid #fff; }
+    .smiley-btn { display: inline-block; font-size: 16px; padding: 3px; cursor: pointer; }
+
+    .topic-card {
+      background: var(--card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-right: 3.5px solid var(--turquoise);
+      border-radius: 11px; padding: 10px; margin: 8px 0; box-shadow: var(--shadow);
+    }
+    .topic-top { display: flex; align-items: flex-start; gap: 9px; }
+    .topic-av { position: relative; width: 44px; height: 44px; padding: 2px; border-radius: 10px; background: linear-gradient(135deg, var(--slate), var(--turquoise)); flex-shrink: 0; }
+    .topic-av img { width: 100%; height: 100%; border-radius: 8px; object-fit: cover; border: 1.5px solid #fff; display: block; }
+    .topic-dot { position: absolute; bottom: -2px; left: -2px; width: 10px; height: 10px; border-radius: 50%; background: #10b981; border: 1.5px solid #fff; }
+    .topic-info { flex: 1; min-width: 0; }
+    .topic-title { display: block; font-size: 13.5px; font-weight: 900; color: var(--text); text-decoration: none; line-height: 1.35; margin-bottom: 3px; }
+    .topic-meta { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
+    .topic-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(68, 127, 152, .22);
+    }
+    .stat-pills { display: flex; align-items: center; gap: 5px; }
+    .stat-pill { background: var(--glass); color: var(--text); padding: 3px 7px; border-radius: 7px; font-size: 10px; font-weight: 800; border: 1px solid var(--border); }
   </style>
 </head>
-<body dir="rtl">
+<body>
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
     <div id="forumWrapper" class="hidden">
-      <div class="f3d-glass-panel">
-        <div class="f3d-gloss-header">
-          <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
-          <span>منتديات صدفة حلوة</span>
-          <span class="f3d-count-pill"><span id="topicsTotalCnt">0</span> موضوع</span>
-          <div class="clear"></div>
+      <div class="glass-box">
+        <div class="forum-head">
+          <span><i class="fa-solid fa-layer-group" style="margin-left:5px;"></i> منتديات صدفة حلوة</span>
+          <span class="forum-count"><span id="topicsTotalCnt">0</span> موضوع</span>
         </div>
 
-        <div class="f3d-search-box">
-          <div class="f3d-search-clear-cell">
-            <button type="button" id="clearTopicSearchBtn" class="f3d-search-clear-btn hidden" onclick="clearTopicSearch()" title="مسح البحث">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
-          </div>
-          <div class="f3d-search-field-cell">
-            <input type="text" id="topicSearchInput" class="f3d-search-input" placeholder="ابحث بعنوان الموضوع أو اسم الكاتب..." oninput="applyTopicFilter()" />
-          </div>
-          <div class="f3d-search-icon-cell">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </div>
+        <div class="forum-search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="topicSearchInput" class="forum-search-input" placeholder="ابحث بعنوان الموضوع أو اسم الكاتب..." oninput="applyTopicFilter()" />
         </div>
 
-        <div class="f3d-tabs-table">
-          <div class="f3d-tab-cell">
-            <div id="tabMine" class="f3d-tab" onclick="setSortMode('mine')">
-              <i class="fa-solid fa-user"></i> مواضيعي
-            </div>
-          </div>
-          <div class="f3d-tab-cell">
-            <div id="tabPopular" class="f3d-tab" onclick="setSortMode('views')">
-              <i class="fa-solid fa-fire"></i> الأكثر مشاهدة
-            </div>
-          </div>
-          <div class="f3d-tab-cell">
-            <div id="tabNewest" class="f3d-tab active" onclick="setSortMode('newest')">
-              <i class="fa-solid fa-clock"></i> أحدث المواضيع
-            </div>
-          </div>
+        <div class="forum-tabs">
+          <button type="button" id="tabNewest" class="forum-tab active" onclick="setSortMode('newest')"><i class="fa-solid fa-clock"></i> الأحدث</button>
+          <button type="button" id="tabPopular" class="forum-tab" onclick="setSortMode('views')"><i class="fa-solid fa-fire"></i> الأكثر مشاهدة</button>
+          <button type="button" id="tabMine" class="forum-tab" onclick="setSortMode('mine')"><i class="fa-solid fa-user"></i> مواضيعي</button>
         </div>
       </div>
 
-      <button type="button" id="toggleNewTopicBtn" class="f3d-create-btn" onclick="document.getElementById('newTopicPanel').classList.toggle('hidden')">
+      <button type="button" class="btn-3d btn-full" onclick="document.getElementById('newTopicPanel').classList.toggle('hidden')">
         <i class="fa-solid fa-circle-plus"></i> إنشاء موضوع جديد
       </button>
 
-      <div id="newTopicPanel" class="f3d-glass-panel hidden">
-        <div class="f3d-gloss-header" style="margin-bottom:6px;">
-          <i class="fa-solid fa-pen-nib"></i> إضافة موضوع جديد في المنتدى
-          <span style="float:left; cursor:pointer;" onclick="document.getElementById('newTopicPanel').classList.add('hidden')"><i class="fa-solid fa-xmark"></i></span>
-          <div class="clear"></div>
-        </div>
+      <div id="newTopicPanel" class="glass-box hidden">
+        <div class="section-heading"><i class="fa-solid fa-pen-nib"></i> إضافة موضوع جديد</div>
+        <input type="text" id="tTitle" class="glass-input" placeholder="اكتب عنوان الموضوع هنا..." />
 
-        <input type="text" id="tTitle" class="f3d-input" placeholder="اكتب عنوان الموضوع هنا..." />
+        <div class="toolbar-strip">
+          <button type="button" onclick="addTag('[b]','[/b]')" class="tool-btn" title="عريض"><i class="fa-solid fa-bold"></i></button>
+          <button type="button" onclick="addTag('[i]','[/i]')" class="tool-btn" title="مائل"><i class="fa-solid fa-italic"></i></button>
+          <button type="button" onclick="addTag('[u]','[/u]')" class="tool-btn" title="تحته خط"><i class="fa-solid fa-underline"></i></button>
+          <button type="button" onclick="addTag('[center]','[/center]')" class="tool-btn" title="توسيط"><i class="fa-solid fa-align-center"></i></button>
 
-        <div class="f3d-toolbar-strip">
-          <a href="javascript:void(0)" onclick="addTag('[b]','[/b]')" class="f3d-tool-btn" title="عريض"><i class="fa-solid fa-bold"></i></a>
-          <a href="javascript:void(0)" onclick="addTag('[i]','[/i]')" class="f3d-tool-btn" title="مائل"><i class="fa-solid fa-italic"></i></a>
-          <a href="javascript:void(0)" onclick="addTag('[u]','[/u]')" class="f3d-tool-btn" title="تحته خط"><i class="fa-solid fa-underline"></i></a>
-          <a href="javascript:void(0)" onclick="addTag('[center]','[/center]')" class="f3d-tool-btn" title="توسيط"><i class="fa-solid fa-align-center"></i></a>
-
-          <div class="f3d-tool-btn" id="topicColorTrigger" title="ألوان الخط">
+          <div class="tool-btn" id="topicColorTrigger" title="لون الخط">
             <i class="fa-solid fa-palette"></i>
-            <div class="f3d-popup-box hidden" id="topicColorBox">
-              <span class="f3d-color-dot" style="background:#2c3e50;" onclick="pickTopicColor('#2c3e50')"></span>
-              <span class="f3d-color-dot" style="background:#3498db;" onclick="pickTopicColor('#3498db')"></span>
-              <span class="f3d-color-dot" style="background:#2980b9;" onclick="pickTopicColor('#2980b9')"></span>
-              <span class="f3d-color-dot" style="background:#0d9488;" onclick="pickTopicColor('#0d9488')"></span>
-              <span class="f3d-color-dot" style="background:#2ecc71;" onclick="pickTopicColor('#2ecc71')"></span>
-              <span class="f3d-color-dot" style="background:#e74c3c;" onclick="pickTopicColor('#e74c3c')"></span>
-              <span class="f3d-color-dot" style="background:#7c3aed;" onclick="pickTopicColor('#7c3aed')"></span>
-              <span class="f3d-color-dot" style="background:#9333ea;" onclick="pickTopicColor('#9333ea')"></span>
-              <span class="f3d-color-dot" style="background:#d97706;" onclick="pickTopicColor('#d97706')"></span>
-              <span class="f3d-color-dot" style="background:#5d6d7e;" onclick="pickTopicColor('#5d6d7e')"></span>
+            <div class="popup-box hidden" id="topicColorBox">
+              <span class="color-dot" style="background:#1c3542;" onclick="pickTopicColor('#1c3542')"></span>
+              <span class="color-dot" style="background:#447F98;" onclick="pickTopicColor('#447F98')"></span>
+              <span class="color-dot" style="background:#0284c7;" onclick="pickTopicColor('#0284c7')"></span>
+              <span class="color-dot" style="background:#059669;" onclick="pickTopicColor('#059669')"></span>
+              <span class="color-dot" style="background:#e11d48;" onclick="pickTopicColor('#e11d48')"></span>
+              <span class="color-dot" style="background:#7c3aed;" onclick="pickTopicColor('#7c3aed')"></span>
             </div>
           </div>
 
-          <div class="f3d-tool-btn" id="topicSmileyTrigger" title="سمايلات">
+          <div class="tool-btn" id="topicSmileyTrigger" title="سمايلات">
             <i class="fa-regular fa-face-smile"></i>
-            <div class="f3d-popup-box hidden" id="topicSmileyBox">
-              <span class="f3d-smiley-btn" onclick="addTopicSmiley('😊')">😊</span>
-              <span class="f3d-smiley-btn" onclick="addTopicSmiley('❤️')">❤️</span>
-              <span class="f3d-smiley-btn" onclick="addTopicSmiley('🌹')">🌹</span>
-              <span class="f3d-smiley-btn" onclick="addTopicSmiley('🌸')">🌸</span>
-              <span class="f3d-smiley-btn" onclick="addTopicSmiley('✨')">✨</span>
-              <span class="f3d-smiley-btn" onclick="addTopicSmiley('👍')">👍</span>
-              <span class="f3d-smiley-btn" onclick="addTopicSmiley('🔥')">🔥</span>
-              <span class="f3d-smiley-btn" onclick="addTopicSmiley('😂')">😂</span>
-              <span class="f3d-smiley-btn" onclick="addTopicSmiley('😍')">😍</span>
-              <span class="f3d-smiley-btn" onclick="addTopicSmiley('🕊️')">🕊️</span>
-              <span class="f3d-smiley-btn" onclick="addTopicSmiley('☕')">☕</span>
-              <span class="f3d-smiley-btn" onclick="addTopicSmiley('🎉')">🎉</span>
+            <div class="popup-box hidden" id="topicSmileyBox">
+              <span class="smiley-btn" onclick="addTopicSmiley('😊')">😊</span>
+              <span class="smiley-btn" onclick="addTopicSmiley('❤️')">❤️</span>
+              <span class="smiley-btn" onclick="addTopicSmiley('🌹')">🌹</span>
+              <span class="smiley-btn" onclick="addTopicSmiley('✨')">✨</span>
+              <span class="smiley-btn" onclick="addTopicSmiley('👍')">👍</span>
+              <span class="smiley-btn" onclick="addTopicSmiley('🔥')">🔥</span>
             </div>
           </div>
 
-          <a href="javascript:void(0)" onclick="document.getElementById('tImgFile').click()" class="f3d-tool-btn" id="upIconBtn" title="رفع صورة"><i class="fa-solid fa-camera"></i></a>
+          <button type="button" onclick="document.getElementById('tImgFile').click()" class="tool-btn" id="upIconBtn" title="رفع صورة"><i class="fa-solid fa-camera"></i></button>
         </div>
 
         <input type="file" id="tImgFile" class="hidden" accept="image/*" onchange="uploadTopicImg()" />
-        <textarea id="tBody" class="f3d-textarea" placeholder="اكتب تفاصيل ومحتوى موضوعك هنا..."></textarea>
+        <textarea id="tBody" class="glass-textarea" style="min-height:110px;" placeholder="اكتب تفاصيل ومحتوى موضوعك هنا..."></textarea>
 
-        <button type="button" class="f3d-create-btn" style="width:100%; margin:6px 0 0 0;" id="publishBtn" onclick="createTopic()">
+        <button type="button" class="btn-3d btn-full" id="publishBtn" onclick="createTopic()">
           <i class="fa-solid fa-paper-plane"></i> نشر الموضوع
         </button>
       </div>
 
       <div id="topicsList">
-        <div class="f3d-glass-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">جاري تحميل المواضيع...</div>
+        <div class="status-banner">جاري تحميل المواضيع...</div>
       </div>
     </div>
 
@@ -1013,272 +135,122 @@
     import SodfaLayout from "./layout.js";
     const { ref, push, set, remove, onValue } = SodfaLayout.dbRefs;
 
-    let usersLiveMap = {};
-    let onlineLiveMap = {};
-    let allTopicsCache = [];
-    let currentSort = "newest";
-    let selectedTopicColor = "#2c3e50";
+    let usersLiveMap = {}, onlineLiveMap = {}, allTopicsCache = [], currentSort = "newest", selectedTopicColor = "";
+    const escapeHtmlSafe = (s) => SodfaLayout.escapeHtmlSafe(s);
 
     SodfaLayout.init({
       pageType: "app",
       activePage: "forums",
       onReady: () => {
         document.getElementById("forumWrapper").classList.remove("hidden");
-        initForumToolbars();
-        startListeners();
+        const cT = document.getElementById("topicColorTrigger"), cB = document.getElementById("topicColorBox");
+        const sT = document.getElementById("topicSmileyTrigger"), sB = document.getElementById("topicSmileyBox");
+        cT.onclick = (e) => { e.stopPropagation(); cB.classList.toggle("hidden"); sB.classList.add("hidden"); };
+        sT.onclick = (e) => { e.stopPropagation(); sB.classList.toggle("hidden"); cB.classList.add("hidden"); };
+        document.addEventListener("click", () => { cB.classList.add("hidden"); sB.classList.add("hidden"); });
+
+        onValue(ref(SodfaLayout.db, "users"), (s) => { usersLiveMap = s.val() || {}; if (allTopicsCache.length) applyTopicFilter(); });
+        onValue(ref(SodfaLayout.db, "online"), (s) => { onlineLiveMap = s.val() || {}; if (allTopicsCache.length) applyTopicFilter(); });
+        onValue(ref(SodfaLayout.db, "topics"), (snap) => {
+          allTopicsCache = [];
+          snap.forEach((c) => { const v = c.val(); if (v && typeof v === "object") allTopicsCache.push({ id: c.key, ...v }); });
+          allTopicsCache.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          document.getElementById("topicsTotalCnt").innerText = allTopicsCache.length;
+          applyTopicFilter();
+        });
       }
     });
 
-    function escapeHtmlSafe(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function getForumRankClass(rank) {
-      if (rank === "المدير" || rank === "مدير الموقع") return "rank-manager";
-      if (rank === "أداري" || rank === "أدارية") return "rank-admin";
-      if (rank === "مشرف" || rank === "مشرفة") return "rank-mod";
-      if (rank === "عضو مميز") return "rank-vip";
-      return "";
-    }
-
-    function initForumToolbars() {
-      const cTrig = document.getElementById("topicColorTrigger");
-      const cBox = document.getElementById("topicColorBox");
-      const sTrig = document.getElementById("topicSmileyTrigger");
-      const sBox = document.getElementById("topicSmileyBox");
-
-      cTrig.onclick = (e) => {
-        e.stopPropagation();
-        cBox.classList.toggle("hidden");
-        sBox.classList.add("hidden");
-      };
-      sTrig.onclick = (e) => {
-        e.stopPropagation();
-        sBox.classList.toggle("hidden");
-        cBox.classList.add("hidden");
-      };
-      cBox.onclick = (e) => e.stopPropagation();
-      sBox.onclick = (e) => e.stopPropagation();
-
-      document.addEventListener("click", () => {
-        cBox.classList.add("hidden");
-        sBox.classList.add("hidden");
-      });
-    }
-
-    window.pickTopicColor = (hex) => {
-      selectedTopicColor = hex;
-      document.getElementById("tBody").style.color = hex;
-      document.getElementById("topicColorBox").classList.add("hidden");
-    };
-
-    window.addTopicSmiley = (emoji) => {
-      document.getElementById("tBody").value += emoji;
-      document.getElementById("topicSmileyBox").classList.add("hidden");
-    };
-
-    window.clearTopicSearch = () => {
-      const input = document.getElementById("topicSearchInput");
-      if (input) input.value = "";
-      applyTopicFilter();
-    };
-
+    window.pickTopicColor = (hex) => { selectedTopicColor = hex; document.getElementById("tBody").style.color = hex; document.getElementById("topicColorBox").classList.add("hidden"); };
+    window.addTopicSmiley = (em) => { document.getElementById("tBody").value += em; document.getElementById("topicSmileyBox").classList.add("hidden"); };
     window.setSortMode = (mode) => {
       currentSort = mode;
-      document.getElementById("tabNewest").className = "f3d-tab" + (mode === "newest" ? " active" : "");
-      document.getElementById("tabPopular").className = "f3d-tab" + (mode === "views" ? " active" : "");
-      document.getElementById("tabMine").className = "f3d-tab" + (mode === "mine" ? " active" : "");
+      document.getElementById("tabNewest").classList.toggle("active", mode === "newest");
+      document.getElementById("tabPopular").classList.toggle("active", mode === "views");
+      document.getElementById("tabMine").classList.toggle("active", mode === "mine");
       applyTopicFilter();
     };
-
-    window.addTag = (openTag, closeTag) => {
-      const area = document.getElementById("tBody");
-      const start = area.selectionStart, end = area.selectionEnd;
-      area.value = area.value.substring(0, start) + openTag + area.value.substring(start, end) + closeTag + area.value.substring(end);
-      area.focus();
+    window.addTag = (o, c) => {
+      const a = document.getElementById("tBody"), s = a.selectionStart, e = a.selectionEnd;
+      a.value = a.value.substring(0, s) + o + a.value.substring(s, e) + c + a.value.substring(e);
+      a.focus();
     };
-
     window.uploadTopicImg = async () => {
-      const file = document.getElementById("tImgFile").files[0];
-      if (!file) return;
-      const iconBtn = document.getElementById("upIconBtn");
-      iconBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
-      try {
-        const url = await SodfaLayout.uploadToImgBB(file);
-        document.getElementById("tBody").value += `\n[img]${url}[/img]\n`;
-      } catch (e) {
-        alert("فشل رفع الصورة: " + e.message);
-      } finally {
-        iconBtn.innerHTML = `<i class="fa-solid fa-camera"></i>`;
-      }
+      const f = document.getElementById("tImgFile").files[0]; if (!f) return;
+      const btn = document.getElementById("upIconBtn"); btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+      try { const url = await SodfaLayout.uploadToImgBB(f); document.getElementById("tBody").value += `\n[img]${url}[/img]\n`; }
+      catch (e) { SodfaLayout.showToast("فشل رفع الصورة"); }
+      finally { btn.innerHTML = `<i class="fa-solid fa-camera"></i>`; }
     };
-
     window.createTopic = async () => {
-      const title = document.getElementById("tTitle").value.trim();
-      const body = document.getElementById("tBody").value.trim();
-      const btn = document.getElementById("publishBtn");
-      if (!title || !body) {
-        alert("يرجى كتابة العنوان ونص الموضوع!");
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerText = "جاري النشر...";
+      const title = document.getElementById("tTitle").value.trim(), body = document.getElementById("tBody").value.trim();
+      if (!title || !body) return SodfaLayout.showToast("اكتب العنوان ونص الموضوع");
+      const btn = document.getElementById("publishBtn"); btn.disabled = true;
       try {
-        const newRef = push(ref(SodfaLayout.db, "topics"));
-        await set(newRef, {
-          id: newRef.key,
-          authorUid: SodfaLayout.currentUser.uid,
-          authorName: SodfaLayout.userProfile.name,
+        const r = push(ref(SodfaLayout.db, "topics"));
+        await set(r, {
+          id: r.key, authorUid: SodfaLayout.currentUser.uid, authorName: SodfaLayout.userProfile.name,
           authorAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
           authorRank: SodfaLayout.isAdmin() ? (SodfaLayout.userProfile.rank || "مدير الموقع") : (SodfaLayout.userProfile.rank || "عضو"),
-          title: title,
-          content: body,
-          textColor: selectedTopicColor,
-          views: 0,
-          timestamp: Date.now()
+          title, content: body, textColor: selectedTopicColor, views: 0, timestamp: Date.now()
         });
-
         await SodfaLayout.addPoints(20);
-        document.getElementById("tTitle").value = "";
-        document.getElementById("tBody").value = "";
-        selectedTopicColor = "#2c3e50";
-        document.getElementById("tBody").style.color = "#2c3e50";
+        document.getElementById("tTitle").value = ""; document.getElementById("tBody").value = "";
         document.getElementById("newTopicPanel").classList.add("hidden");
-      } catch (e) {
-        alert("حدث خطأ أثناء النشر: " + e.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> نشر الموضوع`;
-      }
+        SodfaLayout.showToast("تم نشر الموضوع (+20 نقطة) ✓");
+      } catch (e) { SodfaLayout.showToast("تعذر النشر"); }
+      finally { btn.disabled = false; }
     };
-
-    window.deleteTopicFromList = async (id) => {
-      if (confirm("هل أنت متأكد من حذف هذا الموضوع نهائياً؟")) {
-        await remove(ref(SodfaLayout.db, "topics/" + id));
-      }
-    };
-
-    function formatRelativeTime(ts) {
-      if (!ts || isNaN(ts)) return "الآن";
-      const diff = Math.floor((Date.now() - Number(ts)) / 1000);
-      if (diff < 60) return "الآن";
-      const mins = Math.floor(diff / 60);
-      if (mins < 60) return `منذ ${mins} دقيقة`;
-      const hours = Math.floor(mins / 60);
-      if (hours < 24) return `منذ ${hours} ساعة`;
-      const days = Math.floor(hours / 24);
-      return `منذ ${days} يوم`;
-    }
-
-    function startListeners() {
-      onValue(ref(SodfaLayout.db, "users"), (s) => {
-        usersLiveMap = s.val() || {};
-        if (allTopicsCache.length) applyTopicFilter();
-      });
-
-      onValue(ref(SodfaLayout.db, "online"), (s) => {
-        onlineLiveMap = s.val() || {};
-        if (allTopicsCache.length) applyTopicFilter();
-      });
-
-      onValue(ref(SodfaLayout.db, "topics"), (snap) => {
-        allTopicsCache = [];
-        snap.forEach((c) => {
-          const val = c.val();
-          if (val && typeof val === "object") {
-            allTopicsCache.push({ id: c.key, ...val });
-          }
-        });
-        allTopicsCache.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-        document.getElementById("topicsTotalCnt").innerText = allTopicsCache.length;
-        applyTopicFilter();
-      });
-    }
+    window.deleteTopicFromList = async (id) => { if (confirm("حذف هذا الموضوع؟")) { await remove(ref(SodfaLayout.db, "topics/" + id)); SodfaLayout.showToast("تم الحذف"); } };
 
     window.applyTopicFilter = () => {
-      const box = document.getElementById("topicsList");
-      const rawQ = document.getElementById("topicSearchInput").value || "";
-      const q = rawQ.trim().toLowerCase();
-      const myUid = SodfaLayout.currentUser ? SodfaLayout.currentUser.uid : null;
-
-      const clearBtn = document.getElementById("clearTopicSearchBtn");
-      if (clearBtn) {
-        clearBtn.classList.toggle("hidden", !rawQ.length);
-      }
-
+      const box = document.getElementById("topicsList"), q = (document.getElementById("topicSearchInput").value || "").trim().toLowerCase();
+      const myUid = SodfaLayout.currentUser ? SodfaLayout.currentUser.uid : null, canMod = SodfaLayout.isStaff();
       let filtered = allTopicsCache.filter((t) => {
         const uid = t.authorUid || t.uid;
         if (currentSort === "mine" && uid !== myUid) return false;
         const liveU = (uid && usersLiveMap[uid]) || {};
-        const author = (liveU.name || t.authorName || t.author || "").toLowerCase();
-        const title = (t.title || t.subject || "").toLowerCase();
-        return title.includes(q) || author.includes(q);
+        return (t.title || "").toLowerCase().includes(q) || (liveU.name || t.authorName || "").toLowerCase().includes(q);
       });
+      if (currentSort === "views") filtered.sort((a, b) => (b.views || 0) - (a.views || 0));
+      if (!filtered.length) { box.innerHTML = `<div class="status-banner">لا توجد مواضيع مطابقة حالياً</div>`; return; }
 
-      if (currentSort === "views") {
-        filtered.sort((a, b) => (b.views || 0) - (a.views || 0));
-      }
+      box.innerHTML = filtered.map((t) => {
+        const uid = t.authorUid || t.uid || "", liveU = (uid && usersLiveMap[uid]) || {};
+        const av = liveU.avatar || t.authorAvatar || "male.jpg", name = liveU.name || t.authorName || "عضو";
+        const on = !!onlineLiveMap[uid], canDel = myUid && (canMod || myUid === uid);
+        const rCnt = t.replies ? Object.keys(t.replies).length : 0;
+        const lCnt = t.likes ? Object.keys(t.likes).length : 0;
 
-      if (!filtered.length) {
-        box.innerHTML = `<div class="f3d-glass-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">لا توجد مواضيع مطابقة حالياً</div>`;
-        return;
-      }
-
-      const canModerate = SodfaLayout.isStaff();
-      let html = "";
-
-      filtered.forEach((t) => {
-        const uid = t.authorUid || t.uid || "";
-        const liveU = (uid && usersLiveMap[uid]) || {};
-        const liveAvatar = liveU.avatar || t.authorAvatar || t.avatar || "male.jpg";
-        const liveAuthor = liveU.name || t.authorName || t.author || "عضو";
-        const liveRank = uid === SodfaLayout.ADMIN_UID ? (liveU.rank || "مدير الموقع") : (liveU.rank || t.authorRank || t.rank || "عضو");
-        const isOnline = !!onlineLiveMap[uid];
-        const canDel = myUid && (canModerate || myUid === uid);
-        const rCount = t.replies ? Object.keys(t.replies).length : (t.comments ? Object.keys(t.comments).length : 0);
-        const likesCount = t.likes ? (typeof t.likes === "object" ? Object.keys(t.likes).length : t.likes) : 0;
-        const relTime = formatRelativeTime(t.timestamp || t.ts);
-
-        html += `
-          <div class="f3d-topic-row ${SodfaLayout.getVipBubbleClass(liveU)}">
-            <div>
-              ${canDel ? `<a href="javascript:void(0)" onclick="deleteTopicFromList('${t.id}')" class="f3d-del-mini" title="حذف الموضوع"><i class="fa-solid fa-trash"></i></a>` : ""}
-              <a href="profile.html?uid=${uid}" class="f3d-avatar-frame ${SodfaLayout.getVipFrameClass(liveU)}">
+        return `
+          <article class="topic-card ${SodfaLayout.getVipBubbleClass(liveU)}">
+            <div class="topic-top">
+              <a href="profile.html?uid=${uid}" class="topic-av ${SodfaLayout.getVipFrameClass(liveU)}">
                 ${SodfaLayout.renderVipCrown(liveU)}
-                <img src="${liveAvatar}" alt="صورة" />
+                <img src="${av}" alt="صورة">
                 ${SodfaLayout.renderLevelBadge(liveU.points)}
-                ${isOnline ? `<span class="f3d-online-dot"></span>` : ""}
+                ${on ? `<span class="topic-dot"></span>` : ""}
               </a>
-
-              <div class="f3d-topic-info">
-                <a href="topic.html?id=${t.id}" class="f3d-topic-link">${escapeHtmlSafe(t.title || t.subject || "موضوع بدون عنوان")}</a>
-                <div class="f3d-detail-line">
-                  <a href="profile.html?uid=${uid}" style="color:#2980b9; text-decoration:none; font-weight:800; ${SodfaLayout.getCustomNameStyle(liveU)}">${escapeHtmlSafe(liveAuthor)} ${SodfaLayout.renderVipBadge(liveU)} ${SodfaLayout.renderOrangeBadge(liveU.points)}</a>
-                  <span class="f3d-rank-tag ${getForumRankClass(liveRank)}">${escapeHtmlSafe(liveRank)}</span>
-                </div>
-                <div class="f3d-detail-line">
-                  <i class="fa-regular fa-clock" style="color:#3498db; margin-left:3px;"></i> ${relTime}
+              <div class="topic-info">
+                <a href="topic.html?id=${t.id}" class="topic-title">${escapeHtmlSafe(t.title || "موضوع")}</a>
+                <div class="topic-meta">
+                  <a href="profile.html?uid=${uid}" style="color:var(--turquoise);text-decoration:none;font-weight:800;${SodfaLayout.getCustomNameStyle(liveU)}">${escapeHtmlSafe(name)} ${SodfaLayout.renderVipBadge(liveU)}</a>
+                  • ${SodfaLayout.formatTime(t.timestamp)}
                 </div>
               </div>
-              <div class="clear"></div>
+              ${canDel ? `<button type="button" class="btn-3d btn-danger" style="padding:3px 7px;font-size:10px;margin:0;" onclick="deleteTopicFromList('${t.id}')"><i class="fa-solid fa-trash"></i></button>` : ""}
             </div>
 
-            <div class="f3d-bottom-strip">
-              <span class="f3d-stat-pill"><i class="fa-solid fa-comments" style="color:#3498db;"></i> ${rCount}</span>
-              <span class="f3d-stat-pill"><i class="fa-solid fa-heart" style="color:#e74c3c;"></i> ${likesCount}</span>
-              <span class="f3d-stat-pill"><i class="fa-solid fa-eye" style="color:#5d6d7e;"></i> ${t.views || 0}</span>
-              <a href="topic.html?id=${t.id}" class="f3d-read-pill">قراءة الموضوع »</a>
-              <div class="clear"></div>
+            <div class="topic-foot">
+              <div class="stat-pills">
+                <span class="stat-pill"><i class="fa-solid fa-comments" style="color:var(--turquoise);"></i> ${rCnt}</span>
+                <span class="stat-pill"><i class="fa-solid fa-heart" style="color:#e11d48;"></i> ${lCnt}</span>
+                <span class="stat-pill"><i class="fa-solid fa-eye" style="color:var(--muted);"></i> ${t.views || 0}</span>
+              </div>
+              <a href="topic.html?id=${t.id}" class="btn-3d" style="margin:0;padding:4px 10px;font-size:10.5px;">قراءة »</a>
             </div>
-          </div>`;
-      });
-      box.innerHTML = html;
+          </article>`;
+      }).join("");
     };
   </script>
 </body>
