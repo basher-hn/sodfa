@@ -11,9 +11,9 @@
     .vip-hero-banner {
       background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
       color: #ffffff;
-      border: 1px solid rgba(255, 215, 0, 0.55);
+      border: 1px solid rgba(255, 215, 0, 0.6);
       border-radius: 6px;
-      padding: 14px 10px;
+      padding: 12px 8px;
       margin: 6px;
       text-align: center;
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.35);
@@ -33,18 +33,66 @@
       box-shadow: 0 6px 16px rgba(245, 158, 11, 0.45), inset 0 1px 2px #ffffff;
     }
 
-    .vip-hero-title {
-      font-size: 16px;
-      font-weight: 900;
-      color: #fef08a;
-      margin: 4px 0;
+    .vip-hero-title { font-size: 16px; font-weight: 900; color: #fef08a; margin: 4px 0; }
+    .vip-hero-sub { font-size: 11.5px; font-weight: 700; color: #e0f2fe; line-height: 1.6; }
+
+    /* ===== صندوق طرق الدفع المعتمدة ===== */
+    .vip-pay-box {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(235, 245, 255, 0.9));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-right: 4px solid #16a34a;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08), inset 0 1px 1px #ffffff;
+      text-align: right;
     }
 
-    .vip-hero-sub {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #e0f2fe;
-      line-height: 1.6;
+    .vip-pay-title { font-size: 12.5px; font-weight: 900; color: #0f172a; margin-bottom: 6px; }
+
+    .vip-pay-pills { text-align: center; margin: 6px 0; }
+
+    .vip-pay-chip {
+      display: inline-block;
+      padding: 6px 10px;
+      margin: 3px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #334155;
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .vip-pay-chip.active-pay {
+      background: linear-gradient(145deg, #22c55e 0%, #15803d 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+    }
+
+    .vip-dur-chip {
+      display: inline-block;
+      padding: 5px 9px;
+      margin: 3px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #ffffff;
+      color: #475569;
+      border: 1px solid rgba(2, 132, 199, 0.22);
+    }
+
+    .vip-dur-chip.active-dur {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
     }
 
     /* ===== بطاقة حالة حساب العضو الحالي ===== */
@@ -77,15 +125,15 @@
       text-align: right;
     }
 
-    .vip-tier-card.tier-bronze { border-right: 4px solid #b45309; }
-    .vip-tier-card.tier-silver { border-right: 4px solid #64748b; }
-    .vip-tier-card.tier-gold   { border-right: 4px solid #d97706; }
-    .vip-tier-card.tier-diamond { border-right: 4px solid #0284c7; }
+    .vip-tier-card.tier-bronze  { border-right: 4px solid #b45309; }
+    .vip-tier-card.tier-silver  { border-right: 4px solid #64748b; }
+    .vip-tier-card.tier-gold    { border-right: 4px solid #d97706; }
+    .vip-tier-card.tier-diamond { border-right: 4px solid #0284c7; background: linear-gradient(145deg, rgba(240, 249, 255, 0.97), rgba(224, 242, 254, 0.9)); }
     .vip-tier-card.tier-royal {
-      border: 1.5px solid rgba(245, 158, 11, 0.75);
-      border-right: 4px solid #d97706;
-      background: linear-gradient(145deg, rgba(255, 251, 235, 0.96), rgba(254, 243, 199, 0.88));
-      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.22), inset 0 2px 2px #ffffff;
+      border: 1.5px solid rgba(245, 158, 11, 0.85);
+      border-right: 4px solid #be123c;
+      background: linear-gradient(145deg, rgba(255, 251, 235, 0.98), rgba(254, 243, 199, 0.88));
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.24), inset 0 2px 2px #ffffff;
     }
 
     .vip-tier-head {
@@ -115,40 +163,21 @@
       font-weight: 900;
     }
 
-    .head-gold .vip-points-tag {
-      background: rgba(15, 23, 42, 0.14);
-      color: #0f172a;
-      border-color: rgba(15, 23, 42, 0.2);
-    }
+    .head-gold .vip-points-tag { background: rgba(15, 23, 42, 0.14); color: #0f172a; border-color: rgba(15, 23, 42, 0.2); }
 
-    /* ===== معاينة حية للشكل داخل البطاقة ===== */
+    /* ===== معاينة حية للشكل والإطار داخل البطاقة ===== */
     .vip-preview-box {
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 6px;
       padding: 8px;
       margin: 6px 0;
       box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
     }
 
-    .vip-preview-table {
-      display: table;
-      width: 100%;
-    }
-
-    .vip-preview-avatar-cell {
-      display: table-cell;
-      width: 58px;
-      vertical-align: middle;
-      text-align: center;
-    }
-
-    .vip-preview-info-cell {
-      display: table-cell;
-      vertical-align: middle;
-      padding-right: 8px;
-      text-align: right;
-    }
+    .vip-preview-table { display: table; width: 100%; }
+    .vip-preview-avatar-cell { display: table-cell; width: 58px; vertical-align: middle; text-align: center; }
+    .vip-preview-info-cell { display: table-cell; vertical-align: middle; padding-right: 8px; text-align: right; }
 
     .vip-demo-avatar {
       position: relative;
@@ -168,26 +197,7 @@
       border: 1.5px solid #ffffff;
     }
 
-    .demo-frame-bronze  { background: linear-gradient(135deg, #f59e0b, #92400e); box-shadow: 0 0 8px rgba(180, 83, 9, 0.45); }
-    .demo-frame-silver  { background: linear-gradient(135deg, #e2e8f0, #64748b); box-shadow: 0 0 8px rgba(100, 116, 139, 0.5); }
-    .demo-frame-gold    { background: linear-gradient(135deg, #fef08a, #ca8a04); box-shadow: 0 0 10px rgba(234, 179, 8, 0.65); }
-    .demo-frame-diamond { background: linear-gradient(135deg, #7dd3fc, #2563eb, #a855f7); box-shadow: 0 0 12px rgba(56, 189, 248, 0.7); }
-    .demo-frame-royal   { background: linear-gradient(135deg, #fde047, #e11d48, #7c3aed); box-shadow: 0 0 14px rgba(245, 158, 11, 0.8); }
-
-    .demo-crown-top {
-      position: absolute;
-      top: -10px;
-      left: -6px;
-      font-size: 14px;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
-    }
-
-    .vip-perks-list {
-      margin: 6px 0;
-      padding: 0;
-      list-style: none;
-    }
-
+    .vip-perks-list { margin: 6px 0; padding: 0; list-style: none; }
     .vip-perks-list li {
       font-size: 11.5px;
       font-weight: 700;
@@ -195,34 +205,28 @@
       padding: 4px 2px;
       border-bottom: 1px dashed rgba(2, 132, 199, 0.16);
     }
+    .vip-perks-list li:last-child { border-bottom: none; }
+    .vip-perks-list li i { color: #059669; margin-left: 5px; }
 
-    .vip-perks-list li:last-child {
-      border-bottom: none;
-    }
-
-    .vip-perks-list li i {
-      color: #059669;
-      margin-left: 5px;
-    }
-
-    .vip-order-btn {
+    .vip-wa-btn {
       display: block;
       width: 100%;
-      padding: 8px;
+      padding: 9px 8px;
       margin: 6px 0 0 0;
       border-radius: 6px;
       border: 1px solid rgba(255, 255, 255, 0.65);
-      color: #ffffff;
+      background: linear-gradient(145deg, #25d366 0%, #128c7e 100%);
+      color: #ffffff !important;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 12.5px;
       font-weight: 900;
       cursor: pointer;
       text-align: center;
-      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      text-decoration: none;
+      box-shadow: 0 5px 14px rgba(18, 140, 126, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.55);
     }
 
-    .vip-order-btn:active {
-      transform: scale(0.98);
-    }
+    .vip-wa-btn:active { transform: scale(0.98); }
   </style>
 </head>
 <body>
@@ -232,14 +236,43 @@
     <div id="vipPageWrapper" class="hidden">
       <div class="vip-hero-banner">
         <div class="vip-hero-crown"><i class="fa-solid fa-crown"></i></div>
-        <div class="vip-hero-title">متجر الحسابات الملكية والترقية</div>
+        <div class="vip-hero-title">متجر الحسابات الملكية والـ VIP</div>
         <div class="vip-hero-sub">
-          ميّز حسابك بإطارات 3D، شارات بصف الاسم، أوسمة حصرية، ألوان دردشة وتعليقات خاصة، وبروفايل ملكي متكامل
+          ميّز حسابك وبروفايلك بإطارات 3D، شارات بصف الاسم، أوسمة حصرية، وتصاميم بروفايل مختلفة لكل فئة
         </div>
       </div>
 
       <div id="myVipStatusCard" class="vip-my-status">
         جاري فحص حالة حسابك...
+      </div>
+
+      <!-- اختيار طريقة الدفع والمدة قبل الطلب عبر واتساب -->
+      <div class="vip-pay-box">
+        <div class="vip-pay-title">
+          <i class="fa-solid fa-wallet" style="color:#16a34a; margin-left:5px;"></i>
+          1. اختر طريقة الدفع المناسبة لك:
+        </div>
+        <div class="vip-pay-pills">
+          <span class="vip-pay-chip active-pay" id="pay_zaincash" onclick="selectPayMethod('زين كاش (ZainCash)', 'pay_zaincash')">💚 زين كاش</span>
+          <span class="vip-pay-chip" id="pay_asiacell" onclick="selectPayMethod('رصيد آسيا سيل', 'pay_asiacell')">🔴 رصيد آسيا</span>
+          <span class="vip-pay-chip" id="pay_zain" onclick="selectPayMethod('رصيد زين العراق', 'pay_zain')">🟣 رصيد زين</span>
+        </div>
+
+        <div class="vip-pay-title" style="margin-top:8px;">
+          <i class="fa-regular fa-clock" style="color:#0284c7; margin-left:5px;"></i>
+          2. اختر مدة التفعيل المطلوبة:
+        </div>
+        <div class="vip-pay-pills">
+          <span class="vip-dur-chip active-dur" id="dur_30" onclick="selectVipDuration('شهري (30 يوم)', 'dur_30')">30 يوم</span>
+          <span class="vip-dur-chip" id="dur_90" onclick="selectVipDuration('3 أشهر (90 يوم)', 'dur_90')">3 أشهر</span>
+          <span class="vip-dur-chip" id="dur_365" onclick="selectVipDuration('سنوي (365 يوم)', 'dur_365')">سنة كاملة</span>
+          <span class="vip-dur-chip" id="dur_0" onclick="selectVipDuration('دائم مدى الحياة ♾️', 'dur_0')">دائم ♾️</span>
+        </div>
+
+        <div style="font-size:10.5px; color:#64748b; font-weight:700; text-align:center; margin-top:4px;">
+          <i class="fa-brands fa-whatsapp" style="color:#25d366;"></i>
+          بمجرد اختيار الباقة بالأسفل تنفتح رسالة واتساب جاهزة ومكتوبة للإدارة (07708000240) — فقط اضغط إرسال!
+        </div>
       </div>
 
       <div id="vipTiersContainer"></div>
@@ -250,7 +283,10 @@
 
   <script type="module">
     import SodfaLayout from "./layout.js";
-    const { ref, push, set } = SodfaLayout.dbRefs;
+
+    const ADMIN_WHATSAPP_INTL = "9647708000240";
+    let selectedPayMethod = "زين كاش (ZainCash)";
+    let selectedDurationLabel = "شهري (30 يوم)";
 
     const TIERS_SHOWCASE = [
       {
@@ -258,14 +294,14 @@
         name: "الحساب البرونزي",
         icon: "🥉",
         headCls: "head-bronze",
-        frameCls: "demo-frame-bronze",
+        frameCls: "vip-frame-bronze",
         badgeStyle: "background:linear-gradient(135deg,#d97706,#92400e);color:#fff;",
         bonusPoints: 500,
         perks: [
-          "إطار برونزي 3D لامع حول صورتك الشخصية",
-          "شارة [🥉 برونزي] تظهر بصف اسمك بكل الموقع",
-          "وسام العضو البرونزي في صندوق أوسمة ملفك الشخصي",
-          "إضافة +500 نقطة هدية فورية لرفع مستواك",
+          "تصميم بروفايل برونزي دافئ + شريط العضوية البرونزية",
+          "إطار برونزي 3D لامع حول صورتك الشخصية بكل الموقع",
+          "شارة [🥉 برونزي] تظهر بصف اسمك + وسام البرونز",
+          "إضافة +500 نقطة هدية فورية لرفع مستواك وشرائحك",
           "حد جانبي برونزي مميز لرسائلك بالدردشة العامة"
         ]
       },
@@ -274,15 +310,15 @@
         name: "الحساب الفضي",
         icon: "🥈",
         headCls: "head-silver",
-        frameCls: "demo-frame-silver",
+        frameCls: "vip-frame-silver",
         badgeStyle: "background:linear-gradient(135deg,#94a3b8,#475569);color:#fff;",
         bonusPoints: 1200,
         perks: [
-          "إطار فضي معدني متوهج 3D حول صورتك",
-          "شارة [🥈 فضي] بصف اسمك في الدردشة والمنتدى والمنشورات",
-          "وسام العضو الفضي في ملفك الشخصي",
-          "إضافة +1,200 نقطة هدية لرفع مستواك سريعاً",
-          "فقاعة دردشة فضية ناعمة + إمكانية اختيار لون اسمك"
+          "تصميم بروفايل فضي بلاتيني راقٍ + شريط العضوية الفضية",
+          "إطار فضي معدني 3D حول صورتك بكل الصفحات",
+          "شارة [🥈 فضي] بصف اسمك + درع الفضة بملفك",
+          "إمكانية اختيار وتخصيص لون اسمك من تعديل الملف",
+          "إضافة +1,200 نقطة هدية + فقاعة دردشة فضية ناعمة"
         ]
       },
       {
@@ -290,15 +326,16 @@
         name: "الحساب الذهبي",
         icon: "🥇",
         headCls: "head-gold",
-        frameCls: "demo-frame-gold",
+        frameCls: "vip-frame-gold",
+        emblem: "⭐",
         badgeStyle: "background:linear-gradient(135deg,#fde047,#ca8a04);color:#1e293b;",
         bonusPoints: 2500,
         perks: [
-          "إطار ذهبي 3D بلمعة فاخرة حول صورتك",
-          "شارة [🥇 ذهبي] لامعة بصف اسمك بكل الأقسام",
-          "أوسمة ذهبية حصرية تعرض بملفك الشخصي",
-          "إضافة +2,500 نقطة هدية فورية",
-          "فقاعة دردشة وتعليقات ذهبية + تخصيص لون بطاقة بروفايلك"
+          "تصميم بروفايل ذهبي فاخر متوهج + شريط العضوية الذهبية",
+          "إطار ذهبي 3D بلمعة فاخرة مع نجمة ذهبية فوق صورتك",
+          "شارة [🥇 ذهبي] لامعة بصف اسمك + تاج الذهب للأوسمة",
+          "تخصيص لون اسمك + لون فقاعة دردشتك وتعليقاتك",
+          "إضافة +2,500 نقطة هدية فورية لرفع مستواك"
         ]
       },
       {
@@ -306,15 +343,16 @@
         name: "الحساب الماسي",
         icon: "💎",
         headCls: "head-diamond",
-        frameCls: "demo-frame-diamond",
+        frameCls: "vip-frame-diamond",
+        emblem: "💎",
         badgeStyle: "background:linear-gradient(135deg,#38bdf8,#1d4ed8);color:#fff;",
         bonusPoints: 5000,
         perks: [
-          "إطار كريستالي ماسي 3D متوهج حول صورتك",
-          "شارة [💎 ماسي] متألقة بصف اسمك",
-          "أوسمة ماسية فاخرة في صندوق الأوسمة",
-          "إضافة +5,000 نقطة هدية فورية لقفزة قوية بالمستوى",
-          "فقاعة دردشة وتعليقات ماسية + اسم متوهج وتخصيص البروفايل"
+          "تصميم بروفايل ماسي كريستالي فخم مختلف عن العادي والذهبي",
+          "إطار ماسي 3D متحرك اللمعان مع جوهرة الماس فوق صورتك",
+          "شارة [💎 ماسي] متألقة + أوسمة ماسية حصرية",
+          "تخصيص لون اسمك + لون فقاعتك + كتابة لقب خاص بملفك",
+          "إضافة +5,000 نقطة هدية + فقاعة دردشة ماسية متوهجة"
         ]
       },
       {
@@ -322,19 +360,36 @@
         name: "الحساب الملكي VIP",
         icon: "👑",
         headCls: "head-royal",
-        frameCls: "demo-frame-royal",
-        badgeStyle: "background:linear-gradient(135deg,#7c3aed,#be123c,#d97706);color:#fff;",
+        frameCls: "vip-frame-royal",
+        emblem: "👑",
+        badgeStyle: "background:linear-gradient(135deg,#7c3aed,#be123c,#d97706);color:#fef08a;",
         bonusPoints: 10000,
         isRoyal: true,
         perks: [
-          "بروفايل ملكي مختلف كلياً عن جميع المستخدمين",
-          "إطار ملكي 3D مع تاج ذهبي فوق صورتك + شارة [👑 ملكي] متحركة",
-          "دردشة بلون وتصميم ملكي مختلف + تعليقات وردود ملكية مميزة",
-          "صلاحية كاملة لتعديل وتخصيص ألوان ملفك ولقبك الخاص من (تعديل الملف)",
-          "إضافة +10,000 نقطة هدية + أوسمة ملكية حصرية"
+          "أفخم بروفايل ملكي بالموقع (الجناح الملكي الخاص + 4 ثيمات ملكية)",
+          "إطار ملكي 3D متوهج ونابض مع تاج ملكي ذهبي فوق صورتك",
+          "شارة [👑 ملكي] متحركة الألوان + اسم ملكي متدرج",
+          "صلاحية كاملة لتخصيص اللقب الملكي، ثيم البروفايل، لون الاسم، ولون الفقاعة",
+          "إضافة +10,000 نقطة هدية + أوسمة ملكية + تمييز كامل بالدردشة والمنتدى"
         ]
       }
     ];
+
+    window.selectPayMethod = (label, elId) => {
+      selectedPayMethod = label;
+      ["pay_zaincash", "pay_asiacell", "pay_zain"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active-pay", id === elId);
+      });
+    };
+
+    window.selectVipDuration = (label, elId) => {
+      selectedDurationLabel = label;
+      ["dur_30", "dur_90", "dur_365", "dur_0"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active-dur", id === elId);
+      });
+    };
 
     SodfaLayout.init({
       pageType: "app",
@@ -348,10 +403,9 @@
 
     function renderMyVipStatus(p) {
       const box = document.getElementById("myVipStatusCard");
-      const vip = p.vip || null;
-      const isActive = vip && vip.active && (!vip.expiresAt || vip.expiresAt > Date.now());
+      const vip = SodfaLayout.getUserVip(p);
 
-      if (isActive) {
+      if (vip) {
         const tierObj = TIERS_SHOWCASE.find((t) => t.key === vip.tier) || TIERS_SHOWCASE[0];
         const expText = vip.expiresAt
           ? "ينتهي في: " + SodfaLayout.formatTime(vip.expiresAt)
@@ -364,7 +418,7 @@
       } else {
         box.innerHTML = `
           <i class="fa-solid fa-circle-info" style="color:#0284c7; margin-left:5px;"></i>
-          حسابك الحالي: <strong>عضو عادي</strong> — اختر الباقة المناسبة واضغط «طلب الترقية» للتواصل الفوري مع الإدارة.
+          حسابك الحالي: <strong>عضو عادي</strong> — اختر طريقة الدفع والمدة ثم اضغط على الباقة للتواصل المباشر عبر واتساب.
         `;
       }
     }
@@ -393,7 +447,7 @@
               <div class="vip-preview-table">
                 <div class="vip-preview-avatar-cell">
                   <div class="vip-demo-avatar ${t.frameCls}">
-                    ${t.isRoyal ? `<span class="demo-crown-top">👑</span>` : ""}
+                    ${t.emblem ? `<span class="vip-avatar-crown">${t.emblem}</span>` : ""}
                     <img src="${myAvatar}" alt="معاينة" />
                   </div>
                 </div>
@@ -403,7 +457,7 @@
                     <span style="display:inline-block; padding:2px 7px; border-radius:6px; font-size:10px; font-weight:800; margin-right:4px; ${t.badgeStyle}">${t.icon} ${t.name.replace("الحساب ", "")}</span>
                   </div>
                   <div style="font-size:10.5px; color:#64748b; margin-top:3px; font-weight:700;">
-                    معاينة شكل اسمك وإطارك بعد الترقية
+                    معاينة إطارك وشارتك بعد التفعيل
                   </div>
                 </div>
               </div>
@@ -411,8 +465,9 @@
 
             <ul class="vip-perks-list">${perksHtml}</ul>
 
-            <button type="button" class="vip-order-btn ${t.headCls}" onclick="requestVipUpgrade('${t.key}', '${t.name}')">
-              <i class="fa-solid fa-paper-plane"></i> طلب ترقية إلى ${t.name}
+            <button type="button" class="vip-wa-btn" onclick="orderViaWhatsApp('${t.key}', '${t.name}', '${t.icon}')">
+              <i class="fa-brands fa-whatsapp" style="font-size:15px; margin-left:5px;"></i>
+              تفعيل ${t.name} عبر واتساب مباشرة
             </button>
           </div>
         `;
@@ -421,46 +476,29 @@
       container.innerHTML = html;
     }
 
-    window.requestVipUpgrade = async (tierKey, tierName) => {
-      const myUid = SodfaLayout.currentUser.uid;
-      const adminUid = SodfaLayout.ADMIN_UID;
+    window.orderViaWhatsApp = (tierKey, tierName, tierIcon) => {
+      const p = SodfaLayout.userProfile || {};
+      const myName = p.name || "مشترك";
+      const myEmail = p.email || (SodfaLayout.currentUser && SodfaLayout.currentUser.email) || "";
+      const myUid = (SodfaLayout.currentUser && SodfaLayout.currentUser.uid) || "";
 
-      if (myUid === adminUid) {
-        SodfaLayout.showToast("أنت مدير الموقع — يمكنك تفعيل الباقات من لوحة الإدارة مباشرة");
-        window.location.href = "admin.html";
-        return;
-      }
+      const msgLines = [
+        `السلام عليكم إدارة موقع صدفة حلوة 🌹`,
+        `أرغب بتفعيل باقة VIP لحسابي:`,
+        `━━━━━━━━━━━━━━`,
+        `👤 الاسم بالموقع: ${myName}`,
+        myEmail ? `📧 البريد: ${myEmail}` : "",
+        `🆔 معرف الحساب: ${myUid}`,
+        `${tierIcon} الباقة المطلوبة: ${tierName}`,
+        `⏳ المدة المطلوبة: ${selectedDurationLabel}`,
+        `💳 طريقة الدفع: ${selectedPayMethod}`,
+        `━━━━━━━━━━━━━━`,
+        `يرجى تزويدي بتفاصيل التحويل والتفعيل، وشكراً لكم.`
+      ].filter(Boolean).join("
+");
 
-      if (!confirm(`هل تريد إرسال طلب ترقية حسابك إلى (${tierName}) والتواصل مع الإدارة؟`)) return;
-
-      try {
-        const roomId = [myUid, adminUid].sort().join("_");
-        const msgRef = push(ref(SodfaLayout.db, "privateMessages/" + roomId));
-        await set(msgRef, {
-          id: msgRef.key,
-          senderUid: myUid,
-          senderName: SodfaLayout.userProfile.name,
-          senderAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
-          receiverUid: adminUid,
-          text: `مرحباً إدارة صدفة حلوة 🌹\nأرغب بترقية حسابي إلى (${tierName}). يرجى تزويدي بتفاصيل التفعيل.`,
-          read: false,
-          timestamp: Date.now()
-        });
-
-        await SodfaLayout.sendNotification(
-          adminUid,
-          "system",
-          `طلب ترقية جديد: (${SodfaLayout.userProfile.name}) يطلب ${tierName}`,
-          `messages.html?uid=${myUid}`
-        );
-
-        SodfaLayout.showToast("تم إرسال طلبك للإدارة، جاري فتح المحادثة...");
-        setTimeout(() => {
-          window.location.href = `messages.html?uid=${adminUid}`;
-        }, 700);
-      } catch (e) {
-        SodfaLayout.showToast("تعذر إرسال الطلب: " + e.message);
-      }
+      const waUrl = `https://wa.me/${ADMIN_WHATSAPP_INTL}?text=${encodeURIComponent(msgLines)}`;
+      window.open(waUrl, "_blank");
     };
   </script>
 </body>
