@@ -12,9 +12,9 @@
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-radius: 16px;
-      padding: 12px;
-      margin: 8px 6px 12px 6px;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
       border: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow:
         0 14px 30px rgba(15, 23, 42, 0.08),
@@ -23,15 +23,119 @@
       text-align: right;
     }
 
+    /* ===== بصمة البروفايل الملكي الفخم 3D ===== */
+    .profile-hero-card.royal-profile-card {
+      background: linear-gradient(155deg, rgba(255, 252, 235, 0.99) 0%, rgba(254, 243, 199, 0.65) 48%, rgba(243, 232, 255, 0.94) 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.88);
+      box-shadow:
+        0 14px 32px rgba(180, 83, 9, 0.22),
+        0 0 20px rgba(245, 158, 11, 0.28),
+        inset 0 2px 3px #ffffff;
+    }
+
+    .profile-hero-card.theme-royal-ruby {
+      background: linear-gradient(155deg, rgba(255, 241, 242, 0.99) 0%, rgba(254, 205, 211, 0.58) 52%, rgba(255, 251, 235, 0.94) 100%);
+      border: 1.5px solid rgba(225, 29, 72, 0.72);
+    }
+
+    .profile-hero-card.theme-royal-emerald {
+      background: linear-gradient(155deg, rgba(236, 253, 245, 0.99) 0%, rgba(167, 243, 208, 0.56) 52%, rgba(255, 251, 235, 0.94) 100%);
+      border: 1.5px solid rgba(5, 150, 105, 0.72);
+    }
+
+    .profile-hero-card.theme-royal-sapphire {
+      background: linear-gradient(155deg, rgba(239, 246, 255, 0.99) 0%, rgba(191, 219, 254, 0.58) 52%, rgba(237, 233, 254, 0.94) 100%);
+      border: 1.5px solid rgba(37, 99, 235, 0.72);
+    }
+
+    .royal-banner-ribbon {
+      background: linear-gradient(90deg, #581c87 0%, #be123c 48%, #d97706 100%);
+      color: #fef08a;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 0 0 8px 0;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(190, 18, 60, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .royal-showcase-strip {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(254, 249, 195, 0.72));
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      box-shadow: 0 6px 14px rgba(180, 83, 9, 0.1), inset 0 1px 1px #ffffff;
+    }
+
+    .royal-showcase-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+    }
+
+    .royal-showcase-cell {
+      display: table-cell;
+      padding: 2px;
+      vertical-align: middle;
+    }
+
+    .royal-mini-gem {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 6px;
+      padding: 6px 4px;
+      margin: 0 2px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .royal-gem-val {
+      font-size: 11px;
+      font-weight: 900;
+      color: #92400e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .royal-gem-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .royal-custom-title-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #fef08a 0%, #fde68a 100%);
+      color: #7c2d12;
+      border: 1px solid rgba(217, 119, 6, 0.55);
+      border-radius: 6px;
+      padding: 3px 8px;
+      margin: 4px 0 2px 0;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.16), inset 0 1px 0 #ffffff;
+    }
+
     .profile-cover-frame {
       position: relative;
       width: 100%;
       height: 150px;
-      border-radius: 13px;
+      border-radius: 6px;
       overflow: hidden;
       border: 2px solid #ffffff;
       background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       box-shadow: 0 8px 18px rgba(2, 132, 199, 0.22);
+    }
+
+    .royal-profile-card .profile-cover-frame {
+      border: 2px solid rgba(250, 204, 21, 0.92);
+      background: linear-gradient(145deg, #581c87 0%, #be123c 55%, #d97706 100%);
+      box-shadow: 0 8px 20px rgba(180, 83, 9, 0.25);
     }
 
     .profile-cover-img {
@@ -58,7 +162,7 @@
       background: rgba(255, 255, 255, 0.94);
       color: #059669;
       border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 999px;
+      border-radius: 6px;
       padding: 3px 10px;
       font-size: 10px;
       font-weight: 800;
@@ -76,17 +180,23 @@
       float: right;
       width: 84px;
       height: 84px;
-      border-radius: 16px;
+      border-radius: 6px;
       padding: 3px;
       margin-left: 12px;
       background: linear-gradient(135deg, #38bdf8, #818cf8);
       box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28);
     }
 
+    .royal-profile-card .profile-avatar-box {
+      width: 88px;
+      height: 88px;
+      margin-top: -4px;
+    }
+
     .profile-avatar-img {
       width: 100%;
       height: 100%;
-      border-radius: 13px;
+      border-radius: 4px;
       object-fit: cover;
       display: block;
       border: 2px solid #ffffff;
@@ -117,7 +227,7 @@
       font-weight: 900;
       color: #0f172a;
       margin-bottom: 4px;
-      line-height: 1.25;
+      line-height: 1.35;
     }
 
     .profile-meta-pills {
@@ -129,7 +239,7 @@
       background: rgba(2, 132, 199, 0.12);
       color: #0284c7;
       border: 1px solid rgba(2, 132, 199, 0.24);
-      border-radius: 999px;
+      border-radius: 6px;
       padding: 2px 9px;
       margin: 2px;
       font-size: 10px;
@@ -146,7 +256,7 @@
       background: rgba(255, 255, 255, 0.88);
       color: #334155;
       border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 999px;
+      border-radius: 6px;
       padding: 2px 9px;
       margin: 2px;
       font-size: 10px;
@@ -159,15 +269,18 @@
       margin-left: 3px;
     }
 
-    
-    /* ===== بطاقة شريط المستوى الزجاجية 3D ===== */
     .prof-level-card {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(241, 247, 254, 0.86));
       border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 6px;
-      padding: 8px 10px;
-      margin: 8px 0;
+      padding: 8px;
+      margin: 6px 0;
       box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 10px rgba(2, 132, 199, 0.08);
+    }
+
+    .royal-profile-card .prof-level-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
     .prof-level-top {
@@ -194,6 +307,10 @@
       transition: width 0.5s ease;
     }
 
+    .royal-profile-card .prof-level-fill {
+      background: linear-gradient(90deg, #d97706 0%, #be123c 55%, #7c3aed 100%);
+    }
+
     .prof-level-sub {
       font-size: 10.5px;
       font-weight: 700;
@@ -209,11 +326,16 @@
       color: #1e293b;
       background: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin: 10px 0 8px 0;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
       box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.05);
       text-align: right;
+    }
+
+    .royal-profile-card .profile-bio-text {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
     .profile-actions-bar {
@@ -223,9 +345,8 @@
       text-align: left;
     }
 
-    /* ===== شريط الإحصائيات الرباعي التفاعلي 3D ===== */
     .stats-wrapper-box {
-      margin: 8px 6px;
+      margin: 6px;
     }
 
     .stats-table {
@@ -244,8 +365,8 @@
     .stat-glass-card {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(235, 245, 255, 0.88));
       border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 13px;
-      padding: 9px 4px;
+      border-radius: 6px;
+      padding: 8px 4px;
       box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07), inset 0 1px 1px #ffffff;
       cursor: pointer;
       transition: transform 0.16s ease;
@@ -265,7 +386,7 @@
       width: 26px;
       height: 26px;
       line-height: 26px;
-      border-radius: 8px;
+      border-radius: 6px;
       background: rgba(2, 132, 199, 0.12);
       color: #0284c7;
       font-size: 11.5px;
@@ -286,16 +407,15 @@
       margin-top: 2px;
     }
 
-    /* ===== شريط التبويبات الرباعي المدمج ===== */
     .profile-tabs-track {
       display: table;
       width: 100%;
       table-layout: fixed;
       background: rgba(221, 234, 248, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 13px;
+      border-radius: 6px;
       padding: 4px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
       text-align: center;
     }
@@ -309,7 +429,7 @@
       display: block;
       width: 100%;
       padding: 8px 2px;
-      border-radius: 10px;
+      border-radius: 6px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: 800;
@@ -327,14 +447,13 @@
       box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
 
-    /* ===== بطاقات المنشورات ===== */
     .prof-post-card {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 254, 0.88));
-      border-radius: 13px;
+      border-radius: 6px;
       border: 1px solid rgba(255, 255, 255, 0.96);
       border-right: 4px solid #0284c7;
-      padding: 10px;
-      margin: 8px 0;
+      padding: 8px;
+      margin: 6px 0;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
       text-align: right;
     }
@@ -344,7 +463,7 @@
       width: 100%;
       max-height: 245px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 6px;
       border: 2px solid #ffffff;
       box-shadow: 0 5px 14px rgba(15, 23, 42, 0.09);
       margin: 6px 0;
@@ -367,7 +486,7 @@
       width: 100%;
       height: 140px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 6px;
       border: 2px solid #ffffff;
       display: block;
       cursor: pointer;
@@ -408,7 +527,7 @@
       display: block;
       width: 100%;
       padding: 7px 4px;
-      border-radius: 10px;
+      border-radius: 6px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: 800;
@@ -427,28 +546,16 @@
       box-shadow: 0 5px 12px rgba(2, 132, 199, 0.28);
     }
 
-    /* ===== شبكة الصور 2×2 ===== */
-    .prof-grid-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-    }
-
+    .prof-grid-table { display: table; width: 100%; table-layout: fixed; }
     .prof-grid-row { display: table-row; }
-
-    .prof-grid-cell {
-      display: table-cell;
-      width: 50%;
-      padding: 4px;
-      vertical-align: top;
-    }
+    .prof-grid-cell { display: table-cell; width: 50%; padding: 4px; vertical-align: top; }
 
     .prof-photo-card {
       display: block;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 254, 0.88));
       border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 13px;
-      padding: 7px;
+      border-radius: 6px;
+      padding: 8px;
       text-align: center;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
       text-decoration: none;
@@ -458,7 +565,7 @@
       width: 100%;
       height: 125px;
       object-fit: cover;
-      border-radius: 9px;
+      border-radius: 6px;
       border: 2px solid #ffffff;
       display: block;
       background: #ffffff;
@@ -481,15 +588,14 @@
       font-weight: 700;
     }
 
-    /* ===== بطاقات مواضيع المنتدى ===== */
     .prof-topic-card {
       display: block;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 254, 0.88));
       border: 1px solid rgba(255, 255, 255, 0.96);
       border-right: 4px solid #0284c7;
-      border-radius: 13px;
-      padding: 10px;
-      margin: 8px 0;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
       text-decoration: none;
       text-align: right;
@@ -526,21 +632,20 @@
       display: inline-block;
       background: rgba(2, 132, 199, 0.1);
       color: #0284c7;
-      border-radius: 999px;
+      border-radius: 6px;
       padding: 2px 8px;
       font-size: 10px;
       font-weight: 800;
       margin-left: 5px;
     }
 
-    /* ===== بطاقات أصدقاء المشترك ===== */
     .prof-friend-card {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 254, 0.88));
       border: 1px solid rgba(255, 255, 255, 0.96);
       border-right: 4px solid #0284c7;
-      border-radius: 13px;
-      padding: 10px;
-      margin: 8px 0;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
       text-align: right;
     }
@@ -551,7 +656,7 @@
       width: 48px;
       height: 48px;
       padding: 2px;
-      border-radius: 12px;
+      border-radius: 6px;
       background: linear-gradient(135deg, #38bdf8, #818cf8);
       margin-left: 10px;
       box-shadow: 0 5px 12px rgba(2, 132, 199, 0.22);
@@ -560,7 +665,7 @@
     .prof-friend-avatar-box img {
       width: 100%;
       height: 100%;
-      border-radius: 10px;
+      border-radius: 4px;
       object-fit: cover;
       border: 1.5px solid #ffffff;
       display: block;
@@ -578,10 +683,7 @@
       box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
     }
 
-    .prof-friend-info {
-      overflow: hidden;
-      padding-top: 2px;
-    }
+    .prof-friend-info { overflow: hidden; padding-top: 2px; }
 
     .prof-friend-name {
       font-size: 13.5px;
@@ -595,7 +697,7 @@
       background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 10px;
+      border-radius: 6px;
       padding: 6px 11px;
       font-size: 10.5px;
       font-weight: 800;
@@ -611,8 +713,11 @@
     <div id="layout-header"></div>
 
     <div id="profilePageWrapper" class="hidden">
-      <!-- بطاقة الهوية والغلاف -->
-      <div class="profile-hero-card">
+      <div class="profile-hero-card" id="profileHeroCard">
+        <div id="royalProfileRibbon" class="royal-banner-ribbon hidden">
+          <i class="fa-solid fa-crown"></i> الجناح الملكي الخاص • VIP
+        </div>
+
         <div class="profile-cover-frame" id="profileCoverFrame">
           <img id="profileCoverImg" src="" alt="صورة الغلاف" class="profile-cover-img hidden">
           <div class="profile-cover-overlay"></div>
@@ -622,7 +727,8 @@
         </div>
 
         <div class="profile-identity-row clearfix">
-          <div class="profile-avatar-box">
+          <div class="profile-avatar-box" id="profileAvatarBox">
+            <span id="profileCrownSlot"></span>
             <img id="profileAvatarImg" src="male.jpg" alt="الصورة الشخصية" class="profile-avatar-img" onclick="toggleProfileImgZoom(this)">
             <span id="profileLevelBadgeSlot"></span>
             <span id="profileOnlineDot" class="profile-live-dot hidden" title="متصل الآن"></span>
@@ -630,6 +736,7 @@
 
           <div class="profile-details-box">
             <div class="profile-main-name" id="profileDisplayName">المشترك</div>
+            <div id="profileRoyalTitleSlot" class="hidden"></div>
             <div class="profile-meta-pills">
               <span class="profile-rank-pill" id="profileRankBadge">
                 <i class="fa-solid fa-crown"></i> عضو
@@ -640,12 +747,37 @@
               <span class="profile-info-pill" id="profileGenderBadge">
                 <i class="fa-solid fa-mars"></i> ذكر
               </span>
-
             </div>
           </div>
         </div>
 
-        <!-- شريط تقدم المستوى الزجاجي 3D -->
+        <!-- شريط مزايا الحساب الملكي المختصر (يظهر للحساب الملكي فقط) -->
+        <div id="royalShowcaseStrip" class="royal-showcase-strip hidden">
+          <div class="royal-showcase-table">
+            <div class="royal-showcase-cell">
+              <div class="royal-mini-gem">
+                <div class="royal-gem-val" id="royalTierVal">👑 ملكي</div>
+                <div class="royal-gem-lbl">فئة الحساب</div>
+              </div>
+            </div>
+            <div class="royal-showcase-cell">
+              <div class="royal-mini-gem">
+                <div class="royal-gem-val" id="royalMedalsVal">0 وسام</div>
+                <div class="royal-gem-lbl">الأوسمة</div>
+              </div>
+            </div>
+            <div class="royal-showcase-cell">
+              <div class="royal-mini-gem">
+                <div class="royal-gem-val" id="royalExpiryVal">دائم ♾️</div>
+                <div class="royal-gem-lbl">الصلاحية</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- صندوق الأوسمة الملكية والمميزة -->
+        <div id="profileMedalsSlot"></div>
+
         <div class="prof-level-card">
           <div class="prof-level-top clearfix">
             <span style="float:right; color:#0284c7;" id="profLevelTitle">
@@ -668,7 +800,6 @@
         <div id="profileActionButtons" class="profile-actions-bar"></div>
       </div>
 
-      <!-- شريط الإحصائيات الرباعي التفاعلي -->
       <div class="stats-wrapper-box">
         <div class="stats-table">
           <div class="stats-cell">
@@ -702,7 +833,6 @@
         </div>
       </div>
 
-      <!-- قسم التبويبات والمحتوى -->
       <div class="glass-box">
         <div class="profile-tabs-track">
           <div class="profile-tab-cell">
@@ -743,7 +873,7 @@
 
     let viewedUid = null;
     let viewedProfile = null;
-    let friendStatus = "none"; // "none" | "pending_sent" | "pending_received" | "accepted"
+    let friendStatus = "none";
     let isBlockedByMe = false;
     let usersLiveMap = {};
     let onlineLiveMap = {};
@@ -939,9 +1069,62 @@
         }
 
         const pts = Number(viewedProfile.points) || 0;
+        const vipObj = SodfaLayout.getUserVip(viewedProfile);
+        const tierInfo = SodfaLayout.getVipTierInfo(viewedProfile);
+        const isRoyal = !!(vipObj && vipObj.tier === "royal");
+
+        const heroCard = document.getElementById("profileHeroCard");
+        heroCard.className = "profile-hero-card";
+        if (isRoyal) {
+          heroCard.classList.add("royal-profile-card");
+          if (vipObj.profileTheme && /^theme-royal-[a-z]+$/.test(vipObj.profileTheme)) {
+            heroCard.classList.add(vipObj.profileTheme);
+          }
+        }
+
+        const ribbon = document.getElementById("royalProfileRibbon");
+        if (ribbon) ribbon.classList.toggle("hidden", !isRoyal);
+
+        const showcaseStrip = document.getElementById("royalShowcaseStrip");
+        if (showcaseStrip) {
+          showcaseStrip.classList.toggle("hidden", !isRoyal);
+          if (isRoyal) {
+            const medalsCount = Array.isArray(vipObj.medals) ? vipObj.medals.length : 0;
+            const expLabel = vipObj.expiresAt
+              ? new Date(Number(vipObj.expiresAt)).toLocaleDateString("ar-IQ", { day: "numeric", month: "short" })
+              : "دائم ♾️";
+            document.getElementById("royalTierVal").innerText = `${tierInfo ? tierInfo.icon : "👑"} ${tierInfo ? tierInfo.name : "ملكي"}`;
+            document.getElementById("royalMedalsVal").innerText = `${medalsCount} وسام`;
+            document.getElementById("royalExpiryVal").innerText = expLabel;
+          }
+        }
+
+        const avatarBox = document.getElementById("profileAvatarBox");
+        avatarBox.className = "profile-avatar-box " + SodfaLayout.getVipFrameClass(viewedProfile);
+
+        const crownSlot = document.getElementById("profileCrownSlot");
+        if (crownSlot) crownSlot.innerHTML = SodfaLayout.renderVipCrown(viewedProfile);
+
         const nameEl = document.getElementById("profileDisplayName");
-        nameEl.innerHTML = `${escapeHtmlSafe(viewedProfile.name || "مشترك")} ${SodfaLayout.renderOrangeBadge(pts)}`;
-        nameEl.setAttribute("style", SodfaLayout.getNameColorStyle(pts) || "");
+        nameEl.innerHTML = `${escapeHtmlSafe(viewedProfile.name || "مشترك")} ${SodfaLayout.renderVipBadge(viewedProfile)} ${SodfaLayout.renderOrangeBadge(pts)}`;
+        nameEl.setAttribute("style", SodfaLayout.getCustomNameStyle(viewedProfile) || "");
+
+        const royalTitleSlot = document.getElementById("profileRoyalTitleSlot");
+        if (royalTitleSlot) {
+          if (isRoyal && vipObj.royalTitle) {
+            royalTitleSlot.className = "royal-custom-title-pill";
+            royalTitleSlot.innerHTML = `<i class="fa-solid fa-crown" style="margin-left:3px;"></i> ${escapeHtmlSafe(vipObj.royalTitle)}`;
+          } else {
+            royalTitleSlot.className = "hidden";
+            royalTitleSlot.innerHTML = "";
+          }
+        }
+
+        const medalsSlot = document.getElementById("profileMedalsSlot");
+        if (medalsSlot) {
+          medalsSlot.innerHTML = SodfaLayout.renderUserMedals(viewedProfile);
+        }
+
         const lvlInfo = SodfaLayout.getLevelInfo(pts);
         const lvlSlot = document.getElementById("profileLevelBadgeSlot");
         if (lvlSlot) lvlSlot.innerHTML = SodfaLayout.renderLevelBadge(pts);
@@ -1031,6 +1214,9 @@
         box.innerHTML = `
           <a href="edit-profile.html" class="btn-3d" style="padding: 8px 14px; margin: 2px;">
             <i class="fa-solid fa-pen-to-square"></i> تعديل الملف الشخصي
+          </a>
+          <a href="vip.html" class="btn-3d btn-amber" style="padding: 8px 12px; margin: 2px;">
+            <i class="fa-solid fa-crown"></i> الترقية الملكية
           </a>
           <a href="photos.html" class="btn-3d btn-soft" style="padding: 8px 12px; margin: 2px;">
             <i class="fa-solid fa-camera"></i> رفع صورة
@@ -1182,7 +1368,6 @@
       return html;
     }
 
-    /* ===== 1. تحميل منشورات المشترك ===== */
     function loadUserPosts() {
       const myUid = SodfaLayout.currentUser.uid;
       const canModerate = SodfaLayout.isStaff();
@@ -1276,7 +1461,6 @@
       }
     };
 
-    /* ===== 2. تحميل صور المشترك ===== */
     function loadUserPhotos() {
       onValue(ref(SodfaLayout.db, "gallery"), (snap) => {
         const container = document.getElementById("profilePhotosSection");
@@ -1331,7 +1515,6 @@
       });
     }
 
-    /* ===== 3. تحميل مشاركات ومواضيع المشترك في المنتدى ===== */
     function loadUserTopics() {
       onValue(ref(SodfaLayout.db, "topics"), (snap) => {
         const container = document.getElementById("profileTopicsSection");
@@ -1383,7 +1566,6 @@
       });
     }
 
-    /* ===== 4. تحميل وعرض أصدقاء المشترك (المقبولين فقط) ===== */
     function loadUserFriends() {
       onValue(ref(SodfaLayout.db, `friends/${viewedUid}`), (snap) => {
         viewedFriendsCache = [];
@@ -1426,13 +1608,13 @@
               <i class="fa-solid fa-user"></i> الملف
             </a>
 
-            <a href="profile.html?uid=${fUid}" class="prof-friend-avatar-box">
+            <a href="profile.html?uid=${fUid}" class="prof-friend-avatar-box ${SodfaLayout.getVipFrameClass(liveU)}">
               <img src="${escapeHtmlSafe(fAvatar)}" onerror="this.src='${fGender === "أنثى" ? "female.jpg" : "male.jpg"}'" alt="صورة">
               ${isOnline ? `<span class="prof-friend-online-dot" title="متصل الآن"></span>` : ""}
             </a>
 
             <div class="prof-friend-info">
-              <a href="profile.html?uid=${fUid}" class="prof-friend-name">${escapeHtmlSafe(fName)}</a>
+              <a href="profile.html?uid=${fUid}" class="prof-friend-name" style="${SodfaLayout.getCustomNameStyle(liveU)}">${escapeHtmlSafe(fName)} ${SodfaLayout.renderVipBadge(liveU)}</a>
               <div style="margin-top: 3px;">
                 <span class="profile-rank-pill ${getRankStyleClass(fRank)}" style="margin:0; font-size:9.5px;">
                   ${escapeHtmlSafe(fRank)}
