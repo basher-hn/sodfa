@@ -835,20 +835,24 @@ const SodfaLayout = {
         .vip-frame-royal   { background: linear-gradient(135deg,#fde047,#e11d48,#7c3aed) !important; }
 
         .vip-avatar-star {
-          position: absolute; bottom: 3px; right: 3px; z-index: 9;
-          width: 15px; height: 15px; border-radius: 50%;
+          position: absolute; bottom: 2px; right: 3px; z-index: 9;
           display: inline-flex; align-items: center; justify-content: center;
-          background: linear-gradient(135deg, #fde047 0%, #f59e0b 65%, #d97706 100%);
-          color: #fff; font-size: 8px; border: 1px solid #fff;
-          box-shadow: 0 2px 6px rgba(217, 119, 6, .65); pointer-events: none;
+          color: #facc15 !important; -webkit-text-fill-color: #facc15 !important;
+          font-size: 13px; line-height: 1; pointer-events: none;
+          -webkit-text-stroke: 0.6px #92400e;
+          filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .85)) drop-shadow(0 0 5px rgba(250, 204, 21, .85));
         }
         .vip-verified-badge {
           display: inline-flex; align-items: center; justify-content: center;
           vertical-align: middle; width: 15px; height: 15px; border-radius: 50%;
-          background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-          color: #fff; font-size: 8.5px; margin: 0 3px;
-          border: 1px solid rgba(255,255,255,.85);
+          background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%) !important;
+          color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+          font-size: 8.5px; margin: 0 3px;
+          border: 1px solid rgba(255,255,255,.9);
           box-shadow: 0 2px 6px rgba(2, 132, 199, .38);
+        }
+        .vip-verified-badge i {
+          color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
         }
         .vip-name-badge { display: inline-block; vertical-align: middle; border-radius: 5px; padding: 1px 5px; margin: 0 2px; font-size: 9px; font-weight: 900; border: 1px solid rgba(255,255,255,.6); }
         .vip-badge-bronze  { background: linear-gradient(135deg,#d97706,#92400e); color: #fff; }
