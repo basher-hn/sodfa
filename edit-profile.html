@@ -9,7 +9,7 @@
       position: relative;
       width: 100%;
       height: 155px;
-      border-radius: 13px;
+      border-radius: 6px;
       overflow: hidden;
       border: 2px solid #ffffff;
       background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
@@ -35,8 +35,8 @@
       background: rgba(255, 255, 255, 0.94);
       color: #0284c7;
       border: 1px solid rgba(255, 255, 255, 0.98);
-      border-radius: 11px;
-      padding: 8px 10px;
+      border-radius: 6px;
+      padding: 8px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 12px;
       font-weight: 800;
@@ -51,7 +51,7 @@
       background: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.75);
-      border-radius: 9px;
+      border-radius: 6px;
       padding: 5px 9px;
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 10.5px;
@@ -70,7 +70,7 @@
       display: inline-block;
       width: 88px;
       height: 88px;
-      border-radius: 16px;
+      border-radius: 6px;
       padding: 3px;
       background: linear-gradient(135deg, #38bdf8, #818cf8);
       box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28);
@@ -79,7 +79,7 @@
     .edit-avatar-img {
       width: 100%;
       height: 100%;
-      border-radius: 13px;
+      border-radius: 4px;
       object-fit: cover;
       display: block;
       border: 2px solid #ffffff;
@@ -90,7 +90,7 @@
       font-size: 12px;
       font-weight: 800;
       color: #0284c7;
-      margin: 10px 4px 4px 4px;
+      margin: 8px 2px 4px 2px;
       text-align: right;
     }
 
@@ -98,7 +98,7 @@
       display: inline-block;
       padding: 4px 10px;
       margin: 0;
-      border-radius: 9px;
+      border-radius: 6px;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       color: #0284c7;
       border: 1px solid rgba(255, 255, 255, 0.96);
@@ -115,7 +115,7 @@
       table-layout: fixed;
       background: rgba(221, 234, 248, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 13px;
+      border-radius: 6px;
       padding: 4px;
       box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
     }
@@ -128,8 +128,8 @@
     .gender-toggle-pill {
       display: block;
       text-align: center;
-      padding: 9px 6px;
-      border-radius: 10px;
+      padding: 8px 6px;
+      border-radius: 6px;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
@@ -157,10 +157,43 @@
       margin: 2px;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 9px;
+      border-radius: 6px;
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
       font-size: 15px;
       cursor: pointer;
+    }
+
+    /* ===== استوديو التخصيص الملكي والمميز 3D الزجاجي ===== */
+    .vip-studio-card {
+      background: linear-gradient(145deg, rgba(255, 251, 235, 0.96), rgba(241, 247, 254, 0.9));
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-right: 4px solid #d97706;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 8px 0;
+      box-shadow: 0 8px 20px rgba(180, 83, 9, 0.12), inset 0 1px 1px #ffffff;
+    }
+
+    .vip-color-row {
+      margin: 6px 0;
+      text-align: right;
+    }
+
+    .vip-swatch-btn {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      margin: 2px;
+      cursor: pointer;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      vertical-align: middle;
+    }
+
+    .vip-swatch-btn.active-swatch {
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 0 2px #f59e0b;
     }
   </style>
 </head>
@@ -187,7 +220,7 @@
         </div>
 
         <div class="edit-avatar-center-wrap">
-          <div class="edit-avatar-frame">
+          <div class="edit-avatar-frame" id="editAvatarFrame">
             <img id="editAvatarPreview" src="male.jpg" alt="صورة شخصية" class="edit-avatar-img">
           </div>
           <div style="margin-top: 8px;">
@@ -244,6 +277,32 @@
           <span class="bio-emoji-chip" onclick="appendBioEmoji('😊')">😊</span>
         </div>
 
+        <!-- استوديو تخصيص الحساب الملكي والمميز -->
+        <div id="vipCustomizationStudio" class="vip-studio-card hidden">
+          <div class="section-heading" style="color:#b45309; border-bottom-color:rgba(217,119,6,0.25);">
+            <i class="fa-solid fa-crown" style="color:#d97706;"></i> تخصيص ملفك الملكي والمميز
+          </div>
+
+          <div id="royalOnlyFields" class="hidden">
+            <div class="field-label-title" style="color:#7c3aed;">اللقب الملكي الخاص بملفك</div>
+            <input type="text" id="editRoyalTitleInput" class="glass-input" style="border-radius:6px;" maxlength="45" placeholder="مثال: أمير الكلمة / سيدة الذوق...">
+
+            <div class="field-label-title" style="color:#7c3aed;">ثيم بطاقة بروفايلك الملكي</div>
+            <select id="editProfileThemeSelect" class="glass-input" style="border-radius:6px; font-weight:800;">
+              <option value="">الذهبي الملكي الافتراضي 👑</option>
+              <option value="theme-royal-ruby">الياقوتي الملكي 🌹</option>
+              <option value="theme-royal-emerald">الزمردي الملكي 🌿</option>
+              <option value="theme-royal-sapphire">اللازوردي الملكي 💎</option>
+            </select>
+          </div>
+
+          <div class="field-label-title">لون اسمك في الموقع</div>
+          <div class="vip-color-row" id="vipNameColorSwatches"></div>
+
+          <div class="field-label-title">لون فقاعة دردشتك وتعليقاتك</div>
+          <div class="vip-color-row" id="vipBubbleColorSwatches"></div>
+        </div>
+
         <div id="editStatusBanner" class="status-banner hidden"></div>
 
         <div style="text-align: center; margin-top: 10px;">
@@ -256,7 +315,6 @@
         </div>
       </div>
 
-      <!-- قسم الحساب والأمان -->
       <div class="glass-box">
         <div class="section-heading">
           <i class="fa-solid fa-shield-halved"></i> بيانات الحساب والأمان
@@ -287,6 +345,14 @@
     let newCoverFile = null;
     let existingAvatarUrl = "male.jpg";
     let existingCoverUrl = "";
+    let currentVipData = null;
+    let pickedNameColor = "";
+    let pickedBubbleColor = "";
+
+    const VIP_COLOR_PALETTE = [
+      "", "#0284c7", "#7c3aed", "#be123c", "#059669",
+      "#d97706", "#ec4899", "#2563eb", "#0f172a"
+    ];
 
     const COUNTRY_BY_CODE = {
       "IQ": { name: "العراق", flag: "🇮🇶" },
@@ -394,11 +460,44 @@
       }
     });
 
+    function renderVipColorSwatches() {
+      const nameBox = document.getElementById("vipNameColorSwatches");
+      const bubbleBox = document.getElementById("vipBubbleColorSwatches");
+      if (!nameBox || !bubbleBox) return;
+
+      let nHtml = `<span class="vip-swatch-btn ${!pickedNameColor ? "active-swatch" : ""}" style="background:#e2e8f0; color:#0f172a; font-size:9px; line-height:22px; text-align:center;" title="تلقائي" onclick="selectVipNameColor('')">↺</span>`;
+      let bHtml = `<span class="vip-swatch-btn ${!pickedBubbleColor ? "active-swatch" : ""}" style="background:#e2e8f0; color:#0f172a; font-size:9px; line-height:22px; text-align:center;" title="تلقائي" onclick="selectVipBubbleColor('')">↺</span>`;
+
+      for (let i = 1; i < VIP_COLOR_PALETTE.length; i++) {
+        const c = VIP_COLOR_PALETTE[i];
+        nHtml += `<span class="vip-swatch-btn ${pickedNameColor === c ? "active-swatch" : ""}" style="background:${c};" title="${c}" onclick="selectVipNameColor('${c}')"></span>`;
+        bHtml += `<span class="vip-swatch-btn ${pickedBubbleColor === c ? "active-swatch" : ""}" style="background:${c};" title="${c}" onclick="selectVipBubbleColor('${c}')"></span>`;
+      }
+
+      nameBox.innerHTML = nHtml;
+      bubbleBox.innerHTML = bHtml;
+    }
+
+    window.selectVipNameColor = (hex) => {
+      pickedNameColor = hex;
+      renderVipColorSwatches();
+    };
+
+    window.selectVipBubbleColor = (hex) => {
+      pickedBubbleColor = hex;
+      renderVipColorSwatches();
+    };
+
     function populateCurrentProfile(p) {
       currentGender = p.gender || "ذكر";
       const defaultAvatar = currentGender === "أنثى" ? "female.jpg" : "male.jpg";
       existingAvatarUrl = (p.avatar && String(p.avatar).trim()) ? String(p.avatar).trim() : defaultAvatar;
       existingCoverUrl = (p.coverUrl && String(p.coverUrl).trim()) ? String(p.coverUrl).trim() : "";
+
+      const avatarFrame = document.getElementById("editAvatarFrame");
+      if (avatarFrame) {
+        avatarFrame.className = "edit-avatar-frame " + SodfaLayout.getVipFrameClass(p);
+      }
 
       const avatarImg = document.getElementById("editAvatarPreview");
       avatarImg.onerror = () => {
@@ -430,6 +529,27 @@
       document.getElementById("editBioInput").value = p.bio || "";
       document.getElementById("accountEmailReadonly").value = p.email || (SodfaLayout.currentUser && SodfaLayout.currentUser.email) || "";
       setEditGender(currentGender);
+
+      currentVipData = SodfaLayout.getUserVip(p);
+      const studioCard = document.getElementById("vipCustomizationStudio");
+      const royalFields = document.getElementById("royalOnlyFields");
+
+      if (currentVipData && ["silver", "gold", "diamond", "royal"].includes(currentVipData.tier)) {
+        studioCard.classList.remove("hidden");
+        pickedNameColor = currentVipData.customNameColor || "";
+        pickedBubbleColor = currentVipData.customBubbleColor || "";
+
+        if (currentVipData.tier === "royal") {
+          royalFields.classList.remove("hidden");
+          document.getElementById("editRoyalTitleInput").value = currentVipData.royalTitle || "";
+          document.getElementById("editProfileThemeSelect").value = currentVipData.profileTheme || "";
+        } else {
+          royalFields.classList.add("hidden");
+        }
+        renderVipColorSwatches();
+      } else {
+        studioCard.classList.add("hidden");
+      }
     }
 
     window.appendBioEmoji = (emoji) => {
@@ -554,13 +674,28 @@
           finalCover = String(uploadedCover).trim();
         }
 
-        const uid = SodfaLayout.currentUser.uid;
-        await SodfaLayout.syncUserEverywhere(uid, newName, finalAvatar, {
+        const extraFields = {
           city: newCity,
           gender: currentGender,
           bio: newBio,
           coverUrl: finalCover
-        });
+        };
+
+        if (currentVipData && currentVipData.active) {
+          const updatedVip = {
+            ...currentVipData,
+            customNameColor: pickedNameColor,
+            customBubbleColor: pickedBubbleColor
+          };
+          if (currentVipData.tier === "royal") {
+            updatedVip.royalTitle = (document.getElementById("editRoyalTitleInput").value || "").trim();
+            updatedVip.profileTheme = document.getElementById("editProfileThemeSelect").value || "";
+          }
+          extraFields.vip = updatedVip;
+        }
+
+        const uid = SodfaLayout.currentUser.uid;
+        await SodfaLayout.syncUserEverywhere(uid, newName, finalAvatar, extraFields);
 
         existingAvatarUrl = finalAvatar;
         existingCoverUrl = finalCover;
