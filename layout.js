@@ -2470,8 +2470,7 @@ const SodfaLayout = {
       headers: {
         "apikey": SUPABASE_KEY,
         "Authorization": `Bearer ${SUPABASE_KEY}`,
-        "Content-Type": file.type || "image/jpeg",
-        "x-upsert": "true"
+        "Content-Type": file.type || "image/jpeg"
       },
       body: file
     });
