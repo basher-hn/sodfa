@@ -227,11 +227,14 @@ const SodfaLayout = {
 
   getCustomNameStyle: function (userObj) {
     const v = this.getUserVip(userObj);
+    if (v && v.tier === "royal") {
+      if (v.customNameColor && /^#[0-9A-Fa-f]{6}$/.test(v.customNameColor)) {
+        return `color: ${v.customNameColor} !important; font-weight: 900; animation: sodfaFlameGlow 1.3s ease-in-out infinite alternate;`;
+      }
+      return "display: inline-block; background: linear-gradient(90deg, #ff2a00 0%, #ff9500 22%, #ffe600 45%, #ff0055 70%, #ff9500 88%, #ff2a00 100%) !important; background-size: 240% auto !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; color: transparent !important; animation: sodfaFireName 1.6s linear infinite, sodfaFlameGlow 1.1s ease-in-out infinite alternate !important; font-weight: 900 !important;";
+    }
     if (v && v.customNameColor && /^#[0-9A-Fa-f]{6}$/.test(v.customNameColor)) {
       return `color: ${v.customNameColor} !important; font-weight: 900;`;
-    }
-    if (v && v.tier === "royal") {
-      return "background: linear-gradient(90deg, #ff4500, #ffd700, #ff0055, #ff8c00, #ffd700); background-size: 260% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: sodfaFireName 1.7s linear infinite; filter: drop-shadow(0 0 5px rgba(255, 115, 0, 0.72)); font-weight: 900;";
     }
     if (v && v.tier === "diamond") {
       return "color: #0284c7 !important; text-shadow: 0 0 8px rgba(56, 189, 248, 0.55); font-weight: 900;";
@@ -410,32 +413,23 @@ const SodfaLayout = {
       };
     }
 
-    const afterVip = pts - VIP_TIER_PTS;
-    const vipCycles = 1 + Math.floor(afterVip / CYCLE_PTS);
-    const inCycle = afterVip % CYCLE_PTS;
-    const extraOranges = Math.floor(inCycle / ORANGE_PTS); // 0 إلى 5
-    const rem = inCycle % ORANGE_PTS;
-    const slices = Math.floor(rem / SLICE_PTS);            // 0 إلى 5
-    const parts = [vipCycles > 1 ? `برتقالة VIP ×${vipCycles}` : "برتقالة VIP"];
-    if (extraOranges > 0) parts.push(`${extraOranges} برتقالة`);
-    if (slices > 0) parts.push(`${slices} شيف`);
-
     return {
       points: pts,
       stage: "vip",
-      stageName: "مرحلة برتقالة VIP الملكية",
-      summaryText: parts.join(" + "),
+      stageName: "أعلى وسام: برتقالة VIP الملكية (ماكس 👑)",
+      summaryText: "برتقالة VIP (الحد الأقصى)",
       fullOranges: 0,
-      extraOranges: extraOranges,
-      slices: slices,
-      vipCycles: vipCycles,
+      extraOranges: 0,
+      slices: 0,
+      vipCycles: 1,
       isVOrange: false,
       isVipOrange: true,
-      nextSliceRemaining: SLICE_PTS - (rem % SLICE_PTS),
-      nextOrangeRemaining: ORANGE_PTS - rem,
-      nextStageName: `برتقالة VIP ×${vipCycles + 1}`,
-      nextStageRemaining: CYCLE_PTS - inCycle,
-      stageProgressPct: Math.min(100, Math.round((inCycle / CYCLE_PTS) * 100))
+      isMaxOrange: true,
+      nextSliceRemaining: 0,
+      nextOrangeRemaining: 0,
+      nextStageName: "وصلت للحد الأقصى 👑",
+      nextStageRemaining: 0,
+      stageProgressPct: 100
     };
   },
 
@@ -476,11 +470,6 @@ const SodfaLayout = {
     let html = `<span class="orange-badges-wrap" title="${info.summaryText} • ${info.points} نقطة">`;
     if (info.isVipOrange) {
       html += vipSvg;
-      if (info.vipCycles > 1) {
-        html += `<span class="orange-vip-mult">×${info.vipCycles}</span>`;
-      }
-      for (let i = 0; i < info.extraOranges; i++) html += fullSvg;
-      for (let j = 0; j < info.slices; j++) html += sliceSvg;
     } else if (info.isVOrange) {
       html += vSvg;
       for (let i = 0; i < info.extraOranges; i++) html += fullSvg;
@@ -516,8 +505,10 @@ const SodfaLayout = {
         </div>
 
         <div class="orange-prog-foot">
-          باقي <strong>${info.nextSliceRemaining}</strong> نقطة للشيف القادم &nbsp;•&nbsp;
-          باقي <strong>${info.nextStageRemaining}</strong> نقطة إلى <strong>${info.nextStageName}</strong>
+          ${info.isMaxOrange
+            ? `<strong>مبارك! وصلت إلى أعلى وسام في الموقع: برتقالة VIP الملكية (ماكس 👑)</strong>`
+            : `باقي <strong>${info.nextSliceRemaining}</strong> نقطة للشيف القادم &nbsp;•&nbsp; باقي <strong>${info.nextStageRemaining}</strong> نقطة إلى <strong>${info.nextStageName}</strong>`
+          }
         </div>
 
         <div class="orange-rules-table">
@@ -1983,26 +1974,34 @@ const SodfaLayout = {
         .vip-bubble-silver  { border-right: 4px solid #64748b !important; background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%) !important; }
         .vip-bubble-gold    { border-right: 4px solid #d97706 !important; background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%) !important; }
         .vip-bubble-diamond { border-right: 4px solid #0284c7 !important; background: linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 100%) !important; box-shadow: 0 5px 15px rgba(14, 165, 233, 0.2) !important; }
+        @keyframes sodfaFlameGlow {
+          0%   { filter: drop-shadow(0 0 3px rgba(255, 102, 0, 0.7)) drop-shadow(0 -2px 5px rgba(255, 215, 0, 0.55)); }
+          100% { filter: drop-shadow(0 0 7px rgba(255, 45, 0, 0.95)) drop-shadow(0 -4px 9px rgba(255, 195, 0, 0.85)); }
+        }
+
         .vip-bubble-royal   {
-          border: 1.5px solid rgba(245, 158, 11, 0.85) !important;
-          border-right: 4px solid #f59e0b !important;
-          background: linear-gradient(145deg, #1e1b2e 0%, #2a1833 55%, #171726 100%) !important;
-          color: #fef3c7 !important;
-          box-shadow: 0 8px 22px rgba(15, 23, 42, 0.35), 0 0 12px rgba(245, 158, 11, 0.28), inset 0 1px 1px rgba(254, 240, 138, 0.25) !important;
+          border: 1.5px solid rgba(245, 158, 11, 0.82) !important;
+          border-right: 4px solid #ea580c !important;
+          background: linear-gradient(145deg, rgba(255, 253, 244, 0.98) 0%, rgba(254, 243, 199, 0.92) 52%, rgba(255, 237, 213, 0.95) 100%) !important;
+          color: #451a03 !important;
+          box-shadow: 0 8px 22px rgba(217, 119, 6, 0.18), 0 0 12px rgba(251, 191, 36, 0.25), inset 0 2px 2px #ffffff !important;
         }
         .vip-bubble-royal .c3d-msg-body,
         .vip-bubble-royal .post-text-body,
         .vip-bubble-royal .t3d-content-well,
-        .vip-bubble-royal .comment-text-content,
+        .vip-bubble-royal .comment-text-content {
+          color: #7c2d12 !important;
+          background: rgba(255, 255, 255, 0.88) !important;
+          border-color: rgba(245, 158, 11, 0.42) !important;
+          font-weight: 800 !important;
+        }
         .vip-bubble-royal .f3d-topic-link {
-          color: #fef3c7 !important;
-          background: rgba(15, 23, 42, 0.45) !important;
-          border-color: rgba(245, 158, 11, 0.35) !important;
+          color: #9a3412 !important;
         }
         .vip-bubble-royal .c3d-msg-time,
         .vip-bubble-royal .post-time-sub,
         .vip-bubble-royal .f3d-detail-line {
-          color: #fcd34d !important;
+          color: #b45309 !important;
         }
 
         /* إطارات صور الـ VIP الفخمة بكل الموقع */
@@ -2020,7 +2019,7 @@ const SodfaLayout = {
         .vip-text-silver  { color: #334155 !important; font-weight: 800 !important; }
         .vip-text-gold    { color: #92400e !important; font-weight: 800 !important; }
         .vip-text-diamond { color: #0369a1 !important; font-weight: 800 !important; }
-        .vip-text-royal   { color: #fef08a !important; font-weight: 800 !important; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55); }
+        .vip-text-royal   { color: #9a3412 !important; font-weight: 800 !important; text-shadow: 0 1px 2px rgba(251, 191, 36, 0.35); }
 
         /* صندوق الأوسمة 3D في الملف الشخصي */
         .vip-medals-panel {
