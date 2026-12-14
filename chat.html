@@ -1,416 +1,153 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#D6EBF3" />
   <title>الدردشة العامة • صدفة حلوة</title>
   <style>
-    .clear { clear: both; }
-
-    /* ===== الحاوية الزجاجية 3D الموحدة ===== */
-    .c3d-glass-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
+    .chat-panel {
+      background: var(--card);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      box-shadow:
-        0 14px 30px rgba(15, 23, 42, 0.08),
-        0 4px 10px rgba(2, 132, 199, 0.12),
-        inset 0 2px 2px #ffffff;
-      text-align: right;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin: 6px 0;
+      box-shadow: var(--shadow);
     }
 
-    /* ===== الهيدر العلوي الأزرق المجسم 3D ===== */
-    .c3d-gloss-header {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      padding: 8px;
-      margin: 0 0 8px 0;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      font-size: 13.5px;
-      font-weight: 900;
-      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    .chat-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: var(--btn-3d); color: #fff; padding: 8px 11px; border-radius: 9px;
+      font-size: 13px; font-weight: 900; border: 1px solid var(--border);
+      box-shadow: var(--btn-shadow); margin-bottom: 8px;
+    }
+    .chat-online-pill {
+      background: rgba(255, 255, 255, .22); color: #fff; font-size: 10.5px; font-weight: 800;
+      padding: 2px 8px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px;
     }
 
-    .c3d-online-pill {
-      float: left;
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
+    .online-strip {
+      display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 6px; margin-bottom: 6px;
+      border-bottom: 1px dashed rgba(68, 127, 152, .25); scrollbar-width: none;
     }
+    .online-strip::-webkit-scrollbar { display: none; }
+    .online-chip {
+      position: relative; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+      background: var(--glass); border: 1px solid var(--border); border-radius: 8px;
+      padding: 4px 7px; text-decoration: none; color: var(--text); font-size: 10.5px; font-weight: 800;
+    }
+    .online-chip img { width: 20px; height: 20px; border-radius: 5px; object-fit: cover; border: 1px solid var(--turquoise); }
 
-    /* ===== شريط المتصلين ===== */
-    .c3d-online-strip {
-      white-space: nowrap;
-      overflow-x: auto;
-      padding: 6px 2px 4px 2px;
-      margin-bottom: 6px;
-      border-bottom: 1px dashed rgba(2, 132, 199, 0.2);
-      scrollbar-width: none;
-    }
-    .c3d-online-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .c3d-online-chip {
-      position: relative;
-      display: inline-block;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f7fe 100%);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 6px;
-      padding: 4px 8px;
-      margin: 2px;
-      text-decoration: none;
-      color: #0f172a;
-      font-size: 11px;
-      font-weight: 800;
-      vertical-align: middle;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
-    }
-
-    .c3d-online-chip img {
-      width: 22px;
-      height: 22px;
-      border-radius: 4px;
-      vertical-align: middle;
-      object-fit: cover;
-      border: 1.5px solid #38bdf8;
-      margin-left: 5px;
-    }
-
-    /* ===== ساحة الرسائل الزجاجية ===== */
-    .wa-messages-stage {
-      height: 410px;
+    /* ساحة الرسائل بارتفاع متجاوب للأندرويد والآيفون */
+    .chat-stage {
+      height: calc(100dvh - 320px);
+      min-height: 270px;
+      max-height: 440px;
       overflow-y: auto;
-      background: linear-gradient(180deg, rgba(241, 247, 254, 0.88), rgba(226, 238, 250, 0.9));
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 6px;
+      background: rgba(214, 235, 243, .45);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 8px;
-      margin: 6px 0;
-      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    body.dark .chat-stage { background: rgba(0, 0, 0, .2); }
+
+    .msg-row { display: flex; width: 100%; }
+    .msg-row.mine { justify-content: flex-start; }
+    .msg-row.other { justify-content: flex-end; }
+
+    .msg-card {
+      width: 88%;
+      background: var(--glass);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-right: 3.5px solid var(--turquoise);
+      border-radius: 10px;
+      padding: 8px 9px;
+      box-shadow: 0 3px 10px rgba(28, 53, 66, .07);
+    }
+    .msg-card.my-msg {
+      background: linear-gradient(145deg, rgba(185, 219, 225, .85), rgba(214, 235, 243, .95));
+    }
+    body.dark .msg-card.my-msg {
+      background: linear-gradient(145deg, rgba(44, 76, 104, .95), rgba(31, 52, 70, .95));
     }
 
-    .wa-msg-row {
-      margin: 6px 0;
+    .msg-top { display: flex; align-items: center; gap: 8px; }
+    .msg-av-box {
+      position: relative; width: 36px; height: 36px; padding: 1.5px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--slate), var(--turquoise)); flex-shrink: 0;
+    }
+    .msg-av-box img { width: 100%; height: 100%; border-radius: 7px; object-fit: cover; border: 1px solid #fff; display: block; }
+    .msg-online-dot { position: absolute; bottom: -2px; left: -2px; width: 9px; height: 9px; border-radius: 50%; background: #10b981; border: 1.5px solid #fff; }
+
+    .msg-author-wrap { flex: 1; min-width: 0; }
+    .msg-author-name { font-size: 12px; font-weight: 900; color: var(--turquoise); text-decoration: none; }
+    body.dark .msg-author-name { color: #79ceff; }
+    .msg-rank { display: inline-block; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 5px; margin-right: 3px; background: rgba(68, 127, 152, .14); color: var(--turquoise); }
+    .msg-rank.staff-manager { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); color: #fff; }
+    .msg-rank.staff-admin   { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
+    .msg-rank.staff-mod     { background: linear-gradient(135deg, #10b981, #047857); color: #fff; }
+    .msg-rank.staff-vip     { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+
+    .msg-quote {
+      background: rgba(255, 255, 255, .55); border-right: 3px solid var(--turquoise);
+      border-radius: 7px; padding: 5px 7px; margin: 5px 0 3px; font-size: 10.5px; color: var(--muted);
+    }
+    body.dark .msg-quote { background: rgba(0, 0, 0, .2); }
+
+    .msg-body { margin-top: 5px; font-size: 12.5px; font-weight: 600; line-height: 1.55; color: var(--text); word-wrap: break-word; }
+    .msg-photo { display: block; max-width: 100%; max-height: 200px; border-radius: 8px; margin-top: 5px; border: 1.5px solid #fff; cursor: pointer; }
+
+    .msg-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-top: 6px; padding-top: 5px; border-top: 1px dashed rgba(68, 127, 152, .2);
+    }
+    .msg-time { font-size: 9.5px; color: var(--muted); font-weight: 700; }
+    .msg-acts { display: flex; align-items: center; gap: 4px; }
+    .mini-btn {
+      background: var(--glass); color: var(--turquoise); border: 1px solid var(--border);
+      border-radius: 6px; padding: 2px 7px; font-size: 10px; font-weight: 800; cursor: pointer;
+    }
+    .mini-btn.liked { background: var(--btn-3d); color: #fff; border: 0; }
+    .mini-btn.del { color: #e11d48; }
+
+    .reply-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--glass); border: 1px solid var(--border); border-right: 3px solid var(--turquoise);
+      border-radius: 8px; padding: 6px 8px; margin-top: 6px; font-size: 11px;
     }
 
-    /* ===== فقاعات الرسائل الصادرة والواردة ===== */
-    .c3d-msg-card {
-      display: inline-block;
-      float: left;
-      width: 86%;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-right: 4px solid #0284c7;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 4px 0;
-      text-align: right;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff;
+    .compose-row { display: flex; align-items: center; gap: 6px; margin-top: 7px; }
+    .chat-input {
+      flex: 1; min-width: 0; height: 40px; background: rgba(214, 235, 243, .9); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 10px; font-size: 13px; font-weight: 600; color: var(--text);
+      outline: 0; resize: none; line-height: 1.35;
+    }
+    body.dark .chat-input { background: var(--bg); color: var(--text); }
+    .chat-send-btn {
+      width: 44px; height: 40px; border-radius: 9px; background: var(--btn-3d); color: #fff;
+      border: 1px solid var(--border); font-size: 14px; cursor: pointer; display: grid; place-items: center;
+      box-shadow: var(--btn-shadow); flex-shrink: 0;
     }
 
-    .c3d-msg-card.my-msg {
-      float: right;
-      background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-right: 4px solid #0284c7;
-      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    .tools-row { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; padding-top: 6px; border-top: 1px dashed rgba(68, 127, 152, .2); }
+    .tool-btn {
+      position: relative; width: 32px; height: 32px; border-radius: 8px; display: inline-grid; place-items: center;
+      background: var(--glass); color: var(--turquoise); border: 1px solid var(--border); cursor: pointer; font-size: 13.5px;
     }
-
-    .c3d-msg-avatar-box {
-      position: relative;
-      width: 40px;
-      height: 40px;
-      padding: 2px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      border-radius: 6px;
-      float: right;
-      margin-left: 8px;
-      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.22);
+    .popup-menu {
+      position: absolute; bottom: 38px; right: 0; width: 185px; background: var(--glass);
+      backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px; z-index: 250; box-shadow: var(--shadow); text-align: center;
     }
-
-    .c3d-msg-avatar-box img {
-      width: 100%;
-      height: 100%;
-      border-radius: 4px;
-      object-fit: cover;
-      border: 1.5px solid #ffffff;
-      display: block;
-    }
-
-    .c3d-online-dot {
-      position: absolute;
-      bottom: -2px;
-      left: -2px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #10b981;
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
-    }
-
-    .c3d-msg-header {
-      overflow: hidden;
-      padding-top: 2px;
-    }
-
-    .c3d-author-name {
-      font-size: 12.5px;
-      font-weight: 900;
-      color: #0284c7;
-      text-decoration: none;
-    }
-
-    .c3d-rank-badge {
-      display: inline-block;
-      background: rgba(2, 132, 199, 0.12);
-      color: #0284c7;
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 1px 7px;
-      border-radius: 6px;
-      border: 1px solid rgba(2, 132, 199, 0.22);
-      margin-right: 4px;
-    }
-
-    .c3d-rank-badge.staff-manager { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); color: #ffffff; border: none; }
-    .c3d-rank-badge.staff-admin { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #ffffff; border: none; }
-    .c3d-rank-badge.staff-mod { background: linear-gradient(135deg, #10b981, #047857); color: #ffffff; border: none; }
-    .c3d-rank-badge.staff-vip { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; }
-
-    .c3d-quote-well {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(2, 132, 199, 0.16);
-      border-right: 3px solid #0284c7;
-      border-radius: 6px;
-      padding: 6px 8px;
-      margin: 6px 0 4px 0;
-      font-size: 11px;
-      color: #475569;
-    }
-
-    .c3d-msg-body {
-      margin-top: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.55;
-      color: #0f172a;
-      word-wrap: break-word;
-      unicode-bidi: plaintext;
-    }
-
-    .c3d-msg-photo {
-      display: block;
-      max-width: 100%;
-      max-height: 220px;
-      border-radius: 6px;
-      margin-top: 6px;
-      border: 2px solid #ffffff;
-      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12);
-      cursor: pointer;
-    }
-
-    .wa-msg-footer {
-      margin-top: 7px;
-      padding-top: 5px;
-      border-top: 1px dashed rgba(2, 132, 199, 0.18);
-    }
-
-    .c3d-msg-time {
-      float: left;
-      font-size: 10px;
-      color: #64748b;
-      font-weight: 700;
-      padding-top: 3px;
-    }
-
-    .wa-ticks-read {
-      color: #0284c7;
-      font-weight: 900;
-      margin-right: 3px;
-    }
-
-    .c3d-mini-btn {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.9);
-      color: #0284c7;
-      border: 1px solid rgba(2, 132, 199, 0.2);
-      border-radius: 6px;
-      padding: 3px 8px;
-      margin-left: 3px;
-      font-size: 10.5px;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
-    }
-
-    .c3d-mini-btn.liked {
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.3);
-    }
-
-    .c3d-mini-btn.del {
-      color: #e11d48;
-    }
-
-    /* ===== شريط الكتابة والأدوات السفلي ===== */
-    .c3d-reply-banner {
-      background: rgba(241, 247, 254, 0.95);
-      border: 1px solid rgba(2, 132, 199, 0.24);
-      border-right: 4px solid #0284c7;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      font-size: 11.5px;
-      color: #0f172a;
-    }
-
-    .wa-compose-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      margin-top: 6px;
-    }
-
-    .wa-compose-input-cell {
-      display: table-cell;
-      vertical-align: middle;
-      padding: 2px;
-    }
-
-    .wa-compose-btn-cell {
-      display: table-cell;
-      width: 62px;
-      vertical-align: middle;
-      padding: 2px;
-      text-align: center;
-    }
-
-    .c3d-chat-textarea {
-      width: 100%;
-      height: 44px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 6px;
-      padding: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      color: #0f172a;
-      text-align: right;
-      unicode-bidi: plaintext;
-      outline: none;
-      line-height: 1.4;
-      resize: none;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06), 0 3px 10px rgba(15, 23, 42, 0.04);
-    }
-
-    .c3d-send-btn {
-      display: block;
-      width: 100%;
-      height: 44px;
-      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 6px;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-      transition: transform 0.15s ease;
-    }
-
-    .c3d-send-btn:active {
-      transform: scale(0.95);
-    }
-
-    .c3d-tools-row {
-      padding-top: 8px;
-      margin-top: 6px;
-      border-top: 1px dashed rgba(2, 132, 199, 0.2);
-    }
-
-    .c3d-tool-btn {
-      display: inline-block;
-      position: relative;
-      width: 35px;
-      height: 35px;
-      line-height: 33px;
-      text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #0284c7 !important;
-      border-radius: 6px;
-      margin: 2px;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff;
-      cursor: pointer;
-      vertical-align: middle;
-      text-decoration: none;
-    }
-
-    .c3d-popup-menu {
-      position: absolute;
-      bottom: 42px;
-      right: 0;
-      width: 196px;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(15px);
-      border: 1px solid rgba(2, 132, 199, 0.22);
-      border-radius: 6px;
-      padding: 8px;
-      z-index: 250;
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.18);
-      text-align: center;
-      line-height: normal;
-    }
-
-    .c3d-color-dot {
-      display: inline-block;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      margin: 3px;
-      cursor: pointer;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
-    }
-
-    .c3d-smiley-item {
-      display: inline-block;
-      font-size: 16px;
-      padding: 3px;
-      cursor: pointer;
-    }
-
-    .zoom-overlay-img {
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      max-width: none !important;
-      max-height: none !important;
-      object-fit: contain !important;
-      background: rgba(15, 23, 42, 0.94) !important;
-      z-index: 99999 !important;
-      margin: 0 !important;
-      border: none !important;
-      border-radius: 0 !important;
-    }
+    .color-dot { display: inline-block; width: 22px; height: 22px; border-radius: 6px; margin: 2px; cursor: pointer; border: 1.5px solid #fff; }
+    .smiley-item { display: inline-block; font-size: 16px; padding: 3px; cursor: pointer; }
+    .zoom-overlay-img { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; object-fit: contain !important; background: rgba(15, 23, 42, .95) !important; z-index: 99999 !important; margin: 0 !important; border-radius: 0 !important; }
   </style>
 </head>
 <body>
@@ -418,92 +155,74 @@
     <div id="layout-header"></div>
 
     <div id="chatPageWrapper" class="hidden">
-      <div class="c3d-glass-panel">
-        <div class="c3d-gloss-header clearfix">
-          <span class="c3d-online-pill">
-            <i class="fa-solid fa-circle" style="color:#86efac; font-size:8px;"></i> <span id="chatOnlineCount">0</span> متصل
-          </span>
-          <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
-          <span><i class="fa-solid fa-comments"></i> غرفة الدردشة العامة</span>
+      <div class="chat-panel">
+        <div class="chat-head">
+          <span><i class="fa-solid fa-comments" style="margin-left:5px;"></i> غرفة الدردشة العامة</span>
+          <span class="chat-online-pill"><i class="fa-solid fa-circle" style="color:#86efac;font-size:7px;"></i> <span id="chatOnlineCount">0</span> متصل</span>
         </div>
 
-        <div class="c3d-online-strip" id="chatOnlineStrip"></div>
+        <div class="online-strip" id="chatOnlineStrip"></div>
 
-        <div id="chatMessagesStream" class="wa-messages-stage">
-          <div style="text-align:center; color:#64748b; font-weight:bold; padding:20px 8px;">جاري تحميل رسائل الدردشة...</div>
+        <div id="chatMessagesStream" class="chat-stage">
+          <div style="text-align:center;color:var(--muted);font-weight:700;padding:20px;">جاري تحميل رسائل الدردشة...</div>
         </div>
 
-        <div id="chatReplyBanner" class="c3d-reply-banner hidden clearfix">
-          <button type="button" class="c3d-mini-btn del" style="float:left;" onclick="clearChatReply()" title="إلغاء الرد">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-          <div>
-            <strong style="color:#0284c7;"><i class="fa-solid fa-reply"></i> رد على <span id="replyTargetName"></span>:</strong>
-            <div id="replyTargetSnippet" style="margin-top:3px; color:#475569;"></div>
+        <div id="chatReplyBanner" class="reply-banner hidden">
+          <div style="min-width:0;">
+            <strong style="color:var(--turquoise);"><i class="fa-solid fa-reply"></i> رد على <span id="replyTargetName"></span>:</strong>
+            <div id="replyTargetSnippet" style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
           </div>
+          <button type="button" class="mini-btn del" onclick="clearChatReply()"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
-        <div id="chatImgPreviewBox" class="hidden" style="margin:6px 0; position:relative; text-align:center;">
-          <img id="chatImgPreview" src="" alt="معاينة الصورة" style="max-width:100%; max-height:140px; border-radius:6px; border:2px solid #ffffff; box-shadow:0 4px 12px rgba(15,23,42,0.12);" />
-          <button type="button" class="btn-3d btn-danger" style="position:absolute; top:4px; left:4px; padding:4px 8px; font-size:10px; margin:0;" onclick="cancelChatImage()">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+        <div id="chatImgPreviewBox" class="hidden" style="margin-top:6px;position:relative;text-align:center;">
+          <img id="chatImgPreview" src="" alt="معاينة" style="max-width:100%;max-height:130px;border-radius:8px;border:1.5px solid #fff;" />
+          <button type="button" class="btn-3d btn-danger" style="position:absolute;top:4px;left:4px;padding:3px 7px;font-size:10px;margin:0;" onclick="cancelChatImage()"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
-        <div class="wa-compose-table">
-          <div class="wa-compose-btn-cell">
-            <button type="button" id="chatSendBtn" class="c3d-send-btn" onclick="sendChatMessage()" title="إرسال">
-              <i class="fa-solid fa-paper-plane"></i>
-            </button>
-          </div>
-          <div class="wa-compose-input-cell">
-            <textarea id="chatMsgInput" class="c3d-chat-textarea" placeholder="اكتب رسالتك هنا..." onkeydown="handleChatKeydown(event)"></textarea>
-          </div>
+        <div class="compose-row">
+          <textarea id="chatMsgInput" class="chat-input" placeholder="اكتب رسالتك هنا..." onkeydown="handleChatKeydown(event)"></textarea>
+          <button type="button" id="chatSendBtn" class="chat-send-btn" onclick="sendChatMessage()" title="إرسال"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
 
-        <div class="c3d-tools-row clearfix">
-          <div class="c3d-tool-btn" id="chatColorBtn" title="لون النص">
-            <i class="fa-solid fa-palette" id="chatColorIcon"></i>
-            <div class="c3d-popup-menu hidden" id="chatColorMenu">
-              <span class="c3d-color-dot" style="background:#0f172a;" onclick="selectChatColor('#0f172a')"></span>
-              <span class="c3d-color-dot" style="background:#0284c7;" onclick="selectChatColor('#0284c7')"></span>
-              <span class="c3d-color-dot" style="background:#2563eb;" onclick="selectChatColor('#2563eb')"></span>
-              <span class="c3d-color-dot" style="background:#0d9488;" onclick="selectChatColor('#0d9488')"></span>
-              <span class="c3d-color-dot" style="background:#059669;" onclick="selectChatColor('#059669')"></span>
-              <span class="c3d-color-dot" style="background:#e11d48;" onclick="selectChatColor('#e11d48')"></span>
-              <span class="c3d-color-dot" style="background:#7c3aed;" onclick="selectChatColor('#7c3aed')"></span>
-              <span class="c3d-color-dot" style="background:#9333ea;" onclick="selectChatColor('#9333ea')"></span>
-              <span class="c3d-color-dot" style="background:#d97706;" onclick="selectChatColor('#d97706')"></span>
-              <span class="c3d-color-dot" style="background:#64748b;" onclick="selectChatColor('#64748b')"></span>
+        <div class="tools-row">
+          <div style="display:flex;gap:5px;align-items:center;">
+            <div class="tool-btn" id="chatColorBtn" title="لون النص">
+              <i class="fa-solid fa-palette" id="chatColorIcon"></i>
+              <div class="popup-menu hidden" id="chatColorMenu">
+                <span class="color-dot" style="background:#1c3542;" onclick="selectChatColor('#1c3542')"></span>
+                <span class="color-dot" style="background:#447F98;" onclick="selectChatColor('#447F98')"></span>
+                <span class="color-dot" style="background:#0284c7;" onclick="selectChatColor('#0284c7')"></span>
+                <span class="color-dot" style="background:#059669;" onclick="selectChatColor('#059669')"></span>
+                <span class="color-dot" style="background:#e11d48;" onclick="selectChatColor('#e11d48')"></span>
+                <span class="color-dot" style="background:#7c3aed;" onclick="selectChatColor('#7c3aed')"></span>
+                <span class="color-dot" style="background:#d97706;" onclick="selectChatColor('#d97706')"></span>
+              </div>
             </div>
-          </div>
 
-          <div class="c3d-tool-btn" id="chatEmojiBtn" title="سمايلات">
-            <i class="fa-regular fa-face-smile"></i>
-            <div class="c3d-popup-menu hidden" id="chatEmojiMenu">
-              <span class="c3d-smiley-item" onclick="insertChatEmoji('😊')">😊</span>
-              <span class="c3d-smiley-item" onclick="insertChatEmoji('❤️')">❤️</span>
-              <span class="c3d-smiley-item" onclick="insertChatEmoji('🌹')">🌹</span>
-              <span class="c3d-smiley-item" onclick="insertChatEmoji('🌸')">🌸</span>
-              <span class="c3d-smiley-item" onclick="insertChatEmoji('✨')">✨</span>
-              <span class="c3d-smiley-item" onclick="insertChatEmoji('👍')">👍</span>
-              <span class="c3d-smiley-item" onclick="insertChatEmoji('🔥')">🔥</span>
-              <span class="c3d-smiley-item" onclick="insertChatEmoji('😂')">😂</span>
-              <span class="c3d-smiley-item" onclick="insertChatEmoji('😍')">😍</span>
-              <span class="c3d-smiley-item" onclick="insertChatEmoji('🕊️')">🕊️</span>
-              <span class="c3d-smiley-item" onclick="insertChatEmoji('☕')">☕</span>
-              <span class="c3d-smiley-item" onclick="insertChatEmoji('🎉')">🎉</span>
+            <div class="tool-btn" id="chatEmojiBtn" title="سمايلات">
+              <i class="fa-regular fa-face-smile"></i>
+              <div class="popup-menu hidden" id="chatEmojiMenu">
+                <span class="smiley-item" onclick="insertChatEmoji('😊')">😊</span>
+                <span class="smiley-item" onclick="insertChatEmoji('❤️')">❤️</span>
+                <span class="smiley-item" onclick="insertChatEmoji('🌹')">🌹</span>
+                <span class="smiley-item" onclick="insertChatEmoji('🌸')">🌸</span>
+                <span class="smiley-item" onclick="insertChatEmoji('✨')">✨</span>
+                <span class="smiley-item" onclick="insertChatEmoji('👍')">👍</span>
+                <span class="smiley-item" onclick="insertChatEmoji('🔥')">🔥</span>
+                <span class="smiley-item" onclick="insertChatEmoji('😂')">😂</span>
+                <span class="smiley-item" onclick="insertChatEmoji('😍')">😍</span>
+                <span class="smiley-item" onclick="insertChatEmoji('☕')">☕</span>
+              </div>
             </div>
+
+            <input type="file" id="chatImgFile" class="hidden" accept="image/*" onchange="previewChatImage()" />
+            <button type="button" class="tool-btn" onclick="document.getElementById('chatImgFile').click()" title="إرفاق صورة"><i class="fa-solid fa-camera"></i></button>
           </div>
 
-          <input type="file" id="chatImgFile" class="hidden" accept="image/*" onchange="previewChatImage()" />
-          <a href="javascript:void(0)" class="c3d-tool-btn" onclick="document.getElementById('chatImgFile').click()" title="إرفاق صورة">
-            <i class="fa-solid fa-camera"></i>
-          </a>
-
-          <a href="javascript:void(0)" id="adminClearChatBtn" class="c3d-tool-btn hidden" style="float:left; color:#e11d48 !important;" onclick="clearAllChatRoom()" title="تنظيف الدردشة (للإدارة)">
+          <button type="button" id="adminClearChatBtn" class="tool-btn hidden" style="color:#e11d48;" onclick="clearAllChatRoom()" title="تنظيف الدردشة">
             <i class="fa-solid fa-broom"></i>
-          </a>
+          </button>
         </div>
       </div>
     </div>
@@ -518,18 +237,18 @@
     let usersLiveMap = {};
     let onlineLiveMap = {};
     let messagesCache = [];
-    let selectedChatColor = "#0f172a";
+    let selectedChatColor = "";
     let chosenChatImgFile = null;
     let replyContext = null;
+
+    const escapeHtmlSafe = (s) => SodfaLayout.escapeHtmlSafe(s);
 
     SodfaLayout.init({
       pageType: "app",
       activePage: "chat",
       onReady: () => {
         document.getElementById("chatPageWrapper").classList.remove("hidden");
-        if (SodfaLayout.isAdmin()) {
-          document.getElementById("adminClearChatBtn").classList.remove("hidden");
-        }
+        if (SodfaLayout.isAdmin()) document.getElementById("adminClearChatBtn").classList.remove("hidden");
         setupChatToolbars();
         startChatListeners();
       }
@@ -544,355 +263,165 @@
     }
 
     function setupChatToolbars() {
-      const cBtn = document.getElementById("chatColorBtn");
-      const cMenu = document.getElementById("chatColorMenu");
-      const eBtn = document.getElementById("chatEmojiBtn");
-      const eMenu = document.getElementById("chatEmojiMenu");
-
-      cBtn.onclick = (e) => {
-        e.stopPropagation();
-        cMenu.classList.toggle("hidden");
-        eMenu.classList.add("hidden");
-      };
-
-      eBtn.onclick = (e) => {
-        e.stopPropagation();
-        eMenu.classList.toggle("hidden");
-        cMenu.classList.add("hidden");
-      };
-
+      const cBtn = document.getElementById("chatColorBtn"), cMenu = document.getElementById("chatColorMenu");
+      const eBtn = document.getElementById("chatEmojiBtn"), eMenu = document.getElementById("chatEmojiMenu");
+      cBtn.onclick = (e) => { e.stopPropagation(); cMenu.classList.toggle("hidden"); eMenu.classList.add("hidden"); };
+      eBtn.onclick = (e) => { e.stopPropagation(); eMenu.classList.toggle("hidden"); cMenu.classList.add("hidden"); };
       cMenu.onclick = (e) => e.stopPropagation();
       eMenu.onclick = (e) => e.stopPropagation();
-
-      document.addEventListener("click", () => {
-        cMenu.classList.add("hidden");
-        eMenu.classList.add("hidden");
-      });
+      document.addEventListener("click", () => { cMenu.classList.add("hidden"); eMenu.classList.add("hidden"); });
     }
 
     window.selectChatColor = (hex) => {
       selectedChatColor = hex;
-      const input = document.getElementById("chatMsgInput");
-      input.style.color = hex;
+      document.getElementById("chatMsgInput").style.color = hex;
       document.getElementById("chatColorIcon").style.color = hex;
       document.getElementById("chatColorMenu").classList.add("hidden");
     };
-
     window.insertChatEmoji = (emoji) => {
-      const input = document.getElementById("chatMsgInput");
-      input.value += emoji;
+      const inp = document.getElementById("chatMsgInput");
+      inp.value += emoji;
       document.getElementById("chatEmojiMenu").classList.add("hidden");
-      input.focus();
+      inp.focus();
     };
-
     window.previewChatImage = () => {
-      const input = document.getElementById("chatImgFile");
-      const file = input.files[0];
-      if (!file) return;
-
-      if (!file.type.startsWith("image/")) {
-        SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
-        input.value = "";
-        return;
-      }
-      if (file.size > 15 * 1024 * 1024) {
-        SodfaLayout.showToast("حجم الصورة كبير جداً (الحد الأقصى 15MB)");
-        input.value = "";
-        return;
-      }
-
-      chosenChatImgFile = file;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        document.getElementById("chatImgPreview").src = e.target.result;
-        document.getElementById("chatImgPreviewBox").classList.remove("hidden");
-      };
-      reader.readAsDataURL(file);
+      const inp = document.getElementById("chatImgFile"), f = inp.files[0];
+      if (!f) return;
+      if (!f.type.startsWith("image/")) { SodfaLayout.showToast("يرجى اختيار صورة صالحة"); inp.value = ""; return; }
+      chosenChatImgFile = f;
+      const r = new FileReader();
+      r.onload = (e) => { document.getElementById("chatImgPreview").src = e.target.result; document.getElementById("chatImgPreviewBox").classList.remove("hidden"); };
+      r.readAsDataURL(f);
     };
-
-    window.cancelChatImage = () => {
-      chosenChatImgFile = null;
-      document.getElementById("chatImgFile").value = "";
-      document.getElementById("chatImgPreviewBox").classList.add("hidden");
-    };
-
-    window.handleChatKeydown = (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        sendChatMessage();
-      }
-    };
-
+    window.cancelChatImage = () => { chosenChatImgFile = null; document.getElementById("chatImgFile").value = ""; document.getElementById("chatImgPreviewBox").classList.add("hidden"); };
+    window.handleChatKeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChatMessage(); } };
     window.replyToChatMsg = (btnEl) => {
-      const author = btnEl.getAttribute("data-author") || "عضو";
-      const snippet = btnEl.getAttribute("data-snippet") || "صورة";
-      replyContext = { author, snippet };
-
-      document.getElementById("replyTargetName").innerText = author;
-      document.getElementById("replyTargetSnippet").innerText = snippet;
+      replyContext = { author: btnEl.getAttribute("data-author") || "عضو", snippet: btnEl.getAttribute("data-snippet") || "صورة" };
+      document.getElementById("replyTargetName").innerText = replyContext.author;
+      document.getElementById("replyTargetSnippet").innerText = replyContext.snippet;
       document.getElementById("chatReplyBanner").classList.remove("hidden");
       document.getElementById("chatMsgInput").focus();
     };
-
-    window.clearChatReply = () => {
-      replyContext = null;
-      document.getElementById("chatReplyBanner").classList.add("hidden");
-    };
-
-    window.toggleChatImgZoom = (imgEl) => {
-      imgEl.classList.toggle("zoom-overlay-img");
-      document.body.style.overflow = imgEl.classList.contains("zoom-overlay-img") ? "hidden" : "auto";
-    };
-
-    function escapeHtmlSafe(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
+    window.clearChatReply = () => { replyContext = null; document.getElementById("chatReplyBanner").classList.add("hidden"); };
+    window.toggleChatImgZoom = (imgEl) => { imgEl.classList.toggle("zoom-overlay-img"); document.body.style.overflow = imgEl.classList.contains("zoom-overlay-img") ? "hidden" : "auto"; };
 
     window.sendChatMessage = async () => {
-      const input = document.getElementById("chatMsgInput");
-      const text = input.value.trim();
-
-      if (!text && !chosenChatImgFile) {
-        SodfaLayout.showToast("يرجى كتابة رسالة أو إرفاق صورة للإرسال");
-        return;
-      }
-
+      const input = document.getElementById("chatMsgInput"), text = input.value.trim();
+      if (!text && !chosenChatImgFile) return SodfaLayout.showToast("اكتب رسالة أو أرفق صورة");
       const btn = document.getElementById("chatSendBtn");
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
-
+      btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
       try {
-        let imageUrl = "";
-        if (chosenChatImgFile) {
-          imageUrl = await SodfaLayout.uploadToImgBB(chosenChatImgFile);
-        }
-
+        const imageUrl = chosenChatImgFile ? await SodfaLayout.uploadToImgBB(chosenChatImgFile) : "";
         const msgRef = push(ref(SodfaLayout.db, "publicChat"));
         await set(msgRef, {
-          id: msgRef.key,
-          authorUid: SodfaLayout.currentUser.uid,
-          authorName: SodfaLayout.userProfile.name,
+          id: msgRef.key, authorUid: SodfaLayout.currentUser.uid, authorName: SodfaLayout.userProfile.name,
           authorAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
           authorRank: SodfaLayout.isAdmin() ? (SodfaLayout.userProfile.rank || "مدير الموقع") : (SodfaLayout.userProfile.rank || "عضو"),
-          text: text,
-          textColor: selectedChatColor,
-          imageUrl: imageUrl,
-          replyToAuthor: replyContext ? replyContext.author : "",
-          replyToText: replyContext ? replyContext.snippet : "",
+          text, textColor: selectedChatColor, imageUrl,
+          replyToAuthor: replyContext ? replyContext.author : "", replyToText: replyContext ? replyContext.snippet : "",
           timestamp: Date.now()
         });
-
         await SodfaLayout.addPoints(2);
-        input.value = "";
-        selectedChatColor = "#0f172a";
-        input.style.color = "#0f172a";
-        document.getElementById("chatColorIcon").style.color = "#0284c7";
-        clearChatReply();
-        cancelChatImage();
-      } catch (err) {
-        SodfaLayout.showToast("تعذر إرسال الرسالة: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`;
-      }
+        input.value = ""; selectedChatColor = ""; input.style.color = "";
+        clearChatReply(); cancelChatImage();
+      } catch (err) { SodfaLayout.showToast("تعذر الإرسال: " + err.message); }
+      finally { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`; }
     };
 
     window.toggleChatMsgLike = async (msgId, authorUid) => {
       const uid = SodfaLayout.currentUser.uid;
       const likeRef = ref(SodfaLayout.db, `publicChat/${msgId}/likes/${uid}`);
-      const snap = await get(likeRef);
-      if (snap.exists()) {
-        await remove(likeRef);
-      } else {
+      if ((await get(likeRef)).exists()) await remove(likeRef);
+      else {
         await set(likeRef, true);
-        if (authorUid && authorUid !== uid) {
-          await SodfaLayout.sendNotification(
-            authorUid,
-            "like",
-            `أعجب ${SodfaLayout.userProfile.name} برسالتك في الدردشة العامة`,
-            "chat.html"
-          );
-        }
+        if (authorUid && authorUid !== uid) await SodfaLayout.sendNotification(authorUid, "like", `أعجب ${SodfaLayout.userProfile.name} برسالتك بالدردشة`, "chat.html");
       }
     };
-
     window.reportChatMsg = (msgId) => {
-      const m = messagesCache.find((item) => item.id === msgId);
-      if (!m) return;
+      const m = messagesCache.find((i) => i.id === msgId); if (!m) return;
       SodfaLayout.openReportModal("رسالة دردشة عامة", m.id, m.authorUid, m.authorName, m.text || "رسالة مصورة", "chat.html");
     };
-
     window.deleteChatMessage = async (msgId) => {
-      if (!confirm("هل تريد حذف هذه الرسالة؟")) return;
-      await remove(ref(SodfaLayout.db, `publicChat/${msgId}`));
-      SodfaLayout.showToast("تم حذف الرسالة ✓");
+      if (confirm("حذف هذه الرسالة؟")) { await remove(ref(SodfaLayout.db, `publicChat/${msgId}`)); SodfaLayout.showToast("تم الحذف ✓"); }
     };
-
     window.clearAllChatRoom = async () => {
-      if (!SodfaLayout.isAdmin()) return;
-      if (!confirm("هل أنت متأكد من مسح جميع رسائل الدردشة العامة؟")) return;
-      await remove(ref(SodfaLayout.db, "publicChat"));
-      SodfaLayout.showToast("تم تنظيف غرفة الدردشة ✓");
+      if (!SodfaLayout.isAdmin() || !confirm("مسح جميع رسائل الدردشة العامة؟")) return;
+      await remove(ref(SodfaLayout.db, "publicChat")); SodfaLayout.showToast("تم تنظيف الدردشة ✓");
     };
 
     function startChatListeners() {
-      onValue(ref(SodfaLayout.db, "users"), (snap) => {
-        usersLiveMap = snap.val() || {};
-        renderChatOnlineBar();
-        if (messagesCache.length) renderChatMessages(false);
-      });
-
-      onValue(ref(SodfaLayout.db, "online"), (snap) => {
-        onlineLiveMap = snap.val() || {};
-        renderChatOnlineBar();
-        if (messagesCache.length) renderChatMessages(false);
-      });
-
+      onValue(ref(SodfaLayout.db, "users"), (snap) => { usersLiveMap = snap.val() || {}; renderChatOnlineBar(); if (messagesCache.length) renderChatMessages(false); });
+      onValue(ref(SodfaLayout.db, "online"), (snap) => { onlineLiveMap = snap.val() || {}; renderChatOnlineBar(); if (messagesCache.length) renderChatMessages(false); });
       onValue(ref(SodfaLayout.db, "publicChat"), (snap) => {
         messagesCache = [];
-        if (snap.exists()) {
-          snap.forEach((child) => {
-            const val = child.val();
-            if (val && typeof val === "object") {
-              messagesCache.push({ id: child.key, ...val });
-            }
-          });
-        }
+        if (snap.exists()) snap.forEach((c) => { const v = c.val(); if (v && typeof v === "object") messagesCache.push({ id: c.key, ...v }); });
         messagesCache.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
         renderChatMessages(true);
       });
     }
 
     function renderChatOnlineBar() {
-      const strip = document.getElementById("chatOnlineStrip");
-      const uids = Object.keys(onlineLiveMap);
+      const strip = document.getElementById("chatOnlineStrip"), uids = Object.keys(onlineLiveMap);
       document.getElementById("chatOnlineCount").innerText = uids.length;
-
-      if (!uids.length) {
-        strip.innerHTML = `<span style="font-size:11px; color:#64748b;">لا يوجد متصلون حالياً</span>`;
-        return;
-      }
-
-      let html = "";
-      for (let i = 0; i < uids.length; i++) {
-        const uid = uids[i];
-        const onData = onlineLiveMap[uid] || {};
-        const prof = usersLiveMap[uid] || {};
-        const name = escapeHtmlSafe(prof.name || onData.name || "مشترك");
-        const avatar = prof.avatar || onData.avatar || "male.jpg";
-
-        html += `
-          <a href="profile.html?uid=${uid}" class="c3d-online-chip">
-            ${SodfaLayout.renderVipCrown(prof)}
-            <img src="${avatar}" alt="صورة" />
-            <span style="${SodfaLayout.getCustomNameStyle(prof)}">${name} ${SodfaLayout.renderVipBadge(prof)}</span>
-          </a>
-        `;
-      }
-      strip.innerHTML = html;
+      if (!uids.length) { strip.innerHTML = `<span style="font-size:11px;color:var(--muted);">لا يوجد متصلون حالياً</span>`; return; }
+      strip.innerHTML = uids.map((uid) => {
+        const on = onlineLiveMap[uid] || {}, prof = usersLiveMap[uid] || {};
+        return `<a href="profile.html?uid=${uid}" class="online-chip"><img src="${prof.avatar || on.avatar || 'male.jpg'}" alt="صورة"><span style="${SodfaLayout.getCustomNameStyle(prof)}">${escapeHtmlSafe(prof.name || on.name || "مشترك")} ${SodfaLayout.renderVipBadge(prof)}</span></a>`;
+      }).join("");
     }
 
     function renderChatMessages(autoScroll) {
       const stream = document.getElementById("chatMessagesStream");
-      if (!messagesCache.length) {
-        stream.innerHTML = `<div style="text-align:center; color:#64748b; font-weight:bold; padding:24px 8px;">غرفة الدردشة هادئة حالياً، ابدأ بالتحية!</div>`;
-        return;
-      }
-
+      if (!messagesCache.length) { stream.innerHTML = `<div style="text-align:center;color:var(--muted);font-weight:700;padding:20px;">غرفة الدردشة هادئة، ابدأ بالتحية!</div>`; return; }
       const myUid = SodfaLayout.currentUser ? SodfaLayout.currentUser.uid : null;
       const canModerate = SodfaLayout.isStaff();
-      let html = "";
 
-      for (let i = 0; i < messagesCache.length; i++) {
-        const m = messagesCache[i];
-        const uid = m.authorUid || "";
-        const liveU = (uid && usersLiveMap[uid]) || {};
+      stream.innerHTML = messagesCache.map((m) => {
+        const uid = m.authorUid || "", liveU = (uid && usersLiveMap[uid]) || {};
         const liveName = liveU.name || m.authorName || "مشترك";
         const liveAvatar = liveU.avatar || m.authorAvatar || "male.jpg";
-        const liveRank = uid === SodfaLayout.ADMIN_UID ? (liveU.rank || m.authorRank || "مدير الموقع") : (liveU.rank || m.authorRank || "عضو");
-        const rankCls = getChatRankBadgeClass(liveRank);
-        const isOnline = !!onlineLiveMap[uid];
-        const isMine = myUid && uid === myUid;
-        const canDelete = isMine || canModerate;
-
+        const liveRank = uid === SodfaLayout.ADMIN_UID ? (liveU.rank || "مدير الموقع") : (liveU.rank || m.authorRank || "عضو");
+        const isOnline = !!onlineLiveMap[uid], isMine = myUid && uid === myUid, canDelete = isMine || canModerate;
         const vipData = SodfaLayout.getUserVip(liveU);
-        const vipBubbleCls = SodfaLayout.getVipBubbleClass(liveU);
-        const customBubbleStyle = (vipData && vipData.customBubbleColor && /^#[0-9A-Fa-f]{6}$/.test(vipData.customBubbleColor))
-          ? `border-right: 4px solid ${vipData.customBubbleColor} !important;`
-          : "";
-
-        const likesObj = (m.likes && typeof m.likes === "object") ? m.likes : {};
-        const likesCount = Object.keys(likesObj).length;
-        const isLiked = myUid && !!likesObj[myUid];
-
+        const customBubbleStyle = (vipData && vipData.customBubbleColor && /^#[0-9A-Fa-f]{6}$/.test(vipData.customBubbleColor)) ? `border-right:4px solid ${vipData.customBubbleColor} !important;` : "";
+        const likesObj = m.likes || {}, likesCount = Object.keys(likesObj).length, isLiked = myUid && !!likesObj[myUid];
         const safeName = escapeHtmlSafe(liveName);
-        const safeTextHtml = escapeHtmlSafe(m.text || "").replace(/\n/g, "<br>");
-        const snippetAttr = escapeHtmlSafe((m.text || "صورة مرفقة").substring(0, 75));
+        const snippetAttr = escapeHtmlSafe((m.text || "صورة مرفقة").substring(0, 70));
 
-        html += `
-          <div class="wa-msg-row clearfix">
-            <div class="c3d-msg-card ${isMine ? 'my-msg' : ''} ${vipBubbleCls}" style="${customBubbleStyle}">
-              <div class="clearfix">
-                <a href="profile.html?uid=${uid}" class="c3d-msg-avatar-box ${SodfaLayout.getVipFrameClass(liveU)}">
+        return `
+          <div class="msg-row ${isMine ? 'mine' : 'other'}">
+            <div class="msg-card ${isMine ? 'my-msg' : ''} ${SodfaLayout.getVipBubbleClass(liveU)}" style="${customBubbleStyle}">
+              <div class="msg-top">
+                <a href="profile.html?uid=${uid}" class="msg-av-box ${SodfaLayout.getVipFrameClass(liveU)}">
                   ${SodfaLayout.renderVipCrown(liveU)}
                   <img src="${liveAvatar}" alt="صورة" />
                   ${SodfaLayout.renderLevelBadge(liveU.points)}
-                  ${isOnline ? `<span class="c3d-online-dot"></span>` : ""}
+                  ${isOnline ? `<span class="msg-online-dot"></span>` : ""}
                 </a>
-
-                <div class="c3d-msg-header">
-                  <a href="profile.html?uid=${uid}" class="c3d-author-name" style="${SodfaLayout.getCustomNameStyle(liveU)}">${safeName} ${SodfaLayout.renderVipBadge(liveU)} ${SodfaLayout.renderOrangeBadge(liveU.points)}</a>
-                  <span class="c3d-rank-badge ${rankCls}">${escapeHtmlSafe(liveRank)}</span>
+                <div class="msg-author-wrap">
+                  <a href="profile.html?uid=${uid}" class="msg-author-name" style="${SodfaLayout.getCustomNameStyle(liveU)}">${safeName} ${SodfaLayout.renderVipBadge(liveU)} ${SodfaLayout.renderOrangeBadge(liveU.points)}</a>
+                  <span class="msg-rank ${getChatRankBadgeClass(liveRank)}">${escapeHtmlSafe(liveRank)}</span>
                 </div>
               </div>
 
-              ${m.replyToAuthor ? `
-                <div class="c3d-quote-well">
-                  <strong style="color:#0284c7;"><i class="fa-solid fa-reply"></i> رد على ${escapeHtmlSafe(m.replyToAuthor)}:</strong>
-                  <span>${escapeHtmlSafe(m.replyToText || "")}</span>
-                </div>
-              ` : ""}
+              ${m.replyToAuthor ? `<div class="msg-quote"><strong style="color:var(--turquoise);"><i class="fa-solid fa-reply"></i> ${escapeHtmlSafe(m.replyToAuthor)}:</strong> ${escapeHtmlSafe(m.replyToText || "")}</div>` : ""}
+              ${m.text ? `<div class="msg-body ${SodfaLayout.getVipTextClass(liveU)}" style="${m.textColor ? 'color:' + m.textColor : ''}">${escapeHtmlSafe(m.text).replace(/\n/g, "<br>")}</div>` : ""}
+              ${m.imageUrl ? `<img src="${m.imageUrl}" class="msg-photo ${SodfaLayout.getVipPhotoClass(liveU)}" onclick="toggleChatImgZoom(this)" alt="صورة" loading="lazy" />` : ""}
 
-              ${m.text ? `<div class="c3d-msg-body ${SodfaLayout.getVipTextClass(liveU)}" style="color:${m.textColor || '#0f172a'};">${safeTextHtml}</div>` : ""}
-              ${m.imageUrl ? `<img src="${m.imageUrl}" class="c3d-msg-photo ${SodfaLayout.getVipPhotoClass(liveU)}" onclick="toggleChatImgZoom(this)" alt="صورة" loading="lazy" />` : ""}
-
-              <div class="wa-msg-footer clearfix">
-                <span class="c3d-msg-time">
-                  ${SodfaLayout.formatTime(m.timestamp)} ${isMine ? '<span class="wa-ticks-read">✓✓</span>' : ''}
-                </span>
-                <div>
-                  <button type="button" class="c3d-mini-btn ${isLiked ? 'liked' : ''}" onclick="toggleChatMsgLike('${m.id}', '${uid}')" title="إعجاب">
-                    <i class="fa-solid fa-heart"></i> ${likesCount > 0 ? likesCount : ""}
-                  </button>
-                  <button type="button" class="c3d-mini-btn" data-author="${safeName}" data-snippet="${snippetAttr}" onclick="replyToChatMsg(this)" title="رد">
-                    <i class="fa-solid fa-reply"></i>
-                  </button>
-                  ${!isMine ? `
-                    <button type="button" class="c3d-mini-btn del" onclick="reportChatMsg('${m.id}')" title="إبلاغ الإدارة">
-                      <i class="fa-solid fa-flag"></i>
-                    </button>
-                  ` : ""}
-                  ${canDelete ? `
-                    <button type="button" class="c3d-mini-btn del" onclick="deleteChatMessage('${m.id}')" title="حذف">
-                      <i class="fa-solid fa-trash"></i>
-                    </button>
-                  ` : ""}
+              <div class="msg-foot">
+                <div class="msg-acts">
+                  <button type="button" class="mini-btn ${isLiked ? 'liked' : ''}" onclick="toggleChatMsgLike('${m.id}','${uid}')"><i class="fa-solid fa-heart"></i> ${likesCount > 0 ? likesCount : ""}</button>
+                  <button type="button" class="mini-btn" data-author="${safeName}" data-snippet="${snippetAttr}" onclick="replyToChatMsg(this)"><i class="fa-solid fa-reply"></i></button>
+                  ${!isMine ? `<button type="button" class="mini-btn del" onclick="reportChatMsg('${m.id}')"><i class="fa-solid fa-flag"></i></button>` : ""}
+                  ${canDelete ? `<button type="button" class="mini-btn del" onclick="deleteChatMessage('${m.id}')"><i class="fa-solid fa-trash"></i></button>` : ""}
                 </div>
+                <span class="msg-time">${SodfaLayout.formatTime(m.timestamp)} ${isMine ? '<span style="color:var(--turquoise);">✓✓</span>' : ''}</span>
               </div>
             </div>
-          </div>
-        `;
-      }
+          </div>`;
+      }).join("");
 
-      stream.innerHTML = html;
-      if (autoScroll) {
-        stream.scrollTop = stream.scrollHeight;
-      }
+      if (autoScroll) stream.scrollTop = stream.scrollHeight;
     }
   </script>
 </body>
