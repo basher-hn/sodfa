@@ -1,10 +1,11 @@
 /* sw.js - مشغل تطبيق صدفة حلوة (PWA Service Worker) */
-const CACHE_NAME = "sodfa-app-v6";
+const CACHE_NAME = "sodfa-app-v10";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./layout.js",
   "./manifest.json",
+  "./vip.html",
   "./sign-in.html",
   "./sign-up.html",
   "./chat.html",
@@ -58,6 +59,7 @@ self.addEventListener("fetch", (event) => {
   if (
     url.includes("firebaseio.com") ||
     url.includes("googleapis.com") ||
+    url.includes("supabase.co") ||
     url.includes("imgbb.com") ||
     url.includes("gstatic.com")
   ) {
