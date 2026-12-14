@@ -1295,4 +1295,4 @@ const SodfaLayout = {
 };
 
 window.SodfaLayout = SodfaLayout;
-export default SodfaLayout;.
+export default SodfaLayout;
