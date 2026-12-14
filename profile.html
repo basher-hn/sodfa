@@ -1,149 +1,100 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#D6EBF3">
-  <title>الملف الشخصي • صدفة حلوة</title>
+  <title>صدفة حلوة - الملف الشخصي</title>
   <style>
-    /* ===== الشريط الملكي العلوي ===== */
-    .royal-ribbon {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(90deg, #7c5cbf 0%, #b57b70 48%, #d49b4b 100%);
-      color: #fffbeb;
-      border: 1px solid rgba(255, 255, 255, .65);
-      border-radius: 12px;
-      padding: 8px 12px;
-      margin: 6px 0 10px;
-      font-size: 12px;
-      font-weight: 900;
-      text-align: center;
-      letter-spacing: .3px;
-      box-shadow: 0 8px 18px rgba(180, 120, 60, .25), inset 0 1px 1px rgba(255, 255, 255, .55);
-    }
-    .royal-ribbon::before {
-      content: "👑";
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%) rotate(-12deg);
-      font-size: 20px;
-      opacity: .18;
-      pointer-events: none;
-    }
-    .royal-ribbon::after {
-      content: "👑";
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%) rotate(12deg);
-      font-size: 20px;
-      opacity: .18;
-      pointer-events: none;
+    .clear { clear: both; }
+
+    /* ===== بطاقة الهوية والغلاف 3D الزجاجية الموحدة ===== */
+    .profile-hero-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 8px 6px 12px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.08),
+        0 4px 10px rgba(2, 132, 199, 0.12),
+        inset 0 2px 2px #ffffff;
+      text-align: right;
     }
 
-    /* ===== الغلاف الفخم ===== */
-    .prof-cover-wrap {
+    .profile-cover-frame {
       position: relative;
       width: 100%;
-      height: 145px;
-      border-radius: 15px;
+      height: 150px;
+      border-radius: 13px;
       overflow: hidden;
-      background: var(--btn-3d);
-      border: 1.5px solid rgba(255, 255, 255, .92);
-      box-shadow: 0 10px 24px rgba(28, 53, 66, .16), inset 0 1px 2px rgba(255, 255, 255, .8);
+      border: 2px solid #ffffff;
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.22);
     }
-    .royal-mode .prof-cover-wrap {
-      border-color: rgba(250, 204, 21, .75);
-      box-shadow: 0 10px 26px rgba(217, 119, 6, .22), inset 0 1px 2px rgba(255, 255, 255, .8);
-    }
-    .prof-cover-img {
+
+    .profile-cover-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .prof-cover-fade {
+
+    .profile-cover-overlay {
       position: absolute;
-      inset: auto 0 0 0;
-      height: 55px;
-      background: linear-gradient(to top, rgba(15, 23, 42, .42), transparent);
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.42), transparent);
       pointer-events: none;
     }
 
-    .prof-online-pill {
+    .profile-online-corner {
       position: absolute;
-      top: 9px;
-      right: 9px;
-      z-index: 3;
-      background: rgba(255, 255, 255, .86);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #1c3542;
-      border: 1px solid rgba(255, 255, 255, .95);
-      border-radius: 99px;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 999px;
       padding: 3px 10px;
       font-size: 10px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, .14);
-    }
-    .prof-online-pill i { color: #10b981; font-size: 7px; }
-    body.dark .prof-online-pill {
-      background: rgba(23, 43, 60, .82);
-      color: #e7f4ff;
-      border-color: rgba(255, 255, 255, .2);
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
     }
 
-    .prof-cover-oranges {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      z-index: 3;
-      background: rgba(28, 38, 48, .55);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, .55);
-      border-radius: 99px;
-      padding: 3px 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+    .profile-identity-row {
+      position: relative;
+      padding: 4px 6px 2px 6px;
+      margin-top: -44px;
     }
 
-    /* ===== الهوية الوسطية (الصورة + الاسم + اللقب + المعلومات) ===== */
-    .prof-identity {
+    .profile-avatar-box {
       position: relative;
-      margin-top: -46px;
-      text-align: center;
-      padding: 0 6px 6px;
-      z-index: 5;
-    }
-    .prof-av-box {
-      position: relative;
-      display: inline-block;
-      width: 86px;
-      height: 86px;
+      float: right;
+      width: 84px;
+      height: 84px;
       border-radius: 16px;
       padding: 3px;
-      background: linear-gradient(135deg, var(--slate), var(--turquoise));
-      box-shadow: 0 10px 24px rgba(28, 53, 66, .24);
+      margin-left: 12px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28);
     }
-    .prof-av-img {
+
+    .profile-avatar-img {
       width: 100%;
       height: 100%;
       border-radius: 13px;
       object-fit: cover;
-      border: 2px solid #fff;
       display: block;
-      background: #fff;
+      border: 2px solid #ffffff;
+      background: #ffffff;
       cursor: pointer;
     }
-    .prof-live-dot {
+
+    .profile-live-dot {
       position: absolute;
       bottom: -2px;
       left: -2px;
@@ -151,405 +102,629 @@
       height: 14px;
       border-radius: 50%;
       background: #10b981;
-      border: 2.5px solid #fff;
-      box-shadow: 0 0 8px rgba(16, 185, 129, .8);
-      z-index: 8;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
     }
 
-    .prof-name {
-      font-size: 18px;
+    .profile-details-box {
+      padding-top: 48px;
+      text-align: right;
+      overflow: hidden;
+    }
+
+    .profile-main-name {
+      font-size: 17px;
       font-weight: 900;
-      color: var(--text);
-      margin: 7px 0 3px;
+      color: #0f172a;
+      margin-bottom: 4px;
       line-height: 1.25;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
     }
 
-    .royal-title-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: linear-gradient(180deg, #fef3c7 0%, #f3d08a 100%);
-      color: #78350f;
-      border: 1px solid rgba(255, 255, 255, .9);
-      border-radius: 99px;
-      padding: 3px 14px;
-      margin: 3px 0 5px;
-      font-size: 11px;
-      font-weight: 900;
-      box-shadow: 0 4px 12px rgba(217, 119, 6, .22), inset 0 1px 1px #fff;
-    }
-    body.dark .royal-title-pill {
-      background: linear-gradient(180deg, #b45309 0%, #78350f 100%);
-      color: #fef08a;
-      border-color: rgba(250, 204, 21, .5);
+    .profile-meta-pills {
+      line-height: 1.85;
     }
 
-    .prof-meta-chips {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
-    }
-    .prof-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 11px;
-      border-radius: 99px;
-      font-size: 10.5px;
+    .profile-rank-pill {
+      display: inline-block;
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284c7;
+      border: 1px solid rgba(2, 132, 199, 0.24);
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin: 2px;
+      font-size: 10px;
       font-weight: 800;
-      background: rgba(255, 255, 255, .78);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 10px rgba(68, 127, 152, .12), inset 0 1px 1px #fff;
     }
-    body.dark .prof-chip {
-      background: rgba(35, 57, 76, .9);
-      color: var(--text);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
-    }
-    .prof-chip i { color: var(--turquoise); font-size: 10px; }
-    body.dark .prof-chip i { color: #79ceff; }
 
-    /* ===== بطاقة المستوى الزجاجية الفخمة ===== */
+    .profile-rank-pill.rank-manager { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); color: #ffffff; border: none; }
+    .profile-rank-pill.rank-admin { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #ffffff; border: none; }
+    .profile-rank-pill.rank-mod { background: linear-gradient(135deg, #10b981, #047857); color: #ffffff; border: none; }
+    .profile-rank-pill.rank-vip { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; }
+
+    .profile-info-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.88);
+      color: #334155;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin: 2px;
+      font-size: 10px;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .profile-info-pill i {
+      color: #0284c7;
+      margin-left: 3px;
+    }
+
+    
+    /* ===== بطاقة شريط المستوى الزجاجية 3D ===== */
     .prof-level-card {
-      background: rgba(255, 255, 255, .66);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, .95);
-      border-radius: 13px;
-      padding: 10px 12px;
-      margin: 10px 0 14px;
-      box-shadow: 0 8px 20px rgba(68, 127, 152, .14), inset 0 1px 2px #fff;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(241, 247, 254, 0.86));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 8px 0;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 10px rgba(2, 132, 199, 0.08);
     }
-    .royal-mode .prof-level-card {
-      border-color: rgba(245, 195, 100, .7);
-      box-shadow: 0 8px 22px rgba(217, 119, 6, .14), inset 0 1px 2px #fff;
-    }
-    body.dark .prof-level-card {
-      background: rgba(35, 57, 76, .88);
-      border-color: var(--border);
-      box-shadow: var(--shadow);
-    }
+
     .prof-level-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       font-size: 11.5px;
-      font-weight: 900;
-      margin-bottom: 7px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
     }
+
     .prof-level-track {
       width: 100%;
-      height: 8px;
-      background: rgba(218, 222, 225, .75);
-      border-radius: 99px;
+      height: 9px;
+      background: rgba(203, 213, 225, 0.55);
+      border-radius: 6px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, .85);
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.14);
     }
-    body.dark .prof-level-track { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .1); }
+
     .prof-level-fill {
       height: 100%;
       width: 0%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, #629BB5 0%, #7dd3fc 42%, #f59e0b 100%);
-      transition: width .45s ease;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #38bdf8 0%, #0284c7 60%, #6366f1 100%);
+      transition: width 0.5s ease;
     }
+
     .prof-level-sub {
       font-size: 10.5px;
-      font-weight: 800;
-      color: var(--muted);
-      margin-top: 6px;
-      text-align: center;
-    }
-
-    /* ===== بطاقة النبذة مع شارة الوسام العلوية المتداخلة ===== */
-    .prof-bio-wrap {
-      position: relative;
-      margin: 14px 0 10px;
-    }
-    .prof-medal-pill {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-      white-space: nowrap;
-      background: linear-gradient(180deg, #ffffff 0%, #e6f2f7 100%);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, .96);
-      border-radius: 99px;
-      padding: 3px 12px;
-      font-size: 10px;
-      font-weight: 900;
-      box-shadow: 0 4px 10px rgba(68, 127, 152, .16);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    body.dark .prof-medal-pill {
-      background: linear-gradient(180deg, #2c4c68 0%, #1d354a 100%);
-      color: #e7f4ff;
-      border-color: rgba(255, 255, 255, .2);
-    }
-    .prof-bio-box {
-      background: rgba(255, 255, 255, .64);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, .94);
-      border-radius: 13px;
-      padding: 18px 12px 12px;
-      font-size: 12.5px;
       font-weight: 700;
-      line-height: 1.65;
-      color: var(--text);
+      color: #64748b;
+      margin-top: 5px;
       text-align: center;
-      box-shadow: 0 8px 18px rgba(68, 127, 152, .12), inset 0 1px 2px #fff;
-    }
-    body.dark .prof-bio-box {
-      background: rgba(35, 57, 76, .88);
-      border-color: var(--border);
-      box-shadow: var(--shadow);
     }
 
-    /* ===== أزرار التحكم الثلاثة الفخمة ===== */
-    .prof-actions-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin: 10px 0;
-    }
-    .prof-act-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 9px 6px;
-      border-radius: 11px;
-      font-size: 11px;
-      font-weight: 900;
-      text-decoration: none;
-      cursor: pointer;
-      background: linear-gradient(180deg, #ffffff 0%, #e4f0f6 100%);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, .95);
-      box-shadow: 0 5px 12px rgba(68, 127, 152, .15), inset 0 1px 1px #fff;
-      transition: transform .14s ease;
-    }
-    .prof-act-btn:active { transform: translateY(1.5px); }
-    body.dark .prof-act-btn {
-      background: linear-gradient(180deg, #2c4c68 0%, #1c3448 100%);
-      color: #e7f4ff;
-      border-color: rgba(255, 255, 255, .16);
-    }
-    .prof-act-btn.gold-btn {
-      background: linear-gradient(180deg, #f6d58e 0%, #d4a045 100%);
-      color: #451a03;
-      border-color: rgba(255, 245, 200, .9);
-      box-shadow: 0 6px 14px rgba(212, 160, 69, .34), inset 0 1px 1px rgba(255, 255, 255, .75);
-    }
-    .prof-act-btn.primary-btn {
-      background: var(--btn-3d);
-      color: #fff;
-      box-shadow: var(--btn-shadow);
-    }
-    .prof-act-btn.emerald-btn {
-      background: linear-gradient(145deg, #34d399, #059669);
-      color: #fff;
-    }
-    .prof-act-btn.danger-btn {
-      background: linear-gradient(145deg, #fb7185, #e11d48);
-      color: #fff;
+    .profile-bio-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 0 8px 0;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.05);
+      text-align: right;
     }
 
-    /* ===== شريط الإحصائيات الموحد (4 أعمدة) ===== */
-    .prof-stats-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: rgba(255, 255, 255, .66);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, .95);
+    .profile-actions-bar {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(2, 132, 199, 0.2);
+      text-align: left;
+    }
+
+    /* ===== شريط الإحصائيات الرباعي التفاعلي 3D ===== */
+    .stats-wrapper-box {
+      margin: 8px 6px;
+    }
+
+    .stats-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+    }
+
+    .stats-cell {
+      display: table-cell;
+      padding: 3px;
+      vertical-align: top;
+    }
+
+    .stat-glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(235, 245, 255, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 13px;
       padding: 9px 4px;
-      margin: 10px 0;
-      box-shadow: 0 8px 20px rgba(68, 127, 152, .14), inset 0 1px 2px #fff;
-    }
-    body.dark .prof-stats-bar {
-      background: rgba(35, 57, 76, .88);
-      border-color: var(--border);
-      box-shadow: var(--shadow);
-    }
-    .stat-col {
-      text-align: center;
-      border-left: 1px solid rgba(98, 155, 181, .28);
-      padding: 2px 4px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07), inset 0 1px 1px #ffffff;
       cursor: pointer;
-      border-radius: 8px;
-      transition: background .15s ease;
+      transition: transform 0.16s ease;
     }
-    .stat-col:last-child { border-left: 0; }
-    .stat-col.active-stat { background: rgba(68, 127, 152, .14); }
-    body.dark .stat-col.active-stat { background: rgba(121, 206, 255, .14); }
-    .stat-lbl { display: block; font-size: 10px; font-weight: 800; color: var(--muted); }
-    .stat-val { display: block; font-size: 15px; font-weight: 900; color: var(--text); margin-top: 2px; }
 
-    /* ===== قسم المحتوى (المنشورات / الصور / المنتدى / الأصدقاء) ===== */
-    .prof-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px;
-      margin-bottom: 8px;
+    .stat-glass-card:active {
+      transform: scale(0.96);
     }
-    .prof-tab-btn {
-      padding: 7px 2px;
+
+    .stat-glass-card.active-stat {
+      border-bottom: 3px solid #0284c7;
+      background: linear-gradient(145deg, #ffffff, #e0f2fe);
+    }
+
+    .stat-card-icon {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
       border-radius: 8px;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284c7;
+      font-size: 11.5px;
+      margin-bottom: 3px;
+    }
+
+    .stat-card-value {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .stat-card-title {
+      font-size: 10px;
+      color: #64748b;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* ===== شريط التبويبات الرباعي المدمج ===== */
+    .profile-tabs-track {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      background: rgba(221, 234, 248, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 13px;
+      padding: 4px;
+      margin-bottom: 10px;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
+      text-align: center;
+    }
+
+    .profile-tab-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .profile-tab-btn {
+      display: block;
+      width: 100%;
+      padding: 8px 2px;
+      border-radius: 10px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      background: transparent;
+      color: #475569;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
     }
-    .prof-tab-btn.active { background: var(--btn-3d); color: #fff; box-shadow: var(--btn-shadow); }
 
-    .prof-item-card {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-right: 3.5px solid var(--turquoise);
-      border-radius: 10px;
-      padding: 9px;
-      margin: 7px 0;
+    .profile-tab-btn.active {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    /* ===== بطاقات المنشورات ===== */
+    .prof-post-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 254, 0.88));
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-right: 4px solid #0284c7;
+      padding: 10px;
+      margin: 8px 0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
       text-align: right;
-      text-decoration: none;
-      display: block;
-      color: var(--text);
     }
-    .prof-post-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 8px; margin: 6px 0; display: block; cursor: pointer; }
-    .prof-post-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 6px 0; }
-    .prof-post-thumb { width: 100%; height: 130px; object-fit: cover; border-radius: 7px; display: block; cursor: pointer; }
-    .prof-post-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; padding-top: 7px; border-top: 1px dashed rgba(68, 127, 152, .22); }
 
-    .photos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .photo-card {
+    .prof-post-img {
       display: block;
-      background: var(--glass);
-      border: 1px solid var(--border);
+      width: 100%;
+      max-height: 245px;
+      object-fit: cover;
       border-radius: 10px;
-      padding: 6px;
-      text-decoration: none;
-      color: var(--text);
+      border: 2px solid #ffffff;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.09);
+      margin: 6px 0;
+      cursor: pointer;
+    }
+
+    .prof-gallery-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 4px;
+      margin: 4px 0;
+    }
+
+    .prof-gallery-row { display: table-row; }
+    .prof-gallery-cell { display: table-cell; width: 50%; vertical-align: top; }
+
+    .prof-gallery-thumb {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid #ffffff;
+      display: block;
+      cursor: pointer;
+    }
+
+    .zoom-overlay-img {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      background: rgba(15, 23, 42, 0.94) !important;
+      z-index: 99999 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    .prof-post-footer-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(2, 132, 199, 0.18);
+    }
+
+    .prof-post-footer-cell {
+      display: table-cell;
+      padding: 2px;
       text-align: center;
     }
-    .photo-thumb { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; display: block; }
-    .photo-title { font-size: 11px; font-weight: 800; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .photo-meta { font-size: 9.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
-    .friend-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .friend-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .friend-av { position: relative; width: 42px; height: 42px; padding: 2px; border-radius: 9px; background: linear-gradient(135deg, var(--slate), var(--turquoise)); flex-shrink: 0; }
-    .friend-av img { width: 100%; height: 100%; border-radius: 7px; object-fit: cover; border: 1.5px solid #fff; display: block; }
-    .friend-dot { position: absolute; bottom: -2px; left: -2px; width: 10px; height: 10px; border-radius: 50%; background: #10b981; border: 1.5px solid #fff; }
-    .zoom-overlay-img { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; object-fit: contain !important; background: rgba(15, 23, 42, .95) !important; z-index: 99999 !important; margin: 0 !important; border-radius: 0 !important; }
+    .prof-mini-pill {
+      display: block;
+      width: 100%;
+      padding: 7px 4px;
+      border-radius: 10px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #334155;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+      text-decoration: none;
+    }
+
+    .prof-mini-pill.liked {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    /* ===== شبكة الصور 2×2 ===== */
+    .prof-grid-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    .prof-grid-row { display: table-row; }
+
+    .prof-grid-cell {
+      display: table-cell;
+      width: 50%;
+      padding: 4px;
+      vertical-align: top;
+    }
+
+    .prof-photo-card {
+      display: block;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 254, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 13px;
+      padding: 7px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
+      text-decoration: none;
+    }
+
+    .prof-photo-thumb {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 2px solid #ffffff;
+      display: block;
+      background: #ffffff;
+    }
+
+    .prof-photo-title {
+      font-size: 11px;
+      color: #0f172a;
+      font-weight: 800;
+      margin-top: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .prof-photo-meta {
+      font-size: 9.5px;
+      color: #64748b;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    /* ===== بطاقات مواضيع المنتدى ===== */
+    .prof-topic-card {
+      display: block;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 254, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-right: 4px solid #0284c7;
+      border-radius: 13px;
+      padding: 10px;
+      margin: 8px 0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
+      text-decoration: none;
+      text-align: right;
+    }
+
+    .prof-topic-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 4px;
+      line-height: 1.45;
+    }
+
+    .prof-topic-snippet {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .prof-topic-meta {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(2, 132, 199, 0.18);
+    }
+
+    .prof-topic-pill {
+      display: inline-block;
+      background: rgba(2, 132, 199, 0.1);
+      color: #0284c7;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-left: 5px;
+    }
+
+    /* ===== بطاقات أصدقاء المشترك ===== */
+    .prof-friend-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 254, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-right: 4px solid #0284c7;
+      border-radius: 13px;
+      padding: 10px;
+      margin: 8px 0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
+      text-align: right;
+    }
+
+    .prof-friend-avatar-box {
+      position: relative;
+      float: right;
+      width: 48px;
+      height: 48px;
+      padding: 2px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      margin-left: 10px;
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.22);
+    }
+
+    .prof-friend-avatar-box img {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+      display: block;
+    }
+
+    .prof-friend-online-dot {
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
+    }
+
+    .prof-friend-info {
+      overflow: hidden;
+      padding-top: 2px;
+    }
+
+    .prof-friend-name {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    .prof-friend-visit-btn {
+      float: left;
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-decoration: none;
+      margin-top: 7px;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.28);
+    }
   </style>
 </head>
 <body>
+
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
     <div id="profilePageWrapper" class="hidden">
-      <!-- الشريط الملكي -->
-      <div id="royalProfileRibbon" class="royal-ribbon hidden">
-        <i class="fa-solid fa-crown" style="margin-left:5px;color:#fde047;"></i> الجناح الملكي الخاص • VIP
-      </div>
-
-      <!-- الغلاف + الهوية -->
-      <div id="profileHeroSection">
-        <div class="prof-cover-wrap">
-          <img id="profileCoverImg" src="" alt="غلاف" class="prof-cover-img hidden">
-          <div class="prof-cover-fade"></div>
-          <span class="prof-online-pill hidden" id="profileOnlineBadge"><i class="fa-solid fa-circle"></i> متصل الآن</span>
-          <div id="profileOrangeLineSlot" class="prof-cover-oranges hidden"></div>
+      <!-- بطاقة الهوية والغلاف -->
+      <div class="profile-hero-card">
+        <div class="profile-cover-frame" id="profileCoverFrame">
+          <img id="profileCoverImg" src="" alt="صورة الغلاف" class="profile-cover-img hidden">
+          <div class="profile-cover-overlay"></div>
+          <span class="profile-online-corner hidden" id="profileOnlineBadge">
+            <i class="fa-solid fa-circle" style="font-size:7px;"></i> متصل الآن
+          </span>
         </div>
 
-        <div class="prof-identity">
-          <div class="prof-av-box" id="profileAvatarBox">
-            <span id="profileCrownSlot"></span>
-            <img id="profileAvatarImg" src="male.jpg" alt="الصورة الشخصية" class="prof-av-img" onclick="toggleProfileImgZoom(this)">
+        <div class="profile-identity-row clearfix">
+          <div class="profile-avatar-box">
+            <img id="profileAvatarImg" src="male.jpg" alt="الصورة الشخصية" class="profile-avatar-img" onclick="toggleProfileImgZoom(this)">
             <span id="profileLevelBadgeSlot"></span>
-            <span id="profileOnlineDot" class="prof-live-dot hidden"></span>
+            <span id="profileOnlineDot" class="profile-live-dot hidden" title="متصل الآن"></span>
           </div>
 
-          <div class="prof-name" id="profileDisplayName">المشترك</div>
-          <div id="profileRoyalTitleSlot" class="hidden"></div>
+          <div class="profile-details-box">
+            <div class="profile-main-name" id="profileDisplayName">المشترك</div>
+            <div class="profile-meta-pills">
+              <span class="profile-rank-pill" id="profileRankBadge">
+                <i class="fa-solid fa-crown"></i> عضو
+              </span>
+              <span class="profile-info-pill" id="profileCityBadge">
+                العراق 🇮🇶
+              </span>
+              <span class="profile-info-pill" id="profileGenderBadge">
+                <i class="fa-solid fa-mars"></i> ذكر
+              </span>
 
-          <div class="prof-meta-chips">
-            <span class="prof-chip" id="profileRankBadge"><i class="fa-solid fa-crown"></i> عضو</span>
-            <span class="prof-chip" id="profileCityBadge">العراق 🇮🇶</span>
-            <span class="prof-chip" id="profileGenderBadge"><i class="fa-solid fa-mars"></i> ذكر</span>
+            </div>
           </div>
         </div>
 
-        <!-- صندوق الأوسمة الإضافية إن وجدت -->
-        <div id="profileMedalsSlot"></div>
-
-        <!-- بطاقة المستوى والنقاط -->
+        <!-- شريط تقدم المستوى الزجاجي 3D -->
         <div class="prof-level-card">
-          <div class="prof-level-top">
-            <span id="profLevelTitle"><i class="fa-solid fa-bolt" style="color:#f59e0b;margin-left:4px;"></i> المستوى Lv.1</span>
-            <span style="color:#b45309;" id="profilePointsBadge"><i class="fa-solid fa-star" style="color:#f59e0b;margin-left:3px;"></i> 0 نقطة</span>
+          <div class="prof-level-top clearfix">
+            <span style="float:right; color:#0284c7;" id="profLevelTitle">
+              <i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> المستوى Lv.1
+            </span>
+            <span style="float:left; color:#ea580c;" id="profilePointsBadge">
+              <i class="fa-solid fa-star" style="color:#f59e0b;"></i> 0 نقطة
+            </span>
           </div>
-          <div class="prof-level-track"><div class="prof-level-fill" id="profLevelFill"></div></div>
+          <div class="prof-level-track">
+            <div class="prof-level-fill" id="profLevelFill"></div>
+          </div>
           <div class="prof-level-sub" id="profLevelSub">جاري حساب المستوى...</div>
         </div>
 
-        <!-- بطاقة النبذة مع كبسولة أعلى وسام -->
-        <div class="prof-bio-wrap">
-          <div class="prof-medal-pill" id="profOrangeStagePill">🍊 جاري التحميل...</div>
-          <div class="prof-bio-box" id="profileBioText">أهلاً بكم في ملفي الشخصي على موقع صدفة حلوة</div>
+        <div class="profile-bio-text" id="profileBioText">
+          أهلاً بكم في ملفي الشخصي على موقع صدفة حلوة
         </div>
 
-        <!-- أزرار التحكم -->
-        <div id="profileActionButtons" class="prof-actions-grid"></div>
+        <div id="profileActionButtons" class="profile-actions-bar"></div>
       </div>
 
-      <!-- شريط الإحصائيات الـ 4 الموحد -->
-      <div class="prof-stats-bar">
-        <div class="stat-col active-stat" id="statCardPosts" onclick="switchProfileTab('posts')">
-          <span class="stat-lbl">المنشورات</span>
-          <strong class="stat-val" id="profPostsCount">0</strong>
-        </div>
-        <div class="stat-col" id="statCardPhotos" onclick="switchProfileTab('photos')">
-          <span class="stat-lbl">الصور</span>
-          <strong class="stat-val" id="profPhotosCount">0</strong>
-        </div>
-        <div class="stat-col" id="statCardTopics" onclick="switchProfileTab('topics')">
-          <span class="stat-lbl">المنتدى</span>
-          <strong class="stat-val" id="profTopicsCount">0</strong>
-        </div>
-        <div class="stat-col" id="statCardFriends" onclick="switchProfileTab('friends')">
-          <span class="stat-lbl">الأصدقاء</span>
-          <strong class="stat-val" id="profFriendsCount">0</strong>
+      <!-- شريط الإحصائيات الرباعي التفاعلي -->
+      <div class="stats-wrapper-box">
+        <div class="stats-table">
+          <div class="stats-cell">
+            <div class="stat-glass-card" id="statCardFriends" onclick="switchProfileTab('friends')">
+              <div class="stat-card-icon"><i class="fa-solid fa-user-group"></i></div>
+              <div class="stat-card-value" id="profFriendsCount">0</div>
+              <div class="stat-card-title">الأصدقاء</div>
+            </div>
+          </div>
+          <div class="stats-cell">
+            <div class="stat-glass-card" id="statCardTopics" onclick="switchProfileTab('topics')">
+              <div class="stat-card-icon"><i class="fa-solid fa-newspaper"></i></div>
+              <div class="stat-card-value" id="profTopicsCount">0</div>
+              <div class="stat-card-title">المنتدى</div>
+            </div>
+          </div>
+          <div class="stats-cell">
+            <div class="stat-glass-card" id="statCardPhotos" onclick="switchProfileTab('photos')">
+              <div class="stat-card-icon"><i class="fa-regular fa-image"></i></div>
+              <div class="stat-card-value" id="profPhotosCount">0</div>
+              <div class="stat-card-title">الصور</div>
+            </div>
+          </div>
+          <div class="stats-cell">
+            <div class="stat-glass-card active-stat" id="statCardPosts" onclick="switchProfileTab('posts')">
+              <div class="stat-card-icon"><i class="fa-regular fa-file-lines"></i></div>
+              <div class="stat-card-value" id="profPostsCount">0</div>
+              <div class="stat-card-title">المنشورات</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- التبويبات والمحتوى -->
+      <!-- قسم التبويبات والمحتوى -->
       <div class="glass-box">
-        <div class="prof-tabs">
-          <button type="button" class="prof-tab-btn active" id="tabPostsBtn" onclick="switchProfileTab('posts')">المنشورات</button>
-          <button type="button" class="prof-tab-btn" id="tabPhotosBtn" onclick="switchProfileTab('photos')">الصور</button>
-          <button type="button" class="prof-tab-btn" id="tabTopicsBtn" onclick="switchProfileTab('topics')">المنتدى</button>
-          <button type="button" class="prof-tab-btn" id="tabFriendsBtn" onclick="switchProfileTab('friends')">الأصدقاء</button>
+        <div class="profile-tabs-track">
+          <div class="profile-tab-cell">
+            <button type="button" class="profile-tab-btn" id="tabFriendsBtn" onclick="switchProfileTab('friends')">
+              الأصدقاء
+            </button>
+          </div>
+          <div class="profile-tab-cell">
+            <button type="button" class="profile-tab-btn" id="tabTopicsBtn" onclick="switchProfileTab('topics')">
+              المنتدى
+            </button>
+          </div>
+          <div class="profile-tab-cell">
+            <button type="button" class="profile-tab-btn" id="tabPhotosBtn" onclick="switchProfileTab('photos')">
+              الصور
+            </button>
+          </div>
+          <div class="profile-tab-cell">
+            <button type="button" class="profile-tab-btn active" id="tabPostsBtn" onclick="switchProfileTab('posts')">
+              المنشورات
+            </button>
+          </div>
         </div>
 
         <div id="profilePostsSection"></div>
@@ -566,15 +741,103 @@
     import SodfaLayout from "./layout.js";
     const { ref, set, get, update, remove, onValue } = SodfaLayout.dbRefs;
 
-    let viewedUid = null, viewedProfile = null, friendStatus = "none", isBlockedByMe = false;
-    let usersLiveMap = {}, onlineLiveMap = {}, viewedFriendsCache = [];
-    const escapeHtmlSafe = (s) => SodfaLayout.escapeHtmlSafe(s);
+    let viewedUid = null;
+    let viewedProfile = null;
+    let friendStatus = "none"; // "none" | "pending_sent" | "pending_received" | "accepted"
+    let isBlockedByMe = false;
+    let usersLiveMap = {};
+    let onlineLiveMap = {};
+    let viewedFriendsCache = [];
+    let autoDetectedCountryCache = null;
 
-    const COUNTRY_FLAGS = { "العراق": "🇮🇶", "مصر": "🇪🇬", "السعودية": "🇸🇦", "الأردن": "🇯🇴", "الإمارات": "🇦🇪", "الكويت": "🇰🇼", "لبنان": "🇱🇧", "فلسطين": "🇵🇸", "قطر": "🇶🇦", "البحرين": "🇧🇭", "عمان": "🇴🇲", "اليمن": "🇾🇪", "سوريا": "🇸🇾", "المغرب": "🇲🇦", "الجزائر": "🇩🇿", "تونس": "🇹🇳", "ليبيا": "🇱🇾", "السودان": "🇸🇩", "تركيا": "🇹🇷" };
-    function getCountryFlag(txt) {
-      const c = String(txt || "").trim();
-      for (const k in COUNTRY_FLAGS) if (c.includes(k)) return COUNTRY_FLAGS[k];
+    const COUNTRY_BY_CODE = {
+      "IQ": { name: "العراق", flag: "🇮🇶" },
+      "EG": { name: "مصر", flag: "🇪🇬" },
+      "SA": { name: "السعودية", flag: "🇸🇦" },
+      "JO": { name: "الأردن", flag: "🇯🇴" },
+      "AE": { name: "الإمارات", flag: "🇦🇪" },
+      "KW": { name: "الكويت", flag: "🇰🇼" },
+      "LB": { name: "لبنان", flag: "🇱🇧" },
+      "PS": { name: "فلسطين", flag: "🇵🇸" },
+      "QA": { name: "قطر", flag: "🇶🇦" },
+      "BH": { name: "البحرين", flag: "🇧🇭" },
+      "OM": { name: "عمان", flag: "🇴🇲" },
+      "YE": { name: "اليمن", flag: "🇾🇪" },
+      "SY": { name: "سوريا", flag: "🇸🇾" },
+      "MA": { name: "المغرب", flag: "🇲🇦" },
+      "DZ": { name: "الجزائر", flag: "🇩🇿" },
+      "TN": { name: "تونس", flag: "🇹🇳" },
+      "LY": { name: "ليبيا", flag: "🇱🇾" },
+      "SD": { name: "السودان", flag: "🇸🇩" },
+      "TR": { name: "تركيا", flag: "🇹🇷" },
+      "US": { name: "أمريكا", flag: "🇺🇸" },
+      "GB": { name: "بريطانيا", flag: "🇬🇧" },
+      "DE": { name: "ألمانيا", flag: "🇩🇪" },
+      "FR": { name: "فرنسا", flag: "🇫🇷" },
+      "CA": { name: "كندا", flag: "🇨🇦" }
+    };
+
+    function codeToFlag(code) {
+      const cc = String(code || "").toUpperCase().trim();
+      if (cc.length !== 2) return "🌍";
+      return String.fromCodePoint(127397 + cc.charCodeAt(0)) + String.fromCodePoint(127397 + cc.charCodeAt(1));
+    }
+
+    function getCountryFlag(countryText) {
+      const clean = String(countryText || "").trim();
+      if (!clean) return "🇮🇶";
+      for (const code in COUNTRY_BY_CODE) {
+        const item = COUNTRY_BY_CODE[code];
+        if (clean.indexOf(item.name) !== -1 || clean.toUpperCase() === code) {
+          return item.flag;
+        }
+      }
       return "🌍";
+    }
+
+    async function fetchAutoCountryIfNeeded(isOwnProfile) {
+      if (autoDetectedCountryCache) return autoDetectedCountryCache;
+      const cacheKey = "sodfa_auto_country_v1";
+      try {
+        const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+        if (cached && cached.name && (Date.now() - (cached.ts || 0) < 86400000)) {
+          autoDetectedCountryCache = cached;
+          return cached;
+        }
+      } catch (e) {}
+
+      try {
+        const res = await fetch("https://ipwho.is/");
+        const data = await res.json();
+        if (data && data.success && data.country_code) {
+          const code = String(data.country_code).toUpperCase();
+          const mapped = COUNTRY_BY_CODE[code];
+          const countryName = mapped ? mapped.name : (data.country || "العراق");
+          const countryFlag = mapped ? mapped.flag : codeToFlag(code);
+          autoDetectedCountryCache = { name: countryName, flag: countryFlag, ts: Date.now() };
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify(autoDetectedCountryCache));
+          } catch (e) {}
+
+          if (isOwnProfile && viewedUid && SodfaLayout.syncUserEverywhere && viewedProfile) {
+            await SodfaLayout.syncUserEverywhere(
+              viewedUid,
+              viewedProfile.name || "مشترك",
+              viewedProfile.avatar || (viewedProfile.gender === "أنثى" ? "female.jpg" : "male.jpg"),
+              {
+                city: countryName,
+                gender: viewedProfile.gender || "ذكر",
+                bio: viewedProfile.bio || "",
+                coverUrl: viewedProfile.coverUrl || ""
+              }
+            );
+          }
+          return autoDetectedCountryCache;
+        }
+      } catch (e) {}
+
+      autoDetectedCountryCache = { name: "العراق", flag: "🇮🇶", ts: Date.now() };
+      return autoDetectedCountryCache;
     }
 
     SodfaLayout.init({
@@ -595,10 +858,31 @@
       }
     });
 
-    window.toggleProfileImgZoom = (imgEl) => { imgEl.classList.toggle("zoom-overlay-img"); document.body.style.overflow = imgEl.classList.contains("zoom-overlay-img") ? "hidden" : "auto"; };
+    function escapeHtmlSafe(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getRankStyleClass(rank) {
+      if (rank === "المدير" || rank === "مدير الموقع") return "rank-manager";
+      if (rank === "أداري" || rank === "أدارية") return "rank-admin";
+      if (rank === "مشرف" || rank === "مشرفة") return "rank-mod";
+      if (rank === "عضو مميز") return "rank-vip";
+      return "";
+    }
+
+    window.toggleProfileImgZoom = (imgEl) => {
+      imgEl.classList.toggle("zoom-overlay-img");
+      document.body.style.overflow = imgEl.classList.contains("zoom-overlay-img") ? "hidden" : "auto";
+    };
 
     window.switchProfileTab = (tab) => {
-      ["posts", "photos", "topics", "friends"].forEach((t) => {
+      const tabs = ["posts", "photos", "topics", "friends"];
+      tabs.forEach((t) => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         document.getElementById("tab" + cap + "Btn").classList.toggle("active", tab === t);
         document.getElementById("statCard" + cap).classList.toggle("active-stat", tab === t);
@@ -607,243 +891,559 @@
     };
 
     function listenToGlobalMaps() {
-      onValue(ref(SodfaLayout.db, "users"), (s) => { usersLiveMap = s.val() || {}; renderUserFriendsList(); });
-      onValue(ref(SodfaLayout.db, "online"), (s) => { onlineLiveMap = s.val() || {}; renderUserFriendsList(); });
+      onValue(ref(SodfaLayout.db, "users"), (snap) => {
+        usersLiveMap = snap.val() || {};
+        renderUserFriendsList();
+      });
+
+      onValue(ref(SodfaLayout.db, "online"), (snap) => {
+        onlineLiveMap = snap.val() || {};
+        renderUserFriendsList();
+      });
     }
 
     function loadUserProfileData() {
       const myUid = SodfaLayout.currentUser.uid;
-      const isOwn = viewedUid === myUid;
+      const isOwnProfile = (viewedUid === myUid);
 
-      onValue(ref(SodfaLayout.db, "online/" + viewedUid), (s) => {
-        const on = s.exists();
-        document.getElementById("profileOnlineDot").classList.toggle("hidden", !on);
-        document.getElementById("profileOnlineBadge").classList.toggle("hidden", !on);
+      onValue(ref(SodfaLayout.db, "online/" + viewedUid), (onlineSnap) => {
+        const isOnline = onlineSnap.exists();
+        document.getElementById("profileOnlineDot").classList.toggle("hidden", !isOnline);
+        document.getElementById("profileOnlineBadge").classList.toggle("hidden", !isOnline);
       });
 
-      onValue(ref(SodfaLayout.db, "users/" + viewedUid), (snap) => {
-        if (!snap.exists()) { document.getElementById("profileDisplayName").innerText = "عضو غير موجود"; return; }
-        viewedProfile = snap.val();
-        const gender = viewedProfile.gender || "ذكر";
-        const defAv = gender === "أنثى" ? "female.jpg" : "male.jpg";
-        const avEl = document.getElementById("profileAvatarImg");
-        avEl.onerror = () => { avEl.onerror = null; avEl.src = defAv; };
-        avEl.src = (viewedProfile.avatar && String(viewedProfile.avatar).trim()) ? viewedProfile.avatar : defAv;
-
-        const pts = Number(viewedProfile.points) || 0;
-        const vipObj = SodfaLayout.getUserVip(viewedProfile);
-        const isRoyal = !!(vipObj && vipObj.tier === "royal");
-
-        document.getElementById("profileHeroSection").classList.toggle("royal-mode", isRoyal);
-        document.getElementById("royalProfileRibbon").classList.toggle("hidden", !isRoyal);
-        document.getElementById("profileAvatarBox").className = "prof-av-box " + SodfaLayout.getVipFrameClass(viewedProfile);
-        document.getElementById("profileCrownSlot").innerHTML = SodfaLayout.renderVipCrown(viewedProfile);
-        document.getElementById("profileDisplayName").innerHTML = `<span>${escapeHtmlSafe(viewedProfile.name || "مشترك")}</span> ${SodfaLayout.renderVipBadge(viewedProfile)}`;
-
-        const oSlot = document.getElementById("profileOrangeLineSlot");
-        const oBadge = SodfaLayout.renderOrangeBadge(pts);
-        oSlot.innerHTML = oBadge;
-        oSlot.classList.toggle("hidden", !oBadge);
-
-        const rtSlot = document.getElementById("profileRoyalTitleSlot");
-        if (isRoyal && vipObj.royalTitle) {
-          rtSlot.className = "royal-title-pill";
-          rtSlot.innerHTML = `<i class="fa-solid fa-crown"></i> ${escapeHtmlSafe(vipObj.royalTitle)}`;
-        } else {
-          rtSlot.className = "hidden";
-          rtSlot.innerHTML = "";
+      onValue(ref(SodfaLayout.db, "users/" + viewedUid), async (snap) => {
+        if (!snap.exists()) {
+          document.getElementById("profileDisplayName").innerText = "عضو غير موجود";
+          return;
         }
 
-        document.getElementById("profileMedalsSlot").innerHTML = SodfaLayout.renderUserMedals(viewedProfile);
-        document.getElementById("profileLevelBadgeSlot").innerHTML = SodfaLayout.renderLevelBadge(pts);
+        viewedProfile = snap.val();
+        const gender = viewedProfile.gender || "ذكر";
+        const defaultAvatar = gender === "أنثى" ? "female.jpg" : "male.jpg";
 
-        const lvl = SodfaLayout.getLevelInfo(pts);
-        document.getElementById("profLevelTitle").innerHTML = `<i class="fa-solid fa-bolt" style="color:#f59e0b;margin-left:4px;"></i> المستوى Lv.${lvl.level}`;
-        document.getElementById("profilePointsBadge").innerHTML = `<i class="fa-solid fa-star" style="color:#f59e0b;margin-left:3px;"></i> ${pts} نقطة`;
-        document.getElementById("profLevelFill").style.width = lvl.progressPct + "%";
-        document.getElementById("profLevelSub").innerText = lvl.isMax
-          ? "👑 وصلت لأقصى مستوى (Lv.100) 👑"
-          : `التقدم ${lvl.progressPct}% • باقي ${lvl.remainingPts} نقطة للمستوى Lv.${lvl.level + 1}`;
+        const avatarEl = document.getElementById("profileAvatarImg");
+        avatarEl.onerror = () => {
+          avatarEl.onerror = null;
+          avatarEl.src = defaultAvatar;
+        };
+        avatarEl.src = (viewedProfile.avatar && String(viewedProfile.avatar).trim()) ? String(viewedProfile.avatar).trim() : defaultAvatar;
 
-        const orgInfo = SodfaLayout.getOrangeLevel(pts);
-        document.getElementById("profOrangeStagePill").innerHTML = `🍊 ${escapeHtmlSafe(orgInfo.stageName)}`;
+        let cityText = (viewedProfile.city && String(viewedProfile.city).trim()) ? String(viewedProfile.city).trim() : "";
+        let flagEmoji = cityText ? getCountryFlag(cityText) : "🇮🇶";
 
-        const rank = viewedUid === SodfaLayout.ADMIN_UID ? (viewedProfile.rank || "مدير الموقع") : (viewedProfile.rank || "عضو");
-        document.getElementById("profileRankBadge").innerHTML = `<i class="fa-solid fa-crown"></i> ${escapeHtmlSafe(rank)}`;
+        if (!cityText) {
+          const detected = await fetchAutoCountryIfNeeded(isOwnProfile);
+          cityText = detected.name;
+          flagEmoji = detected.flag;
+        }
 
-        const city = viewedProfile.city || "العراق";
-        document.getElementById("profileCityBadge").innerHTML = `${escapeHtmlSafe(city)} ${getCountryFlag(city)}`;
+        const pts = Number(viewedProfile.points) || 0;
+        const nameEl = document.getElementById("profileDisplayName");
+        nameEl.innerHTML = `${escapeHtmlSafe(viewedProfile.name || "مشترك")} ${SodfaLayout.renderOrangeBadge(pts)}`;
+        nameEl.setAttribute("style", SodfaLayout.getNameColorStyle(pts) || "");
+        const lvlInfo = SodfaLayout.getLevelInfo(pts);
+        const lvlSlot = document.getElementById("profileLevelBadgeSlot");
+        if (lvlSlot) lvlSlot.innerHTML = SodfaLayout.renderLevelBadge(pts);
+
+        const lvlTitle = document.getElementById("profLevelTitle");
+        if (lvlTitle) lvlTitle.innerHTML = `<i class="fa-solid fa-bolt" style="color:#f59e0b;"></i> المستوى Lv.${lvlInfo.level}`;
+
+        const ptsBadge = document.getElementById("profilePointsBadge");
+        if (ptsBadge) ptsBadge.innerHTML = `<i class="fa-solid fa-star" style="color:#f59e0b;"></i> ${pts} نقطة`;
+
+        const lvlFill = document.getElementById("profLevelFill");
+        if (lvlFill) lvlFill.style.width = lvlInfo.progressPct + "%";
+
+        const lvlSub = document.getElementById("profLevelSub");
+        if (lvlSub) {
+          lvlSub.innerText = lvlInfo.isMax
+            ? "وصلت إلى أقصى مستوى في الموقع (Lv.100) 👑"
+            : `التقدم: ${lvlInfo.progressPct}% • باقي ${lvlInfo.remainingPts} نقطة للمستوى Lv.${lvlInfo.level + 1}`;
+        }
+
+        const displayRank = viewedUid === SodfaLayout.ADMIN_UID
+          ? (viewedProfile.rank || "مدير الموقع")
+          : (viewedProfile.rank || "عضو");
+
+        const rankEl = document.getElementById("profileRankBadge");
+        rankEl.className = "profile-rank-pill " + getRankStyleClass(displayRank);
+        rankEl.innerHTML = `<i class="fa-solid fa-crown" style="font-size:9px; margin-left:3px;"></i> ${escapeHtmlSafe(displayRank)}`;
+
+        document.getElementById("profileCityBadge").innerHTML = `${escapeHtmlSafe(cityText)} ${flagEmoji}`;
         document.getElementById("profileGenderBadge").innerHTML = `<i class="fa-solid ${gender === 'أنثى' ? 'fa-venus' : 'fa-mars'}"></i> ${escapeHtmlSafe(gender)}`;
         document.getElementById("profileBioText").innerText = viewedProfile.bio || "أهلاً بكم في ملفي الشخصي على موقع صدفة حلوة";
 
-        const covImg = document.getElementById("profileCoverImg");
-        if (viewedProfile.coverUrl) { covImg.src = viewedProfile.coverUrl; covImg.classList.remove("hidden"); }
-        else { covImg.src = ""; covImg.classList.add("hidden"); }
+        const coverImg = document.getElementById("profileCoverImg");
+        const coverUrl = (viewedProfile.coverUrl && String(viewedProfile.coverUrl).trim()) ? String(viewedProfile.coverUrl).trim() : "";
+        if (coverUrl) {
+          coverImg.onerror = () => {
+            coverImg.onerror = null;
+            coverImg.classList.add("hidden");
+          };
+          coverImg.src = coverUrl;
+          coverImg.classList.remove("hidden");
+        } else {
+          coverImg.src = "";
+          coverImg.classList.add("hidden");
+        }
 
-        renderProfileButtons(isOwn);
+        renderProfileButtons(isOwnProfile);
       });
     }
 
     function listenToBlockStatus() {
-      if (viewedUid === SodfaLayout.currentUser.uid) return;
-      onValue(ref(SodfaLayout.db, `blocks/${SodfaLayout.currentUser.uid}/${viewedUid}`), (s) => { isBlockedByMe = !!(s.exists() && s.val()); renderProfileButtons(false); });
-    }
-    window.toggleProfileBlock = async () => {
-      if (!viewedProfile) return;
-      if (isBlockedByMe) await SodfaLayout.unblockUser(viewedUid, viewedProfile.name);
-      else await SodfaLayout.blockUser(viewedUid, viewedProfile.name);
-    };
-
-    function listenToFriendshipStatus() {
-      if (viewedUid === SodfaLayout.currentUser.uid) return;
-      onValue(ref(SodfaLayout.db, `friends/${SodfaLayout.currentUser.uid}/${viewedUid}`), (s) => {
-        friendStatus = !s.exists() ? "none" : ((s.val() && s.val().status) || "accepted");
+      const myUid = SodfaLayout.currentUser.uid;
+      if (viewedUid === myUid) return;
+      onValue(ref(SodfaLayout.db, `blocks/${myUid}/${viewedUid}`), (snap) => {
+        isBlockedByMe = !!(snap.exists() && snap.val());
         renderProfileButtons(false);
       });
     }
 
-    function renderProfileButtons(isOwn) {
+    window.toggleProfileBlock = async () => {
+      if (!viewedProfile) return;
+      if (isBlockedByMe) {
+        await SodfaLayout.unblockUser(viewedUid, viewedProfile.name);
+      } else {
+        await SodfaLayout.blockUser(viewedUid, viewedProfile.name);
+      }
+    };
+
+    function listenToFriendshipStatus() {
+      const myUid = SodfaLayout.currentUser.uid;
+      if (viewedUid === myUid) return;
+      onValue(ref(SodfaLayout.db, `friends/${myUid}/${viewedUid}`), (friendSnap) => {
+        if (!friendSnap.exists()) {
+          friendStatus = "none";
+        } else {
+          const val = friendSnap.val() || {};
+          friendStatus = val.status || "accepted";
+        }
+        renderProfileButtons(false);
+      });
+    }
+
+    function renderProfileButtons(isOwnProfile) {
       const box = document.getElementById("profileActionButtons");
-      if (isOwn) {
+
+      if (isOwnProfile) {
         box.innerHTML = `
-          <a href="edit-profile.html" class="prof-act-btn"><i class="fa-solid fa-pen-to-square"></i> تعديل الملف</a>
-          <a href="vip.html" class="prof-act-btn gold-btn"><i class="fa-solid fa-crown"></i> الترقية VIP</a>
-          <a href="photos.html" class="prof-act-btn"><i class="fa-solid fa-camera"></i> رفع صورة</a>`;
+          <a href="edit-profile.html" class="btn-3d" style="padding: 8px 14px; margin: 2px;">
+            <i class="fa-solid fa-pen-to-square"></i> تعديل الملف الشخصي
+          </a>
+          <a href="photos.html" class="btn-3d btn-soft" style="padding: 8px 12px; margin: 2px;">
+            <i class="fa-solid fa-camera"></i> رفع صورة
+          </a>
+        `;
         return;
       }
-      let fBtn = `<button type="button" class="prof-act-btn emerald-btn" onclick="handleFriendAction('send')"><i class="fa-solid fa-user-plus"></i> صداقة</button>`;
-      if (friendStatus === "accepted") fBtn = `<button type="button" class="prof-act-btn" onclick="handleFriendAction('unfriend')"><i class="fa-solid fa-user-check"></i> أصدقاء ✓</button>`;
-      else if (friendStatus === "pending_sent") fBtn = `<button type="button" class="prof-act-btn gold-btn" onclick="handleFriendAction('cancel')"><i class="fa-solid fa-clock"></i> بانتظار</button>`;
-      else if (friendStatus === "pending_received") fBtn = `<button type="button" class="prof-act-btn emerald-btn" onclick="handleFriendAction('accept')"><i class="fa-solid fa-check"></i> قبول</button>`;
+
+      let friendBtnHtml = "";
+      if (friendStatus === "accepted") {
+        friendBtnHtml = `
+          <button type="button" class="btn-3d btn-soft" style="padding: 8px 12px; margin: 2px;" onclick="handleFriendAction('unfriend')">
+            <i class="fa-solid fa-user-check"></i> أصدقاء ✓
+          </button>
+        `;
+      } else if (friendStatus === "pending_sent") {
+        friendBtnHtml = `
+          <button type="button" class="btn-3d btn-amber" style="padding: 8px 12px; margin: 2px;" onclick="handleFriendAction('cancel')">
+            <i class="fa-solid fa-clock"></i> بانتظار القبول (إلغاء)
+          </button>
+        `;
+      } else if (friendStatus === "pending_received") {
+        friendBtnHtml = `
+          <button type="button" class="btn-3d btn-emerald" style="padding: 8px 12px; margin: 2px;" onclick="handleFriendAction('accept')">
+            <i class="fa-solid fa-check"></i> قبول الصداقة
+          </button>
+          <button type="button" class="btn-3d btn-danger" style="padding: 8px 10px; margin: 2px;" onclick="handleFriendAction('reject')">
+            <i class="fa-solid fa-xmark"></i> رفض
+          </button>
+        `;
+      } else {
+        friendBtnHtml = `
+          <button type="button" class="btn-3d btn-emerald" style="padding: 8px 12px; margin: 2px;" onclick="handleFriendAction('send')">
+            <i class="fa-solid fa-user-plus"></i> إضافة صديق
+          </button>
+        `;
+      }
+
+      const blockBtnHtml = (viewedUid !== SodfaLayout.ADMIN_UID) ? `
+        <button type="button" class="btn-3d ${isBlockedByMe ? 'btn-emerald' : 'btn-danger'}" style="padding: 8px 10px; margin: 2px;" onclick="toggleProfileBlock()">
+          <i class="fa-solid ${isBlockedByMe ? 'fa-unlock' : 'fa-ban'}"></i> ${isBlockedByMe ? 'فك الحظر' : 'حظر'}
+        </button>
+      ` : "";
 
       box.innerHTML = `
-        <a href="messages.html?uid=${viewedUid}" class="prof-act-btn primary-btn"><i class="fa-solid fa-envelope"></i> مراسلة</a>
-        ${fBtn}
-        ${viewedUid !== SodfaLayout.ADMIN_UID ? `<button type="button" class="prof-act-btn ${isBlockedByMe ? 'emerald-btn' : 'danger-btn'}" onclick="toggleProfileBlock()"><i class="fa-solid ${isBlockedByMe ? 'fa-unlock' : 'fa-ban'}"></i> ${isBlockedByMe ? 'فك الحظر' : 'حظر'}</button>` : `<a href="index.html" class="prof-act-btn"><i class="fa-solid fa-house"></i> الرئيسية</a>`}
+        <a href="messages.html?uid=${viewedUid}" class="btn-3d" style="padding: 8px 12px; margin: 2px;">
+          <i class="fa-solid fa-envelope"></i> مراسلة خاصة
+        </a>
+        ${friendBtnHtml}
+        ${blockBtnHtml}
+        ${SodfaLayout.isAdmin() ? `
+          <a href="admin.html" class="btn-3d btn-amber" style="padding: 8px 10px; margin: 2px;" title="لوحة الإدارة">
+            <i class="fa-solid fa-shield-halved"></i> الإدارة
+          </a>
+        ` : ""}
       `;
     }
 
     window.handleFriendAction = async (action) => {
       if (!viewedProfile) return;
       const myUid = SodfaLayout.currentUser.uid;
-      if (["unfriend", "cancel", "reject"].includes(action)) {
-        if (!confirm("تأكيد العملية؟")) return;
+
+      if (action === "unfriend") {
+        if (!confirm("هل تريد إلغاء الصداقة؟")) return;
         await remove(ref(SodfaLayout.db, `friends/${myUid}/${viewedUid}`));
         await remove(ref(SodfaLayout.db, `friends/${viewedUid}/${myUid}`));
-        SodfaLayout.showToast("تم التحديث ✓");
+        SodfaLayout.showToast("تم إلغاء الصداقة");
+      } else if (action === "cancel") {
+        if (!confirm("هل تريد إلغاء طلب الصداقة المرسل؟")) return;
+        await remove(ref(SodfaLayout.db, `friends/${myUid}/${viewedUid}`));
+        await remove(ref(SodfaLayout.db, `friends/${viewedUid}/${myUid}`));
+        SodfaLayout.showToast("تم إلغاء طلب الصداقة");
+      } else if (action === "reject") {
+        if (!confirm("هل تريد رفض طلب الصداقة؟")) return;
+        await remove(ref(SodfaLayout.db, `friends/${myUid}/${viewedUid}`));
+        await remove(ref(SodfaLayout.db, `friends/${viewedUid}/${myUid}`));
+        SodfaLayout.showToast("تم رفض طلب الصداقة");
       } else if (action === "accept") {
         await update(ref(SodfaLayout.db, `friends/${myUid}/${viewedUid}`), { status: "accepted", addedAt: Date.now() });
         await update(ref(SodfaLayout.db, `friends/${viewedUid}/${myUid}`), { status: "accepted", addedAt: Date.now() });
-        await SodfaLayout.sendNotification(viewedUid, "friend", `وافق ${SodfaLayout.userProfile.name} على طلب صداقتك`, `profile.html?uid=${myUid}`);
-        SodfaLayout.showToast("تم قبول الصداقة ✓");
+        await SodfaLayout.sendNotification(
+          viewedUid,
+          "friend",
+          `وافق ${SodfaLayout.userProfile.name} على طلب صداقتك`,
+          `profile.html?uid=${myUid}`
+        );
+        SodfaLayout.showToast("تم قبول طلب الصداقة ✓");
       } else if (action === "send") {
         const now = Date.now();
-        await set(ref(SodfaLayout.db, `friends/${myUid}/${viewedUid}`), { uid: viewedUid, name: viewedProfile.name || "مشترك", avatar: viewedProfile.avatar || "male.jpg", rank: viewedProfile.rank || "عضو", status: "pending_sent", addedAt: now });
-        await set(ref(SodfaLayout.db, `friends/${viewedUid}/${myUid}`), { uid: myUid, name: SodfaLayout.userProfile.name, avatar: SodfaLayout.userProfile.avatar || "male.jpg", rank: SodfaLayout.userProfile.rank || "عضو", status: "pending_received", addedAt: now });
-        await SodfaLayout.sendNotification(viewedUid, "friend", `أرسل لك ${SodfaLayout.userProfile.name} طلب صداقة`, `user-friends.html?tab=requests`);
+        await set(ref(SodfaLayout.db, `friends/${myUid}/${viewedUid}`), {
+          uid: viewedUid,
+          name: viewedProfile.name || "مشترك",
+          avatar: viewedProfile.avatar || "male.jpg",
+          rank: viewedProfile.rank || "عضو",
+          status: "pending_sent",
+          addedAt: now
+        });
+        await set(ref(SodfaLayout.db, `friends/${viewedUid}/${myUid}`), {
+          uid: myUid,
+          name: SodfaLayout.userProfile.name || "مشترك",
+          avatar: SodfaLayout.userProfile.avatar || "male.jpg",
+          rank: SodfaLayout.userProfile.rank || "عضو",
+          status: "pending_received",
+          addedAt: now
+        });
+        await SodfaLayout.sendNotification(
+          viewedUid,
+          "friend",
+          `أرسل لك ${SodfaLayout.userProfile.name} طلب صداقة`,
+          `user-friends.html?tab=requests`
+        );
         SodfaLayout.showToast("تم إرسال طلب الصداقة ✓");
       }
     };
 
-    function loadUserPosts() {
-      const myUid = SodfaLayout.currentUser.uid, canMod = SodfaLayout.isStaff();
-      onValue(ref(SodfaLayout.db, "posts"), (snap) => {
-        const box = document.getElementById("profilePostsSection"), list = [];
-        if (snap.exists()) snap.forEach((c) => { const v = c.val(); if (v && v.authorUid === viewedUid) list.push({ id: c.key, ...v }); });
-        list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-        document.getElementById("profPostsCount").innerText = list.length;
-        if (!list.length) { box.innerHTML = `<div class="status-banner">لا توجد منشورات بعد</div>`; return; }
+    function getPostImagesList(p) {
+      if (!p) return [];
+      if (Array.isArray(p.images) && p.images.length > 0) {
+        return p.images.filter((url) => typeof url === "string" && url.trim());
+      }
+      if (p.imageUrl && String(p.imageUrl).trim()) {
+        return [String(p.imageUrl).trim()];
+      }
+      return [];
+    }
 
-        box.innerHTML = list.map((p) => {
-          const likes = p.likes || {}, lCnt = Object.keys(likes).length, isL = !!likes[myUid], cCnt = p.comments ? Object.keys(p.comments).length : 0;
-          const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.imageUrl ? [p.imageUrl] : []);
-          const imgsHtml = imgs.length === 1 ? `<img src="${imgs[0]}" class="prof-post-img" onclick="toggleProfileImgZoom(this)" loading="lazy">` : (imgs.length > 1 ? `<div class="prof-post-grid">${imgs.map((u) => `<img src="${u}" class="prof-post-thumb" onclick="toggleProfileImgZoom(this)" loading="lazy">`).join("")}</div>` : "");
-          return `
-            <div class="prof-item-card ${SodfaLayout.getVipBubbleClass(viewedProfile)}">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-                <span style="font-size:10px;color:var(--muted);font-weight:700;">${SodfaLayout.formatTime(p.timestamp)}</span>
-                ${(p.authorUid === myUid || canMod) ? `<button type="button" class="btn-3d btn-danger" style="padding:2px 7px;font-size:10px;margin:0;" onclick="deleteProfilePost('${p.id}')"><i class="fa-solid fa-trash"></i></button>` : ""}
+    function buildProfPostImagesHtml(p) {
+      const imgs = getPostImagesList(p);
+      if (!imgs.length) return "";
+      if (imgs.length === 1) {
+        return `<img src="${escapeHtmlSafe(imgs[0])}" class="prof-post-img" onclick="toggleProfileImgZoom(this)" onerror="this.style.display='none'" alt="صورة" loading="lazy">`;
+      }
+      let html = "";
+      let startIdx = 0;
+      if (imgs.length % 2 === 1) {
+        html += `<img src="${escapeHtmlSafe(imgs[0])}" class="prof-post-img" onclick="toggleProfileImgZoom(this)" onerror="this.style.display='none'" alt="صورة" loading="lazy">`;
+        startIdx = 1;
+      }
+      html += `<div class="prof-gallery-table">`;
+      for (let i = startIdx; i < imgs.length; i += 2) {
+        html += `
+          <div class="prof-gallery-row">
+            <div class="prof-gallery-cell">${imgs[i + 1] ? `<img src="${escapeHtmlSafe(imgs[i + 1])}" class="prof-gallery-thumb" onclick="toggleProfileImgZoom(this)" alt="صورة" loading="lazy">` : ""}</div>
+            <div class="prof-gallery-cell"><img src="${escapeHtmlSafe(imgs[i])}" class="prof-gallery-thumb" onclick="toggleProfileImgZoom(this)" alt="صورة" loading="lazy"></div>
+          </div>
+        `;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    /* ===== 1. تحميل منشورات المشترك ===== */
+    function loadUserPosts() {
+      const myUid = SodfaLayout.currentUser.uid;
+      const canModerate = SodfaLayout.isStaff();
+
+      onValue(ref(SodfaLayout.db, "posts"), (snap) => {
+        const container = document.getElementById("profilePostsSection");
+        const userPosts = [];
+
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && val.authorUid === viewedUid) {
+              userPosts.push({ id: child.key, ...val });
+            }
+          });
+        }
+
+        userPosts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        document.getElementById("profPostsCount").innerText = userPosts.length;
+
+        if (userPosts.length === 0) {
+          container.innerHTML = `<div class="status-banner">لا توجد منشورات في هذا الملف الشخصي بعد</div>`;
+          return;
+        }
+
+        let html = "";
+        for (let i = 0; i < userPosts.length; i++) {
+          const p = userPosts[i];
+          const likes = p.likes || {};
+          const likesCount = Object.keys(likes).length;
+          const isLiked = !!likes[myUid];
+          const commentsCount = p.comments ? Object.keys(p.comments).length : 0;
+          const canDelete = (p.authorUid === myUid) || canModerate;
+
+          html += `
+            <div class="prof-post-card">
+              <div class="clearfix" style="margin-bottom: 6px; border-bottom: 1px dashed rgba(2,132,199,0.18); padding-bottom: 5px;">
+                <span style="float:right; font-size:10px; color:#64748b; font-weight:700;">
+                  <i class="fa-regular fa-clock" style="color:#0284c7;"></i> ${SodfaLayout.formatTime(p.timestamp)}
+                </span>
+                ${canDelete ? `
+                  <button type="button" class="btn-3d btn-danger" style="float:left; margin:0; padding:3px 8px; font-size:10px;" onclick="deleteProfilePost('${p.id}')" title="حذف المنشور">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                ` : ""}
               </div>
-              ${p.text ? `<div style="font-size:12.5px;font-weight:600;line-height:1.6;white-space:pre-wrap;${p.textColor ? 'color:' + p.textColor : ''}">${escapeHtmlSafe(p.text)}</div>` : ""}
-              ${imgsHtml}
-              <div class="prof-post-foot">
-                <button type="button" class="btn-3d ${isL ? '' : 'btn-soft'}" style="margin:0;" onclick="toggleProfilePostLike('${p.id}','${p.authorUid}')"><i class="fa-solid fa-heart"></i> إعجاب (${lCnt})</button>
-                <a href="index.html?post=${p.id}" class="btn-3d btn-soft" style="margin:0;"><i class="fa-regular fa-comment-dots"></i> تعليق (${cCnt})</a>
+
+              ${p.text ? `<div style="font-size:13px; font-weight:600; line-height:1.65; color:${p.textColor || '#0f172a'}; white-space:pre-wrap;">${escapeHtmlSafe(p.text)}</div>` : ""}
+              ${buildProfPostImagesHtml(p)}
+
+              <div class="prof-post-footer-table">
+                <div class="prof-post-footer-cell">
+                  <a href="index.html?post=${p.id}" class="prof-mini-pill">
+                    <i class="fa-solid fa-comment"></i> التعليقات (${commentsCount})
+                  </a>
+                </div>
+                <div class="prof-post-footer-cell">
+                  <button type="button" class="prof-mini-pill ${isLiked ? 'liked' : ''}" onclick="toggleProfilePostLike('${p.id}', '${p.authorUid}')">
+                    <i class="fa-solid fa-heart"></i> إعجاب (${likesCount})
+                  </button>
+                </div>
               </div>
-            </div>`;
-        }).join("");
+            </div>
+          `;
+        }
+        container.innerHTML = html;
       });
     }
-    window.toggleProfilePostLike = async (postId, authorUid) => {
-      const uid = SodfaLayout.currentUser.uid, r = ref(SodfaLayout.db, `posts/${postId}/likes/${uid}`);
-      if ((await get(r)).exists()) await remove(r);
-      else { await set(r, true); await SodfaLayout.sendNotification(authorUid, "like", `أعجب ${SodfaLayout.userProfile.name} بمنشورك`, `index.html?post=${postId}`); }
-    };
-    window.deleteProfilePost = async (id) => { if (confirm("حذف المنشور؟")) { await remove(ref(SodfaLayout.db, `posts/${id}`)); SodfaLayout.showToast("تم الحذف"); } };
 
+    window.toggleProfilePostLike = async (postId, authorUid) => {
+      const uid = SodfaLayout.currentUser.uid;
+      const likeRef = ref(SodfaLayout.db, `posts/${postId}/likes/${uid}`);
+      const snap = await get(likeRef);
+      if (snap.exists()) {
+        await remove(likeRef);
+      } else {
+        await set(likeRef, true);
+        await SodfaLayout.sendNotification(
+          authorUid,
+          "like",
+          `أعجب ${SodfaLayout.userProfile.name} بمنشورك`,
+          `index.html?post=${postId}`
+        );
+      }
+    };
+
+    window.deleteProfilePost = async (postId) => {
+      if (confirm("هل تريد حذف هذا المنشور؟")) {
+        await remove(ref(SodfaLayout.db, `posts/${postId}`));
+        SodfaLayout.showToast("تم حذف المنشور");
+      }
+    };
+
+    /* ===== 2. تحميل صور المشترك ===== */
     function loadUserPhotos() {
       onValue(ref(SodfaLayout.db, "gallery"), (snap) => {
-        const box = document.getElementById("profilePhotosSection"), list = [];
-        if (snap.exists()) snap.forEach((c) => { const v = c.val(); if (v && v.authorUid === viewedUid) list.push({ id: c.key, ...v }); });
-        list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-        document.getElementById("profPhotosCount").innerText = list.length;
-        if (!list.length) { box.innerHTML = `<div class="status-banner">لا توجد صور بعد</div>`; return; }
-        box.innerHTML = `<div class="photos-grid">${list.map((g) => `
-          <a href="upload-photo.html?id=${g.id}" class="photo-card">
-            <img src="${escapeHtmlSafe(g.imageUrl)}" class="photo-thumb" loading="lazy">
-            <div class="photo-title">${escapeHtmlSafe(g.title || "صورة")}</div>
-            <div class="photo-meta"><i class="fa-solid fa-heart" style="color:#e11d48;"></i> ${g.likes ? Object.keys(g.likes).length : 0}</div>
-          </a>`).join("")}</div>`;
+        const container = document.getElementById("profilePhotosSection");
+        const userPhotos = [];
+
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && val.authorUid === viewedUid) {
+              userPhotos.push({ id: child.key, ...val });
+            }
+          });
+        }
+
+        userPhotos.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        document.getElementById("profPhotosCount").innerText = userPhotos.length;
+
+        if (userPhotos.length === 0) {
+          container.innerHTML = `<div class="status-banner">لا توجد صور مرفوعة في هذا الملف الشخصي بعد</div>`;
+          return;
+        }
+
+        let html = `<div class="prof-grid-table">`;
+        for (let i = 0; i < userPhotos.length; i += 2) {
+          const first = userPhotos[i];
+          const second = userPhotos[i + 1];
+
+          const buildCard = (g) => {
+            const likesCount = g.likes ? Object.keys(g.likes).length : 0;
+            return `
+              <a href="upload-photo.html?id=${g.id}" class="prof-photo-card">
+                <img src="${escapeHtmlSafe(g.imageUrl)}" class="prof-photo-thumb" onerror="this.src='male.jpg'" alt="صورة" loading="lazy">
+                <div class="prof-photo-title">${escapeHtmlSafe(g.title || "صورة")}</div>
+                <div class="prof-photo-meta">
+                  <i class="fa-solid fa-heart" style="color:#e11d48;"></i> ${likesCount}
+                  &nbsp;•&nbsp;
+                  <i class="fa-regular fa-clock" style="color:#0284c7;"></i> ${SodfaLayout.formatTime(g.timestamp)}
+                </div>
+              </a>
+            `;
+          };
+
+          html += `
+            <div class="prof-grid-row">
+              <div class="prof-grid-cell">${second ? buildCard(second) : ""}</div>
+              <div class="prof-grid-cell">${buildCard(first)}</div>
+            </div>
+          `;
+        }
+        html += `</div>`;
+        container.innerHTML = html;
       });
     }
 
+    /* ===== 3. تحميل مشاركات ومواضيع المشترك في المنتدى ===== */
     function loadUserTopics() {
       onValue(ref(SodfaLayout.db, "topics"), (snap) => {
-        const box = document.getElementById("profileTopicsSection"), list = [];
-        if (snap.exists()) snap.forEach((c) => { const v = c.val(); if (v && v.authorUid === viewedUid) list.push({ id: c.key, ...v }); });
-        list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-        document.getElementById("profTopicsCount").innerText = list.length;
-        if (!list.length) { box.innerHTML = `<div class="status-banner">لا توجد مواضيع في المنتدى بعد</div>`; return; }
-        box.innerHTML = list.map((t) => `
-          <a href="topic.html?id=${t.id}" class="prof-item-card">
-            <div style="font-size:13px;font-weight:900;color:var(--turquoise);">${escapeHtmlSafe(t.title || "موضوع")}</div>
-            <div style="font-size:10px;color:var(--muted);margin-top:4px;">${SodfaLayout.formatTime(t.timestamp)} • ${t.replies ? Object.keys(t.replies).length : 0} رد</div>
-          </a>`).join("");
+        const container = document.getElementById("profileTopicsSection");
+        const userTopics = [];
+
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && val.authorUid === viewedUid) {
+              userTopics.push({ id: child.key, ...val });
+            }
+          });
+        }
+
+        userTopics.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        document.getElementById("profTopicsCount").innerText = userTopics.length;
+
+        if (userTopics.length === 0) {
+          container.innerHTML = `<div class="status-banner">لا توجد مشاركات في المنتدى لهذا المشترك بعد</div>`;
+          return;
+        }
+
+        let html = "";
+        for (let i = 0; i < userTopics.length; i++) {
+          const t = userTopics[i];
+          const repliesCount = t.replies ? Object.keys(t.replies).length : (t.comments ? Object.keys(t.comments).length : 0);
+          const likesCount = t.likes ? Object.keys(t.likes).length : 0;
+          const snippet = (t.content || t.text || t.body || "").trim();
+
+          html += `
+            <a href="topic.html?id=${t.id}" class="prof-topic-card">
+              <div class="prof-topic-title">
+                <i class="fa-solid fa-newspaper" style="color:#0284c7; margin-left:5px;"></i> ${escapeHtmlSafe(t.title || "موضوع في المنتدى")}
+              </div>
+              ${snippet ? `<div class="prof-topic-snippet">${escapeHtmlSafe(snippet)}</div>` : ""}
+              <div class="prof-topic-meta clearfix">
+                <span style="float:right;">
+                  <span class="prof-topic-pill"><i class="fa-solid fa-reply"></i> ${repliesCount} رد</span>
+                  <span class="prof-topic-pill"><i class="fa-solid fa-heart" style="color:#e11d48;"></i> ${likesCount}</span>
+                </span>
+                <span style="float:left;">
+                  <i class="fa-regular fa-clock" style="color:#0284c7;"></i> ${SodfaLayout.formatTime(t.timestamp)}
+                </span>
+              </div>
+            </a>
+          `;
+        }
+        container.innerHTML = html;
       });
     }
 
+    /* ===== 4. تحميل وعرض أصدقاء المشترك (المقبولين فقط) ===== */
     function loadUserFriends() {
       onValue(ref(SodfaLayout.db, `friends/${viewedUid}`), (snap) => {
         viewedFriendsCache = [];
-        if (snap.exists()) snap.forEach((c) => { const v = c.val(); if (v && (!v.status || v.status === "accepted")) viewedFriendsCache.push({ uid: c.key, ...v }); });
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && typeof val === "object" && (!val.status || val.status === "accepted")) {
+              viewedFriendsCache.push({ uid: child.key, ...val });
+            }
+          });
+        }
         document.getElementById("profFriendsCount").innerText = viewedFriendsCache.length;
         renderUserFriendsList();
       });
     }
 
     function renderUserFriendsList() {
-      const box = document.getElementById("profileFriendsSection");
-      if (!box) return;
-      if (!viewedFriendsCache.length) { box.innerHTML = `<div class="status-banner">لا يوجد أصدقاء حالياً</div>`; return; }
-      box.innerHTML = viewedFriendsCache.map((f) => {
-        const liveU = usersLiveMap[f.uid] || {}, on = !!onlineLiveMap[f.uid];
-        const av = liveU.avatar || f.avatar || (liveU.gender === "أنثى" ? "female.jpg" : "male.jpg");
-        return `
-          <div class="prof-item-card">
-            <div class="friend-row">
-              <div class="friend-left">
-                <a href="profile.html?uid=${f.uid}" class="friend-av ${SodfaLayout.getVipFrameClass(liveU)}">
-                  <img src="${escapeHtmlSafe(av)}" alt="صورة">${on ? `<span class="friend-dot"></span>` : ""}
-                </a>
-                <div style="min-width:0;">
-                  <a href="profile.html?uid=${f.uid}" style="font-size:12.5px;font-weight:900;color:var(--text);text-decoration:none;${SodfaLayout.getCustomNameStyle(liveU)}">${escapeHtmlSafe(liveU.name || f.name || "مشترك")} ${SodfaLayout.renderVipBadge(liveU)}</a>
-                  <div style="font-size:10px;color:var(--muted);">${escapeHtmlSafe(liveU.rank || f.rank || "عضو")} ${on ? "• متصل" : ""}</div>
-                </div>
+      const container = document.getElementById("profileFriendsSection");
+      if (!container) return;
+
+      if (!viewedFriendsCache.length) {
+        container.innerHTML = `<div class="status-banner">لا يوجد أصدقاء في قائمة هذا المشترك حالياً</div>`;
+        return;
+      }
+
+      let html = "";
+      for (let i = 0; i < viewedFriendsCache.length; i++) {
+        const f = viewedFriendsCache[i];
+        const fUid = f.uid;
+        const liveU = usersLiveMap[fUid] || {};
+        const fName = liveU.name || f.name || "مشترك";
+        const fGender = liveU.gender || "ذكر";
+        const fAvatar = liveU.avatar || f.avatar || (fGender === "أنثى" ? "female.jpg" : "male.jpg");
+        const fRank = fUid === SodfaLayout.ADMIN_UID ? (liveU.rank || "مدير الموقع") : (liveU.rank || f.rank || "عضو");
+        const isOnline = !!onlineLiveMap[fUid];
+
+        html += `
+          <div class="prof-friend-card clearfix">
+            <a href="profile.html?uid=${fUid}" class="prof-friend-visit-btn">
+              <i class="fa-solid fa-user"></i> الملف
+            </a>
+
+            <a href="profile.html?uid=${fUid}" class="prof-friend-avatar-box">
+              <img src="${escapeHtmlSafe(fAvatar)}" onerror="this.src='${fGender === "أنثى" ? "female.jpg" : "male.jpg"}'" alt="صورة">
+              ${isOnline ? `<span class="prof-friend-online-dot" title="متصل الآن"></span>` : ""}
+            </a>
+
+            <div class="prof-friend-info">
+              <a href="profile.html?uid=${fUid}" class="prof-friend-name">${escapeHtmlSafe(fName)}</a>
+              <div style="margin-top: 3px;">
+                <span class="profile-rank-pill ${getRankStyleClass(fRank)}" style="margin:0; font-size:9.5px;">
+                  ${escapeHtmlSafe(fRank)}
+                </span>
+                ${isOnline ? `<span style="font-size:10px; color:#059669; font-weight:800; margin-right:5px;">• متصل</span>` : ""}
               </div>
-              <a href="profile.html?uid=${f.uid}" class="btn-3d btn-soft" style="margin:0;padding:5px 10px;">الملف</a>
             </div>
-          </div>`;
-      }).join("");
+          </div>
+        `;
+      }
+      container.innerHTML = html;
     }
   </script>
 </body>

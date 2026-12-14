@@ -1,267 +1,583 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#D6EBF3">
-  <title>لوحة الإدارة الخاصة • صدفة حلوة</title>
+  <title>صدفة حلوة - لوحة الإدارة الخاصة</title>
   <style>
-    .admin-hero {
-      background: var(--btn-3d);
-      color: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin: 6px 0 10px;
-      box-shadow: var(--btn-shadow);
+    /* ===== ترويسة لوحة الإدارة 3D الزجاجية ===== */
+    .admin-hero-banner {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 8px 6px;
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.65);
     }
-    .admin-hero-title { font-size: 14.5px; font-weight: 900; display: flex; align-items: center; gap: 6px; }
-    .admin-hero-sub { font-size: 10.5px; color: rgba(255, 255, 255, .9); margin-top: 3px; font-weight: 700; }
 
-    /* ===== الإحصائيات ===== */
-    .admin-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-      margin: 8px 0;
+    .admin-hero-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
     }
-    .admin-stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 2px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-    .admin-stat-icon {
-      width: 24px; height: 24px; margin: 0 auto 3px; border-radius: 7px;
-      display: grid; place-items: center;
-      background: rgba(68, 127, 152, .14); color: var(--turquoise); font-size: 11px;
-    }
-    body.dark .admin-stat-icon { background: rgba(121, 206, 255, .14); color: #79ceff; }
-    .admin-stat-num { font-size: 13.5px; font-weight: 900; color: var(--text); line-height: 1.1; }
-    .admin-stat-lbl { font-size: 9px; font-weight: 800; color: var(--muted); margin-top: 2px; }
 
-    /* ===== التبويبات ===== */
-    .admin-tabs-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      padding: 4px;
-      margin-bottom: 10px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-    .admin-tab-btn {
-      padding: 7px 4px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
+    .admin-hero-sub {
       font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      transition: all .15s ease;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 3px;
+      font-weight: 700;
     }
-    .admin-tab-btn.active {
-      background: var(--btn-3d);
-      color: #fff;
-      border-color: var(--border);
-      box-shadow: var(--btn-shadow);
-    }
-    .admin-tab-btn.reports-tab { color: #e11d48; }
-    .admin-tab-btn.reports-tab.active { background: linear-gradient(145deg, #fb7185, #e11d48); color: #fff; }
 
-    /* ===== الفلاتر والبحث ===== */
-    .filter-box {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      margin-bottom: 10px;
+    .admin-stats-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin: 2px 0;
+      text-align: center;
     }
-    .filter-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-    .filter-chip {
-      padding: 4px 9px;
-      border-radius: 7px;
+
+    .admin-stat-cell {
+      display: table-cell;
+      padding: 2px;
+      vertical-align: top;
+    }
+
+    .admin-stat-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f7fe 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 12px;
+      padding: 8px 2px;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+    }
+
+    .admin-stat-icon {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      border-radius: 8px;
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284c7;
+      font-size: 11.5px;
+      margin-bottom: 3px;
+    }
+
+    .admin-stat-num {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .admin-stat-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* ===== شريط التبويبات 3D ===== */
+    .admin-tabs-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin-bottom: 10px;
+      background: rgba(221, 234, 248, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 13px;
+      padding: 4px;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
+    }
+
+    .admin-tab-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .admin-tab-btn {
+      display: block;
+      width: 100%;
+      padding: 8px 1px;
+      border-radius: 10px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
-      background: rgba(255, 255, 255, .65);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: transparent;
+      color: #475569;
+      border: 1px solid transparent;
+      text-align: center;
+      transition: all 0.2s ease;
     }
-    body.dark .filter-chip { background: rgba(255, 255, 255, .08); }
-    .filter-chip.active { background: var(--btn-3d); color: #fff; }
 
-    /* ===== بطاقة العضو / العنصر ===== */
+    .admin-tab-btn.active {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    /* ===== شريط البحث وفلترة الأعضاء ===== */
+    .admin-filter-box {
+      background: rgba(241, 247, 254, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      padding: 8px;
+      margin: 6px 0 10px 0;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
+    }
+
+    .admin-filter-pills {
+      margin-top: 7px;
+      text-align: right;
+    }
+
+    .filter-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      margin: 2px;
+      border-radius: 999px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #ffffff;
+      color: #475569;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .filter-chip.active {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    }
+
+    /* ===== بطاقة المشترك والعناصر 3D الزجاجية ===== */
     .admin-item-card {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-right: 3.5px solid var(--turquoise);
-      border-radius: 10px;
-      padding: 9px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 254, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-right: 4px solid #0284c7;
+      border-radius: 13px;
+      padding: 10px;
       margin: 8px 0;
-      box-shadow: 0 4px 12px rgba(28, 53, 66, .06);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
     }
+
     .admin-item-card.banned-card {
-      border-right-color: #e11d48;
-      background: rgba(255, 228, 230, .45);
+      border-right: 4px solid #e11d48;
+      background: linear-gradient(145deg, #fff5f5, #fee2e2);
     }
-    body.dark .admin-item-card.banned-card { background: rgba(159, 18, 57, .22); }
 
-    .user-top-row { display: flex; align-items: flex-start; gap: 9px; }
-    .user-av-frame {
-      position: relative; width: 44px; height: 44px; padding: 2px; border-radius: 9px;
-      background: linear-gradient(135deg, var(--slate), var(--turquoise)); flex-shrink: 0;
+    .admin-user-table {
+      display: table;
+      width: 100%;
     }
-    .user-av-img { width: 100%; height: 100%; border-radius: 7px; object-fit: cover; border: 1.5px solid #fff; display: block; }
-    .user-online-dot { position: absolute; bottom: -2px; left: -2px; width: 10px; height: 10px; border-radius: 50%; background: #10b981; border: 1.5px solid #fff; }
 
-    .user-info-col { flex: 1; min-width: 0; }
-    .user-name-link { font-size: 13px; font-weight: 900; color: var(--text); text-decoration: none; }
-    .user-sub-line { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 2px; word-break: break-all; line-height: 1.5; }
-
-    .rank-pill {
-      display: inline-block; border-radius: 6px; padding: 1px 7px; margin: 1px 3px;
-      font-size: 9.5px; font-weight: 800; color: #fff;
+    .admin-user-avatar-cell {
+      display: table-cell;
+      width: 54px;
+      vertical-align: top;
+      text-align: center;
     }
-    .rank-manager { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); }
-    .rank-admin   { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
-    .rank-mod     { background: linear-gradient(135deg, #10b981, #047857); }
-    .rank-vip     { background: linear-gradient(135deg, #f59e0b, #d97706); }
-    .rank-member  { background: rgba(68, 127, 152, .16); color: var(--turquoise); }
-    body.dark .rank-member { color: #79ceff; }
-    .ban-badge { display: inline-block; background: #e11d48; color: #fff; border-radius: 6px; padding: 1px 6px; font-size: 9px; font-weight: 800; }
+
+    .admin-avatar-frame {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 48px;
+      padding: 2px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.22);
+    }
+
+    .admin-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+      display: block;
+      background: #ffffff;
+    }
+
+    .admin-online-dot {
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 11px;
+      height: 11px;
+      background: #10b981;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
+    }
+
+    .admin-user-info-cell {
+      display: table-cell;
+      vertical-align: top;
+      padding-right: 8px;
+      text-align: right;
+    }
+
+    .admin-user-name-link {
+      font-weight: 900;
+      font-size: 13.5px;
+      color: #0f172a;
+      text-decoration: none;
+      vertical-align: middle;
+    }
+
+    .admin-user-sub {
+      font-size: 10.5px;
+      color: #64748b;
+      margin-top: 3px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    /* أوسمة الرتب الملونة */
+    .rank-pill-custom {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin: 1px 3px;
+      font-size: 10px;
+      font-weight: 800;
+      vertical-align: middle;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .rank-manager { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); color: #ffffff; }
+    .rank-admin { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #ffffff; }
+    .rank-mod { background: linear-gradient(135deg, #10b981, #047857); color: #ffffff; }
+    .rank-vip { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; }
+    .rank-member { background: rgba(2, 132, 199, 0.12); color: #0284c7; border-color: rgba(2, 132, 199, 0.22); }
+
+    .ban-status-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 9.5px;
+      font-weight: 800;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
 
     /* ===== لوحة التحكم بالعضو ===== */
-    .ctrl-section { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(68, 127, 152, .25); }
-    .ctrl-row { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
-    .ctrl-lbl { font-size: 10.5px; font-weight: 800; color: var(--text); white-space: nowrap; }
-    .ctrl-input, .ctrl-select {
-      flex: 1; min-width: 0; padding: 6px 8px; border-radius: 8px;
-      border: 1px solid var(--border); background: rgba(255, 255, 255, .85);
-      color: #1c3542; font-size: 11px; font-weight: 800; outline: 0;
-    }
-    body.dark .ctrl-input, body.dark .ctrl-select { background: var(--bg); color: var(--text); }
-
-    .ctrl-btn {
-      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
-      font-size: 10.5px; font-weight: 800; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      white-space: nowrap; transition: transform .13s ease;
-    }
-    .ctrl-btn:active { transform: translateY(1px); }
-    .ctrl-primary { background: var(--btn-3d); color: #fff; }
-    .ctrl-royal   { background: var(--vip-grad); color: #fff; }
-    .ctrl-green   { background: linear-gradient(145deg, #34d399, #059669); color: #fff; }
-    .ctrl-amber   { background: linear-gradient(145deg, #fbbf24, #d97706); color: #fff; }
-    .ctrl-danger  { background: linear-gradient(145deg, #fb7185, #e11d48); color: #fff; }
-    .ctrl-soft    { background: var(--card); color: var(--text); }
-
-    /* ===== صندوق تفعيل الـ VIP الشهري والأوسمة ===== */
-    .vip-admin-box {
-      background: rgba(255, 251, 235, .65);
-      border: 1px solid rgba(245, 158, 11, .45);
-      border-radius: 9px;
-      padding: 8px;
-      margin: 6px 0;
-    }
-    body.dark .vip-admin-box { background: rgba(180, 83, 9, .14); border-color: rgba(245, 158, 11, .35); }
-    .vip-admin-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      font-size: 11px; font-weight: 900; color: #d97706; margin-bottom: 6px;
-    }
-    .vip-exp-tag { font-size: 9.5px; font-weight: 800; color: var(--muted); }
-    .medals-grid { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-    .medal-check {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: var(--glass); border: 1px solid var(--border);
-      border-radius: 6px; padding: 3px 6px; font-size: 10px; font-weight: 800; color: var(--text); cursor: pointer;
+    .member-controls-panel {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(2, 132, 199, 0.22);
     }
 
-    .actions-3grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
-    .content-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .content-info { flex: 1; min-width: 0; }
+    .promote-row-table {
+      display: table;
+      width: 100%;
+      margin-bottom: 6px;
+    }
+
+    .promote-label-cell {
+      display: table-cell;
+      width: 82px;
+      vertical-align: middle;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .promote-select-cell {
+      display: table-cell;
+      vertical-align: middle;
+      padding: 0 4px;
+    }
+
+    .promote-btn-cell {
+      display: table-cell;
+      width: 76px;
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    .rank-select {
+      display: block;
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.05);
+      outline: none;
+      text-align: right;
+    }
+
+    .member-actions-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    .member-action-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .admin-ctrl-btn {
+      display: block;
+      width: 100%;
+      padding: 7px 4px;
+      border-radius: 10px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.07);
+      transition: transform 0.15s ease;
+    }
+
+    .admin-ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .ctrl-promote {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    }
+
+    .ctrl-msg {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0284c7;
+      border-color: rgba(255, 255, 255, 0.95);
+    }
+
+    .ctrl-ban {
+      background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .ctrl-unban {
+      background: linear-gradient(145deg, #34d399 0%, #059669 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .ctrl-delete {
+      background: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* جداول تبويبات المنشورات والمواضيع والصور والدردشة */
+    .content-row-table {
+      display: table;
+      width: 100%;
+    }
+
+    .content-info-cell {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: right;
+      padding-left: 8px;
+    }
+
+    .content-del-cell {
+      display: table-cell;
+      width: 68px;
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    .photo-thumb-cell {
+      display: table-cell;
+      width: 54px;
+      vertical-align: middle;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
+
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
     <div id="adminPanelWrapper" class="hidden">
-      <section class="admin-hero">
-        <div class="admin-hero-title"><i class="fa-solid fa-shield-halved"></i> لوحة الإدارة والسيطرة الكاملة</div>
-        <div class="admin-hero-sub">تفعيل اشتراكات الـ VIP الشهرية، الأوسمة، الترقيات، النقاط، الحظر، وإدارة المحتوى</div>
-      </section>
-
-      <!-- الإحصائيات -->
-      <div class="admin-stats-grid">
-        <div class="admin-stat-card"><div class="admin-stat-icon"><i class="fa-solid fa-users"></i></div><div class="admin-stat-num" id="statUsers">0</div><div class="admin-stat-lbl">الأعضاء</div></div>
-        <div class="admin-stat-card"><div class="admin-stat-icon"><i class="fa-solid fa-newspaper"></i></div><div class="admin-stat-num" id="statPosts">0</div><div class="admin-stat-lbl">المنشورات</div></div>
-        <div class="admin-stat-card"><div class="admin-stat-icon"><i class="fa-solid fa-layer-group"></i></div><div class="admin-stat-num" id="statTopics">0</div><div class="admin-stat-lbl">المواضيع</div></div>
-        <div class="admin-stat-card"><div class="admin-stat-icon"><i class="fa-solid fa-images"></i></div><div class="admin-stat-num" id="statPhotos">0</div><div class="admin-stat-lbl">الصور</div></div>
-        <div class="admin-stat-card"><div class="admin-stat-icon"><i class="fa-solid fa-comments"></i></div><div class="admin-stat-num" id="statChat">0</div><div class="admin-stat-lbl">الدردشة</div></div>
-      </div>
-
-      <!-- الإعلان المثبت -->
-      <div class="glass-box">
-        <div class="section-heading"><i class="fa-solid fa-thumbtack"></i> إعلان إداري مثبت أعلى الموقع</div>
-        <input type="text" id="pinnedAnnouncementInput" class="glass-input" placeholder="اكتب نص الإعلان المثبت...">
-        <div style="display:flex;gap:6px;margin-top:6px;">
-          <button type="button" class="btn-3d" style="flex:1;margin:0;" onclick="savePinnedAnnouncement()"><i class="fa-solid fa-check"></i> تثبيت الإعلان</button>
-          <button type="button" class="btn-3d btn-danger" style="margin:0;" onclick="removePinnedAnnouncement()"><i class="fa-solid fa-eye-slash"></i> إخفاء</button>
+      <!-- ترويسة لوحة الإدارة -->
+      <div class="admin-hero-banner">
+        <div class="admin-hero-title">
+          <i class="fa-solid fa-shield-halved" style="margin-left: 6px;"></i> لوحة الإدارة والسيطرة الكاملة
+        </div>
+        <div class="admin-hero-sub">
+          إدارة المشتركين، الترقيات، الحظر، المحتوى، الدردشة، والتنبيهات العامة
         </div>
       </div>
 
-      <!-- التنبيه العام -->
+      <!-- إحصائيات الموقع -->
       <div class="glass-box">
-        <div class="section-heading"><i class="fa-solid fa-bullhorn"></i> إرسال تنبيه إداري لجميع الأعضاء</div>
-        <div class="ctrl-row" style="margin:0;">
-          <input type="text" id="broadcastText" class="glass-input" style="margin:0;" placeholder="اكتب الإشعار العام ليصل للجميع...">
-          <button type="button" id="broadcastSendBtn" class="btn-3d" style="margin:0;white-space:nowrap;" onclick="sendBroadcastNotification()"><i class="fa-solid fa-paper-plane"></i> إرسال</button>
+        <div class="admin-stats-table">
+          <div class="admin-stat-cell">
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon"><i class="fa-solid fa-users"></i></div>
+              <div class="admin-stat-num" id="statUsers">0</div>
+              <div class="admin-stat-lbl">الأعضاء</div>
+            </div>
+          </div>
+          <div class="admin-stat-cell">
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon"><i class="fa-solid fa-newspaper"></i></div>
+              <div class="admin-stat-num" id="statPosts">0</div>
+              <div class="admin-stat-lbl">المنشورات</div>
+            </div>
+          </div>
+          <div class="admin-stat-cell">
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon"><i class="fa-solid fa-comments"></i></div>
+              <div class="admin-stat-num" id="statTopics">0</div>
+              <div class="admin-stat-lbl">المواضيع</div>
+            </div>
+          </div>
+          <div class="admin-stat-cell">
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon"><i class="fa-solid fa-images"></i></div>
+              <div class="admin-stat-num" id="statPhotos">0</div>
+              <div class="admin-stat-lbl">الصور</div>
+            </div>
+          </div>
+          <div class="admin-stat-cell">
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon"><i class="fa-solid fa-comment-dots"></i></div>
+              <div class="admin-stat-num" id="statChat">0</div>
+              <div class="admin-stat-lbl">الدردشة</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- التبويبات والمحتوى -->
+      <!-- إعلان إداري مثبت أعلى الموقع -->
+      <div class="glass-box clearfix">
+        <div class="section-heading" style="display: block;">
+          <i class="fa-solid fa-thumbtack"></i> إعلان إداري مثبت أعلى صفحات الموقع
+        </div>
+        <input type="text" id="pinnedAnnouncementInput" class="glass-input" placeholder="اكتب نص الإعلان المثبت (مثال: أهلاً بكم في صدفة حلوة 🌹)...">
+        <div class="clearfix" style="margin-top: 4px;">
+          <button type="button" class="btn-3d" style="float: right; margin: 2px 0;" onclick="savePinnedAnnouncement()">
+            <i class="fa-solid fa-check"></i> تثبيت الإعلان
+          </button>
+          <button type="button" class="btn-3d btn-danger" style="float: left; margin: 2px 0;" onclick="removePinnedAnnouncement()">
+            <i class="fa-solid fa-eye-slash"></i> إخفاء الإعلان
+          </button>
+        </div>
+      </div>
+
+      <!-- إرسال إشعار إداري عام -->
+      <div class="glass-box clearfix">
+        <div class="section-heading" style="display: block;">
+          <i class="fa-solid fa-bullhorn"></i> إرسال تنبيه إداري لجميع الأعضاء
+        </div>
+        <input type="text" id="broadcastText" class="glass-input" placeholder="اكتب نص الإشعار العام ليصل لجرس إشعارات الجميع...">
+        <div style="text-align: left;">
+          <button type="button" id="broadcastSendBtn" class="btn-3d" style="margin: 2px 0;" onclick="sendBroadcastNotification()">
+            <i class="fa-solid fa-paper-plane"></i> إرسال للجميع
+          </button>
+        </div>
+      </div>
+
+      <!-- تبويبات التحكم الكامل -->
       <div class="glass-box">
-        <div class="admin-tabs-grid">
-          <button type="button" class="admin-tab-btn active" id="tabBtnUsers" onclick="switchAdminTab('users')"><i class="fa-solid fa-users"></i> الأعضاء</button>
-          <button type="button" class="admin-tab-btn" id="tabBtnPosts" onclick="switchAdminTab('posts')"><i class="fa-solid fa-newspaper"></i> المنشورات</button>
-          <button type="button" class="admin-tab-btn" id="tabBtnTopics" onclick="switchAdminTab('topics')"><i class="fa-solid fa-layer-group"></i> المنتدى</button>
-          <button type="button" class="admin-tab-btn" id="tabBtnPhotos" onclick="switchAdminTab('photos')"><i class="fa-solid fa-images"></i> الصور</button>
-          <button type="button" class="admin-tab-btn" id="tabBtnChat" onclick="switchAdminTab('chat')"><i class="fa-solid fa-comments"></i> الدردشة</button>
-          <button type="button" class="admin-tab-btn reports-tab" id="tabBtnReports" onclick="switchAdminTab('reports')"><i class="fa-solid fa-flag"></i> البلاغات (<span id="statReportsBadge">0</span>)</button>
+        <div class="admin-tabs-table">
+          <div class="admin-tab-cell">
+            <button type="button" class="admin-tab-btn active" id="tabBtnUsers" onclick="switchAdminTab('users')">
+              <i class="fa-solid fa-users"></i> الأعضاء
+            </button>
+          </div>
+          <div class="admin-tab-cell">
+            <button type="button" class="admin-tab-btn" id="tabBtnPosts" onclick="switchAdminTab('posts')">
+              <i class="fa-solid fa-newspaper"></i> المنشورات
+            </button>
+          </div>
+          <div class="admin-tab-cell">
+            <button type="button" class="admin-tab-btn" id="tabBtnTopics" onclick="switchAdminTab('topics')">
+              <i class="fa-solid fa-comments"></i> المنتدى
+            </button>
+          </div>
+          <div class="admin-tab-cell">
+            <button type="button" class="admin-tab-btn" id="tabBtnPhotos" onclick="switchAdminTab('photos')">
+              <i class="fa-solid fa-images"></i> الصور
+            </button>
+          </div>
+          <div class="admin-tab-cell">
+            <button type="button" class="admin-tab-btn" id="tabBtnChat" onclick="switchAdminTab('chat')">
+              <i class="fa-solid fa-comment-dots"></i> الدردشة
+            </button>
+          </div>
+          <div class="admin-tab-cell">
+            <button type="button" class="admin-tab-btn" id="tabBtnReports" onclick="switchAdminTab('reports')" style="color:#e11d48;">
+              <i class="fa-solid fa-flag"></i> البلاغات (<span id="statReportsBadge">0</span>)
+            </button>
+          </div>
         </div>
 
         <!-- تبويب الأعضاء -->
         <div id="adminTabUsers">
-          <div class="filter-box">
-            <input type="text" id="memberSearchInput" class="glass-input" style="margin:0;" placeholder="ابحث بالاسم أو البريد أو الرتبة..." oninput="renderUsersList()">
-            <div class="filter-chips">
+          <div class="admin-filter-box">
+            <input type="text" id="memberSearchInput" class="glass-input" style="margin: 0; padding: 7px 10px; font-size: 12px;" placeholder="ابحث عن مشترك بالاسم أو البريد أو الرتبة..." oninput="renderUsersList()">
+            <div class="admin-filter-pills">
               <span class="filter-chip active" id="chipAll" onclick="setMemberFilter('all')">الكل (<span id="countAllUsers">0</span>)</span>
-              <span class="filter-chip" id="chipStaff" onclick="setMemberFilter('staff')">الإدارة</span>
-              <span class="filter-chip" id="chipVip" onclick="setMemberFilter('vip')">VIP والملكي</span>
+              <span class="filter-chip" id="chipStaff" onclick="setMemberFilter('staff')">الإدارة والمشرفين</span>
+              <span class="filter-chip" id="chipVip" onclick="setMemberFilter('vip')">الأعضاء المميزين</span>
               <span class="filter-chip" id="chipBanned" onclick="setMemberFilter('banned')">المحظورين (<span id="countBannedUsers">0</span>)</span>
             </div>
           </div>
+
           <div id="adminUsersList"></div>
         </div>
 
-        <div id="adminTabPosts" class="hidden"><div id="adminPostsList"></div></div>
-        <div id="adminTabTopics" class="hidden"><div id="adminTopicsList"></div></div>
-        <div id="adminTabPhotos" class="hidden"><div id="adminPhotosList"></div></div>
+        <!-- تبويب المنشورات -->
+        <div id="adminTabPosts" class="hidden">
+          <div id="adminPostsList"></div>
+        </div>
+
+        <!-- تبويب المنتدى -->
+        <div id="adminTabTopics" class="hidden">
+          <div id="adminTopicsList"></div>
+        </div>
+
+        <!-- تبويب الصور -->
+        <div id="adminTabPhotos" class="hidden">
+          <div id="adminPhotosList"></div>
+        </div>
+
+        <!-- تبويب الدردشة العامة -->
         <div id="adminTabChat" class="hidden">
-          <button type="button" class="btn-3d btn-danger btn-full" onclick="adminClearAllChat()"><i class="fa-solid fa-broom"></i> تنظيف جميع رسائل الدردشة العامة</button>
+          <div class="clearfix" style="margin-bottom: 8px;">
+            <button type="button" class="admin-ctrl-btn ctrl-delete" style="padding: 9px;" onclick="adminClearAllChat()">
+              <i class="fa-solid fa-broom"></i> تنظيف جميع رسائل الدردشة العامة
+            </button>
+          </div>
           <div id="adminChatList"></div>
         </div>
+
+        <!-- تبويب البلاغات الواردة -->
         <div id="adminTabReports" class="hidden">
-          <button type="button" class="btn-3d btn-danger btn-full" onclick="adminClearAllReports()"><i class="fa-solid fa-broom"></i> مسح جميع البلاغات</button>
+          <div class="clearfix" style="margin-bottom: 8px;">
+            <button type="button" class="admin-ctrl-btn ctrl-delete" style="padding: 9px;" onclick="adminClearAllReports()">
+              <i class="fa-solid fa-broom"></i> مسح جميع البلاغات
+            </button>
+          </div>
           <div id="adminReportsList"></div>
         </div>
       </div>
@@ -274,27 +590,28 @@
     import SodfaLayout from "./layout.js";
     const { ref, push, set, update, remove, onValue } = SodfaLayout.dbRefs;
 
-    const AVAILABLE_RANKS = ["المدير", "أداري", "مشرف", "أدارية", "مشرفة", "عضو جديد", "عضو مميز"];
-    const VIP_TIER_OPTIONS = [
-      { key: "none",    label: "بدون باقة (إلغاء)" },
-      { key: "bronze",  label: "🥉 برونزي" },
-      { key: "silver",  label: "🥈 فضي" },
-      { key: "gold",    label: "🥇 ذهبي" },
-      { key: "diamond", label: "💎 ماسي" },
-      { key: "royal",   label: "👑 ملكي VIP" }
-    ];
-    const DURATION_OPTIONS = [
-      { days: 30,  label: "شهر (30 يوم)" },
-      { days: 90,  label: "3 أشهر (90 يوم)" },
-      { days: 365, label: "سنة كاملة" },
-      { days: 0,   label: "دائم ♾️" }
+    const AVAILABLE_RANKS = [
+      "المدير",
+      "أداري",
+      "مشرف",
+      "أدارية",
+      "مشرفة",
+      "عضو جديد",
+      "عضو مميز"
     ];
 
     let cachedUsers = [];
     let onlineUids = new Set();
     let currentMemberFilter = "all";
-    const escapeHtmlSafe = (s) => SodfaLayout.escapeHtmlSafe(s);
-    const showToast = (m) => SodfaLayout.showToast(m);
+
+    function escapeHtmlSafe(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     SodfaLayout.init({
       pageType: "app",
@@ -309,6 +626,10 @@
         loadAllAdminControls();
       }
     });
+
+    function showToast(msg) {
+      SodfaLayout.showToast(msg);
+    }
 
     function getRankBadgeClass(rank) {
       if (rank === "المدير" || rank === "مدير الموقع") return "rank-manager";
@@ -326,281 +647,551 @@
       });
     };
 
-    window.setMemberFilter = (key) => {
-      currentMemberFilter = key;
-      ["All", "Staff", "Vip", "Banned"].forEach((k) => document.getElementById("chip" + k).classList.toggle("active", key === k.toLowerCase()));
+    window.setMemberFilter = (filterKey) => {
+      currentMemberFilter = filterKey;
+      document.getElementById("chipAll").classList.toggle("active", filterKey === "all");
+      document.getElementById("chipStaff").classList.toggle("active", filterKey === "staff");
+      document.getElementById("chipVip").classList.toggle("active", filterKey === "vip");
+      document.getElementById("chipBanned").classList.toggle("active", filterKey === "banned");
       renderUsersList();
     };
 
     window.renderUsersList = () => {
       const container = document.getElementById("adminUsersList");
       if (!container) return;
+
       const query = (document.getElementById("memberSearchInput").value || "").trim().toLowerCase();
 
       const filtered = cachedUsers.filter((u) => {
         const rank = u.uid === SodfaLayout.ADMIN_UID ? (u.rank || "المدير") : (u.rank || "عضو جديد");
         const isBanned = !!u.banned;
-        const vipInfo = SodfaLayout.getUserVip(u);
-        if (currentMemberFilter === "staff" && !["المدير", "مدير الموقع", "أداري", "أدارية", "مشرف", "مشرفة"].includes(rank)) return false;
-        if (currentMemberFilter === "vip" && !vipInfo && rank !== "عضو مميز") return false;
-        if (currentMemberFilter === "banned" && !isBanned) return false;
-        if (query) {
-          return (u.name || "").toLowerCase().includes(query) || (u.email || "").toLowerCase().includes(query) || rank.toLowerCase().includes(query) || (vipInfo && (vipInfo.tier || "").includes(query));
+
+        if (currentMemberFilter === "staff") {
+          const staffRanks = ["المدير", "مدير الموقع", "أداري", "أدارية", "مشرف", "مشرفة"];
+          if (!staffRanks.includes(rank)) return false;
+        } else if (currentMemberFilter === "vip") {
+          if (rank !== "عضو مميز") return false;
+        } else if (currentMemberFilter === "banned") {
+          if (!isBanned) return false;
         }
+
+        if (query) {
+          const nameMatch = (u.name || "").toLowerCase().includes(query);
+          const emailMatch = (u.email || "").toLowerCase().includes(query);
+          const rankMatch = rank.toLowerCase().includes(query);
+          return nameMatch || emailMatch || rankMatch;
+        }
+
         return true;
       });
 
-      if (!filtered.length) { container.innerHTML = `<div class="status-banner">لا يوجد مشتركين مطابقين للبحث</div>`; return; }
+      if (!filtered.length) {
+        container.innerHTML = `<div class="status-banner">لا يوجد مشتركين مطابقين لعملية البحث</div>`;
+        return;
+      }
 
-      container.innerHTML = filtered.map((u) => {
+      let html = "";
+      for (let i = 0; i < filtered.length; i++) {
+        const u = filtered[i];
         const isMainAdmin = u.uid === SodfaLayout.ADMIN_UID;
         const isBanned = !!u.banned;
         const isOnline = onlineUids.has(u.uid);
         const currentRank = isMainAdmin ? (u.rank || "المدير") : (u.rank || "عضو جديد");
-        const safeName = escapeHtmlSafe(u.name || "مشترك");
+        const badgeClass = getRankBadgeClass(currentRank);
+        const safeNameDisplay = escapeHtmlSafe(u.name || "مشترك");
         const safeNameAttr = (u.name || "مشترك").replace(/'/g, "\\'");
-        const vipObj = SodfaLayout.getUserVip(u);
-        const activeTierKey = vipObj ? vipObj.tier : "none";
-        const activeMedals = (vipObj && Array.isArray(vipObj.medals)) ? vipObj.medals : [];
-        const vipExpText = vipObj ? (vipObj.expiresAt && Number(vipObj.expiresAt) > 0 ? "ينتهي: " + SodfaLayout.formatTime(vipObj.expiresAt) : "دائم ♾️") : "غير مفعّل";
 
-        const rankOpts = AVAILABLE_RANKS.map((r) => `<option value="${r}" ${(currentRank === r || (r === "المدير" && currentRank === "مدير الموقع")) ? "selected" : ""}>${r}</option>`).join("");
-        const tierOpts = VIP_TIER_OPTIONS.map((o) => `<option value="${o.key}" ${activeTierKey === o.key ? "selected" : ""}>${o.label}</option>`).join("");
-        const durOpts = DURATION_OPTIONS.map((d) => `<option value="${d.days}">${d.label}</option>`).join("");
-        const medalsHtml = Object.keys(SodfaLayout.VIP_MEDALS).map((mKey) => {
-          const m = SodfaLayout.VIP_MEDALS[mKey];
-          return `<label class="medal-check"><input type="checkbox" id="medal_${u.uid}_${mKey}" value="${mKey}" ${activeMedals.includes(mKey) ? "checked" : ""}>${m.icon} ${m.label}</label>`;
-        }).join("");
-
-        return `
-          <div class="admin-item-card ${isBanned ? "banned-card" : ""}">
-            <div class="user-top-row">
-              <a href="profile.html?uid=${u.uid}" class="user-av-frame ${SodfaLayout.getVipFrameClass(u)}">
-                ${SodfaLayout.renderVipCrown(u)}
-                <img src="${u.avatar || "male.jpg"}" alt="avatar" class="user-av-img">
-                ${isOnline ? `<span class="user-online-dot"></span>` : ""}
-              </a>
-              <div class="user-info-col">
-                <div>
-                  <a href="profile.html?uid=${u.uid}" class="user-name-link" style="${SodfaLayout.getCustomNameStyle(u)}">${safeName} ${SodfaLayout.renderVipBadge(u)} ${SodfaLayout.renderOrangeBadge(u.points)}</a>
-                  <span class="rank-pill ${getRankBadgeClass(currentRank)}">${escapeHtmlSafe(currentRank)}</span>
-                  ${isBanned ? `<span class="ban-badge">محظور</span>` : ""}
-                </div>
-                <div class="user-sub-line">
-                  ${escapeHtmlSafe(u.email || "بدون بريد")} • <strong>Lv.${SodfaLayout.getLevelInfo(u.points).level}</strong> • <strong style="color:#d97706;">${Number(u.points) || 0} نقطة</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="ctrl-section">
-              <div class="ctrl-row">
-                <span class="ctrl-lbl"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> النقاط:</span>
-                <input type="number" min="0" id="pointsInput_${u.uid}" class="ctrl-input" value="${Number(u.points) || 0}">
-                <button type="button" class="ctrl-btn ctrl-green" onclick="adminUpdatePoints('${u.uid}', '${safeNameAttr}')"><i class="fa-solid fa-floppy-disk"></i> حفظ</button>
-              </div>
-
-              <!-- تفعيل الـ VIP الشهري والأوسمة -->
-              <div class="vip-admin-box">
-                <div class="vip-admin-head">
-                  <span><i class="fa-solid fa-crown"></i> تفعيل VIP الشهري والأوسمة</span>
-                  <span class="vip-exp-tag">${vipExpText}</span>
-                </div>
-                <div class="ctrl-row" style="margin-bottom:4px;">
-                  <select id="vipTierSelect_${u.uid}" class="ctrl-select">${tierOpts}</select>
-                  <select id="vipDurSelect_${u.uid}" class="ctrl-select" style="max-width:110px;">${durOpts}</select>
-                  <button type="button" class="ctrl-btn ctrl-royal" onclick="adminApplyVipPackage('${u.uid}', '${safeNameAttr}')"><i class="fa-solid fa-check"></i> تفعيل</button>
-                </div>
-                <div class="medals-grid">${medalsHtml}</div>
-              </div>
-
-              ${!isMainAdmin ? `
-                <div class="ctrl-row" style="margin-top:6px;">
-                  <span class="ctrl-lbl">الرتبة:</span>
-                  <select id="rankSelect_${u.uid}" class="ctrl-select">${rankOpts}</select>
-                  <button type="button" class="ctrl-btn ctrl-primary" onclick="adminPromoteUser('${u.uid}', '${safeNameAttr}')">ترقية</button>
-                </div>
-                <div class="actions-3grid">
-                  <a href="messages.html?uid=${u.uid}" class="ctrl-btn ctrl-soft"><i class="fa-solid fa-envelope"></i> مراسلة</a>
-                  <button type="button" class="ctrl-btn ${isBanned ? "ctrl-green" : "ctrl-amber"}" onclick="adminToggleBan('${u.uid}', '${safeNameAttr}', ${!isBanned})"><i class="fa-solid ${isBanned ? "fa-unlock" : "fa-ban"}"></i> ${isBanned ? "فك الحظر" : "حظر"}</button>
-                  <button type="button" class="ctrl-btn ctrl-danger" onclick="adminDeleteUser('${u.uid}', '${safeNameAttr}')"><i class="fa-solid fa-trash"></i> حذف</button>
-                </div>
-              ` : `<div style="font-size:10.5px;color:var(--turquoise);font-weight:800;margin-top:4px;"><i class="fa-solid fa-shield-halved"></i> حساب المدير العام الرئيسي (محمي)</div>`}
-            </div>
-          </div>`;
-      }).join("");
-    };
-
-    window.adminApplyVipPackage = async (uid, name) => {
-      const tierKey = document.getElementById(`vipTierSelect_${uid}`).value;
-      const days = Number(document.getElementById(`vipDurSelect_${uid}`).value) || 0;
-      const selectedMedals = Object.keys(SodfaLayout.VIP_MEDALS).filter((mKey) => {
-        const cb = document.getElementById(`medal_${uid}_${mKey}`);
-        return cb && cb.checked;
-      });
-      const targetUser = cachedUsers.find((i) => i.uid === uid) || {};
-      const prevVip = (targetUser.vip && typeof targetUser.vip === "object") ? targetUser.vip : {};
-
-      try {
-        if (tierKey === "none") {
-          await update(ref(SodfaLayout.db, "users/" + uid), {
-            vip: { active: false, tier: "", expiresAt: 0, medals: selectedMedals, customNameColor: prevVip.customNameColor || "", customBubbleColor: prevVip.customBubbleColor || "", profileTheme: prevVip.profileTheme || "", royalTitle: prevVip.royalTitle || "" }
-          });
-          await SodfaLayout.sendNotification(uid, "system", "تم تحديث إعدادات أوسمتك وباقتك من قبل الإدارة", "profile.html");
-          showToast(`تم إلغاء الباقة وتحديث (${name}) ✓`);
-          return;
+        let rankOptionsHtml = "";
+        for (let r = 0; r < AVAILABLE_RANKS.length; r++) {
+          const rName = AVAILABLE_RANKS[r];
+          const isSelected = (currentRank === rName || (rName === "المدير" && currentRank === "مدير الموقع")) ? "selected" : "";
+          rankOptionsHtml += `<option value="${rName}" ${isSelected}>${rName}</option>`;
         }
-        const tierInfo = SodfaLayout.VIP_TIERS[tierKey];
-        if (!tierInfo) return;
-        const expiresAt = days > 0 ? (Date.now() + days * 86400000) : 0;
-        await update(ref(SodfaLayout.db, "users/" + uid), {
-          vip: {
-            active: true, tier: tierKey, expiresAt, medals: selectedMedals,
-            customNameColor: prevVip.customNameColor || "", customBubbleColor: prevVip.customBubbleColor || "",
-            profileTheme: prevVip.profileTheme || (tierKey === "royal" ? "royal-gold" : ""),
-            royalTitle: prevVip.royalTitle || (tierKey === "royal" ? "صاحب السمو الملكي" : "")
-          }
-        });
-        await SodfaLayout.sendNotification(uid, "system", `مبارك! تم تفعيل (${tierInfo.fullName}) ${tierInfo.icon} لحسابك بنجاح`, "profile.html");
-        showToast(`تم تفعيل (${tierInfo.fullName}) للعضو (${name}) ✓`);
-      } catch (e) { showToast("تعذر التفعيل: " + e.message); }
+
+        html += `
+          <div class="admin-item-card ${isBanned ? "banned-card" : ""}">
+            <div class="admin-user-table">
+              <div class="admin-user-avatar-cell">
+                <a href="profile.html?uid=${u.uid}" class="admin-avatar-frame">
+                  <img src="${u.avatar || "male.jpg"}" alt="avatar" class="admin-avatar-img">
+                  ${isOnline ? `<span class="admin-online-dot" title="متصل الآن"></span>` : ""}
+                </a>
+              </div>
+
+              <div class="admin-user-info-cell">
+                <div>
+                  <a href="profile.html?uid=${u.uid}" class="admin-user-name-link" style="${SodfaLayout.getNameColorStyle(u.points)}">${safeNameDisplay} ${SodfaLayout.renderOrangeBadge(u.points)}</a>
+                  <span class="rank-pill-custom ${badgeClass}">
+                    <i class="fa-solid fa-crown" style="font-size:8.5px; margin-left:2px;"></i> ${escapeHtmlSafe(currentRank)}
+                  </span>
+                  ${isBanned ? `<span class="ban-status-badge"><i class="fa-solid fa-ban"></i> محظور</span>` : ""}
+                </div>
+                <div class="admin-user-sub">
+                  <i class="fa-regular fa-envelope" style="margin-left:3px;"></i> ${escapeHtmlSafe(u.email || "بدون بريد")}
+                  &nbsp;•&nbsp;
+                  <strong style="color:#ea580c;"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> ${Number(u.points) || 0} نقطة</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="member-controls-panel">
+              <div class="promote-row-table">
+                <div class="promote-label-cell">
+                  <i class="fa-solid fa-star" style="color:#f59e0b; margin-left:3px;"></i> النقاط:
+                </div>
+                <div class="promote-select-cell">
+                  <input type="number" min="0" id="pointsInput_${u.uid}" class="rank-select" value="${Number(u.points) || 0}" placeholder="عدد النقاط">
+                </div>
+                <div class="promote-btn-cell">
+                  <button type="button" class="admin-ctrl-btn ctrl-unban" onclick="adminUpdatePoints('${u.uid}', '${safeNameAttr}')">
+                    <i class="fa-solid fa-floppy-disk"></i> حفظ
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            ${!isMainAdmin ? `
+              <div class="member-controls-panel" style="margin-top:4px; padding-top:6px;">
+                <div class="promote-row-table">
+                  <div class="promote-label-cell">
+                    <i class="fa-solid fa-award" style="color:#0284c7; margin-left:3px;"></i> ترقية الرتبة:
+                  </div>
+                  <div class="promote-select-cell">
+                    <select id="rankSelect_${u.uid}" class="rank-select">
+                      ${rankOptionsHtml}
+                    </select>
+                  </div>
+                  <div class="promote-btn-cell">
+                    <button type="button" class="admin-ctrl-btn ctrl-promote" onclick="adminPromoteUser('${u.uid}', '${safeNameAttr}')">
+                      <i class="fa-solid fa-check"></i> ترقية
+                    </button>
+                  </div>
+                </div>
+
+                <div class="member-actions-table">
+                  <div class="member-action-cell">
+                    <a href="messages.html?uid=${u.uid}" class="admin-ctrl-btn ctrl-msg">
+                      <i class="fa-solid fa-envelope"></i> مراسلة
+                    </a>
+                  </div>
+                  <div class="member-action-cell">
+                    <button type="button" class="admin-ctrl-btn ${isBanned ? "ctrl-unban" : "ctrl-ban"}" onclick="adminToggleBan('${u.uid}', '${safeNameAttr}', ${!isBanned})">
+                      <i class="fa-solid ${isBanned ? "fa-unlock" : "fa-ban"}"></i> ${isBanned ? "فك الحظر" : "حظر"}
+                    </button>
+                  </div>
+                  <div class="member-action-cell">
+                    <button type="button" class="admin-ctrl-btn ctrl-delete" onclick="adminDeleteUser('${u.uid}', '${safeNameAttr}')">
+                      <i class="fa-solid fa-trash"></i> حذف
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div style="margin-top:6px; padding-top:6px; border-top:1px dashed rgba(2,132,199,0.22); font-size:11px; color:#0284c7; font-weight:800;">
+                <i class="fa-solid fa-shield-halved" style="margin-left:4px;"></i> حساب المدير العام الرئيسي (محمي بالكامل)
+              </div>
+            `}
+          </div>
+        `;
+      }
+      container.innerHTML = html;
     };
 
     function loadAllAdminControls() {
-      onValue(ref(SodfaLayout.db, "siteSettings/announcement"), (s) => {
-        const inp = document.getElementById("pinnedAnnouncementInput");
-        if (inp && s.exists() && s.val().text) inp.value = s.val().text;
+      onValue(ref(SodfaLayout.db, "siteSettings/announcement"), (snap) => {
+        const input = document.getElementById("pinnedAnnouncementInput");
+        if (input && snap.exists() && snap.val().text) {
+          input.value = snap.val().text;
+        }
       });
-      onValue(ref(SodfaLayout.db, "online"), (s) => {
+
+      onValue(ref(SodfaLayout.db, "online"), (snap) => {
         onlineUids = new Set();
-        if (s.exists()) s.forEach((c) => { if (c.key) onlineUids.add(c.key); });
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            if (child.key) onlineUids.add(child.key);
+          });
+        }
         renderUsersList();
       });
-      onValue(ref(SodfaLayout.db, "users"), (s) => {
-        cachedUsers = []; let banned = 0;
-        if (s.exists()) s.forEach((c) => { const v = c.val(); if (v && typeof v === "object") { cachedUsers.push({ uid: c.key, ...v }); if (v.banned) banned++; } });
-        cachedUsers.sort((a, b) => a.uid === SodfaLayout.ADMIN_UID ? -1 : (b.uid === SodfaLayout.ADMIN_UID ? 1 : (b.createdAt || 0) - (a.createdAt || 0)));
+
+      onValue(ref(SodfaLayout.db, "users"), (snap) => {
+        cachedUsers = [];
+        let bannedCount = 0;
+
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && typeof val === "object") {
+              const userObj = { uid: child.key, ...val };
+              cachedUsers.push(userObj);
+              if (userObj.banned) bannedCount++;
+            }
+          });
+        }
+
+        cachedUsers.sort((a, b) => {
+          if (a.uid === SodfaLayout.ADMIN_UID) return -1;
+          if (b.uid === SodfaLayout.ADMIN_UID) return 1;
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
         document.getElementById("statUsers").innerText = cachedUsers.length;
         document.getElementById("countAllUsers").innerText = cachedUsers.length;
-        document.getElementById("countBannedUsers").innerText = banned;
+        document.getElementById("countBannedUsers").innerText = bannedCount;
+
         renderUsersList();
       });
-      onValue(ref(SodfaLayout.db, "posts"), (s) => {
-        const list = []; if (s.exists()) s.forEach((c) => { if (c.val()) list.push({ id: c.key, ...c.val() }); });
+
+      onValue(ref(SodfaLayout.db, "posts"), (snap) => {
+        const list = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && typeof val === "object") list.push({ id: child.key, ...val });
+          });
+        }
         list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         document.getElementById("statPosts").innerText = list.length;
-        document.getElementById("adminPostsList").innerHTML = list.map((p) => `
-          <div class="admin-item-card"><div class="content-row"><div class="content-info">
-            <strong style="font-size:12px;color:var(--turquoise);">${escapeHtmlSafe(p.authorName || "مشترك")}</strong>
-            <span style="font-size:9.5px;color:var(--muted);">(${SodfaLayout.formatTime(p.timestamp)})</span>
-            <div style="font-size:11.5px;margin-top:3px;">${escapeHtmlSafe((p.text || "منشور مصور").substring(0, 80))}</div>
-          </div><button type="button" class="ctrl-btn ctrl-danger" onclick="adminDeletePost('${p.id}')"><i class="fa-solid fa-trash"></i></button></div></div>`).join("") || `<div class="status-banner">لا توجد منشورات</div>`;
+
+        let html = "";
+        for (let i = 0; i < list.length; i++) {
+          const p = list[i];
+          html += `
+            <div class="admin-item-card">
+              <div class="content-row-table">
+                <div class="content-info-cell">
+                  <strong style="font-size:12.5px; color:#0284c7;">${escapeHtmlSafe(p.authorName || "مشترك")}</strong>
+                  <span style="font-size:10px; color:#64748b;"> (${SodfaLayout.formatTime(p.timestamp)})</span>
+                  <div style="font-size:12px; color:#0f172a; margin-top:4px; line-height:1.5;">${escapeHtmlSafe((p.text || "منشور مصور").substring(0, 80))}</div>
+                </div>
+                <div class="content-del-cell">
+                  <button type="button" class="admin-ctrl-btn ctrl-delete" onclick="adminDeletePost('${p.id}')">
+                    <i class="fa-solid fa-trash"></i> حذف
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        document.getElementById("adminPostsList").innerHTML = html || `<div class="status-banner">لا توجد منشورات</div>`;
       });
-      onValue(ref(SodfaLayout.db, "topics"), (s) => {
-        const list = []; if (s.exists()) s.forEach((c) => { if (c.val()) list.push({ id: c.key, ...c.val() }); });
+
+      onValue(ref(SodfaLayout.db, "topics"), (snap) => {
+        const list = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && typeof val === "object") list.push({ id: child.key, ...val });
+          });
+        }
         list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         document.getElementById("statTopics").innerText = list.length;
-        document.getElementById("adminTopicsList").innerHTML = list.map((t) => `
-          <div class="admin-item-card"><div class="content-row"><div class="content-info">
-            <a href="topic.html?id=${t.id}" style="font-weight:800;font-size:12px;color:var(--turquoise);text-decoration:none;">${escapeHtmlSafe(t.title || "موضوع")}</a>
-            <div style="font-size:10px;color:var(--muted);margin-top:2px;">الكاتب: ${escapeHtmlSafe(t.authorName || "مشترك")}</div>
-          </div><button type="button" class="ctrl-btn ctrl-danger" onclick="adminDeleteTopic('${t.id}')"><i class="fa-solid fa-trash"></i></button></div></div>`).join("") || `<div class="status-banner">لا توجد مواضيع</div>`;
+
+        let html = "";
+        for (let i = 0; i < list.length; i++) {
+          const t = list[i];
+          html += `
+            <div class="admin-item-card">
+              <div class="content-row-table">
+                <div class="content-info-cell">
+                  <a href="topic.html?id=${t.id}" style="font-weight:800; font-size:12.5px; color:#0284c7; text-decoration:none;">${escapeHtmlSafe(t.title || "موضوع")}</a>
+                  <div style="font-size:10.5px; color:#64748b; margin-top:3px;">الكاتب: ${escapeHtmlSafe(t.authorName || "مشترك")}</div>
+                </div>
+                <div class="content-del-cell">
+                  <button type="button" class="admin-ctrl-btn ctrl-delete" onclick="adminDeleteTopic('${t.id}')">
+                    <i class="fa-solid fa-trash"></i> حذف
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        document.getElementById("adminTopicsList").innerHTML = html || `<div class="status-banner">لا توجد مواضيع</div>`;
       });
-      onValue(ref(SodfaLayout.db, "gallery"), (s) => {
-        const list = []; if (s.exists()) s.forEach((c) => { if (c.val()) list.push({ id: c.key, ...c.val() }); });
+
+      onValue(ref(SodfaLayout.db, "gallery"), (snap) => {
+        const list = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && typeof val === "object") list.push({ id: child.key, ...val });
+          });
+        }
         list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         document.getElementById("statPhotos").innerText = list.length;
-        document.getElementById("adminPhotosList").innerHTML = list.map((g) => `
-          <div class="admin-item-card"><div class="content-row">
-            <img src="${g.imageUrl}" style="width:42px;height:42px;border-radius:7px;object-fit:cover;border:1.5px solid #fff;">
-            <div class="content-info"><strong style="font-size:11.5px;">${escapeHtmlSafe(g.title || "صورة")}</strong><div style="font-size:10px;color:var(--muted);">${escapeHtmlSafe(g.authorName || "مشترك")}</div></div>
-            <button type="button" class="ctrl-btn ctrl-danger" onclick="adminDeletePhoto('${g.id}')"><i class="fa-solid fa-trash"></i></button>
-          </div></div>`).join("") || `<div class="status-banner">لا توجد صور</div>`;
+
+        let html = "";
+        for (let i = 0; i < list.length; i++) {
+          const g = list[i];
+          html += `
+            <div class="admin-item-card">
+              <div class="content-row-table">
+                <div class="photo-thumb-cell">
+                  <img src="${g.imageUrl}" alt="صورة" style="width:46px; height:46px; border-radius:10px; object-fit:cover; border:2px solid #ffffff; box-shadow:0 4px 10px rgba(15,23,42,0.1); display:block;">
+                </div>
+                <div class="content-info-cell" style="padding-right:8px;">
+                  <strong style="font-size:12px; color:#0f172a;">${escapeHtmlSafe(g.title || "صورة")}</strong>
+                  <div style="font-size:10.5px; color:#64748b; margin-top:2px;">بواسطة: ${escapeHtmlSafe(g.authorName || "مشترك")}</div>
+                </div>
+                <div class="content-del-cell">
+                  <button type="button" class="admin-ctrl-btn ctrl-delete" onclick="adminDeletePhoto('${g.id}')">
+                    <i class="fa-solid fa-trash"></i> حذف
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        document.getElementById("adminPhotosList").innerHTML = html || `<div class="status-banner">لا توجد صور</div>`;
       });
-      onValue(ref(SodfaLayout.db, "publicChat"), (s) => {
-        const list = []; if (s.exists()) s.forEach((c) => { if (c.val()) list.push({ id: c.key, ...c.val() }); });
+
+      onValue(ref(SodfaLayout.db, "publicChat"), (snap) => {
+        const list = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && typeof val === "object") list.push({ id: child.key, ...val });
+          });
+        }
         list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         document.getElementById("statChat").innerText = list.length;
-        document.getElementById("adminChatList").innerHTML = list.map((m) => `
-          <div class="admin-item-card"><div class="content-row"><div class="content-info">
-            <strong style="font-size:11.5px;color:var(--turquoise);">${escapeHtmlSafe(m.authorName || "مشترك")}</strong>
-            <div style="font-size:11.5px;margin-top:2px;">${escapeHtmlSafe((m.text || "صورة").substring(0, 80))}</div>
-          </div><button type="button" class="ctrl-btn ctrl-danger" onclick="adminDeleteChatMsg('${m.id}')"><i class="fa-solid fa-trash"></i></button></div></div>`).join("") || `<div class="status-banner">لا توجد رسائل</div>`;
-      });
-      onValue(ref(SodfaLayout.db, "reports"), (s) => {
-        const list = []; if (s.exists()) s.forEach((c) => { if (c.val()) list.push({ id: c.key, ...c.val() }); });
-        list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-        document.getElementById("statReportsBadge").innerText = list.length;
-        document.getElementById("adminReportsList").innerHTML = list.map((r) => `
-          <div class="admin-item-card banned-card">
-            <div style="font-size:11.5px;font-weight:900;color:#e11d48;">بلاغ عن (${escapeHtmlSafe(r.type || "محتوى")})</div>
-            <div style="font-size:11px;margin:3px 0;"><strong>السبب:</strong> ${escapeHtmlSafe(r.reason || "")}</div>
-            <div style="font-size:10.5px;color:var(--muted);">المُبلّغ: ${escapeHtmlSafe(r.reporterName || "عضو")} • ضد: ${escapeHtmlSafe(r.authorName || "عضو")}</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
-              <a href="${escapeHtmlSafe(r.linkUrl || 'index.html')}" class="ctrl-btn ctrl-soft">معاينة</a>
-              <button type="button" class="ctrl-btn ctrl-danger" onclick="adminDeleteReport('${r.id}')">إغلاق وحذف</button>
+
+        let html = "";
+        for (let i = 0; i < list.length; i++) {
+          const m = list[i];
+          html += `
+            <div class="admin-item-card">
+              <div class="content-row-table">
+                <div class="content-info-cell">
+                  <strong style="font-size:12px; color:#0284c7;">${escapeHtmlSafe(m.authorName || "مشترك")}</strong>
+                  <span style="font-size:10px; color:#64748b;"> (${SodfaLayout.formatTime(m.timestamp)})</span>
+                  <div style="font-size:12px; color:#0f172a; margin-top:4px; line-height:1.5;">${escapeHtmlSafe((m.text || "رسالة مصورة").substring(0, 85))}</div>
+                </div>
+                <div class="content-del-cell">
+                  <button type="button" class="admin-ctrl-btn ctrl-delete" onclick="adminDeleteChatMsg('${m.id}')">
+                    <i class="fa-solid fa-trash"></i> حذف
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>`).join("") || `<div class="status-banner">لا توجد بلاغات حالياً ✓</div>`;
+          `;
+        }
+        document.getElementById("adminChatList").innerHTML = html || `<div class="status-banner">لا توجد رسائل في الدردشة</div>`;
+      });
+      onValue(ref(SodfaLayout.db, "reports"), (snap) => {
+        const list = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && typeof val === "object") list.push({ id: child.key, ...val });
+          });
+        }
+        list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        const badge = document.getElementById("statReportsBadge");
+        if (badge) badge.innerText = list.length;
+
+        let html = "";
+        for (let i = 0; i < list.length; i++) {
+          const r = list[i];
+          html += `
+            <div class="admin-item-card banned-card">
+              <div style="font-size:12px; font-weight:900; color:#e11d48; margin-bottom:4px;">
+                <i class="fa-solid fa-flag"></i> بلاغ عن (${escapeHtmlSafe(r.type || "محتوى")})
+                <span style="float:left; font-size:10px; color:#64748b; font-weight:700;">${SodfaLayout.formatTime(r.timestamp)}</span>
+              </div>
+              <div style="font-size:11.5px; color:#0f172a; margin:3px 0;">
+                <strong>السبب:</strong> ${escapeHtmlSafe(r.reason || "")}
+              </div>
+              <div style="font-size:11px; color:#475569; margin:3px 0;">
+                <strong>المُبلِّغ:</strong> ${escapeHtmlSafe(r.reporterName || "مشترك")} &nbsp;|&nbsp; <strong>صاحب المحتوى:</strong> <a href="profile.html?uid=${r.authorUid}" style="color:#0284c7; font-weight:800; text-decoration:none;">${escapeHtmlSafe(r.authorName || "مشترك")}</a>
+              </div>
+              <div style="font-size:11.5px; background:rgba(255,255,255,0.85); padding:6px 8px; border-radius:6px; margin:5px 0; color:#0f172a;">
+                ${escapeHtmlSafe(r.snippet || "محتوى مصور")}
+              </div>
+              <div class="member-actions-table" style="margin-top:6px;">
+                <div class="member-action-cell">
+                  <a href="${escapeHtmlSafe(r.linkUrl || 'index.html')}" class="admin-ctrl-btn ctrl-msg">
+                    <i class="fa-solid fa-eye"></i> معاينة
+                  </a>
+                </div>
+                <div class="member-action-cell">
+                  <button type="button" class="admin-ctrl-btn ctrl-delete" onclick="adminDeleteReport('${r.id}')">
+                    <i class="fa-solid fa-check"></i> إغلاق وحذف البلاغ
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        document.getElementById("adminReportsList").innerHTML = html || `<div class="status-banner">لا توجد بلاغات واردة حالياً ✓</div>`;
       });
     }
 
-    window.savePinnedAnnouncement = async () => {
-      const text = document.getElementById("pinnedAnnouncementInput").value.trim();
-      if (!text) return showToast("اكتب نص الإعلان أولاً");
-      await set(ref(SodfaLayout.db, "siteSettings/announcement"), { text, active: true, updatedAt: Date.now() });
-      showToast("تم تثبيت الإعلان ✓");
+    window.adminDeleteReport = async (repId) => {
+      await remove(ref(SodfaLayout.db, "reports/" + repId));
+      showToast("تم إغلاق وحذف البلاغ ✓");
     };
+
+    window.adminClearAllReports = async () => {
+      if (!confirm("مسح جميع البلاغات الواردة؟")) return;
+      await remove(ref(SodfaLayout.db, "reports"));
+      showToast("تم مسح جميع البلاغات ✓");
+    };
+
+    window.savePinnedAnnouncement = async () => {
+      const text = (document.getElementById("pinnedAnnouncementInput").value || "").trim();
+      if (!text) {
+        showToast("يرجى كتابة نص الإعلان المثبت أولاً");
+        return;
+      }
+      await set(ref(SodfaLayout.db, "siteSettings/announcement"), {
+        text: text,
+        active: true,
+        updatedAt: Date.now()
+      });
+      showToast("تم تثبيت الإعلان أعلى جميع صفحات الموقع ✓");
+    };
+
     window.removePinnedAnnouncement = async () => {
       await remove(ref(SodfaLayout.db, "siteSettings/announcement"));
       document.getElementById("pinnedAnnouncementInput").value = "";
-      showToast("تم إخفاء الإعلان");
+      showToast("تم إخفاء الإعلان المثبت");
     };
+
     window.adminUpdatePoints = async (uid, name) => {
-      const pts = Math.max(0, parseInt(document.getElementById(`pointsInput_${uid}`).value, 10) || 0);
-      await update(ref(SodfaLayout.db, "users/" + uid), { points: pts });
-      showToast(`تم تحديث نقاط (${name}) إلى ${pts} ✓`);
+      const inp = document.getElementById(`pointsInput_${uid}`);
+      if (!inp) return;
+      const newPts = Math.max(0, parseInt(inp.value, 10) || 0);
+      try {
+        await update(ref(SodfaLayout.db, "users/" + uid), { points: newPts });
+        showToast(`تم تحديث نقاط (${name}) إلى ${newPts} نقطة ✓`);
+      } catch (e) {
+        showToast("تعذر تحديث النقاط: " + e.message);
+      }
     };
+
     window.adminPromoteUser = async (uid, name) => {
-      const newRank = document.getElementById(`rankSelect_${uid}`).value;
-      await SodfaLayout.syncUserRankEverywhere(uid, newRank);
-      await SodfaLayout.sendNotification(uid, "system", `مبارك! تمت ترقيتك إلى رتبة (${newRank})`, "profile.html");
-      showToast(`تمت ترقية (${name}) إلى ${newRank} ✓`);
+      const selectEl = document.getElementById(`rankSelect_${uid}`);
+      if (!selectEl) return;
+      const newRank = selectEl.value;
+
+      try {
+        await SodfaLayout.syncUserRankEverywhere(uid, newRank);
+        await SodfaLayout.sendNotification(
+          uid,
+          "system",
+          `مبارك! تمت ترقيتك من قبل الإدارة إلى رتبة (${newRank})`,
+          "profile.html"
+        );
+        showToast(`تمت ترقية (${name}) إلى رتبة "${newRank}" ✓`);
+      } catch (e) {
+        showToast("تعذر تحديث الرتبة: " + e.message);
+      }
     };
+
     window.adminToggleBan = async (uid, name, banState) => {
-      if (!confirm(banState ? `حظر (${name})؟` : `فك الحظر عن (${name})؟`)) return;
-      await update(ref(SodfaLayout.db, "users/" + uid), { banned: banState });
-      if (banState) await remove(ref(SodfaLayout.db, "online/" + uid));
-      showToast(banState ? `تم حظر (${name})` : `تم فك الحظر عن (${name}) ✓`);
+      const confirmMsg = banState
+        ? `هل تريد حظر المشترك (${name}) ومنعه من الدخول للموقع؟`
+        : `هل تريد فك الحظر عن المشترك (${name})؟`;
+
+      if (!confirm(confirmMsg)) return;
+
+      try {
+        await update(ref(SodfaLayout.db, "users/" + uid), { banned: banState });
+        if (banState) {
+          await remove(ref(SodfaLayout.db, "online/" + uid));
+          showToast(`تم حظر المشترك (${name})`);
+        } else {
+          showToast(`تم فك الحظر عن (${name}) ✓`);
+        }
+      } catch (e) {
+        showToast("تعذر تنفيذ العملية: " + e.message);
+      }
     };
+
     window.adminDeleteUser = async (uid, name) => {
-      if (!confirm(`حذف (${name}) نهائياً؟`)) return;
-      await remove(ref(SodfaLayout.db, "users/" + uid));
-      await remove(ref(SodfaLayout.db, "online/" + uid));
-      await remove(ref(SodfaLayout.db, "notifications/" + uid));
-      showToast(`تم حذف (${name})`);
+      if (!confirm(`تحذير: هل أنت متأكد من حذف المشترك (${name}) وبياناته نهائياً؟`)) return;
+
+      try {
+        await remove(ref(SodfaLayout.db, "users/" + uid));
+        await remove(ref(SodfaLayout.db, "online/" + uid));
+        await remove(ref(SodfaLayout.db, "notifications/" + uid));
+        showToast(`تم حذف المشترك (${name}) نهائياً`);
+      } catch (e) {
+        showToast("تعذر حذف المشترك: " + e.message);
+      }
     };
-    window.adminDeletePost = async (id) => { if (confirm("حذف المنشور؟")) { await remove(ref(SodfaLayout.db, "posts/" + id)); showToast("تم الحذف"); } };
-    window.adminDeleteTopic = async (id) => { if (confirm("حذف الموضوع؟")) { await remove(ref(SodfaLayout.db, "topics/" + id)); showToast("تم الحذف"); } };
-    window.adminDeletePhoto = async (id) => { if (confirm("حذف الصورة؟")) { await remove(ref(SodfaLayout.db, "gallery/" + id)); showToast("تم الحذف"); } };
-    window.adminDeleteChatMsg = async (id) => { if (confirm("حذف الرسالة؟")) { await remove(ref(SodfaLayout.db, "publicChat/" + id)); showToast("تم الحذف"); } };
-    window.adminClearAllChat = async () => { if (confirm("مسح جميع رسائل الدردشة؟")) { await remove(ref(SodfaLayout.db, "publicChat")); showToast("تم التنظيف ✓"); } };
-    window.adminDeleteReport = async (id) => { await remove(ref(SodfaLayout.db, "reports/" + id)); showToast("تم إغلاق البلاغ ✓"); };
-    window.adminClearAllReports = async () => { if (confirm("مسح جميع البلاغات؟")) { await remove(ref(SodfaLayout.db, "reports")); showToast("تم المسح ✓"); } };
+
+    window.adminDeletePost = async (postId) => {
+      if (!confirm("حذف هذا المنشور نهائياً؟")) return;
+      await remove(ref(SodfaLayout.db, "posts/" + postId));
+      showToast("تم حذف المنشور");
+    };
+
+    window.adminDeleteTopic = async (topicId) => {
+      if (!confirm("حذف هذا الموضوع نهائياً؟")) return;
+      await remove(ref(SodfaLayout.db, "topics/" + topicId));
+      showToast("تم حذف الموضوع");
+    };
+
+    window.adminDeletePhoto = async (photoId) => {
+      if (!confirm("حذف هذه الصورة نهائياً؟")) return;
+      await remove(ref(SodfaLayout.db, "gallery/" + photoId));
+      showToast("تم حذف الصورة");
+    };
+
+    window.adminDeleteChatMsg = async (msgId) => {
+      if (!confirm("حذف هذه الرسالة من الدردشة؟")) return;
+      await remove(ref(SodfaLayout.db, "publicChat/" + msgId));
+      showToast("تم حذف الرسالة");
+    };
+
+    window.adminClearAllChat = async () => {
+      if (!confirm("هل أنت متأكد من مسح جميع رسائل الدردشة العامة نهائياً؟")) return;
+      await remove(ref(SodfaLayout.db, "publicChat"));
+      showToast("تم تنظيف غرفة الدردشة بالكامل");
+    };
 
     window.sendBroadcastNotification = async () => {
-      const inp = document.getElementById("broadcastText"), text = inp.value.trim();
+      const input = document.getElementById("broadcastText");
+      const text = input.value.trim();
       if (!text) return;
-      const btn = document.getElementById("broadcastSendBtn"); btn.disabled = true;
+
+      const btn = document.getElementById("broadcastSendBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...`;
+      }
+
       try {
-        const updates = {}, now = Date.now();
-        cachedUsers.forEach((u) => {
-          if (!u.uid) return;
-          const k = push(ref(SodfaLayout.db, "notifications/" + u.uid)).key;
-          updates[`notifications/${u.uid}/${k}`] = { id: k, icon: "fa-bullhorn", color: "#447F98", text: "تنبيه من الإدارة: " + text, linkUrl: "index.html", read: false, timestamp: now };
-        });
+        const updates = {};
+        const now = Date.now();
+        for (let i = 0; i < cachedUsers.length; i++) {
+          const u = cachedUsers[i];
+          if (!u.uid) continue;
+          const newNotifKey = push(ref(SodfaLayout.db, "notifications/" + u.uid)).key;
+          updates[`notifications/${u.uid}/${newNotifKey}`] = {
+            id: newNotifKey,
+            icon: "fa-bullhorn",
+            color: "#0284c7",
+            text: "تنبيه من الإدارة: " + text,
+            linkUrl: "index.html",
+            read: false,
+            timestamp: now
+          };
+        }
         await update(ref(SodfaLayout.db), updates);
-        inp.value = ""; showToast("تم إرسال التنبيه للجميع ✓");
-      } catch (e) { showToast("خطأ: " + e.message); }
-      finally { btn.disabled = false; }
+        input.value = "";
+        showToast("تم إرسال التنبيه الإداري لجميع الأعضاء ✓");
+      } catch (e) {
+        showToast("تعذر إرسال التنبيه: " + e.message);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> إرسال للجميع`;
+        }
+      }
     };
   </script>
 </body>

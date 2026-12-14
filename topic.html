@@ -1,144 +1,971 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#D6EBF3" />
   <title>عرض الموضوع • صدفة حلوة</title>
   <style>
-    .topic-crumb {
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-      background: var(--btn-3d); color: #fff; padding: 8px 11px; border-radius: 9px;
-      font-size: 12px; font-weight: 900; border: 1px solid var(--border); box-shadow: var(--btn-shadow);
-    }
-    .topic-crumb a { color: #fff; text-decoration: none; }
-
-    .topic-main-card {
-      background: var(--card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border); border-right: 3.5px solid var(--turquoise);
-      border-radius: 12px; padding: 11px; margin: 8px 0; box-shadow: var(--shadow);
-    }
-    .topic-title-bar {
-      background: var(--btn-3d); color: #fff; padding: 9px 11px; border-radius: 9px;
-      font-size: 14px; font-weight: 900; text-align: center; margin-bottom: 9px;
-      border: 1px solid var(--border); box-shadow: var(--btn-shadow);
+    * {
+      box-sizing: border-box;
     }
 
-    .author-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--glass); border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 9px; margin-bottom: 8px;
-    }
-    .author-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-    .author-av {
-      position: relative; width: 44px; height: 44px; padding: 2px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--slate), var(--turquoise)); flex-shrink: 0;
-    }
-    .author-av img { width: 100%; height: 100%; border-radius: 8px; object-fit: cover; border: 1.5px solid #fff; display: block; }
-    .author-dot { position: absolute; bottom: -2px; left: -2px; width: 10px; height: 10px; border-radius: 50%; background: #10b981; border: 1.5px solid #fff; }
-    .author-info { min-width: 0; flex: 1; }
-    .author-name { font-size: 13px; font-weight: 900; color: var(--turquoise); text-decoration: none; }
-    body.dark .author-name { color: #79ceff; }
-    .author-sub { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 2px; }
-
-    .mini-tools { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-    .mini-icon-btn {
-      width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center;
-      background: var(--card); border: 1px solid var(--border); color: var(--turquoise);
-      font-size: 11px; text-decoration: none; cursor: pointer;
-    }
-    .mini-icon-btn.del { color: #e11d48; }
-
-    .content-well {
-      background: var(--glass); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 11px; font-size: 13px; font-weight: 600; color: var(--text);
-      line-height: 1.75; word-wrap: break-word;
-    }
-    .content-well img { max-width: 100%; border-radius: 9px; margin: 7px 0; display: block; border: 1.5px solid #fff; cursor: pointer; }
-    .quote-block {
-      background: rgba(68, 127, 152, .1); border-right: 3px solid var(--turquoise);
-      border-radius: 8px; padding: 7px 9px; margin: 6px 0; font-size: 11.5px; color: var(--muted);
+    body {
+      margin: 0;
+      padding: 8px 6px 80px 6px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #e8f1fb 0%, #f4f8fd 50%, #e1eef9 100%);
+      color: #0f172a;
+      text-align: right;
     }
 
-    .interact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
-    .interact-btn {
-      padding: 7px 4px; border-radius: 8px; background: var(--glass); color: var(--turquoise);
-      border: 1px solid var(--border); font-size: 11px; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-    }
-    body.dark .interact-btn { color: var(--text); }
-    .interact-btn.liked { background: var(--btn-3d); color: #fff; box-shadow: var(--btn-shadow); }
+    .clear { clear: both; }
 
-    .toolbar-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; background: var(--glass); border: 1px solid var(--border); border-radius: 9px; padding: 6px; margin: 6px 0; }
-    .tool-btn { position: relative; width: 32px; height: 32px; border-radius: 8px; display: inline-grid; place-items: center; background: var(--card); color: var(--turquoise); border: 1px solid var(--border); cursor: pointer; font-size: 13px; }
-    .popup-box { position: absolute; bottom: 38px; right: 0; width: 185px; background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 9px; padding: 6px; z-index: 200; box-shadow: var(--shadow); text-align: center; }
-    .color-dot { display: inline-block; width: 22px; height: 22px; border-radius: 6px; margin: 2px; cursor: pointer; border: 1.5px solid #fff; }
-    .smiley-btn { display: inline-block; font-size: 16px; padding: 3px; cursor: pointer; }
-    .zoom-overlay-img { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; object-fit: contain !important; background: rgba(15, 23, 42, .95) !important; z-index: 99999 !important; margin: 0 !important; border-radius: 0 !important; }
+    /* ===== حاويات وألواح 3D زجاجية لامعة ===== */
+    .et3d-panel,
+    .f3d-glass-panel,
+    .t3d-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 8px 6px 12px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.08),
+        0 4px 10px rgba(2, 132, 199, 0.12),
+        inset 0 2px 2px #ffffff;
+      text-align: right;
+    }
+
+    .et3d-gloss-bar,
+    .f3d-gloss-header,
+    .t3d-gloss-bar,
+    .admin-hero-banner {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 900;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 8px 18px rgba(2, 132, 199, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+
+    .et3d-gloss-bar {
+      margin-bottom: 10px;
+    }
+
+    .admin-hero-banner {
+      margin: 8px 6px 12px 6px;
+    }
+
+    .admin-hero-title {
+      font-size: 14.5px;
+      font-weight: 900;
+    }
+
+    .admin-hero-sub {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .f3d-count-pill {
+      float: left;
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .et3d-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0284c7;
+      margin: 8px 0 4px 0;
+    }
+
+    .et3d-input,
+    .et3d-textarea,
+    .f3d-input,
+    .f3d-textarea,
+    .t3d-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin: 6px 0;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #0f172a;
+      text-align: right;
+      unicode-bidi: plaintext;
+      outline: none;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06), 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .et3d-textarea {
+      height: 155px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .f3d-textarea {
+      height: 120px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .t3d-textarea {
+      height: 92px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .f3d-search-box {
+      display: table;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 12px;
+      margin: 10px 0 8px 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05), inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .f3d-search-clear-cell {
+      display: table-cell;
+      width: 34px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .f3d-search-clear-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .f3d-search-field-cell {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    .f3d-search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #0f172a;
+      text-align: right;
+      outline: none;
+    }
+
+    .f3d-search-icon-cell {
+      display: table-cell;
+      width: 38px;
+      vertical-align: middle;
+      text-align: center;
+      color: #0284c7;
+      font-size: 13px;
+      border-right: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .f3d-create-btn,
+    .et3d-btn-primary,
+    .t3d-btn-primary {
+      display: block;
+      width: 100%;
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff !important;
+      padding: 10px;
+      margin: 8px 0 4px 0;
+      border-radius: 12px;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 7px 16px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .f3d-create-btn {
+      width: calc(100% - 12px);
+      margin: 8px 6px 12px 6px;
+    }
+
+    .f3d-create-btn:active,
+    .et3d-btn-primary:active,
+    .t3d-btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .et3d-btn-glass {
+      display: block;
+      width: 100%;
+      padding: 9px 8px;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0284c7 !important;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+    }
+
+    .f3d-tabs-table,
+    .admin-tabs-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+      margin-top: 6px;
+      background: rgba(221, 234, 248, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 13px;
+      padding: 3px;
+    }
+
+    .f3d-tab-cell,
+    .admin-tab-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .f3d-tab,
+    .admin-tab-btn {
+      display: block;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.78);
+      color: #334155;
+      padding: 7px 2px;
+      border-radius: 10px;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+    }
+
+    .f3d-tab.active,
+    .admin-tab-btn.active {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .et3d-toolbar-strip,
+    .f3d-toolbar-strip,
+    .t3d-toolbar-strip {
+      background: rgba(226, 236, 247, 0.65);
+      border-radius: 12px;
+      padding: 6px;
+      margin: 6px 0;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
+      text-align: center;
+    }
+
+    .et3d-tool-btn,
+    .f3d-tool-btn,
+    .t3d-tool-btn {
+      display: inline-block;
+      position: relative;
+      width: 34px;
+      height: 34px;
+      line-height: 32px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0284c7 !important;
+      border-radius: 10px;
+      margin: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .et3d-popup-box,
+    .f3d-popup-box,
+    .t3d-popup-box {
+      position: absolute;
+      bottom: 42px;
+      right: 0;
+      width: 186px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 13px;
+      padding: 8px;
+      z-index: 200;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
+      text-align: center;
+      line-height: normal;
+    }
+
+    .et3d-color-dot,
+    .f3d-color-dot,
+    .t3d-color-dot {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      margin: 3px;
+      cursor: pointer;
+      border: 1.5px solid #ffffff;
+    }
+
+    .et3d-smiley-btn,
+    .f3d-smiley-btn,
+    .t3d-smiley-btn {
+      display: inline-block;
+      font-size: 16px;
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .f3d-topic-row,
+    .t3d-author-box,
+    .admin-item-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(236, 245, 255, 0.89));
+      border-radius: 15px;
+      padding: 10px;
+      margin: 8px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-right: 4px solid #0284c7;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07), inset 0 1px 1px #ffffff;
+      text-align: right;
+    }
+
+    .t3d-author-box,
+    .admin-item-card {
+      margin: 8px 0;
+    }
+
+    .admin-item-card.banned-card {
+      border-right-color: #e11d48;
+      background: linear-gradient(145deg, rgba(255, 245, 247, 0.96), rgba(255, 228, 230, 0.88));
+    }
+
+    .f3d-avatar-frame,
+    .t3d-avatar-frame,
+    .admin-avatar-frame {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      padding: 2px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      border-radius: 13px;
+      float: right;
+      margin-left: 10px;
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.22);
+    }
+
+    .admin-avatar-frame {
+      display: inline-block;
+      float: none;
+      margin-left: 0;
+      width: 46px;
+      height: 46px;
+    }
+
+    .f3d-avatar-frame img,
+    .t3d-avatar-frame img,
+    .admin-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+      display: block;
+      background: #ffffff;
+    }
+
+    .f3d-online-dot,
+    .t3d-online-dot,
+    .admin-online-dot {
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #ffffff;
+    }
+
+    .f3d-topic-info {
+      overflow: hidden;
+      text-align: right;
+    }
+
+    .f3d-topic-link {
+      display: block;
+      font-size: 14px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.4;
+      margin-bottom: 4px;
+      text-decoration: none;
+    }
+
+    .f3d-detail-line {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      line-height: 1.55;
+    }
+
+    .f3d-rank-tag,
+    .t3d-rank-pill,
+    .rank-pill-custom {
+      display: inline-block;
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284c7;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .f3d-rank-tag.rank-manager,
+    .t3d-rank-pill.rank-manager,
+    .rank-manager {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .f3d-rank-tag.rank-admin,
+    .t3d-rank-pill.rank-admin,
+    .rank-admin {
+      background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .f3d-rank-tag.rank-mod,
+    .t3d-rank-pill.rank-mod,
+    .rank-mod {
+      background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .f3d-rank-tag.rank-vip,
+    .t3d-rank-pill.rank-vip,
+    .rank-vip {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .f3d-bottom-strip {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      text-align: right;
+    }
+
+    .f3d-stat-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.85);
+      color: #0f172a;
+      padding: 4px 9px;
+      border-radius: 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      margin-left: 4px;
+    }
+
+    .f3d-read-pill {
+      float: left;
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff !important;
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+      text-decoration: none;
+    }
+
+    .f3d-del-mini,
+    .mini-pill-btn {
+      display: inline-block;
+      width: 29px;
+      height: 29px;
+      line-height: 29px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #e11d48 !important;
+      border-radius: 9px;
+      font-size: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+      float: left;
+      margin-right: 4px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .t3d-content-well {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.75;
+      word-wrap: break-word;
+      unicode-bidi: plaintext;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+
+    .t3d-content-well img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin: 8px 0;
+      display: block;
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+      cursor: pointer;
+    }
+
+    .quote-block-3d {
+      background: rgba(241, 247, 254, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-right: 3px solid #0284c7;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 6px 0;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .t3d-interact-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .t3d-interact-cell {
+      display: table-cell;
+      padding: 2px 3px;
+    }
+
+    .t3d-interact-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0284c7;
+      padding: 7px 4px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+      cursor: pointer;
+    }
+
+    .t3d-interact-btn.liked-state {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32);
+    }
+
+    .admin-stats-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin: 4px 0;
+      text-align: center;
+    }
+
+    .admin-stat-cell {
+      display: table-cell;
+      padding: 2px 3px;
+    }
+
+    .admin-stat-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 12px;
+      padding: 8px 3px;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+    }
+
+    .admin-stat-icon {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      border-radius: 8px;
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284c7;
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    .admin-stat-num {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .admin-stat-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .admin-filter-box {
+      background: rgba(241, 247, 254, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: 13px;
+      padding: 8px;
+      margin: 8px 0;
+    }
+
+    .admin-filter-pills {
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    .filter-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      margin: 2px;
+      border-radius: 999px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.85);
+      color: #475569;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    .filter-chip.active {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .admin-user-table,
+    .promote-row-table,
+    .member-actions-table,
+    .content-row-table {
+      display: table;
+      width: 100%;
+    }
+
+    .member-actions-table {
+      table-layout: fixed;
+    }
+
+    .admin-user-avatar-cell {
+      display: table-cell;
+      width: 52px;
+      vertical-align: top;
+      text-align: center;
+    }
+
+    .admin-user-info-cell {
+      display: table-cell;
+      vertical-align: top;
+      padding-right: 8px;
+      text-align: right;
+    }
+
+    .admin-user-name-link {
+      font-weight: 900;
+      font-size: 13.5px;
+      color: #0284c7;
+      text-decoration: none;
+      vertical-align: middle;
+    }
+
+    .admin-user-sub {
+      font-size: 10.5px;
+      color: #64748b;
+      margin-top: 3px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .ban-status-badge {
+      display: inline-block;
+      background: #e11d48;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 9.5px;
+      font-weight: 800;
+      margin-right: 3px;
+    }
+
+    .member-controls-panel {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .promote-row-table {
+      margin-bottom: 6px;
+    }
+
+    .promote-label-cell {
+      display: table-cell;
+      width: 82px;
+      vertical-align: middle;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .promote-select-cell {
+      display: table-cell;
+      vertical-align: middle;
+      padding: 0 4px;
+    }
+
+    .promote-btn-cell {
+      display: table-cell;
+      width: 76px;
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    .rank-select {
+      display: block;
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      outline: none;
+      text-align: right;
+    }
+
+    .member-action-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .admin-ctrl-btn {
+      display: block;
+      width: 100%;
+      padding: 7px 4px;
+      border-radius: 10px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .ctrl-promote {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .ctrl-msg {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0284c7;
+    }
+
+    .ctrl-ban {
+      background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .ctrl-unban {
+      background: linear-gradient(145deg, #34d399 0%, #059669 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .ctrl-delete {
+      background: linear-gradient(145deg, #fb7185 0%, #e11d48 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .content-info-cell {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: right;
+      padding-left: 8px;
+    }
+
+    .content-del-cell {
+      display: table-cell;
+      width: 68px;
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    .photo-thumb-cell {
+      display: table-cell;
+      width: 54px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .admin-toast-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(145deg, #34d399 0%, #059669 100%);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+      z-index: 2000;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .zoom-overlay-img {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      object-fit: contain !important;
+      background: rgba(15, 23, 42, 0.95) !important;
+      z-index: 99999 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
   </style>
 </head>
-<body>
+<body dir="rtl">
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
     <div id="topicWrapper" class="hidden">
-      <div class="glass-box" style="padding:8px;">
-        <div class="topic-crumb">
-          <a href="index.html"><i class="fa-solid fa-house"></i></a> »
-          <a href="forum.html">المنتديات</a> »
+      <div class="t3d-panel">
+        <div class="t3d-gloss-bar">
+          <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
+          <a href="forum.html" style="color:#ffffff; text-decoration:none;">المنتديات</a> »
           <span id="crumbTitle">عرض الموضوع</span>
         </div>
       </div>
 
       <div id="topicCardArea">
-        <div class="status-banner">جاري تحميل الموضوع...</div>
+        <div class="t3d-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">جاري تحميل الموضوع...</div>
       </div>
 
-      <!-- صندوق إضافة رد -->
-      <div id="replyBoxCard" class="glass-box">
-        <div class="section-heading"><i class="fa-solid fa-reply"></i> إضافة رد أو مشاركة</div>
-        <div class="toolbar-strip">
-          <button type="button" onclick="rTag('[b]','[/b]')" class="tool-btn" title="عريض"><i class="fa-solid fa-bold"></i></button>
-          <button type="button" onclick="rTag('[i]','[/i]')" class="tool-btn" title="مائل"><i class="fa-solid fa-italic"></i></button>
-          <button type="button" onclick="rTag('[u]','[/u]')" class="tool-btn" title="تحته خط"><i class="fa-solid fa-underline"></i></button>
-          <button type="button" onclick="rTag('[center]','[/center]')" class="tool-btn" title="توسيط"><i class="fa-solid fa-align-center"></i></button>
+      <div id="replyBoxCard" class="t3d-panel">
+        <div class="t3d-gloss-bar" style="margin-bottom:6px;">
+          <i class="fa-solid fa-reply"></i> إضافة رد أو مشاركة
+        </div>
+        <div class="t3d-toolbar-strip">
+          <a href="javascript:void(0)" onclick="rTag('[b]','[/b]')" class="t3d-tool-btn" title="عريض"><i class="fa-solid fa-bold"></i></a>
+          <a href="javascript:void(0)" onclick="rTag('[i]','[/i]')" class="t3d-tool-btn" title="مائل"><i class="fa-solid fa-italic"></i></a>
+          <a href="javascript:void(0)" onclick="rTag('[u]','[/u]')" class="t3d-tool-btn" title="تحته خط"><i class="fa-solid fa-underline"></i></a>
+          <a href="javascript:void(0)" onclick="rTag('[center]','[/center]')" class="t3d-tool-btn" title="توسيط"><i class="fa-solid fa-align-center"></i></a>
 
-          <div class="tool-btn" id="replyColorTrigger" title="لون الخط">
+          <div class="t3d-tool-btn" id="replyColorTrigger" title="ألوان الخط">
             <i class="fa-solid fa-palette"></i>
-            <div class="popup-box hidden" id="replyColorBox">
-              <span class="color-dot" style="background:#1c3542;" onclick="pickReplyColor('#1c3542')"></span>
-              <span class="color-dot" style="background:#447F98;" onclick="pickReplyColor('#447F98')"></span>
-              <span class="color-dot" style="background:#0284c7;" onclick="pickReplyColor('#0284c7')"></span>
-              <span class="color-dot" style="background:#059669;" onclick="pickReplyColor('#059669')"></span>
-              <span class="color-dot" style="background:#e11d48;" onclick="pickReplyColor('#e11d48')"></span>
-              <span class="color-dot" style="background:#7c3aed;" onclick="pickReplyColor('#7c3aed')"></span>
+            <div class="t3d-popup-box hidden" id="replyColorBox">
+              <span class="t3d-color-dot" style="background:#2c3e50;" onclick="pickReplyColor('#2c3e50')"></span>
+              <span class="t3d-color-dot" style="background:#3498db;" onclick="pickReplyColor('#3498db')"></span>
+              <span class="t3d-color-dot" style="background:#2980b9;" onclick="pickReplyColor('#2980b9')"></span>
+              <span class="t3d-color-dot" style="background:#0d9488;" onclick="pickReplyColor('#0d9488')"></span>
+              <span class="t3d-color-dot" style="background:#2ecc71;" onclick="pickReplyColor('#2ecc71')"></span>
+              <span class="t3d-color-dot" style="background:#e74c3c;" onclick="pickReplyColor('#e74c3c')"></span>
+              <span class="t3d-color-dot" style="background:#7c3aed;" onclick="pickReplyColor('#7c3aed')"></span>
+              <span class="t3d-color-dot" style="background:#9333ea;" onclick="pickReplyColor('#9333ea')"></span>
+              <span class="t3d-color-dot" style="background:#d97706;" onclick="pickReplyColor('#d97706')"></span>
+              <span class="t3d-color-dot" style="background:#5d6d7e;" onclick="pickReplyColor('#5d6d7e')"></span>
             </div>
           </div>
 
-          <div class="tool-btn" id="replySmileyTrigger" title="سمايلات">
+          <div class="t3d-tool-btn" id="replySmileyTrigger" title="سمايلات">
             <i class="fa-regular fa-face-smile"></i>
-            <div class="popup-box hidden" id="replySmileyBox">
-              <span class="smiley-btn" onclick="addReplySmiley('😊')">😊</span>
-              <span class="smiley-btn" onclick="addReplySmiley('❤️')">❤️</span>
-              <span class="smiley-btn" onclick="addReplySmiley('🌹')">🌹</span>
-              <span class="smiley-btn" onclick="addReplySmiley('✨')">✨</span>
-              <span class="smiley-btn" onclick="addReplySmiley('👍')">👍</span>
-              <span class="smiley-btn" onclick="addReplySmiley('🔥')">🔥</span>
+            <div class="t3d-popup-box hidden" id="replySmileyBox">
+              <span class="t3d-smiley-btn" onclick="addReplySmiley('😊')">😊</span>
+              <span class="t3d-smiley-btn" onclick="addReplySmiley('❤️')">❤️</span>
+              <span class="t3d-smiley-btn" onclick="addReplySmiley('🌹')">🌹</span>
+              <span class="t3d-smiley-btn" onclick="addReplySmiley('🌸')">🌸</span>
+              <span class="t3d-smiley-btn" onclick="addReplySmiley('✨')">✨</span>
+              <span class="t3d-smiley-btn" onclick="addReplySmiley('👍')">👍</span>
+              <span class="t3d-smiley-btn" onclick="addReplySmiley('🔥')">🔥</span>
+              <span class="t3d-smiley-btn" onclick="addReplySmiley('😂')">😂</span>
+              <span class="t3d-smiley-btn" onclick="addReplySmiley('😍')">😍</span>
+              <span class="t3d-smiley-btn" onclick="addReplySmiley('🕊️')">🕊️</span>
+              <span class="t3d-smiley-btn" onclick="addReplySmiley('☕')">☕</span>
+              <span class="t3d-smiley-btn" onclick="addReplySmiley('🎉')">🎉</span>
             </div>
           </div>
 
-          <button type="button" onclick="document.getElementById('rImgFile').click()" id="rCamBtn" class="tool-btn" title="رفع صورة"><i class="fa-solid fa-camera"></i></button>
+          <a href="javascript:void(0)" onclick="document.getElementById('rImgFile').click()" id="rCamBtn" class="t3d-tool-btn" title="رفع صورة"><i class="fa-solid fa-camera"></i></a>
         </div>
 
         <input type="file" id="rImgFile" class="hidden" accept="image/*" onchange="uploadReplyImg()" />
-        <textarea id="replyTextarea" class="glass-textarea" style="min-height:85px;" placeholder="اكتب ردك أو مشاركتك هنا..."></textarea>
-        <button type="button" id="sendReplyBtn" onclick="sendReply()" class="btn-3d btn-full">
+        <textarea id="replyTextarea" class="t3d-textarea" placeholder="اكتب ردك أو مشاركتك هنا..."></textarea>
+        <button type="button" id="sendReplyBtn" onclick="sendReply()" class="t3d-btn-primary">
           <i class="fa-solid fa-paper-plane"></i> نشر الرد الآن
         </button>
       </div>
 
-      <div class="glass-box" style="padding:8px;">
-        <div class="topic-crumb"><i class="fa-solid fa-comments"></i> الردود والتعليقات (<span id="repliesTotal">0</span>)</div>
+      <div class="t3d-panel">
+        <div class="t3d-gloss-bar">
+          <i class="fa-solid fa-comments"></i> الردود والتعليقات (<span id="repliesTotal">0</span>)
+        </div>
       </div>
 
       <div id="repliesContainer"></div>
@@ -151,208 +978,474 @@
     import SodfaLayout from "./layout.js";
     const { ref, set, push, get, update, remove, onValue } = SodfaLayout.dbRefs;
 
-    const topicId = new URLSearchParams(window.location.search).get("id");
-    if (!topicId) window.location.replace("forum.html");
+    const params = new URLSearchParams(window.location.search);
+    const topicId = params.get("id");
+    let usersLiveMap = {};
+    let onlineLiveMap = {};
+    let currentTopicData = null;
+    let repliesCache = [];
+    let selectedReplyColor = "#2c3e50";
 
-    let usersLiveMap = {}, onlineLiveMap = {}, currentTopicData = null, repliesCache = [], selectedReplyColor = "";
-    const escapeHtmlSafe = (s) => SodfaLayout.escapeHtmlSafe(s);
+    if (!topicId) window.location.replace("forum.html");
 
     SodfaLayout.init({
       pageType: "app",
       activePage: "forums",
       onReady: () => {
         document.getElementById("topicWrapper").classList.remove("hidden");
-        const cT = document.getElementById("replyColorTrigger"), cB = document.getElementById("replyColorBox");
-        const sT = document.getElementById("replySmileyTrigger"), sB = document.getElementById("replySmileyBox");
-        cT.onclick = (e) => { e.stopPropagation(); cB.classList.toggle("hidden"); sB.classList.add("hidden"); };
-        sT.onclick = (e) => { e.stopPropagation(); sB.classList.toggle("hidden"); cB.classList.add("hidden"); };
-        document.addEventListener("click", () => { cB.classList.add("hidden"); sB.classList.add("hidden"); });
-
+        initReplyToolbars();
         incrementTopicViews();
         startTopicListeners();
       }
     });
 
-    window.pickReplyColor = (hex) => { selectedReplyColor = hex; document.getElementById("replyTextarea").style.color = hex; document.getElementById("replyColorBox").classList.add("hidden"); };
-    window.addReplySmiley = (em) => { document.getElementById("replyTextarea").value += em; document.getElementById("replySmileyBox").classList.add("hidden"); };
-    window.toggleTopicImgZoom = (el) => { el.classList.toggle("zoom-overlay-img"); document.body.style.overflow = el.classList.contains("zoom-overlay-img") ? "hidden" : "auto"; };
+    function escapeHtmlSafe(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getTopicRankClass(rank) {
+      if (rank === "المدير" || rank === "مدير الموقع") return "rank-manager";
+      if (rank === "أداري" || rank === "أدارية") return "rank-admin";
+      if (rank === "مشرف" || rank === "مشرفة") return "rank-mod";
+      if (rank === "عضو مميز") return "rank-vip";
+      return "";
+    }
+
+    function initReplyToolbars() {
+      const cTrig = document.getElementById("replyColorTrigger");
+      const cBox = document.getElementById("replyColorBox");
+      const sTrig = document.getElementById("replySmileyTrigger");
+      const sBox = document.getElementById("replySmileyBox");
+
+      cTrig.onclick = (e) => {
+        e.stopPropagation();
+        cBox.classList.toggle("hidden");
+        sBox.classList.add("hidden");
+      };
+      sTrig.onclick = (e) => {
+        e.stopPropagation();
+        sBox.classList.toggle("hidden");
+        cBox.classList.add("hidden");
+      };
+      cBox.onclick = (e) => e.stopPropagation();
+      sBox.onclick = (e) => e.stopPropagation();
+
+      document.addEventListener("click", () => {
+        cBox.classList.add("hidden");
+        sBox.classList.add("hidden");
+      });
+    }
+
+    window.pickReplyColor = (hex) => {
+      selectedReplyColor = hex;
+      document.getElementById("replyTextarea").style.color = hex;
+      document.getElementById("replyColorBox").classList.add("hidden");
+    };
+
+    window.addReplySmiley = (emoji) => {
+      document.getElementById("replyTextarea").value += emoji;
+      document.getElementById("replySmileyBox").classList.add("hidden");
+    };
+
+    window.toggleTopicImgZoom = (imgEl) => {
+      imgEl.classList.toggle("zoom-overlay-img");
+      document.body.style.overflow = imgEl.classList.contains("zoom-overlay-img") ? "hidden" : "auto";
+    };
 
     function parseBBCode(str) {
       if (!str) return "";
       return String(str)
         .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/\[quote\]([\s\S]*?)\[\/quote\]/gi, "<div class='quote-block'><i class='fa-solid fa-quote-right' style='color:var(--turquoise);margin-left:4px;'></i> $1</div>")
-        .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b style='color:var(--turquoise);'>$1</b>")
+        .replace(/\[quote\]([\s\S]*?)\[\/quote\]/gi, "<div class='quote-block-3d'><i class='fa-solid fa-quote-right' style='color:#3498db;'></i> $1</div>")
+        .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<b style='color:#2980b9;'>$1</b>")
         .replace(/\[i\]([\s\S]*?)\[\/i\]/gi, "<i>$1</i>")
         .replace(/\[u\]([\s\S]*?)\[\/u\]/gi, "<u>$1</u>")
         .replace(/\[center\]([\s\S]*?)\[\/center\]/gi, "<div style='text-align:center;'>$1</div>")
-        .replace(/\[img\](https?:\/\/[^\s\]\"'<>]+)\[\/img\]/gi, "<img src='$1' onclick='toggleTopicImgZoom(this)' loading='lazy' />")
+        .replace(/\[img\](https?:\/\/[^\s\]\"'<>]+)\[\/img\]/gi, "<img src='$1' onclick='toggleTopicImgZoom(this)' title='اضغط للتكبير' />")
         .replace(/\n/g, "<br>");
     }
 
     async function incrementTopicViews() {
       const snap = await get(ref(SodfaLayout.db, `topics/${topicId}/views`));
-      await update(ref(SodfaLayout.db, `topics/${topicId}`), { views: (snap.exists() ? Number(snap.val()) : 0) + 1 });
+      const current = snap.exists() ? Number(snap.val()) : 0;
+      await update(ref(SodfaLayout.db, `topics/${topicId}`), { views: current + 1 });
     }
 
     function drawTopicCard() {
-      const area = document.getElementById("topicCardArea"), t = currentTopicData;
+      const area = document.getElementById("topicCardArea");
+      const t = currentTopicData;
       if (!t) return;
-      const uid = t.authorUid || t.uid || "", liveU = (uid && usersLiveMap[uid]) || {};
-      const av = liveU.avatar || t.authorAvatar || "male.jpg", author = liveU.name || t.authorName || "عضو";
-      const rank = uid === SodfaLayout.ADMIN_UID ? (liveU.rank || "مدير الموقع") : (liveU.rank || t.authorRank || "عضو");
-      const on = !!onlineLiveMap[uid], myUid = SodfaLayout.currentUser ? SodfaLayout.currentUser.uid : null;
-      const isOwner = myUid && myUid === uid, canManage = isOwner || SodfaLayout.isStaff();
-      const likesObj = t.likes || {}, lCnt = Object.keys(likesObj).length, isLiked = myUid && !!likesObj[myUid];
-      const title = t.title || t.subject || "بدون عنوان", body = t.content || t.body || t.text || "";
-      document.getElementById("crumbTitle").innerText = title;
+
+      const uid = t.authorUid || t.uid || "";
+      const liveU = (uid && usersLiveMap[uid]) || {};
+      const liveAvatar = liveU.avatar || t.authorAvatar || t.avatar || "male.jpg";
+      const liveAuthor = liveU.name || t.authorName || t.author || "عضو";
+      const liveRank = uid === SodfaLayout.ADMIN_UID ? (liveU.rank || "مدير الموقع") : (liveU.rank || t.authorRank || t.rank || "عضو");
+      const isOnline = !!onlineLiveMap[uid];
+
+      const tTitle = t.title || t.subject || "بدون عنوان";
+      const tBody = t.content || t.body || t.text || "";
+      document.getElementById("crumbTitle").innerText = tTitle;
+
+      const activeUid = SodfaLayout.currentUser ? SodfaLayout.currentUser.uid : null;
+      const isOwner = activeUid && activeUid === uid;
+      const canManage = isOwner || SodfaLayout.isStaff();
+
+      const likesObj = (t.likes && typeof t.likes === "object") ? t.likes : {};
+      const likesCount = Object.keys(likesObj).length;
+      const isLiked = activeUid && !!likesObj[activeUid];
+
+      let adminTools = `
+        <div style="float:left;">
+          ${!isOwner ? `<a href="javascript:void(0)" onclick="reportTopicNow()" class="mini-pill-btn" style="color:#e11d48;" title="إبلاغ الإدارة"><i class="fa-solid fa-flag"></i></a>` : ""}
+          ${canManage && (isOwner || SodfaLayout.isAdmin()) ? `<a href="edit-topic.html?id=${topicId}" class="mini-pill-btn" style="color:#3498db;" title="تعديل"><i class="fa-solid fa-pen"></i></a>` : ""}
+          ${canManage ? `<a href="javascript:void(0)" onclick="deleteTopicNow()" class="mini-pill-btn" style="color:#e74c3c;" title="حذف"><i class="fa-solid fa-trash"></i></a>` : ""}
+        </div>`;
 
       area.innerHTML = `
-        <article class="topic-main-card ${SodfaLayout.getVipBubbleClass(liveU)}">
-          <div class="topic-title-bar">${escapeHtmlSafe(title)}</div>
-          <div class="author-row">
-            <div class="author-left">
-              <a href="profile.html?uid=${uid}" class="author-av ${SodfaLayout.getVipFrameClass(liveU)}">
-                ${SodfaLayout.renderVipCrown(liveU)}
-                <img src="${av}" alt="صورة">
-                ${SodfaLayout.renderLevelBadge(liveU.points)}
-                ${on ? `<span class="author-dot"></span>` : ""}
-              </a>
-              <div class="author-info">
-                <a href="profile.html?uid=${uid}" class="author-name" style="${SodfaLayout.getCustomNameStyle(liveU)}">${escapeHtmlSafe(author)} ${SodfaLayout.renderVipBadge(liveU)}</a>
-                <span class="rank-badge">${escapeHtmlSafe(rank)}</span>
-                <div class="author-sub">${SodfaLayout.formatTime(t.timestamp)} • ${t.views || 0} مشاهدة</div>
+        <div class="t3d-panel">
+          <div class="t3d-gloss-bar" style="text-align:center; font-size:15px;">${escapeHtmlSafe(tTitle)}</div>
+
+          <div class="t3d-author-box">
+            ${adminTools}
+            <a href="profile.html?uid=${uid}" class="t3d-avatar-frame">
+              <img src="${liveAvatar}" alt="صورة" />
+              ${SodfaLayout.renderLevelBadge(liveU.points)}
+              ${isOnline ? `<span class="t3d-online-dot"></span>` : ""}
+            </a>
+            <div style="overflow:hidden; padding-top:2px;">
+              <a href="profile.html?uid=${uid}" style="font-size:14px; font-weight:900; color:#2980b9; text-decoration:none; ${SodfaLayout.getNameColorStyle(liveU.points)}">${escapeHtmlSafe(liveAuthor)} ${SodfaLayout.renderOrangeBadge(liveU.points)}</a>
+              <span class="t3d-rank-pill ${getTopicRankClass(liveRank)}" style="margin-right:4px;">${escapeHtmlSafe(liveRank)}</span>
+              <div style="margin-top:4px; font-size:10.5px; color:#5d6d7e; font-weight:700;">
+                <i class="fa-regular fa-clock" style="color:#3498db;"></i> ${SodfaLayout.formatTime(t.timestamp)}
+                &nbsp;•&nbsp;
+                <i class="fa-solid fa-eye" style="color:#3498db;"></i> ${t.views || 0} مشاهدة
               </div>
             </div>
-            <div class="mini-tools">
-              ${!isOwner ? `<button type="button" onclick="reportTopicNow()" class="mini-icon-btn del" title="إبلاغ"><i class="fa-solid fa-flag"></i></button>` : ""}
-              ${(isOwner || SodfaLayout.isAdmin()) ? `<a href="edit-topic.html?id=${topicId}" class="mini-icon-btn" title="تعديل"><i class="fa-solid fa-pen"></i></a>` : ""}
-              ${canManage ? `<button type="button" onclick="deleteTopicNow()" class="mini-icon-btn del" title="حذف"><i class="fa-solid fa-trash"></i></button>` : ""}
+            <div class="clear"></div>
+          </div>
+
+          <div class="t3d-content-well" style="color:${t.textColor || '#2c3e50'};">
+            ${parseBBCode(tBody)}
+            ${t.imageUrl ? `<img src="${t.imageUrl}" onclick="toggleTopicImgZoom(this)" title="اضغط للتكبير" />` : ""}
+          </div>
+
+          <div class="t3d-interact-table">
+            <div class="t3d-interact-cell">
+              <div class="t3d-interact-btn" onclick="shareTopicNow()">
+                <i class="fa-solid fa-share-nodes"></i> مشاركة
+              </div>
+            </div>
+            <div class="t3d-interact-cell">
+              <div class="t3d-interact-btn" onclick="quoteMainTopic()">
+                <i class="fa-solid fa-quote-right"></i> اقتباس
+              </div>
+            </div>
+            <div class="t3d-interact-cell">
+              <div class="t3d-interact-btn ${isLiked ? 'liked-state' : ''}" onclick="likeTopicNow()">
+                <i class="fa-solid fa-heart"></i> إعجاب (${likesCount})
+              </div>
             </div>
           </div>
-
-          <div class="content-well" style="${t.textColor ? 'color:' + t.textColor : ''}">
-            ${parseBBCode(body)}
-            ${t.imageUrl ? `<img src="${t.imageUrl}" onclick="toggleTopicImgZoom(this)" loading="lazy" />` : ""}
-          </div>
-
-          <div class="interact-grid">
-            <button type="button" class="interact-btn ${isLiked ? 'liked' : ''}" onclick="likeTopicNow()"><i class="fa-solid fa-heart"></i> إعجاب (${lCnt})</button>
-            <button type="button" class="interact-btn" onclick="quoteMainTopic()"><i class="fa-solid fa-quote-right"></i> اقتباس</button>
-            <button type="button" class="interact-btn" onclick="shareTopicNow()"><i class="fa-solid fa-share-nodes"></i> مشاركة</button>
-          </div>
-        </article>`;
+        </div>`;
     }
 
+    window.likeTopicNow = async () => {
+      const uid = SodfaLayout.currentUser.uid;
+      const likeRef = ref(SodfaLayout.db, `topics/${topicId}/likes/${uid}`);
+      const snap = await get(likeRef);
+      if (snap.exists()) {
+        await remove(likeRef);
+      } else {
+        await set(likeRef, true);
+        const ownerUid = currentTopicData ? (currentTopicData.authorUid || currentTopicData.uid) : null;
+        if (ownerUid && ownerUid !== uid) {
+          await SodfaLayout.sendNotification(
+            ownerUid,
+            "like",
+            `أعجب ${SodfaLayout.userProfile.name} بموضوعك: ${currentTopicData.title || ""}`,
+            `topic.html?id=${topicId}`
+          );
+        }
+      }
+    };
+
+    window.quoteMainTopic = () => {
+      if (!currentTopicData) return;
+      const uid = currentTopicData.authorUid || currentTopicData.uid;
+      const liveAuthor = (uid && usersLiveMap[uid] && usersLiveMap[uid].name) || currentTopicData.authorName || "عضو";
+      const rawBody = currentTopicData.content || currentTopicData.body || "";
+      const clean = String(rawBody).replace(/\[img\][\s\S]*?\[\/img\]/gi, "[صورة]").replace(/\[\/?(b|i|u|center|quote)\]/gi, "").trim();
+      const area = document.getElementById("replyTextarea");
+      area.value += `[quote]${liveAuthor}: ${clean.substring(0, 90)}[/quote]\n`;
+      area.focus();
+      area.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    window.shareTopicNow = async () => {
+      if (!currentTopicData) return;
+      const rawBody = currentTopicData.content || currentTopicData.body || "";
+      const clean = String(rawBody).replace(/\[\/?(b|i|u|center|quote|img)\]/gi, "").trim();
+      const postRef = push(ref(SodfaLayout.db, "posts"));
+      await set(postRef, {
+        id: postRef.key,
+        text: `مشاركة موضوع من المنتدى (${currentTopicData.title}):\n${clean.substring(0, 180)}`,
+        textColor: currentTopicData.textColor || "#2c3e50",
+        imageUrl: currentTopicData.imageUrl || "",
+        authorUid: SodfaLayout.currentUser.uid,
+        authorName: SodfaLayout.userProfile.name,
+        authorAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
+        authorRank: SodfaLayout.isAdmin() ? (SodfaLayout.userProfile.rank || "مدير الموقع") : (SodfaLayout.userProfile.rank || "عضو"),
+        timestamp: Date.now()
+      });
+      alert("تمت مشاركة الموضوع في الصفحة الرئيسية بنجاح!");
+    };
+
     function startTopicListeners() {
-      onValue(ref(SodfaLayout.db, "users"), (s) => { usersLiveMap = s.val() || {}; if (currentTopicData) drawTopicCard(); if (repliesCache.length) drawRepliesList(); });
-      onValue(ref(SodfaLayout.db, "online"), (s) => { onlineLiveMap = s.val() || {}; if (currentTopicData) drawTopicCard(); if (repliesCache.length) drawRepliesList(); });
+      onValue(ref(SodfaLayout.db, "users"), (s) => {
+        usersLiveMap = s.val() || {};
+        if (currentTopicData) drawTopicCard();
+        if (repliesCache.length) drawRepliesList();
+      });
+
+      onValue(ref(SodfaLayout.db, "online"), (s) => {
+        onlineLiveMap = s.val() || {};
+        if (currentTopicData) drawTopicCard();
+        if (repliesCache.length) drawRepliesList();
+      });
+
       onValue(ref(SodfaLayout.db, "topics/" + topicId), (snap) => {
-        if (!snap.exists()) { document.getElementById("topicCardArea").innerHTML = `<div class="status-banner">الموضوع غير موجود أو تم حذفه</div>`; return; }
-        currentTopicData = snap.val(); drawTopicCard();
+        if (!snap.exists()) {
+          document.getElementById("topicCardArea").innerHTML = `<div class="t3d-panel" style="text-align:center; color:#2c3e50; font-weight:bold;">الموضوع غير موجود أو تم حذفه.</div>`;
+          return;
+        }
+        currentTopicData = snap.val();
+        drawTopicCard();
+
         const rObj = currentTopicData.replies || {};
-        repliesCache = Object.keys(rObj).map((k) => ({ key: k, ...rObj[k] })).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+        repliesCache = [];
+        Object.keys(rObj).forEach((k) => {
+          repliesCache.push({ key: k, ...rObj[k] });
+        });
+        repliesCache.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
         document.getElementById("repliesTotal").innerText = repliesCache.length;
         drawRepliesList();
       });
     }
 
-    window.likeTopicNow = async () => {
-      const uid = SodfaLayout.currentUser.uid, r = ref(SodfaLayout.db, `topics/${topicId}/likes/${uid}`);
-      if ((await get(r)).exists()) await remove(r);
-      else {
-        await set(r, true);
-        const ownerUid = currentTopicData.authorUid || currentTopicData.uid;
-        if (ownerUid && ownerUid !== uid) await SodfaLayout.sendNotification(ownerUid, "like", `أعجب ${SodfaLayout.userProfile.name} بموضوعك`, `topic.html?id=${topicId}`);
+    window.reportTopicNow = () => {
+      if (!currentTopicData) return;
+      SodfaLayout.openReportModal("موضوع بالمنتدى", topicId, currentTopicData.authorUid || currentTopicData.uid, currentTopicData.authorName, currentTopicData.title || "موضوع", `topic.html?id=${topicId}`);
+    };
+
+    window.reportReplyNow = (rKey) => {
+      const r = repliesCache.find((item) => item.key === rKey);
+      if (!r) return;
+      SodfaLayout.openReportModal("رد بالمنتدى", rKey, r.authorUid || r.uid, r.authorName, r.text || "رد", `topic.html?id=${topicId}`);
+    };
+
+    window.deleteTopicNow = async () => {
+      if (confirm("هل أنت متأكد من حذف هذا الموضوع نهائياً؟")) {
+        await remove(ref(SodfaLayout.db, "topics/" + topicId));
+        window.location.replace("forum.html");
       }
     };
-    window.quoteMainTopic = () => {
-      if (!currentTopicData) return;
-      const author = currentTopicData.authorName || "عضو";
-      const clean = String(currentTopicData.content || currentTopicData.body || "").replace(/\[[^\]]+\]/g, "").trim();
+
+    window.quoteReply = (author, rawText) => {
       const area = document.getElementById("replyTextarea");
-      area.value += `[quote]${author}: ${clean.substring(0, 80)}[/quote]\n`; area.focus();
+      const clean = decodeURIComponent(rawText).replace(/\[quote\][\s\S]*?\[\/quote\]/gi, "").trim();
+      area.value += `[quote]${author}: ${clean.substring(0, 80)}[/quote]\n`;
+      area.focus();
       area.scrollIntoView({ behavior: "smooth", block: "center" });
     };
-    window.shareTopicNow = async () => {
-      if (!currentTopicData) return;
-      const clean = String(currentTopicData.content || currentTopicData.body || "").replace(/\[[^\]]+\]/g, "").trim();
-      const pRef = push(ref(SodfaLayout.db, "posts"));
-      await set(pRef, { id: pRef.key, text: `مشاركة موضوع (${currentTopicData.title}):\n${clean.substring(0, 160)}`, authorUid: SodfaLayout.currentUser.uid, authorName: SodfaLayout.userProfile.name, authorAvatar: SodfaLayout.userProfile.avatar || "male.jpg", authorRank: SodfaLayout.userProfile.rank || "عضو", timestamp: Date.now() });
-      SodfaLayout.showToast("تمت مشاركة الموضوع في الرئيسية ✓");
+
+    window.likeReplyNow = async (rKey, rAuthorUid) => {
+      const uid = SodfaLayout.currentUser.uid;
+      const likeRef = ref(SodfaLayout.db, `topics/${topicId}/replies/${rKey}/likes/${uid}`);
+      const snap = await get(likeRef);
+      if (snap.exists()) {
+        await remove(likeRef);
+      } else {
+        await set(likeRef, true);
+        if (rAuthorUid && rAuthorUid !== uid) {
+          await SodfaLayout.sendNotification(
+            rAuthorUid,
+            "like",
+            `أعجب ${SodfaLayout.userProfile.name} بردك في المنتدى`,
+            `topic.html?id=${topicId}`
+          );
+        }
+      }
     };
-    window.reportTopicNow = () => { if (currentTopicData) SodfaLayout.openReportModal("موضوع بالمنتدى", topicId, currentTopicData.authorUid || currentTopicData.uid, currentTopicData.authorName, currentTopicData.title, `topic.html?id=${topicId}`); };
-    window.reportReplyNow = (k) => { const r = repliesCache.find((i) => i.key === k); if (r) SodfaLayout.openReportModal("رد بالمنتدى", k, r.authorUid || r.uid, r.authorName, r.text, `topic.html?id=${topicId}`); };
-    window.deleteTopicNow = async () => { if (confirm("حذف الموضوع نهائياً؟")) { await remove(ref(SodfaLayout.db, "topics/" + topicId)); window.location.replace("forum.html"); } };
-    window.quoteReply = (author, enc) => { const a = document.getElementById("replyTextarea"); a.value += `[quote]${author}: ${decodeURIComponent(enc).replace(/\[quote\][\s\S]*?\[\/quote\]/gi, "").trim().substring(0, 80)}[/quote]\n`; a.focus(); a.scrollIntoView({ behavior: "smooth", block: "center" }); };
-    window.likeReplyNow = async (k, authorUid) => {
-      const uid = SodfaLayout.currentUser.uid, r = ref(SodfaLayout.db, `topics/${topicId}/replies/${k}/likes/${uid}`);
-      if ((await get(r)).exists()) await remove(r);
-      else { await set(r, true); if (authorUid && authorUid !== uid) await SodfaLayout.sendNotification(authorUid, "like", `أعجب ${SodfaLayout.userProfile.name} بردك`, `topic.html?id=${topicId}`); }
+
+    window.shareReplyNow = async (author, rawText) => {
+      const clean = decodeURIComponent(rawText).replace(/\[\/?(b|i|u|center|quote|img)\]/gi, "").trim();
+      const postRef = push(ref(SodfaLayout.db, "posts"));
+      await set(postRef, {
+        id: postRef.key,
+        text: `مشاركة رد (${author}) في موضوع "${currentTopicData ? currentTopicData.title : 'المنتدى'}":\n${clean.substring(0, 180)}`,
+        textColor: "#2c3e50",
+        imageUrl: "",
+        authorUid: SodfaLayout.currentUser.uid,
+        authorName: SodfaLayout.userProfile.name,
+        authorAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
+        authorRank: SodfaLayout.isAdmin() ? (SodfaLayout.userProfile.rank || "مدير الموقع") : (SodfaLayout.userProfile.rank || "عضو"),
+        timestamp: Date.now()
+      });
+      alert("تمت مشاركة الرد في الصفحة الرئيسية بنجاح!");
     };
-    window.rTag = (o, c) => { const a = document.getElementById("replyTextarea"), s = a.selectionStart, e = a.selectionEnd; a.value = a.value.substring(0, s) + o + a.value.substring(s, e) + c + a.value.substring(e); a.focus(); };
+
+    window.rTag = (o, c) => {
+      const a = document.getElementById("replyTextarea");
+      const s = a.selectionStart, e = a.selectionEnd;
+      a.value = a.value.substring(0, s) + o + a.value.substring(s, e) + c + a.value.substring(e);
+      a.focus();
+    };
+
     window.uploadReplyImg = async () => {
-      const f = document.getElementById("rImgFile").files[0]; if (!f) return;
-      const btn = document.getElementById("rCamBtn"); btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
-      try { const url = await SodfaLayout.uploadToImgBB(f); document.getElementById("replyTextarea").value += ` [img]${url}[/img] `; }
-      catch (e) { SodfaLayout.showToast("فشل رفع الصورة"); }
-      finally { btn.innerHTML = `<i class="fa-solid fa-camera"></i>`; }
-    };
-    window.sendReply = async () => {
-      const inp = document.getElementById("replyTextarea"), txt = inp.value.trim();
-      if (!txt) return SodfaLayout.showToast("اكتب ردك أولاً");
-      const btn = document.getElementById("sendReplyBtn"); btn.disabled = true;
+      const f = document.getElementById("rImgFile").files[0];
+      if (!f) return;
+      const btn = document.getElementById("rCamBtn");
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
       try {
-        const r = push(ref(SodfaLayout.db, `topics/${topicId}/replies`));
-        await set(r, { id: r.key, authorUid: SodfaLayout.currentUser.uid, authorName: SodfaLayout.userProfile.name, authorAvatar: SodfaLayout.userProfile.avatar || "male.jpg", authorRank: SodfaLayout.userProfile.rank || "عضو", text: txt, textColor: selectedReplyColor, timestamp: Date.now() });
-        const ownerUid = currentTopicData.authorUid || currentTopicData.uid;
-        if (ownerUid && ownerUid !== SodfaLayout.currentUser.uid) await SodfaLayout.sendNotification(ownerUid, "reply", `ردّ ${SodfaLayout.userProfile.name} على موضوعك`, `topic.html?id=${topicId}`);
-        await SodfaLayout.addPoints(8);
-        inp.value = ""; selectedReplyColor = ""; inp.style.color = "";
-        SodfaLayout.showToast("تم نشر الرد (+8 نقاط) ✓");
-      } catch (e) { SodfaLayout.showToast("تعذر النشر"); }
-      finally { btn.disabled = false; }
+        const url = await SodfaLayout.uploadToImgBB(f);
+        document.getElementById("replyTextarea").value += ` [img]${url}[/img] `;
+      } catch (e) {
+        alert("فشل رفع الصورة: " + e.message);
+      } finally {
+        btn.innerHTML = `<i class="fa-solid fa-camera"></i>`;
+      }
     };
-    window.deleteReply = async (k) => { if (confirm("حذف الرد؟")) await remove(ref(SodfaLayout.db, `topics/${topicId}/replies/${k}`)); };
+
+    window.sendReply = async () => {
+      const inp = document.getElementById("replyTextarea");
+      const btn = document.getElementById("sendReplyBtn");
+      const txt = inp.value.trim();
+      if (!txt) {
+        alert("اكتب ردك أولاً!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري النشر...`;
+
+      try {
+        const replyRef = push(ref(SodfaLayout.db, `topics/${topicId}/replies`));
+        await set(replyRef, {
+          id: replyRef.key,
+          authorUid: SodfaLayout.currentUser.uid,
+          authorName: SodfaLayout.userProfile.name,
+          authorAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
+          authorRank: SodfaLayout.isAdmin() ? (SodfaLayout.userProfile.rank || "مدير الموقع") : (SodfaLayout.userProfile.rank || "عضو"),
+          text: txt,
+          textColor: selectedReplyColor,
+          timestamp: Date.now()
+        });
+
+        const ownerUid = currentTopicData ? (currentTopicData.authorUid || currentTopicData.uid) : null;
+        if (ownerUid && ownerUid !== SodfaLayout.currentUser.uid) {
+          await SodfaLayout.sendNotification(
+            ownerUid,
+            "reply",
+            `ردّ ${SodfaLayout.userProfile.name} على موضوعك: ${currentTopicData.title || ""}`,
+            `topic.html?id=${topicId}`
+          );
+        }
+
+        await SodfaLayout.addPoints(8);
+        inp.value = "";
+        selectedReplyColor = "#2c3e50";
+        inp.style.color = "#2c3e50";
+      } catch (e) {
+        alert("حدث خطأ: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> نشر الرد الآن`;
+      }
+    };
+
+    window.deleteReply = async (rKey) => {
+      if (confirm("حذف هذا الرد؟")) {
+        await remove(ref(SodfaLayout.db, `topics/${topicId}/replies/${rKey}`));
+      }
+    };
 
     function drawRepliesList() {
       const box = document.getElementById("repliesContainer");
-      if (!repliesCache.length) { box.innerHTML = `<div class="status-banner">لا توجد ردود بعد، كن أول من يشارك!</div>`; return; }
-      const myUid = SodfaLayout.currentUser ? SodfaLayout.currentUser.uid : null, canMod = SodfaLayout.isStaff();
-      box.innerHTML = repliesCache.map((r) => {
-        const uid = r.authorUid || r.uid || "", liveU = (uid && usersLiveMap[uid]) || {};
-        const av = liveU.avatar || r.authorAvatar || "male.jpg", author = liveU.name || r.authorName || "عضو";
-        const rank = uid === SodfaLayout.ADMIN_UID ? (liveU.rank || "مدير الموقع") : (liveU.rank || r.authorRank || "عضو");
-        const on = !!onlineLiveMap[uid], canDel = myUid && (canMod || myUid === uid);
-        const lObj = r.likes || {}, lCnt = Object.keys(lObj).length, isL = myUid && !!lObj[myUid];
-        return `
-          <div class="topic-main-card ${SodfaLayout.getVipBubbleClass(liveU)}">
-            <div class="author-row">
-              <div class="author-left">
-                <a href="profile.html?uid=${uid}" class="author-av ${SodfaLayout.getVipFrameClass(liveU)}" style="width:38px;height:38px;">
-                  ${SodfaLayout.renderVipCrown(liveU)}
-                  <img src="${av}" alt="صورة">
-                  ${SodfaLayout.renderLevelBadge(liveU.points)}
-                  ${on ? `<span class="author-dot"></span>` : ""}
-                </a>
-                <div class="author-info">
-                  <a href="profile.html?uid=${uid}" class="author-name" style="${SodfaLayout.getCustomNameStyle(liveU)}">${escapeHtmlSafe(author)} ${SodfaLayout.renderVipBadge(liveU)}</a>
-                  <span class="rank-badge">${escapeHtmlSafe(rank)}</span>
-                  <div class="author-sub">${SodfaLayout.formatTime(r.timestamp)}</div>
+      if (!repliesCache.length) {
+        box.innerHTML = `<div class="t3d-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">لا يوجد رد حتى الآن، كن أول من يشارك!</div>`;
+        return;
+      }
+
+      const activeUid = SodfaLayout.currentUser ? SodfaLayout.currentUser.uid : null;
+      const canModerate = SodfaLayout.isStaff();
+      let html = "";
+
+      repliesCache.forEach((r) => {
+        const uid = r.authorUid || r.uid || "";
+        const liveU = (uid && usersLiveMap[uid]) || {};
+        const liveAvatar = liveU.avatar || r.authorAvatar || r.avatar || "male.jpg";
+        const liveAuthor = liveU.name || r.authorName || r.author || "عضو";
+        const liveRank = uid === SodfaLayout.ADMIN_UID ? (liveU.rank || "مدير الموقع") : (liveU.rank || r.authorRank || r.rank || "عضو");
+        const isOnline = !!onlineLiveMap[uid];
+        const canDel = activeUid && (canModerate || activeUid === uid);
+
+        const rLikesObj = (r.likes && typeof r.likes === "object") ? r.likes : {};
+        const rLikesCount = Object.keys(rLikesObj).length;
+        const isRLiked = activeUid && !!rLikesObj[activeUid];
+
+        const encodedTxt = encodeURIComponent(r.text || "");
+        const safeAuthorEsc = liveAuthor.replace(/'/g, "\\'");
+
+        html += `
+          <div class="t3d-panel" style="border-right: 4px solid #3498db;">
+            <div>
+              <div style="float:left;">
+                ${activeUid && activeUid !== uid ? `<a href="javascript:void(0)" onclick="reportReplyNow('${r.key}')" class="mini-pill-btn" style="color:#e11d48;" title="إبلاغ الإدارة"><i class="fa-solid fa-flag"></i></a>` : ""}
+                ${canDel ? `<a href="javascript:void(0)" onclick="deleteReply('${r.key}')" class="mini-pill-btn" style="color:#e74c3c;" title="حذف الرد"><i class="fa-solid fa-trash"></i></a>` : ""}
+              </div>
+              <a href="profile.html?uid=${uid}" class="t3d-avatar-frame" style="width:42px; height:42px;">
+                <img src="${liveAvatar}" alt="صورة" />
+                ${SodfaLayout.renderLevelBadge(liveU.points)}
+                ${isOnline ? `<span class="t3d-online-dot"></span>` : ""}
+              </a>
+              <div style="overflow:hidden; padding-top:2px;">
+                <a href="profile.html?uid=${uid}" style="font-size:13.5px; font-weight:900; color:#2980b9; text-decoration:none; ${SodfaLayout.getNameColorStyle(liveU.points)}">${escapeHtmlSafe(liveAuthor)} ${SodfaLayout.renderOrangeBadge(liveU.points)}</a>
+                <span class="t3d-rank-pill ${getTopicRankClass(liveRank)}" style="margin-right:4px;">${escapeHtmlSafe(liveRank)}</span>
+                <div style="font-size:10px; color:#5d6d7e; font-weight:700; margin-top:2px;">
+                  <i class="fa-regular fa-clock" style="color:#3498db;"></i> ${SodfaLayout.formatTime(r.timestamp)}
                 </div>
               </div>
-              <div class="mini-tools">
-                ${myUid && myUid !== uid ? `<button type="button" onclick="reportReplyNow('${r.key}')" class="mini-icon-btn del"><i class="fa-solid fa-flag"></i></button>` : ""}
-                ${canDel ? `<button type="button" onclick="deleteReply('${r.key}')" class="mini-icon-btn del"><i class="fa-solid fa-trash"></i></button>` : ""}
+              <div class="clear"></div>
+            </div>
+
+            <div class="t3d-content-well" style="color:${r.textColor || '#2c3e50'};">${parseBBCode(r.text)}</div>
+
+            <div class="t3d-interact-table">
+              <div class="t3d-interact-cell">
+                <div class="t3d-interact-btn" onclick="shareReplyNow('${safeAuthorEsc}','${encodedTxt}')">
+                  <i class="fa-solid fa-share-nodes"></i> مشاركة
+                </div>
+              </div>
+              <div class="t3d-interact-cell">
+                <div class="t3d-interact-btn" onclick="quoteReply('${safeAuthorEsc}','${encodedTxt}')">
+                  <i class="fa-solid fa-quote-right"></i> اقتباس
+                </div>
+              </div>
+              <div class="t3d-interact-cell">
+                <div class="t3d-interact-btn ${isRLiked ? 'liked-state' : ''}" onclick="likeReplyNow('${r.key}', '${uid}')">
+                  <i class="fa-solid fa-heart"></i> إعجاب (${rLikesCount})
+                </div>
               </div>
             </div>
-            <div class="content-well" style="${r.textColor ? 'color:' + r.textColor : ''}">${parseBBCode(r.text)}</div>
-            <div class="interact-grid" style="grid-template-columns:1fr 1fr;">
-              <button type="button" class="interact-btn ${isL ? 'liked' : ''}" onclick="likeReplyNow('${r.key}','${uid}')"><i class="fa-solid fa-heart"></i> إعجاب (${lCnt})</button>
-              <button type="button" class="interact-btn" onclick="quoteReply('${author.replace(/'/g,"\\'")}','${encodeURIComponent(r.text || "")}')"><i class="fa-solid fa-quote-right"></i> اقتباس</button>
-            </div>
           </div>`;
-      }).join("");
+      });
+      box.innerHTML = html;
     }
   </script>
 </body>

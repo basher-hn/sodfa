@@ -1,55 +1,195 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#D6EBF3">
-  <title>إنشاء حساب جديد • صدفة حلوة</title>
+  <title>صدفة حلوة - إنشاء حساب جديد</title>
   <style>
-    .auth-card {
-      background: var(--card); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border); border-radius: 14px; padding: 16px 14px; margin: 12px 0;
-      box-shadow: var(--shadow); text-align: center;
+    .auth-shell-3d {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(235, 245, 255, 0.89));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin: 8px 6px 12px 6px;
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.08),
+        0 4px 10px rgba(2, 132, 199, 0.12),
+        inset 0 2px 2px #ffffff;
+      text-align: center;
     }
-    .auth-title { font-size: 16.5px; font-weight: 900; color: var(--turquoise); margin-bottom: 4px; }
-    body.dark .auth-title { color: var(--text); }
-    .auth-sub { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 14px; }
-    .google-btn {
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      width: 100%; padding: 11px; border-radius: 11px; border: 1px solid var(--border);
-      background: linear-gradient(180deg, #ffffff, #e6f2f7); color: #1c3542;
-      font-size: 13px; font-weight: 900; cursor: pointer; box-shadow: var(--shadow);
+
+    .auth-welcome-head {
+      padding: 6px 4px 14px 4px;
     }
-    body.dark .google-btn { background: linear-gradient(180deg, #2c4c68, #1d354a); color: #e7f4ff; }
-    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
-    .trust-pill { background: var(--glass); border: 1px solid var(--border); border-radius: 9px; padding: 6px 3px; font-size: 10px; font-weight: 800; color: var(--text); }
-    .trust-pill i { color: var(--turquoise); margin-left: 3px; }
+
+    .auth-title-main {
+      font-size: 18px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+
+    .auth-title-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .google-hero-btn {
+      display: table;
+      width: 100%;
+      padding: 11px 12px;
+      margin: 6px 0 12px 0;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow:
+        0 8px 20px rgba(2, 132, 199, 0.16),
+        0 2px 6px rgba(15, 23, 42, 0.06),
+        inset 0 2px 2px #ffffff;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .google-hero-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.15);
+    }
+
+    .google-hero-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .google-text-cell {
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .google-logo-cell {
+      display: table-cell;
+      width: 40px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .google-logo-pill {
+      display: inline-block;
+      width: 34px;
+      height: 34px;
+      line-height: 34px;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .google-logo-pill svg {
+      vertical-align: middle;
+      margin-top: -2px;
+    }
+
+    .trust-pills-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin: 4px 0 12px 0;
+      border-spacing: 5px 0;
+    }
+
+    .trust-pill-cell {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    .trust-pill-box {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 247, 254, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 11px;
+      padding: 7px 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #334155;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
+      white-space: nowrap;
+    }
+
+    .trust-pill-box i {
+      color: #0284c7;
+      margin-left: 3px;
+      font-size: 11px;
+    }
+
+    .auth-bottom-note {
+      margin-top: 10px;
+      padding: 9px;
+      background: rgba(241, 247, 254, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 11px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .auth-bottom-note a {
+      color: #0284c7;
+      font-weight: 900;
+      text-decoration: none;
+      margin-right: 4px;
+    }
   </style>
 </head>
 <body>
+
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
-    <div class="auth-card">
-      <div class="auth-title">إنشاء حساب في صدفة حلوة</div>
-      <div class="auth-sub">التسجيل متاح عبر حساب Google لحماية الأعضاء ومنع الحسابات الوهمية</div>
+    <div class="auth-shell-3d">
+      <div class="auth-welcome-head">
+        <div class="auth-title-main">إنشاء حساب في صدفة حلوة</div>
+        <div class="auth-title-sub">التسجيل متاح حصراً عبر حساب Google لحماية الأعضاء ومنع الحسابات الوهمية</div>
+      </div>
 
-      <button type="button" id="googleRegBtn" class="google-btn" onclick="handleGoogleRegister()">
-        <svg viewBox="0 0 24 24" width="19" height="19"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44c-.28 1.49-1.12 2.75-2.38 3.6v2.98h3.85c2.25-2.07 3.58-5.12 3.58-8.61z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.98c-1.07.72-2.44 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.27v3.08C3.24 21.29 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.25 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.63H1.27C.46 8.24 0 10.07 0 12s.46 3.76 1.27 5.37l3.98-3.08z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.71 1.27 6.63l3.98 3.08C6.2 6.87 8.86 4.75 12 4.75z"/></svg>
-        <span>التسجيل السريع بحساب Google</span>
+      <button type="button" id="googleRegBtn" class="google-hero-btn" onclick="handleGoogleRegister()">
+        <span class="google-text-cell">التسجيل السريع بحساب Google</span>
+        <span class="google-logo-cell">
+          <span class="google-logo-pill">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44c-.28 1.49-1.12 2.75-2.38 3.6v2.98h3.85c2.25-2.07 3.58-5.12 3.58-8.61z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.98c-1.07.72-2.44 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.27v3.08C3.24 21.29 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.25 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.63H1.27C.46 8.24 0 10.07 0 12s.46 3.76 1.27 5.37l3.98-3.08z"/>
+              <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.71 1.27 6.63l3.98 3.08C6.2 6.87 8.86 4.75 12 4.75z"/>
+            </svg>
+          </span>
+        </span>
       </button>
 
-      <div class="trust-grid">
-        <div class="trust-pill"><i class="fa-solid fa-shield-halved"></i> حماية عالية</div>
-        <div class="trust-pill"><i class="fa-solid fa-bolt"></i> دخول سريع</div>
-        <div class="trust-pill"><i class="fa-solid fa-lock"></i> آمن تماماً</div>
+      <div class="trust-pills-table">
+        <div class="trust-pill-cell">
+          <div class="trust-pill-box"><i class="fa-solid fa-shield-halved"></i> حماية عالية</div>
+        </div>
+        <div class="trust-pill-cell">
+          <div class="trust-pill-box"><i class="fa-solid fa-bolt"></i> دخول سريع</div>
+        </div>
+        <div class="trust-pill-cell">
+          <div class="trust-pill-box"><i class="fa-solid fa-lock"></i> بدون كلمة مرور</div>
+        </div>
       </div>
 
       <div id="regStatusBanner" class="status-banner hidden"></div>
 
-      <div style="margin-top:10px;font-size:11.5px;font-weight:700;color:var(--muted);">
+      <div class="auth-bottom-note">
         لديك حساب قديم بالبريد الإلكتروني؟
-        <a href="sign-in.html" style="color:var(--turquoise);font-weight:900;text-decoration:none;">تسجيل الدخول ←</a>
+        <a href="sign-in.html">تسجيل الدخول من هنا ←</a>
       </div>
     </div>
 
@@ -58,13 +198,21 @@
 
   <script type="module">
     import SodfaLayout from "./layout.js";
+
     SodfaLayout.init({ pageType: "auth" });
 
     window.handleGoogleRegister = async () => {
-      const btn = document.getElementById("googleRegBtn"), st = document.getElementById("regStatusBanner");
-      btn.disabled = true; st.innerText = "جاري الاتصال بحساب Google..."; st.classList.remove("hidden");
-      try { await SodfaLayout.loginWithGoogle(); }
-      catch (err) { btn.disabled = false; st.innerText = "فشل الدخول عبر Google، افتح الموقع بـ Chrome أو Safari"; }
+      const btn = document.getElementById("googleRegBtn");
+      const statusEl = document.getElementById("regStatusBanner");
+      if (btn) btn.disabled = true;
+      statusEl.innerText = "جاري الاتصال بحساب Google...";
+      statusEl.classList.remove("hidden");
+      try {
+        await SodfaLayout.loginWithGoogle();
+      } catch (err) {
+        if (btn) btn.disabled = false;
+        statusEl.innerText = "فشل الدخول عبر Google، تأكد من فتح الموقع بمتصفح Chrome أو Safari";
+      }
     };
   </script>
 </body>
