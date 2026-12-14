@@ -1,5 +1,5 @@
 /* sw.js - مشغل تطبيق صدفة حلوة (PWA Service Worker) */
-const CACHE_NAME = "sodfa-app-v11";
+const CACHE_NAME = "sodfa-app-v12";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -22,6 +22,7 @@ const CORE_ASSETS = [
   "./upload-photo.html",
   "./user-friends.html",
   "./user-photos.html",
+  "./admin.html",
   "./404.html",
   "./logo.png",
   "./logo-192.png",
@@ -38,7 +39,9 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.map((k) => (k !== CACHE_NAME ? caches.delete(k) : null))))
+    caches.keys().then((keys) =>
+      Promise.all(keys.map((key) => (key !== CACHE_NAME ? caches.delete(key) : null)))
+    )
   );
   self.clients.claim();
 });
@@ -51,17 +54,20 @@ self.addEventListener("fetch", (event) => {
     url.includes("googleapis.com") ||
     url.includes("supabase.co") ||
     url.includes("imgbb.com") ||
-    url.includes("gstatic.com")
-  ) return;
+    url.includes("gstatic.com") ||
+    url.includes("ipwho.is")
+  ) {
+    return;
+  }
 
   event.respondWith(
     fetch(event.request)
-      .then((res) => {
-        if (res && res.status === 200 && res.type === "basic") {
-          const clone = res.clone();
+      .then((response) => {
+        if (response && response.status === 200 && response.type === "basic") {
+          const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
-        return res;
+        return response;
       })
       .catch(() => caches.match(event.request))
   );

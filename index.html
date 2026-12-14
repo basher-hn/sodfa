@@ -2,220 +2,633 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#D6EBF3">
-  <title>صدفة حلوة • الصفحة الرئيسية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>صدفة حلوة - الصفحة الرئيسية</title>
   <style>
-    .hidden { display: none !important; }
-    /* ===== بطاقة الترحيب والمستخدم (Hero) بتصميم مدمج للجوال ===== */
-    .hero-card {
-      margin: 8px 0 10px;
+    /* ===== بطاقة النشر بستايل فيسبوك ===== */
+    .fb-composer-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: var(--glass-border);
+      border-radius: 16px;
       padding: 12px;
+      margin: 8px 6px 10px 6px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .fb-composer-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fb-composer-avatar {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      background: linear-gradient(145deg, rgba(214,235,243,.9), rgba(185,219,225,.82));
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-    body.dark .hero-card { background: linear-gradient(145deg, #2c4b66, #1e374d); }
-    .hero-card::before { content: ""; position: absolute; inset: 0; background: var(--gloss); pointer-events: none; }
-
-    .hero-user { display: flex; align-items: center; gap: 10px; position: relative; z-index: 1; }
-    .hero-avatar-wrap {
-      position: relative; width: 58px; height: 58px; border-radius: 11px; padding: 2px;
-      background: linear-gradient(145deg, var(--slate), var(--turquoise));
-      border: 1.5px solid rgba(255,255,255,.92); flex-shrink: 0;
-      box-shadow: 0 6px 14px rgba(68,127,152,.28);
-    }
-    .hero-avatar-img { width: 100%; height: 100%; border-radius: 9px; object-fit: cover; display: block; background: #fff; }
-    .hero-info { flex: 1; min-width: 0; }
-    .hero-name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 15.5px; font-weight: 900; color: var(--text); line-height: 1.25; }
-    .hero-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 3px; font-size: 11px; font-weight: 800; color: var(--turquoise); }
-    body.dark .hero-meta-row { color: var(--muted); }
-    .hero-online-tag { display: inline-flex; align-items: center; gap: 4px; color: #059669; font-size: 10.5px; font-weight: 800; }
-    body.dark .hero-online-tag { color: #34d399; }
-
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(3, 1fr); position: relative; z-index: 1;
-      margin-top: 10px; background: rgba(218,222,225,.65); border-radius: 9px;
-      border: 1px solid var(--border); padding: 7px 4px;
-    }
-    body.dark .hero-stats { background: rgba(255,255,255,.06); }
-    .hero-stat { text-align: center; border-left: 1px solid rgba(98,155,181,.32); padding: 0 2px; }
-    .hero-stat:last-child { border-left: 0; }
-    .hero-stat strong { display: block; font-size: 14.5px; font-weight: 900; color: var(--turquoise); }
-    body.dark .hero-stat strong { color: var(--text); }
-    .hero-stat span { display: block; font-size: 9.5px; color: var(--muted); font-weight: 700; }
-
-    .hero-level { position: relative; z-index: 1; margin-top: 9px; }
-    .hero-level-lbl { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: var(--turquoise); }
-    body.dark .hero-level-lbl { color: var(--text); }
-    .hero-prog { height: 7px; background: var(--platinum); border-radius: 99px; margin-top: 4px; overflow: hidden; border: 1px solid rgba(255,255,255,.75); }
-    body.dark .hero-prog { background: rgba(159,200,228,.2); border-color: rgba(255,255,255,.1); }
-    .hero-prog i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--slate), var(--turquoise)); transition: width .35s ease; }
-
-    .hero-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 10px; position: relative; z-index: 1; }
-
-    /* ===== الاختصارات السريعة ===== */
-    .shortcuts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 10px 0; }
-    .shortcut-item {
-      padding: 9px 4px; border-radius: 10px; text-decoration: none;
-      background: linear-gradient(180deg, #D6EBF3, #DADEE1); border: 1px solid var(--border);
-      box-shadow: 0 5px 12px rgba(68,127,152,.15), inset 0 1px 1px #fff;
-      font-size: 11px; font-weight: 800; text-align: center; color: var(--text);
-      transition: transform .14s ease;
-    }
-    .shortcut-item:active { transform: translateY(1.5px); }
-    body.dark .shortcut-item { background: linear-gradient(180deg, rgba(54,84,110,.95), rgba(30,50,68,.95)); box-shadow: 0 5px 12px rgba(0,0,0,.35); }
-    .shortcut-item i { display: block; font-size: 15px; margin-bottom: 3px; color: var(--turquoise); }
-    body.dark .shortcut-item i { color: #79ceff; }
-    .shortcut-item.active { background: var(--btn-3d); color: #fff; box-shadow: var(--btn-shadow); }
-    .shortcut-item.active i { color: #fff; }
-
-    /* ===== صندوق إنشاء منشور ===== */
-    .composer-card {
-      margin: 10px 0; padding: 11px; border-radius: 11px; background: var(--card);
-      border: 1px solid var(--border); box-shadow: var(--shadow);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    }
-    .composer-row { display: flex; align-items: center; gap: 8px; }
-    .composer-mini-av { width: 36px; height: 36px; border-radius: 9px; object-fit: cover; border: 1.5px solid var(--border); flex-shrink: 0; }
-    .composer-trigger-input {
-      flex: 1; min-width: 0; border: 1px solid var(--border); background: rgba(214,235,243,.9);
-      color: var(--muted); padding: 9px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: right;
-    }
-    body.dark .composer-trigger-input { background: var(--bg); color: var(--muted); }
-    .composer-plus-btn {
-      width: 36px; height: 36px; border-radius: 9px; color: #fff; font-size: 15px;
-      display: grid; place-items: center; background: var(--btn-3d); border: 1px solid var(--border);
-      box-shadow: var(--btn-shadow); flex-shrink: 0; cursor: pointer;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+      flex-shrink: 0;
     }
 
-    .publisher-body-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(68,127,152,.28); }
-    .tool-icon-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; gap: 6px; }
+    .fb-composer-pill {
+      flex: 1;
+      background: rgba(241, 247, 254, 0.95);
+      border: 1px solid rgba(203, 213, 225, 0.65);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #64748b;
+      text-align: right;
+      cursor: pointer;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+
+    .fb-composer-quick {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(203, 213, 225, 0.45);
+      gap: 6px;
+    }
+
+    .fb-quick-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .fb-quick-btn:active { transform: scale(0.96); }
+
+    .publisher-body-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(2, 132, 199, 0.22);
+    }
+
+    .tool-icon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(2, 132, 199, 0.18);
+    }
+
     .tool-btn {
-      display: inline-grid; place-items: center; position: relative; width: 33px; height: 33px;
-      background: linear-gradient(180deg, #D6EBF3, #DADEE1); border: 1px solid var(--border);
-      border-radius: 8px; cursor: pointer; font-size: 13.5px; color: var(--turquoise);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid rgba(203, 213, 225, 0.55);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      margin-left: 4px;
+      cursor: pointer;
+      font-size: 15px;
+      color: #0284c7;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+      vertical-align: middle;
     }
-    body.dark .tool-btn { background: var(--bg); color: #79ceff; }
 
     .color-picker-dropdown, .emoji-picker-dropdown {
-      position: absolute; bottom: 38px; right: 0; background: var(--glass); backdrop-filter: blur(16px);
-      border: 1px solid var(--border); border-radius: 10px; padding: 7px; z-index: 150;
-      box-shadow: var(--shadow); width: 185px; text-align: center;
+      position: absolute;
+      bottom: 44px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      border-radius: 14px;
+      padding: 8px;
+      z-index: 150;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
+      text-align: center;
+      line-height: normal;
     }
-    .color-dot { display: inline-block; width: 22px; height: 22px; border-radius: 6px; margin: 2px; cursor: pointer; border: 1.5px solid #fff; }
-    .emoji-item { display: inline-block; font-size: 16px; padding: 3px; cursor: pointer; }
+    .color-picker-dropdown { width: 192px; }
+    .emoji-picker-dropdown { width: 224px; max-height: 150px; overflow-y: auto; }
+    .color-dot { display: inline-block; width: 24px; height: 24px; border-radius: 8px; margin: 3px; cursor: pointer; border: 1.5px solid #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+    .emoji-item { display: inline-block; font-size: 18px; padding: 4px; cursor: pointer; }
 
-    .multi-preview-wrap { margin: 6px 0; padding: 6px; background: var(--glass); border: 1px solid var(--border); border-radius: 9px; display: flex; flex-wrap: wrap; gap: 6px; }
-    .multi-preview-item { position: relative; width: 64px; height: 64px; border-radius: 8px; border: 1.5px solid #fff; overflow: visible; }
-    .multi-preview-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; display: block; }
-    .multi-preview-del {
-      position: absolute; top: -6px; left: -6px; width: 19px; height: 19px; border-radius: 50%;
-      background: #e11d48; color: #fff; border: 1.5px solid #fff; font-size: 9px; cursor: pointer; display: grid; place-items: center;
+    /* ===== شريط المتواجدين بستايل القصص ===== */
+    .online-panel-3d {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin: 8px 6px 10px 6px;
+      border: var(--glass-border);
+      box-shadow: var(--glass-shadow);
     }
 
-    /* ===== المتواجدون الآن ===== */
-    .online-card {
-      margin: 10px 0; padding: 10px 11px; border-radius: 11px; background: var(--card);
-      border: 1px solid var(--border); box-shadow: var(--shadow);
+    .online-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed rgba(2, 132, 199, 0.18);
+      font-size: 13px;
+      font-weight: 900;
+      color: #0f172a;
     }
-    .online-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 900; color: var(--turquoise); }
-    body.dark .online-head { color: var(--text); }
-    .online-badge { background: var(--btn-3d); color: #fff; padding: 2px 9px; border-radius: 99px; font-size: 10px; font-weight: 800; }
-    .online-shelf { display: flex; gap: 8px; overflow-x: auto; margin-top: 9px; padding-bottom: 2px; scrollbar-width: none; }
+
+    .online-count-tag {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .online-shelf {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 2px;
+      scrollbar-width: none;
+    }
     .online-shelf::-webkit-scrollbar { display: none; }
-    .online-bubble { width: 54px; flex-shrink: 0; text-align: center; text-decoration: none; }
-    .online-av-wrap { position: relative; width: 42px; height: 42px; margin: 0 auto 4px; padding: 2px; border-radius: 10px; background: linear-gradient(135deg, var(--slate), var(--turquoise)); }
-    .online-av-img { width: 100%; height: 100%; border-radius: 8px; object-fit: cover; border: 1.5px solid #fff; display: block; }
-    .online-dot { position: absolute; bottom: -2px; left: -2px; width: 10px; height: 10px; background: #10b981; border: 2px solid #fff; border-radius: 50%; }
-    .online-name { display: block; font-size: 10px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* ===== شريط البحث وعنوان المنشورات ===== */
-    .feed-head { display: flex; align-items: center; justify-content: space-between; margin: 12px 2px 8px; font-size: 13px; font-weight: 900; color: var(--turquoise); }
-    body.dark .feed-head { color: var(--text); }
-    .search-wrap { position: relative; margin-bottom: 10px; }
-    .search-wrap i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--turquoise); font-size: 12.5px; }
-    .search-input {
-      width: 100%; padding: 9px 34px 9px 12px; border-radius: 10px; background: var(--glass);
-      border: 1px solid var(--border); color: var(--text); outline: 0; font-size: 12px; font-weight: 700; box-shadow: var(--shadow);
+    .online-bubble {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      width: 60px;
+      flex-shrink: 0;
     }
 
-    /* ===== بطاقة المنشور ===== */
+    .online-avatar-wrapper {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      padding: 2px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.22);
+    }
+
+    .online-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      background: #ffffff;
+      display: block;
+    }
+
+    .online-green-dot {
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 12px;
+      height: 12px;
+      background: #10b981;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+    }
+
+    .online-name-text {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== شريط عنوان المنشورات ===== */
+    .feed-divider-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin: 8px 6px;
+      font-size: 13.5px;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    /* ===== بطاقة المنشور بستايل فيسبوك الزجاجي ===== */
     .post-card {
-      margin: 10px 0; border-radius: 11px; background: var(--card); border: 1px solid var(--border);
-      box-shadow: var(--shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); overflow: hidden;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+      border: var(--glass-border);
+      border-right: 4px solid #0284c7;
+      padding: 12px;
+      margin: 10px 6px;
+      box-shadow: var(--glass-shadow);
     }
-    .post-card-highlight { border: 2px solid var(--turquoise) !important; box-shadow: 0 0 18px rgba(68,127,152,.45) !important; }
-    .post-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 11px 8px; }
-    .post-author-group { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .post-av-wrap { position: relative; width: 40px; height: 40px; padding: 2px; border-radius: 10px; background: linear-gradient(135deg, var(--slate), var(--turquoise)); flex-shrink: 0; }
-    .post-av-img { width: 100%; height: 100%; border-radius: 8px; object-fit: cover; border: 1.5px solid #fff; display: block; }
-    .post-user { min-width: 0; }
-    .post-author-name { font-size: 13px; font-weight: 900; color: var(--text); text-decoration: none; }
-    .post-time-sub { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 1px; }
 
-    .post-more-wrap { position: relative; }
-    .post-more-btn { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--muted); background: transparent; border: 0; cursor: pointer; font-size: 14px; }
+    .post-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .post-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .post-author-avatar-wrap {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      padding: 2px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.2);
+      flex-shrink: 0;
+    }
+
+    .post-author-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+      background: #ffffff;
+      display: block;
+    }
+
+    .post-author-info { min-width: 0; flex: 1; }
+    .post-name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    .post-author-name { font-size: 14px; font-weight: 900; color: #0f172a; text-decoration: none; }
+    .post-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 3px; font-size: 10.5px; color: #64748b; font-weight: 700; }
+
+    .post-more-wrap { position: relative; flex-shrink: 0; }
+    .post-more-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #64748b;
+      border: 1px solid rgba(203, 213, 225, 0.55);
+      cursor: pointer;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .post-more-menu {
-      position: absolute; top: 32px; left: 0; width: 136px; background: var(--glass); backdrop-filter: blur(16px);
-      border: 1px solid var(--border); border-radius: 9px; padding: 5px; z-index: 220; box-shadow: var(--shadow);
+      position: absolute;
+      top: 38px;
+      left: 0;
+      width: 156px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: 13px;
+      padding: 6px;
+      z-index: 220;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
+      text-align: right;
     }
+
     .post-more-item {
-      display: flex; align-items: center; gap: 6px; width: 100%; padding: 7px 8px; margin: 2px 0;
-      border-radius: 7px; border: 0; background: transparent; color: var(--text); font-size: 11px; font-weight: 800; cursor: pointer; text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 10px;
+      margin: 2px 0;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: right;
+      cursor: pointer;
     }
+    .post-more-item:hover, .post-more-item:active { background: #f1f5f9; }
+    .post-more-item.edit-item i { color: #f59e0b; }
+    .post-more-item.copy-item i { color: #0284c7; }
     .post-more-item.del-item { color: #e11d48; }
+    .post-more-item.del-item i { color: #e11d48; }
 
-    .post-text-body { padding: 0 12px 10px; font-size: 13px; font-weight: 600; line-height: 1.7; color: var(--text); word-wrap: break-word; white-space: pre-wrap; }
-    .post-media-img { width: 100%; max-height: 300px; object-fit: cover; display: block; cursor: pointer; }
-    .post-gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-    .post-gallery-thumb { width: 100%; height: 150px; object-fit: cover; display: block; cursor: pointer; }
-
-    .post-footer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 10px 10px; }
-    .action-pill {
-      padding: 7px 4px; border-radius: 8px; background: linear-gradient(180deg, #D6EBF3, #DADEE1);
-      color: var(--turquoise); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      border: 1px solid var(--border); box-shadow: 0 3px 8px rgba(68,127,152,.14); cursor: pointer;
+    .post-text-body {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin: 6px 0 8px 0;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.7;
+      color: #0f172a;
+      word-wrap: break-word;
+      white-space: pre-wrap;
     }
-    body.dark .action-pill { background: linear-gradient(180deg, #2c4c68, #192f42); color: var(--text); }
-    .action-pill.liked { color: #b52b4e; background: linear-gradient(180deg, #fff6f8, #ffd6e1); border-color: #f8c4d1; }
 
-    /* ===== التعليقات ===== */
-    .comments-box { padding: 8px 10px 10px; background: rgba(214,235,243,.45); border-top: 1px solid var(--border); }
-    body.dark .comments-box { background: rgba(0,0,0,.18); }
-    .comment-row { display: flex; gap: 8px; margin: 7px 0; align-items: flex-start; }
-    .comment-av-wrap { position: relative; width: 34px; height: 34px; padding: 1.5px; border-radius: 8px; background: linear-gradient(135deg, var(--slate), var(--turquoise)); flex-shrink: 0; }
-    .comment-av-img { width: 100%; height: 100%; border-radius: 7px; object-fit: cover; border: 1px solid #fff; display: block; }
-    .comment-main { flex: 1; min-width: 0; }
-    .comment-bubble { position: relative; background: var(--glass); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; }
-    .comment-bubble-highlight { border: 1.5px solid var(--turquoise) !important; }
-    .comment-author { font-size: 11.5px; font-weight: 900; color: var(--turquoise); text-decoration: none; margin-left: 4px; }
-    body.dark .comment-author { color: #79ceff; }
-    .comment-text-content { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.55; margin-top: 2px; word-wrap: break-word; white-space: pre-wrap; }
-    .comment-media-img { max-width: 100%; max-height: 160px; border-radius: 7px; margin-top: 5px; display: block; cursor: pointer; }
-    .comment-meta-bar { margin-top: 4px; font-size: 10px; color: var(--muted); font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .comment-meta-action { cursor: pointer; color: var(--turquoise); font-weight: 800; }
+    /* ===== شبكة الصور الذكية بستايل فيسبوك ===== */
+    .post-media-img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 13px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+      margin: 6px 0;
+      display: block;
+      cursor: pointer;
+    }
+
+    .fb-photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin: 6px 0;
+    }
+    .fb-photo-grid.count-3 .fb-grid-item:first-child {
+      grid-column: span 2;
+      height: 210px;
+    }
+    .fb-grid-item {
+      position: relative;
+      height: 160px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
+    }
+    .fb-grid-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .fb-more-photos-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== شريط إحصائيات التفاعل والتعليقات بستايل فيسبوك ===== */
+    .fb-stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #64748b;
+    }
+
+    .fb-reactions-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .fb-react-stack {
+      display: inline-flex;
+      align-items: center;
+    }
+    .fb-react-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14);
+      font-size: 11.5px;
+      margin-left: -4px;
+    }
+
+    /* ===== شريط أزرار التفاعل + قائمة تفاعلات فيسبوك ===== */
+    .post-actions-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-top: 1px solid rgba(203, 213, 225, 0.45);
+      padding-top: 8px;
+      margin-top: 4px;
+    }
+
+    .fb-react-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      gap: 4px;
+    }
+
+    .action-pill {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+    }
+    .action-pill:active { transform: scale(0.96); }
+    .action-pill.liked {
+      background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
+      color: #0284c7;
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .fb-react-trigger {
+      width: 34px;
+      flex: none;
+      padding: 8px 0;
+      font-size: 12px;
+    }
+
+    .fb-reaction-tray {
+      position: absolute;
+      bottom: 46px;
+      right: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      border-radius: 999px;
+      padding: 6px 10px;
+      z-index: 260;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
+    }
+
+    .fb-react-choice {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      font-size: 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+    .fb-react-choice:hover, .fb-react-choice:active { transform: scale(1.28) translateY(-3px); }
+
+    /* ===== التعليقات بستايل فيسبوك ===== */
+    .comments-box {
+      margin-top: 10px;
+      background: rgba(241, 247, 254, 0.85);
+      border-radius: 14px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    .comment-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .comment-avatar-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      padding: 2px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      flex-shrink: 0;
+    }
+    .comment-avatar-img { width: 100%; height: 100%; border-radius: 9px; object-fit: cover; border: 1.5px solid #ffffff; display: block; }
+    .comment-online-dot { position: absolute; bottom: -2px; left: -2px; width: 10px; height: 10px; background: #10b981; border: 2px solid #ffffff; border-radius: 50%; }
+
+    .comment-body-wrap { flex: 1; min-width: 0; }
+    .comment-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      border-radius: 14px;
+      padding: 8px 11px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .comment-head-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
+    .comment-author { font-size: 12.5px; font-weight: 900; color: #0284c7; text-decoration: none; }
+    .comment-text-content { font-size: 13px; font-weight: 600; color: #0f172a; line-height: 1.55; word-wrap: break-word; white-space: pre-wrap; }
+    .comment-media-img { max-width: 100%; max-height: 180px; border-radius: 10px; border: 2px solid #ffffff; margin-top: 6px; display: block; cursor: pointer; }
+    .comment-like-badge {
+      position: absolute;
+      bottom: -9px;
+      left: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(203, 213, 225, 0.8);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+    }
+    .comment-like-badge i { color: #e11d48; margin-left: 2px; }
+
+    .comment-meta-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 6px; padding-right: 6px; font-size: 11px; color: #64748b; font-weight: 800; }
+    .comment-meta-action { cursor: pointer; color: #475569; }
     .comment-meta-action.liked-active { color: #e11d48; }
-    .comment-meta-delete { cursor: pointer; color: #e11d48; font-weight: 800; }
+    .comment-meta-delete { color: #e11d48; cursor: pointer; }
 
-    .comment-composer-box { display: flex; align-items: center; gap: 5px; margin-top: 8px; background: var(--glass); border: 1px solid var(--border); border-radius: 9px; padding: 4px 6px; position: relative; }
-    .comment-text-field { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 12px; color: var(--text); outline: 0; padding: 5px; }
-    .comment-tool-icon { width: 28px; height: 28px; border-radius: 7px; border: 0; background: transparent; color: var(--turquoise); font-size: 13.5px; cursor: pointer; display: grid; place-items: center; }
-    .comment-send-btn { width: 32px; height: 32px; border-radius: 8px; border: 0; background: var(--btn-3d); color: #fff; font-size: 12px; cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
-    .comment-emoji-dropdown { position: absolute; bottom: 42px; right: 4px; background: var(--glass); border: 1px solid var(--border); border-radius: 9px; padding: 6px; z-index: 160; box-shadow: var(--shadow); width: 190px; text-align: center; }
+    .comment-composer-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(203, 213, 225, 0.7);
+      border-radius: 999px;
+      padding: 4px 8px;
+    }
+    .comment-text-field { flex: 1; border: none; outline: none; background: transparent; font-size: 13.5px; font-weight: 600; color: #0f172a; padding: 6px 4px; text-align: right; min-width: 0; }
+    .comment-tool-icon { width: 30px; height: 30px; border-radius: 50%; border: none; background: transparent; color: #0284c7; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .comment-send-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%); color: #ffffff; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .comment-emoji-dropdown { position: absolute; bottom: 48px; right: 4px; background: #ffffff; border: 1px solid rgba(2, 132, 199, 0.22); border-radius: 13px; padding: 6px; z-index: 160; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16); width: 205px; text-align: center; }
 
-    /* ===== الترقيم والمودال ===== */
-    .pagination-card { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 8px; margin: 10px 0; border-radius: 10px; background: var(--card); border: 1px solid var(--border); }
-    .page-nav-btn { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--btn-3d); color: #fff; font-size: 11.5px; font-weight: 800; cursor: pointer; }
-    .page-nav-btn:disabled { opacity: .45; cursor: not-allowed; }
-    .page-indicator-pill { font-size: 11px; font-weight: 800; color: var(--text); }
+    .comment-img-preview-box { position: relative; display: inline-block; margin: 6px 0; padding: 4px; background: #ffffff; border-radius: 10px; border: 1px solid rgba(2, 132, 199, 0.2); }
+    .comment-img-preview-box img { max-width: 110px; max-height: 80px; border-radius: 7px; display: block; }
+    .comment-img-remove-btn { position: absolute; top: -6px; left: -6px; width: 20px; height: 20px; border-radius: 50%; background: #e11d48; color: #ffffff; border: 1.5px solid #ffffff; font-size: 10px; cursor: pointer; }
 
-    .post-edit-overlay { position: fixed; inset: 0; background: rgba(28,53,66,.5); backdrop-filter: blur(5px); z-index: 99990; display: grid; place-items: center; padding: 14px; }
-    .post-edit-modal { width: 100%; max-width: 390px; background: var(--glass); border: 1px solid var(--border); border-radius: 12px; padding: 12px; box-shadow: var(--shadow); }
-    .zoom-overlay-img { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; object-fit: contain !important; background: rgba(15,23,42,.95) !important; z-index: 99999 !important; margin: 0 !important; border-radius: 0 !important; }
+    .multi-preview-wrap { margin: 8px 0; padding: 6px; background: rgba(241, 247, 254, 0.9); border-radius: 12px; text-align: right; }
+    .multi-preview-item { display: inline-block; position: relative; width: 72px; height: 72px; margin: 3px; border-radius: 10px; border: 2px solid #ffffff; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.1); }
+    .multi-preview-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+    .multi-preview-del { position: absolute; top: -6px; left: -6px; width: 20px; height: 20px; border-radius: 50%; background: #e11d48; color: #ffffff; border: 1.5px solid #ffffff; font-size: 10px; cursor: pointer; }
+
+    .post-card-highlight { border: 2px solid #0284c7 !important; box-shadow: 0 0 22px rgba(2, 132, 199, 0.35) !important; }
+    .comment-bubble-highlight { background: #e0f2fe !important; border: 1.5px solid #0284c7 !important; }
+
+    .post-edit-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(6px); z-index: 99990; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .post-edit-modal { width: 100%; max-width: 400px; background: linear-gradient(145deg, #ffffff, #eff6ff); border: 1px solid #ffffff; border-radius: 18px; padding: 14px; box-shadow: 0 18px 38px rgba(15, 23, 42, 0.25); text-align: right; }
+
+    .zoom-overlay-img {
+      position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important;
+      max-width: none !important; max-height: none !important; object-fit: contain !important;
+      background: rgba(15, 23, 42, 0.95) !important; z-index: 99999 !important; margin: 0 !important; border: none !important; border-radius: 0 !important;
+    }
+
+    .pagination-card-3d { background: var(--glass-bg); border: var(--glass-border); border-radius: 16px; padding: 10px; margin: 10px 6px; box-shadow: var(--glass-shadow); }
+    .pagination-table { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .page-nav-btn { flex: 1; padding: 9px 8px; border-radius: 11px; font-size: 12.5px; font-weight: 800; cursor: pointer; background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: 0 5px 12px rgba(2, 132, 199, 0.28); }
+    .page-nav-btn:disabled { background: rgba(226, 232, 240, 0.85); color: #94a3b8; border-color: transparent; box-shadow: none; cursor: not-allowed; }
+    .page-indicator-pill { background: rgba(241, 247, 254, 0.95); color: #0f172a; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 800; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -224,71 +637,45 @@
     <div id="layout-header"></div>
 
     <div id="homePageContent" class="hidden">
-      <!-- بطاقة المستخدم والترحيب -->
-      <section class="hero-card" id="homeHeroCard">
-        <div class="hero-user">
-          <a href="profile.html" class="hero-avatar-wrap" id="heroAvatarWrap">
-            <span id="heroCrownSlot"></span>
-            <img id="heroAvatarImg" src="male.jpg" class="hero-avatar-img" alt="avatar">
-            <span id="heroLevelBadgeSlot"></span>
-          </a>
-          <div class="hero-info">
-            <div class="hero-name-row" id="heroUserName">المشترك</div>
-            <div class="hero-meta-row">
-              <span id="heroUserRank">عضو</span>
-              <span class="hero-online-tag"><i class="fa-solid fa-circle" style="font-size:7px"></i> متصل الآن</span>
-            </div>
-          </div>
+      <!-- بطاقة إنشاء منشور بستايل فيسبوك -->
+      <div class="fb-composer-card">
+        <div class="fb-composer-top">
+          <img id="composerUserAvatar" src="male.jpg" alt="صورتك" class="fb-composer-avatar">
+          <div class="fb-composer-pill" id="togglePublisherBtn">بماذا تفكر اليوم؟ شارك أصدقاءك...</div>
         </div>
 
-        <div class="hero-stats">
-          <div class="hero-stat"><strong id="heroLevelStat">1</strong><span>المستوى</span></div>
-          <div class="hero-stat"><strong id="heroPointsStat">0</strong><span>النقاط</span></div>
-          <div class="hero-stat"><strong id="heroPostsStat">0</strong><span>المنشورات</span></div>
-        </div>
-
-        <div class="hero-level">
-          <div class="hero-level-lbl">
-            <span>تقدم المستوى</span>
-            <span id="heroLevelPct">0%</span>
-          </div>
-          <div class="hero-prog"><i id="heroLevelBar" style="width:0%"></i></div>
-        </div>
-
-        <div class="hero-foot" id="heroFooterBtns"></div>
-      </section>
-
-      <!-- الاختصارات السريعة -->
-      <section class="shortcuts-grid">
-        <a href="index.html" class="shortcut-item active"><i class="fa-solid fa-house"></i>الرئيسية</a>
-        <a href="online.html" class="shortcut-item"><i class="fa-solid fa-user-check"></i>المتواجدون</a>
-        <a href="members.html" class="shortcut-item"><i class="fa-solid fa-users"></i>الأعضاء</a>
-      </section>
-
-      <!-- صندوق النشر -->
-      <section class="composer-card">
-        <div class="composer-row" id="togglePublisherBtn">
-          <img id="composerMiniAvatar" src="male.jpg" class="composer-mini-av" alt="avatar">
-          <div class="composer-trigger-input">ماذا يخطر في بالك؟ شاركنا...</div>
-          <button type="button" class="composer-plus-btn" aria-label="إضافة منشور"><i class="fa-solid fa-plus"></i></button>
+        <div class="fb-composer-quick">
+          <button type="button" class="fb-quick-btn" onclick="openPublisherWithPhoto()">
+            <i class="fa-solid fa-images" style="color:#10b981;"></i> صورة
+          </button>
+          <button type="button" class="fb-quick-btn" onclick="openPublisherFocus()">
+            <i class="fa-regular fa-face-smile" style="color:#f59e0b;"></i> شعور
+          </button>
+          <button type="button" class="fb-quick-btn" onclick="openPublisherFocus()">
+            <i class="fa-solid fa-palette" style="color:#0284c7;"></i> تلوين
+          </button>
         </div>
 
         <div class="publisher-body-box hidden" id="publisherBody">
-          <textarea id="postTextInput" class="glass-textarea" style="margin:0;" placeholder="اكتب منشورك هنا..."></textarea>
+          <textarea id="postTextInput" class="glass-textarea" style="margin:0; width:100%;" placeholder="اكتب ما يجول في خاطرك هنا..."></textarea>
+
           <div id="postImagePreviewContainer" class="multi-preview-wrap hidden"></div>
 
           <div class="tool-icon-row">
-            <div style="display:flex;gap:5px;align-items:center;">
+            <div>
               <div class="tool-btn" id="colorPickerBtn" title="لون النص">
                 <i class="fa-solid fa-palette" id="postColorActiveIcon"></i>
                 <div class="color-picker-dropdown hidden" id="colorDropdown">
-                  <span class="color-dot" style="background:#1c3542;" onclick="selectPostColor('#1c3542')"></span>
-                  <span class="color-dot" style="background:#447F98;" onclick="selectPostColor('#447F98')"></span>
+                  <span class="color-dot" style="background:#0f172a;" onclick="selectPostColor('#0f172a')"></span>
                   <span class="color-dot" style="background:#0284c7;" onclick="selectPostColor('#0284c7')"></span>
+                  <span class="color-dot" style="background:#2563eb;" onclick="selectPostColor('#2563eb')"></span>
+                  <span class="color-dot" style="background:#0d9488;" onclick="selectPostColor('#0d9488')"></span>
                   <span class="color-dot" style="background:#059669;" onclick="selectPostColor('#059669')"></span>
                   <span class="color-dot" style="background:#e11d48;" onclick="selectPostColor('#e11d48')"></span>
                   <span class="color-dot" style="background:#7c3aed;" onclick="selectPostColor('#7c3aed')"></span>
+                  <span class="color-dot" style="background:#9333ea;" onclick="selectPostColor('#9333ea')"></span>
                   <span class="color-dot" style="background:#d97706;" onclick="selectPostColor('#d97706')"></span>
+                  <span class="color-dot" style="background:#64748b;" onclick="selectPostColor('#64748b')"></span>
                 </div>
               </div>
 
@@ -304,7 +691,9 @@
                   <span class="emoji-item" onclick="insertEmoji('😂')">😂</span>
                   <span class="emoji-item" onclick="insertEmoji('😍')">😍</span>
                   <span class="emoji-item" onclick="insertEmoji('✨')">✨</span>
+                  <span class="emoji-item" onclick="insertEmoji('🕊️')">🕊️</span>
                   <span class="emoji-item" onclick="insertEmoji('☕')">☕</span>
+                  <span class="emoji-item" onclick="insertEmoji('🎉')">🎉</span>
                 </div>
               </div>
 
@@ -314,61 +703,61 @@
               </button>
             </div>
 
-            <button type="button" class="btn-3d" id="submitPostBtn" onclick="submitNewPost()" style="margin:0;">
-              <i class="fa-solid fa-paper-plane"></i> نشر
+            <button type="button" class="btn-3d" id="submitPostBtn" onclick="submitNewPost()" style="margin:0; padding:9px 18px;">
+              <i class="fa-solid fa-paper-plane"></i> نشر الآن
             </button>
           </div>
         </div>
-      </section>
-
-      <!-- المتواجدون الآن -->
-      <section class="online-card">
-        <div class="online-head">
-          <span><i class="fa-solid fa-circle-dot" style="color:#10b981;margin-left:4px;"></i> المتواجدون الآن</span>
-          <span class="online-badge" id="homeOnlineCount">0 متصل</span>
-        </div>
-        <div class="online-shelf" id="onlineCarousel"></div>
-      </section>
-
-      <!-- عنوان المنشورات والبحث -->
-      <div class="feed-head">
-        <span><i class="fa-solid fa-fire-flame-curved" style="margin-left:4px;"></i> أحدث المنشورات</span>
-        <span style="font-size:11px;color:var(--muted);">العدد: <strong id="totalPostsBadge">0</strong></span>
       </div>
 
-      <div class="search-wrap">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" class="search-input" id="postsSearchInput" placeholder="ابحث في المنشورات أو اسم العضو..." oninput="handlePostSearch()">
+      <!-- شريط المتواجدين الآن -->
+      <div class="online-panel-3d">
+        <div class="online-panel-head">
+          <span><i class="fa-solid fa-circle-dot" style="color:#10b981; margin-left:5px;"></i> المتواجدون الآن</span>
+          <span class="online-count-tag" id="homeOnlineCount">0 متصل</span>
+        </div>
+        <div class="online-shelf" id="onlineCarousel"></div>
+      </div>
+
+      <div class="feed-divider-bar">
+        <span><i class="fa-solid fa-fire-flame-curved" style="margin-left:5px;"></i> آخر المنشورات</span>
+        <span style="font-size:11.5px;">العدد: <strong id="totalPostsBadge">0</strong></span>
       </div>
 
       <div id="postsFeedContainer"></div>
 
-      <div id="postsPaginationBar" class="pagination-card hidden">
-        <button type="button" id="prevPostsPageBtn" class="page-nav-btn" onclick="changePostsPage(-1)">
-          <i class="fa-solid fa-chevron-right"></i> السابق
-        </button>
-        <span class="page-indicator-pill" id="postsPageIndicator">1 / 1</span>
-        <button type="button" id="nextPostsPageBtn" class="page-nav-btn" onclick="changePostsPage(1)">
-          التالي <i class="fa-solid fa-chevron-left"></i>
-        </button>
+      <div id="postsPaginationBar" class="pagination-card-3d hidden">
+        <div class="pagination-table">
+          <button type="button" id="prevPostsPageBtn" class="page-nav-btn" onclick="changePostsPage(-1)">
+            <i class="fa-solid fa-chevron-right"></i> السابق
+          </button>
+          <span class="page-indicator-pill" id="postsPageIndicator">صفحة 1 من 1</span>
+          <button type="button" id="nextPostsPageBtn" class="page-nav-btn" onclick="changePostsPage(1)">
+            التالي <i class="fa-solid fa-chevron-left"></i>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- مودال تعديل المنشور -->
+    <!-- نافذة تعديل المنشور -->
     <div id="editPostOverlay" class="post-edit-overlay hidden" onclick="closeEditPostModal()">
       <div class="post-edit-modal" onclick="event.stopPropagation()">
-        <div class="section-heading"><i class="fa-solid fa-pen-to-square"></i> تعديل المنشور</div>
-        <textarea id="editPostTextarea" class="glass-textarea" placeholder="عدّل نص المنشور هنا..."></textarea>
+        <div class="feed-divider-bar" style="margin:0 0 8px 0; padding:9px 12px; font-size:13px;">
+          <span><i class="fa-solid fa-pen-to-square"></i> تعديل المنشور</span>
+        </div>
+        <textarea id="editPostTextarea" class="glass-textarea" style="margin:6px 0; min-height:90px;" placeholder="عدّل نص المنشور هنا..."></textarea>
         <div id="editPostImagesPreview" class="multi-preview-wrap hidden"></div>
-        <div style="margin:6px 0;">
+        <div style="margin:6px 0; text-align:right;">
           <input type="file" id="editPostImageFile" accept="image/*" multiple class="hidden" onchange="addEditPostImages()">
-          <button type="button" class="btn-3d btn-soft" style="margin:0;" onclick="document.getElementById('editPostImageFile').click()">
-            <i class="fa-solid fa-images"></i> إضافة صور
+          <button type="button" class="btn-3d btn-soft" style="margin:0; padding:8px 14px; font-size:12px;" onclick="document.getElementById('editPostImageFile').click()">
+            <i class="fa-solid fa-images"></i> إضافة أو تغيير صور
           </button>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-          <button type="button" id="saveEditPostBtn" class="btn-3d" style="margin:0;" onclick="saveEditedPost()"><i class="fa-solid fa-check"></i> حفظ</button>
-          <button type="button" class="btn-3d btn-soft" style="margin:0;" onclick="closeEditPostModal()">إلغاء</button>
+        <div class="clearfix" style="margin-top:10px; padding-top:8px; border-top:1px dashed rgba(2, 132, 199, 0.2);">
+          <button type="button" id="saveEditPostBtn" class="btn-3d" style="float:right; margin:0; padding:9px 18px;" onclick="saveEditedPost()">
+            <i class="fa-solid fa-check"></i> حفظ التعديل
+          </button>
+          <button type="button" class="btn-3d btn-soft" style="float:left; margin:0; padding:9px 18px;" onclick="closeEditPostModal()">إلغاء</button>
         </div>
       </div>
     </div>
@@ -377,10 +766,10 @@
   </div>
 
   <script type="module">
-    import SodfaLayout from "./layout.js?v=12";
+    import SodfaLayout from "./layout.js";
     const { ref, set, push, get, update, remove, onValue } = SodfaLayout.dbRefs;
 
-    let selectedColor = "";
+    let selectedColor = "#0f172a";
     let chosenImageFiles = [];
     let postsCache = [];
     let usersLiveMap = {};
@@ -389,8 +778,6 @@
     let editingPostId = null;
     let editExistingImages = [];
     let editNewImageFiles = [];
-    let searchQuery = "";
-
     let onlineUidsSet = new Set();
     const commentImageFiles = {};
     const commentReplyTargets = {};
@@ -401,14 +788,17 @@
     let pendingTargetCommentId = urlParams.get("comment") || "";
     let initialDeepLinkHandled = false;
 
-    const escapeHtmlSafe = (s) => SodfaLayout.escapeHtmlSafe(s);
+    const escapeHtmlSafe = (str) => SodfaLayout.escapeHtmlSafe(str);
 
     SodfaLayout.init({
       pageType: "app",
       activePage: "home",
       onReady: (profile) => {
         document.getElementById("homePageContent").classList.remove("hidden");
-        renderHeroProfile(profile || {});
+        const av = document.getElementById("composerUserAvatar");
+        if (av && profile && profile.avatar) av.src = profile.avatar;
+        const pill = document.getElementById("togglePublisherBtn");
+        if (pill && profile && profile.name) pill.innerText = `بماذا تفكر يا ${profile.name}؟`;
         initPublisherToggle();
         listenToUsersLiveMap();
         listenToOnlineNow();
@@ -416,73 +806,173 @@
       }
     });
 
-    function renderHeroProfile(p) {
-      const av = p.avatar || (p.gender === "أنثى" ? "female.jpg" : "male.jpg");
-      document.getElementById("heroAvatarImg").src = av;
-      document.getElementById("composerMiniAvatar").src = av;
-      document.getElementById("heroAvatarWrap").className = "hero-avatar-wrap " + SodfaLayout.getVipFrameClass(p);
-      document.getElementById("heroCrownSlot").innerHTML = SodfaLayout.renderVipCrown(p);
-      document.getElementById("heroLevelBadgeSlot").innerHTML = SodfaLayout.renderLevelBadge(p.points);
-      document.getElementById("heroUserName").innerHTML = `<span style="${SodfaLayout.getCustomNameStyle(p)}">${escapeHtmlSafe(p.name || "مشترك")}</span> ${SodfaLayout.renderVipBadge(p)} ${SodfaLayout.renderOrangeBadge(p.points)}`;
-      document.getElementById("heroUserRank").innerText = SodfaLayout.isAdmin() ? (p.rank || "مدير الموقع") : (p.rank || "عضو");
+    window.openPublisherFocus = () => {
+      document.getElementById("publisherBody").classList.remove("hidden");
+      document.getElementById("postTextInput").focus();
+    };
 
-      const pts = Number(p.points) || 0;
-      const lvl = SodfaLayout.getLevelInfo(pts);
-      document.getElementById("heroLevelStat").innerText = lvl.level;
-      document.getElementById("heroPointsStat").innerText = pts;
-      document.getElementById("heroLevelPct").innerText = lvl.progressPct + "%";
-      document.getElementById("heroLevelBar").style.width = lvl.progressPct + "%";
-
-      const foot = document.getElementById("heroFooterBtns");
-      foot.innerHTML = `
-        ${SodfaLayout.isAdmin() ? `<a href="admin.html" class="btn-3d" style="margin:0;"><i class="fa-solid fa-shield-halved"></i> لوحة الإدارة</a>` : `<a href="edit-profile.html" class="btn-3d btn-soft" style="margin:0;"><i class="fa-solid fa-pen"></i> تعديل الملف</a>`}
-        <a href="vip.html" class="btn-3d btn-amber" style="margin:0;"><i class="fa-solid fa-crown"></i> الترقية الملكية</a>
-      `;
-    }
+    window.openPublisherWithPhoto = () => {
+      document.getElementById("publisherBody").classList.remove("hidden");
+      document.getElementById("postImageFile").click();
+    };
 
     function listenToUsersLiveMap() {
       onValue(ref(SodfaLayout.db, "users"), (snap) => {
         usersLiveMap = snap.val() || {};
-        if (SodfaLayout.currentUser && usersLiveMap[SodfaLayout.currentUser.uid]) {
-          renderHeroProfile(usersLiveMap[SodfaLayout.currentUser.uid]);
-        }
         if (postsCache.length) renderPostsPage();
+        Object.keys(commentsListenersMap).forEach((pId) => {
+          const box = document.getElementById(`commentsBox_${pId}`);
+          if (box && !box.classList.contains("hidden")) loadComments(pId);
+        });
       });
     }
 
     function initPublisherToggle() {
-      document.getElementById("togglePublisherBtn").onclick = () => document.getElementById("publisherBody").classList.toggle("hidden");
-      const cBtn = document.getElementById("colorPickerBtn"), cDrop = document.getElementById("colorDropdown");
-      const eBtn = document.getElementById("emojiPickerBtn"), eDrop = document.getElementById("emojiDropdown");
-      cBtn.onclick = (e) => { e.stopPropagation(); cDrop.classList.toggle("hidden"); eDrop.classList.add("hidden"); };
-      eBtn.onclick = (e) => { e.stopPropagation(); eDrop.classList.toggle("hidden"); cDrop.classList.add("hidden"); };
-      cDrop.onclick = (e) => e.stopPropagation();
-      eDrop.onclick = (e) => e.stopPropagation();
+      const bar = document.getElementById("togglePublisherBtn");
+      const body = document.getElementById("publisherBody");
+      bar.onclick = () => {
+        body.classList.toggle("hidden");
+        if (!body.classList.contains("hidden")) document.getElementById("postTextInput").focus();
+      };
+
+      const colorBtn = document.getElementById("colorPickerBtn");
+      const colorDrop = document.getElementById("colorDropdown");
+      const emojiBtn = document.getElementById("emojiPickerBtn");
+      const emojiDrop = document.getElementById("emojiDropdown");
+
+      colorBtn.onclick = (e) => { e.stopPropagation(); colorDrop.classList.toggle("hidden"); emojiDrop.classList.add("hidden"); };
+      emojiBtn.onclick = (e) => { e.stopPropagation(); emojiDrop.classList.toggle("hidden"); colorDrop.classList.add("hidden"); };
+      colorDrop.onclick = (e) => e.stopPropagation();
+      emojiDrop.onclick = (e) => e.stopPropagation();
+
       document.addEventListener("click", () => {
-        cDrop.classList.add("hidden"); eDrop.classList.add("hidden");
-        document.querySelectorAll(".comment-emoji-dropdown, .post-more-menu").forEach((el) => el.classList.add("hidden"));
+        colorDrop.classList.add("hidden");
+        emojiDrop.classList.add("hidden");
+        document.querySelectorAll(".comment-emoji-dropdown, .post-more-menu, .fb-reaction-tray").forEach((el) => el.classList.add("hidden"));
       });
     }
-
-    window.handlePostSearch = () => {
-      searchQuery = (document.getElementById("postsSearchInput").value || "").trim().toLowerCase();
-      currentPostsPage = 1;
-      renderPostsPage();
-    };
 
     window.togglePostMoreMenu = (e, postId) => {
       e.stopPropagation();
       const target = document.getElementById(`postMoreMenu_${postId}`);
-      document.querySelectorAll(".post-more-menu").forEach((el) => { if (el !== target) el.classList.add("hidden"); });
+      document.querySelectorAll(".post-more-menu, .fb-reaction-tray").forEach((el) => {
+        if (el !== target) el.classList.add("hidden");
+      });
       if (target) target.classList.toggle("hidden");
+    };
+
+    window.toggleReactionTray = (e, postId) => {
+      e.stopPropagation();
+      const tray = document.getElementById(`reactTray_${postId}`);
+      document.querySelectorAll(".fb-reaction-tray, .post-more-menu").forEach((el) => {
+        if (el !== tray) el.classList.add("hidden");
+      });
+      if (tray) tray.classList.toggle("hidden");
+    };
+
+    window.copyPostLink = async (postId) => {
+      const url = new URL(`index.html?post=${postId}`, window.location.href).href;
+      try { await navigator.clipboard.writeText(url); } catch (e) {}
+      SodfaLayout.showToast("تم نسخ رابط المنشور ✓");
+      const menu = document.getElementById(`postMoreMenu_${postId}`);
+      if (menu) menu.classList.add("hidden");
     };
 
     function getPostImagesList(p) {
       if (!p) return [];
-      if (Array.isArray(p.images) && p.images.length) return p.images.filter((u) => typeof u === "string" && u.trim());
+      if (Array.isArray(p.images) && p.images.length > 0) return p.images.filter((url) => typeof url === "string" && url.trim());
       if (p.imageUrl && String(p.imageUrl).trim()) return [String(p.imageUrl).trim()];
       return [];
     }
+
+    function renderEditImagesPreview() {
+      const box = document.getElementById("editPostImagesPreview");
+      if (!editExistingImages.length && !editNewImageFiles.length) {
+        box.innerHTML = "";
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      let html = "";
+      editExistingImages.forEach((url, idx) => {
+        html += `<div class="multi-preview-item"><img src="${url}" alt="صورة"><button type="button" class="multi-preview-del" onclick="removeEditExistingImg(${idx})"><i class="fa-solid fa-xmark"></i></button></div>`;
+      });
+      editNewImageFiles.forEach((item, idx) => {
+        html += `<div class="multi-preview-item"><img src="${item.preview}" alt="جديدة"><button type="button" class="multi-preview-del" onclick="removeEditNewImg(${idx})"><i class="fa-solid fa-xmark"></i></button></div>`;
+      });
+      box.innerHTML = html;
+    }
+
+    window.removeEditExistingImg = (idx) => { editExistingImages.splice(idx, 1); renderEditImagesPreview(); };
+    window.removeEditNewImg = (idx) => { editNewImageFiles.splice(idx, 1); renderEditImagesPreview(); };
+    window.addEditPostImages = () => {
+      const files = Array.from(document.getElementById("editPostImageFile").files || []);
+      files.forEach((file) => {
+        if (!file.type.startsWith("image/")) return;
+        const reader = new FileReader();
+        reader.onload = (e) => { editNewImageFiles.push({ file, preview: e.target.result }); renderEditImagesPreview(); };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById("editPostImageFile").value = "";
+    };
+
+    window.openEditPostModal = (postId) => {
+      const menu = document.getElementById(`postMoreMenu_${postId}`);
+      if (menu) menu.classList.add("hidden");
+      const p = postsCache.find((item) => item.id === postId);
+      if (!p) return;
+      editingPostId = postId;
+      editExistingImages = [...getPostImagesList(p)];
+      editNewImageFiles = [];
+      document.getElementById("editPostImageFile").value = "";
+      document.getElementById("editPostTextarea").value = p.text || "";
+      renderEditImagesPreview();
+      document.getElementById("editPostOverlay").classList.remove("hidden");
+    };
+
+    window.closeEditPostModal = () => {
+      editingPostId = null;
+      editExistingImages = [];
+      editNewImageFiles = [];
+      document.getElementById("editPostOverlay").classList.add("hidden");
+    };
+
+    window.saveEditedPost = async () => {
+      if (!editingPostId) return;
+      const newText = document.getElementById("editPostTextarea").value.trim();
+      if (!newText && editExistingImages.length === 0 && editNewImageFiles.length === 0) {
+        SodfaLayout.showToast("لا يمكن ترك المنشور فارغاً!");
+        return;
+      }
+      const btn = document.getElementById("saveEditPostBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...`;
+      try {
+        const uploadedUrls = [];
+        for (let i = 0; i < editNewImageFiles.length; i++) {
+          uploadedUrls.push(await SodfaLayout.uploadToImgBB(editNewImageFiles[i].file));
+        }
+        const finalImages = [...editExistingImages, ...uploadedUrls];
+        await update(ref(SodfaLayout.db, `posts/${editingPostId}`), {
+          text: newText,
+          images: finalImages,
+          imageUrl: finalImages.length > 0 ? finalImages[0] : "",
+          edited: true
+        });
+        SodfaLayout.showToast("تم تعديل المنشور بنجاح ✓");
+        closeEditPostModal();
+      } catch (e) {
+        SodfaLayout.showToast("تعذر تعديل المنشور: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> حفظ التعديل`;
+      }
+    };
+
+    window.togglePostImgZoom = (imgEl) => {
+      imgEl.classList.toggle("zoom-overlay-img");
+      document.body.style.overflow = imgEl.classList.contains("zoom-overlay-img") ? "hidden" : "auto";
+    };
 
     window.selectPostColor = (colorCode) => {
       selectedColor = colorCode;
@@ -500,44 +990,68 @@
       const box = document.getElementById("postImagePreviewContainer");
       if (!chosenImageFiles.length) { box.innerHTML = ""; box.classList.add("hidden"); return; }
       box.classList.remove("hidden");
-      box.innerHTML = chosenImageFiles.map((item, idx) => `
-        <div class="multi-preview-item"><img src="${item.preview}" alt="معاينة"><button type="button" class="multi-preview-del" onclick="removePublisherImage(${idx})"><i class="fa-solid fa-xmark"></i></button></div>
-      `).join("");
+      box.innerHTML = chosenImageFiles.map((item, idx) =>
+        `<div class="multi-preview-item"><img src="${item.preview}" alt="معاينة"><button type="button" class="multi-preview-del" onclick="removePublisherImage(${idx})"><i class="fa-solid fa-xmark"></i></button></div>`
+      ).join("");
     }
+
     window.removePublisherImage = (idx) => { chosenImageFiles.splice(idx, 1); renderPublisherImagesPreview(); };
     window.previewPostImage = () => {
-      Array.from(document.getElementById("postImageFile").files || []).forEach((file) => {
+      const files = Array.from(document.getElementById("postImageFile").files || []);
+      files.forEach((file) => {
         if (!file.type.startsWith("image/")) return;
-        const r = new FileReader();
-        r.onload = (e) => { chosenImageFiles.push({ file, preview: e.target.result }); renderPublisherImagesPreview(); };
-        r.readAsDataURL(file);
+        const reader = new FileReader();
+        reader.onload = (e) => { chosenImageFiles.push({ file, preview: e.target.result }); renderPublisherImagesPreview(); };
+        reader.readAsDataURL(file);
       });
       document.getElementById("postImageFile").value = "";
     };
 
+    window.cancelPostImage = () => { chosenImageFiles = []; document.getElementById("postImageFile").value = ""; renderPublisherImagesPreview(); };
+
     window.submitNewPost = async () => {
       const area = document.getElementById("postTextInput");
       const text = area.value.trim();
-      if (!text && !chosenImageFiles.length) return SodfaLayout.showToast("يرجى كتابة نص أو إرفاق صورة");
+      if (!text && chosenImageFiles.length === 0) {
+        SodfaLayout.showToast("يرجى كتابة نص أو إرفاق صورة للنشر");
+        return;
+      }
       const btn = document.getElementById("submitPostBtn");
-      btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري النشر...`;
       try {
         const uploadedUrls = [];
-        for (let i = 0; i < chosenImageFiles.length; i++) uploadedUrls.push(await SodfaLayout.uploadToImgBB(chosenImageFiles[i].file));
+        for (let i = 0; i < chosenImageFiles.length; i++) {
+          uploadedUrls.push(await SodfaLayout.uploadToImgBB(chosenImageFiles[i].file));
+        }
         const postRef = push(ref(SodfaLayout.db, "posts"));
         await set(postRef, {
-          id: postRef.key, text, textColor: selectedColor, images: uploadedUrls, imageUrl: uploadedUrls[0] || "",
-          authorUid: SodfaLayout.currentUser.uid, authorName: SodfaLayout.userProfile.name, authorAvatar: SodfaLayout.userProfile.avatar,
+          id: postRef.key,
+          text,
+          textColor: selectedColor,
+          images: uploadedUrls,
+          imageUrl: uploadedUrls.length > 0 ? uploadedUrls[0] : "",
+          authorUid: SodfaLayout.currentUser.uid,
+          authorName: SodfaLayout.userProfile.name,
+          authorAvatar: SodfaLayout.userProfile.avatar,
           authorRank: SodfaLayout.isAdmin() ? (SodfaLayout.userProfile.rank || "مدير الموقع") : (SodfaLayout.userProfile.rank || "عضو"),
           timestamp: Date.now()
         });
-        currentPostsPage = 1; area.value = ""; selectedColor = ""; area.style.color = "";
-        chosenImageFiles = []; renderPublisherImagesPreview();
+        currentPostsPage = 1;
+        area.value = "";
+        selectedColor = "#0f172a";
+        area.style.color = "#0f172a";
+        document.getElementById("postColorActiveIcon").style.color = "#0284c7";
+        cancelPostImage();
         document.getElementById("publisherBody").classList.add("hidden");
         await SodfaLayout.addPoints(15);
-        SodfaLayout.showToast("تم نشر المنشور (+15 نقطة) ✓");
-      } catch (e) { SodfaLayout.showToast("تعذر النشر: " + e.message); }
-      finally { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> نشر`; }
+        SodfaLayout.showToast("تم نشر المنشور بنجاح (+15 نقطة) ✓");
+      } catch (e) {
+        SodfaLayout.showToast("تعذر النشر: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> نشر الآن`;
+      }
     };
 
     function listenToOnlineNow() {
@@ -545,22 +1059,29 @@
         const shelf = document.getElementById("onlineCarousel");
         const countTag = document.getElementById("homeOnlineCount");
         onlineUidsSet = new Set();
-        if (!snap.exists()) { countTag.innerText = "0 متصل"; shelf.innerHTML = `<div style="font-size:11px;color:var(--muted);padding:4px;">لا يوجد متصلون حالياً</div>`; return; }
-        let count = 0, html = "";
+        if (!snap.exists()) {
+          countTag.innerText = "0 متصل";
+          shelf.innerHTML = `<div style="font-size:11.5px; color:#64748b; padding:6px; width:100%; text-align:center;">لا يوجد أعضاء متصلون حالياً</div>`;
+          return;
+        }
+        let count = 0;
+        let html = "";
         snap.forEach((child) => {
-          const u = child.val(); if (!u) return;
+          const u = child.val();
+          if (!u) return;
           if (u.uid) onlineUidsSet.add(u.uid);
           const liveU = (u.uid && usersLiveMap[u.uid]) || {};
           count++;
           html += `
             <a href="profile.html?uid=${u.uid}" class="online-bubble">
-              <div class="online-av-wrap ${SodfaLayout.getVipFrameClass(liveU)}">
+              <div class="online-avatar-wrapper ${SodfaLayout.getVipFrameClass(liveU)}">
                 ${SodfaLayout.renderVipCrown(liveU)}
-                <img src="${liveU.avatar || u.avatar || 'male.jpg'}" class="online-av-img" alt="صورة">
-                <div class="online-dot"></div>
+                <img src="${liveU.avatar || u.avatar || 'male.jpg'}" class="online-avatar-img" alt="صورة">
+                <div class="online-green-dot"></div>
               </div>
-              <span class="online-name" style="${SodfaLayout.getCustomNameStyle(liveU)}">${escapeHtmlSafe(liveU.name || u.name || "مشترك")}</span>
-            </a>`;
+              <span class="online-name-text" style="${SodfaLayout.getCustomNameStyle(liveU)}">${escapeHtmlSafe(liveU.name || u.name || "مشترك")}</span>
+            </a>
+          `;
         });
         countTag.innerText = `${count} متصل`;
         shelf.innerHTML = html;
@@ -570,25 +1091,35 @@
     function listenToPostsFeed() {
       onValue(ref(SodfaLayout.db, "posts"), (snap) => {
         postsCache = [];
-        if (snap.exists()) snap.forEach((c) => { const v = c.val(); if (v && typeof v === "object") postsCache.push({ id: c.key, ...v }); });
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            if (val && typeof val === "object") postsCache.push({ id: child.key, ...val });
+          });
+        }
         postsCache.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         document.getElementById("totalPostsBadge").innerText = postsCache.length;
-        document.getElementById("heroPostsStat").innerText = postsCache.length;
 
         if (initialTargetPostId && !initialDeepLinkHandled) {
-          const idx = postsCache.findIndex((item) => item.id === initialTargetPostId);
-          if (idx !== -1) currentPostsPage = Math.floor(idx / POSTS_PER_PAGE) + 1;
+          const targetIdx = postsCache.findIndex((item) => item.id === initialTargetPostId);
+          if (targetIdx !== -1) currentPostsPage = Math.floor(targetIdx / POSTS_PER_PAGE) + 1;
         }
         renderPostsPage();
+
         if (initialTargetPostId && !initialDeepLinkHandled) {
           initialDeepLinkHandled = true;
+          if (window.history && window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname);
           if (pendingTargetCommentId) {
             const box = document.getElementById(`commentsBox_${initialTargetPostId}`);
             if (box) { box.classList.remove("hidden"); loadComments(initialTargetPostId); }
           } else {
             setTimeout(() => {
-              const el = document.getElementById(`postCard_${initialTargetPostId}`);
-              if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("post-card-highlight"); setTimeout(() => el.classList.remove("post-card-highlight"), 3500); }
+              const postEl = document.getElementById(`postCard_${initialTargetPostId}`);
+              if (postEl) {
+                postEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                postEl.classList.add("post-card-highlight");
+                setTimeout(() => postEl.classList.remove("post-card-highlight"), 4000);
+              }
             }, 250);
           }
         }
@@ -596,30 +1127,49 @@
     }
 
     window.changePostsPage = (step) => {
-      const filtered = getFilteredPosts();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
-      const target = currentPostsPage + step;
-      if (target < 1 || target > totalPages) return;
-      currentPostsPage = target;
+      const totalPages = Math.max(1, Math.ceil(postsCache.length / POSTS_PER_PAGE));
+      const targetPage = currentPostsPage + step;
+      if (targetPage < 1 || targetPage > totalPages) return;
+      currentPostsPage = targetPage;
       renderPostsPage();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const divider = document.querySelector(".feed-divider-bar");
+      if (divider) divider.scrollIntoView({ behavior: "smooth", block: "start" });
     };
 
-    function getFilteredPosts() {
-      if (!searchQuery) return postsCache;
-      return postsCache.filter((p) => {
-        const liveU = (p.authorUid && usersLiveMap[p.authorUid]) || {};
-        const name = (liveU.name || p.authorName || "").toLowerCase();
-        const txt = (p.text || "").toLowerCase();
-        return name.includes(searchQuery) || txt.includes(searchQuery);
-      });
-    }
-
-    function buildPostImagesHtml(p, liveU) {
+    function buildPostImagesGridHtml(p, liveU) {
+      const vipPhotoCls = SodfaLayout.getVipPhotoClass(liveU);
       const imgs = getPostImagesList(p);
       if (!imgs.length) return "";
-      if (imgs.length === 1) return `<img src="${imgs[0]}" class="post-media-img" onclick="togglePostImgZoom(this)" alt="صورة" loading="lazy">`;
-      return `<div class="post-gallery-grid">${imgs.map((u) => `<img src="${u}" class="post-gallery-thumb" onclick="togglePostImgZoom(this)" alt="صورة" loading="lazy">`).join("")}</div>`;
+      if (imgs.length === 1) {
+        return `<img src="${imgs[0]}" class="post-media-img ${vipPhotoCls}" onclick="togglePostImgZoom(this)" alt="صورة المنشور" loading="lazy">`;
+      }
+      const shown = imgs.slice(0, 4);
+      const extraCount = imgs.length - 4;
+      const cls3 = shown.length === 3 ? "count-3" : "";
+      let html = `<div class="fb-photo-grid ${cls3}">`;
+      shown.forEach((url, idx) => {
+        const showOverlay = idx === 3 && extraCount > 0;
+        html += `
+          <div class="fb-grid-item ${vipPhotoCls}">
+            <img src="${url}" onclick="togglePostImgZoom(this)" alt="صورة" loading="lazy">
+            ${showOverlay ? `<div class="fb-more-photos-overlay" onclick="togglePostImgZoom(this.previousElementSibling)">+${extraCount}</div>` : ""}
+          </div>
+        `;
+      });
+      html += `</div>`;
+      return html;
+    }
+
+    function summarizeReactions(likesObj) {
+      const counts = {};
+      const keys = Object.keys(likesObj || {});
+      keys.forEach((uid) => {
+        const val = likesObj[uid];
+        const rKey = (typeof val === "string" && SodfaLayout.REACTIONS[val]) ? val : "love";
+        counts[rKey] = (counts[rKey] || 0) + 1;
+      });
+      const topKeys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).slice(0, 3);
+      return { total: keys.length, topKeys };
     }
 
     function renderPostsPage() {
@@ -628,208 +1178,277 @@
       const myUid = SodfaLayout.currentUser.uid;
       const canModerate = SodfaLayout.isStaff();
       const isAdminUser = SodfaLayout.isAdmin();
-      const filtered = getFilteredPosts();
 
-      if (!filtered.length) {
+      if (!postsCache.length) {
         paginationBar.classList.add("hidden");
-        container.innerHTML = `<div class="status-banner">لا توجد منشورات مطابقة حالياً</div>`;
+        container.innerHTML = `<div class="status-banner">لا توجد منشورات حالياً، كن أول من ينشر!</div>`;
         return;
       }
 
-      const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
+      const totalPages = Math.max(1, Math.ceil(postsCache.length / POSTS_PER_PAGE));
       if (currentPostsPage > totalPages) currentPostsPage = totalPages;
-      const pageItems = filtered.slice((currentPostsPage - 1) * POSTS_PER_PAGE, currentPostsPage * POSTS_PER_PAGE);
 
-      container.innerHTML = pageItems.map((p) => {
+      const startIdx = (currentPostsPage - 1) * POSTS_PER_PAGE;
+      const pageItems = postsCache.slice(startIdx, startIdx + POSTS_PER_PAGE);
+
+      let html = "";
+      for (let i = 0; i < pageItems.length; i++) {
+        const p = pageItems[i];
         const liveU = (p.authorUid && usersLiveMap[p.authorUid]) || {};
         const displayName = liveU.name || p.authorName || "مشترك";
         const displayAvatar = liveU.avatar || p.authorAvatar || "male.jpg";
-        const displayRank = p.authorUid === SodfaLayout.ADMIN_UID ? (liveU.rank || "مدير الموقع") : (liveU.rank || p.authorRank || "عضو");
+        const displayRank = p.authorUid === SodfaLayout.ADMIN_UID ? (liveU.rank || p.authorRank || "مدير الموقع") : (liveU.rank || p.authorRank || "عضو");
+        const vipBubbleCls = SodfaLayout.getVipBubbleClass(liveU);
+        const rankCls = SodfaLayout.getRankClass(displayRank);
+
         const likes = p.likes || {};
-        const likesCount = Object.keys(likes).length;
-        const isLiked = !!likes[myUid];
+        const reactSummary = summarizeReactions(likes);
+        const myRawReact = likes[myUid];
+        const myReactKey = myRawReact ? ((typeof myRawReact === "string" && SodfaLayout.REACTIONS[myRawReact]) ? myRawReact : "love") : null;
+        const myReactObj = myReactKey ? SodfaLayout.REACTIONS[myReactKey] : null;
+
         const commentsCount = p.comments ? Object.keys(p.comments).length : 0;
         const isOwner = p.authorUid === myUid;
         const canEdit = isOwner || isAdminUser;
         const canDelete = isOwner || canModerate;
 
-        return `
-          <article class="post-card ${SodfaLayout.getVipBubbleClass(liveU)}" id="postCard_${p.id}">
-            <div class="post-head">
-              <div class="post-author-group">
-                <a href="profile.html?uid=${p.authorUid}" class="post-av-wrap ${SodfaLayout.getVipFrameClass(liveU)}">
+        const reactDotsHtml = reactSummary.topKeys.map((k) => `<span class="fb-react-dot">${SodfaLayout.REACTIONS[k].emoji}</span>`).join("");
+
+        html += `
+          <div class="post-card ${vipBubbleCls}" id="postCard_${p.id}">
+            <div class="post-header">
+              <div class="post-author-wrap">
+                <a href="profile.html?uid=${p.authorUid}" class="post-author-avatar-wrap ${SodfaLayout.getVipFrameClass(liveU)}">
                   ${SodfaLayout.renderVipCrown(liveU)}
-                  <img src="${displayAvatar}" class="post-av-img" alt="صورة">
+                  <img src="${displayAvatar}" class="post-author-img" alt="صورة">
                   ${SodfaLayout.renderLevelBadge(liveU.points)}
                 </a>
-                <div class="post-user">
-                  <a href="profile.html?uid=${p.authorUid}" class="post-author-name" style="${SodfaLayout.getCustomNameStyle(liveU)}">${escapeHtmlSafe(displayName)} ${SodfaLayout.renderVipBadge(liveU)} ${SodfaLayout.renderOrangeBadge(liveU.points)}</a>
-                  <span class="rank-badge">${escapeHtmlSafe(displayRank)}</span>
-                  <div class="post-time-sub">${SodfaLayout.formatTime(p.timestamp)} ${p.edited ? "(معدّل)" : ""}</div>
+
+                <div class="post-author-info">
+                  <div class="post-name-row">
+                    <a href="profile.html?uid=${p.authorUid}" class="post-author-name" style="${SodfaLayout.getCustomNameStyle(liveU)}">${escapeHtmlSafe(displayName)}</a>
+                    ${SodfaLayout.renderVipBadge(liveU)}
+                    <span class="rank-badge ${rankCls}">${escapeHtmlSafe(displayRank)}</span>
+                  </div>
+                  <div class="post-meta-row">
+                    <span><i class="fa-regular fa-clock"></i> ${SodfaLayout.formatRelativeTime(p.timestamp)}</span>
+                    <span>•</span>
+                    <span><i class="fa-solid fa-earth-asia"></i> عام</span>
+                    ${p.edited ? `<span>(معدّل)</span>` : ""}
+                    ${SodfaLayout.renderOrangeBadge(liveU.points)}
+                  </div>
                 </div>
               </div>
 
               <div class="post-more-wrap">
-                <button type="button" class="post-more-btn" onclick="togglePostMoreMenu(event, '${p.id}')"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                <button type="button" class="post-more-btn" onclick="togglePostMoreMenu(event, '${p.id}')" title="خيارات">
+                  <i class="fa-solid fa-ellipsis"></i>
+                </button>
                 <div id="postMoreMenu_${p.id}" class="post-more-menu hidden" onclick="event.stopPropagation()">
-                  ${canEdit ? `<button type="button" class="post-more-item" onclick="openEditPostModal('${p.id}')"><i class="fa-solid fa-pen-to-square" style="color:#d97706;"></i> تعديل</button>` : ""}
-                  ${canDelete ? `<button type="button" class="post-more-item del-item" onclick="deletePost('${p.id}')"><i class="fa-solid fa-trash"></i> حذف</button>` : ""}
-                  ${!isOwner ? `<button type="button" class="post-more-item del-item" onclick="reportPostNow('${p.id}')"><i class="fa-solid fa-flag"></i> إبلاغ</button>` : ""}
+                  <button type="button" class="post-more-item copy-item" onclick="copyPostLink('${p.id}')">
+                    <i class="fa-solid fa-link"></i> نسخ الرابط
+                  </button>
+                  ${canEdit ? `<button type="button" class="post-more-item edit-item" onclick="openEditPostModal('${p.id}')"><i class="fa-solid fa-pen-to-square"></i> تعديل المنشور</button>` : ""}
+                  ${canDelete ? `<button type="button" class="post-more-item del-item" onclick="deletePost('${p.id}')"><i class="fa-solid fa-trash"></i> حذف المنشور</button>` : ""}
+                  ${!isOwner ? `<button type="button" class="post-more-item del-item" onclick="reportPostNow('${p.id}')"><i class="fa-solid fa-flag"></i> إبلاغ الإدارة</button>` : ""}
                 </div>
               </div>
             </div>
 
-            ${p.text ? `<div class="post-text-body" style="${p.textColor ? 'color:' + p.textColor : ''}">${escapeHtmlSafe(p.text)}</div>` : ""}
-            ${buildPostImagesHtml(p, liveU)}
+            ${p.text ? `<div class="post-text-body ${SodfaLayout.getVipTextClass(liveU)}" style="color:${p.textColor || '#0f172a'};">${escapeHtmlSafe(p.text)}</div>` : ""}
+            ${buildPostImagesGridHtml(p, liveU)}
 
-            <div class="post-footer">
-              <button type="button" class="action-pill ${isLiked ? 'liked' : ''}" onclick="toggleLike('${p.id}', '${p.authorUid}')">
-                <i class="fa-solid fa-heart"></i> إعجاب (${likesCount})
-              </button>
+            ${(reactSummary.total > 0 || commentsCount > 0) ? `
+              <div class="fb-stats-bar">
+                <span class="fb-reactions-summary">
+                  ${reactSummary.total > 0 ? `<span class="fb-react-stack">${reactDotsHtml}</span> <span>${reactSummary.total}</span>` : ""}
+                </span>
+                <span style="cursor:pointer;" onclick="toggleCommentsSection('${p.id}')">
+                  ${commentsCount > 0 ? `${commentsCount} تعليق` : ""}
+                </span>
+              </div>
+            ` : ""}
+
+            <div class="post-actions-bar">
+              <div class="fb-react-wrap">
+                <button type="button" class="action-pill ${myReactObj ? 'liked' : ''}" style="${myReactObj ? 'color:' + myReactObj.color + ';' : ''}" onclick="setPostReaction('${p.id}', '${p.authorUid}', '${myReactObj ? '' : 'love'}')">
+                  ${myReactObj ? `<span>${myReactObj.emoji}</span> ${myReactObj.label}` : `<i class="fa-regular fa-thumbs-up"></i> أعجبني`}
+                </button>
+                <button type="button" class="action-pill fb-react-trigger" onclick="toggleReactionTray(event, '${p.id}')" title="اختر تفاعلاً">
+                  <i class="fa-regular fa-face-smile"></i>
+                </button>
+                <div id="reactTray_${p.id}" class="fb-reaction-tray hidden" onclick="event.stopPropagation()">
+                  ${Object.values(SodfaLayout.REACTIONS).map((r) => `
+                    <button type="button" class="fb-react-choice" title="${r.label}" onclick="setPostReaction('${p.id}', '${p.authorUid}', '${r.key}')">${r.emoji}</button>
+                  `).join("")}
+                </div>
+              </div>
+
               <button type="button" class="action-pill" onclick="toggleCommentsSection('${p.id}')">
-                <i class="fa-regular fa-comment-dots"></i> تعليق (${commentsCount})
+                <i class="fa-regular fa-comment"></i> تعليق
               </button>
+
               <button type="button" class="action-pill" onclick="sharePost('${p.id}')">
-                <i class="fa-solid fa-share-nodes"></i> مشاركة
+                <i class="fa-solid fa-share"></i> مشاركة
               </button>
             </div>
 
             <div class="comments-box hidden" id="commentsBox_${p.id}">
               <div id="commentsList_${p.id}"></div>
-              <div id="commentImagePreviewBox_${p.id}" class="multi-preview-wrap hidden">
-                <div class="multi-preview-item"><img id="commentImagePreview_${p.id}" src=""><button type="button" class="multi-preview-del" onclick="cancelCommentImage('${p.id}')"><i class="fa-solid fa-xmark"></i></button></div>
+
+              <div id="commentImagePreviewBox_${p.id}" class="comment-img-preview-box hidden">
+                <img id="commentImagePreview_${p.id}" src="" alt="معاينة">
+                <button type="button" class="comment-img-remove-btn" onclick="cancelCommentImage('${p.id}')"><i class="fa-solid fa-xmark"></i></button>
               </div>
+
               <div class="comment-composer-box">
                 <div id="commentEmojiDrop_${p.id}" class="comment-emoji-dropdown hidden" onclick="event.stopPropagation()">
-                  ${['😊','❤️','🌹','😍','👍','😂','🔥','✨'].map((em) => `<span class="emoji-item" onclick="insertCommentEmoji('${p.id}','${em}')">${em}</span>`).join("")}
+                  <span class="emoji-item" onclick="insertCommentEmoji('${p.id}', '😊')">😊</span>
+                  <span class="emoji-item" onclick="insertCommentEmoji('${p.id}', '❤️')">❤️</span>
+                  <span class="emoji-item" onclick="insertCommentEmoji('${p.id}', '🌹')">🌹</span>
+                  <span class="emoji-item" onclick="insertCommentEmoji('${p.id}', '😍')">😍</span>
+                  <span class="emoji-item" onclick="insertCommentEmoji('${p.id}', '👍')">👍</span>
+                  <span class="emoji-item" onclick="insertCommentEmoji('${p.id}', '😂')">😂</span>
+                  <span class="emoji-item" onclick="insertCommentEmoji('${p.id}', '🔥')">🔥</span>
+                  <span class="emoji-item" onclick="insertCommentEmoji('${p.id}', '✨')">✨</span>
                 </div>
+
                 <input type="file" id="commentImageFile_${p.id}" accept="image/*" class="hidden" onchange="previewCommentImage('${p.id}')">
-                <button type="button" class="comment-tool-icon" onclick="toggleCommentEmoji(event,'${p.id}')"><i class="fa-regular fa-face-smile"></i></button>
-                <button type="button" class="comment-tool-icon" onclick="document.getElementById('commentImageFile_${p.id}').click()"><i class="fa-regular fa-image"></i></button>
-                <input type="text" id="commentInput_${p.id}" class="comment-text-field" placeholder="اكتب تعليقك..." onkeydown="if(event.key==='Enter'){addComment('${p.id}','${p.authorUid}');}">
-                <button type="button" id="commentSendBtn_${p.id}" class="comment-send-btn" onclick="addComment('${p.id}','${p.authorUid}')"><i class="fa-solid fa-paper-plane"></i></button>
+                <button type="button" class="comment-tool-icon" onclick="toggleCommentEmoji(event, '${p.id}')" title="سمايلات"><i class="fa-regular fa-face-smile"></i></button>
+                <button type="button" class="comment-tool-icon" onclick="document.getElementById('commentImageFile_${p.id}').click()" title="صورة"><i class="fa-regular fa-image"></i></button>
+                <input type="text" id="commentInput_${p.id}" class="comment-text-field" placeholder="اكتب تعليقاً..." onkeydown="if(event.key==='Enter'){addComment('${p.id}','${p.authorUid}');}">
+                <button type="button" id="commentSendBtn_${p.id}" class="comment-send-btn" onclick="addComment('${p.id}', '${p.authorUid}')" title="إرسال"><i class="fa-solid fa-paper-plane"></i></button>
               </div>
             </div>
-          </article>`;
-      }).join("");
+          </div>
+        `;
+      }
 
-      paginationBar.classList.toggle("hidden", totalPages <= 1);
-      document.getElementById("postsPageIndicator").innerText = `${currentPostsPage} / ${totalPages}`;
-      document.getElementById("prevPostsPageBtn").disabled = currentPostsPage <= 1;
-      document.getElementById("nextPostsPageBtn").disabled = currentPostsPage >= totalPages;
+      container.innerHTML = html;
+      paginationBar.classList.remove("hidden");
+      document.getElementById("postsPageIndicator").innerText = `صفحة ${currentPostsPage} من ${totalPages}`;
+      document.getElementById("prevPostsPageBtn").disabled = (currentPostsPage <= 1);
+      document.getElementById("nextPostsPageBtn").disabled = (currentPostsPage >= totalPages);
     }
 
-    window.togglePostImgZoom = (imgEl) => { imgEl.classList.toggle("zoom-overlay-img"); document.body.style.overflow = imgEl.classList.contains("zoom-overlay-img") ? "hidden" : "auto"; };
-
-    window.toggleLike = async (postId, authorUid) => {
+    window.setPostReaction = async (postId, authorUid, reactKey) => {
+      const tray = document.getElementById(`reactTray_${postId}`);
+      if (tray) tray.classList.add("hidden");
       const uid = SodfaLayout.currentUser.uid;
       const likeRef = ref(SodfaLayout.db, `posts/${postId}/likes/${uid}`);
-      if ((await get(likeRef)).exists()) await remove(likeRef);
-      else {
-        await set(likeRef, true);
-        await SodfaLayout.sendNotification(authorUid, "like", `أعجب ${SodfaLayout.userProfile.name} بمنشورك`, `index.html?post=${postId}`);
+      if (!reactKey) {
+        await remove(likeRef);
+      } else {
+        await set(likeRef, reactKey);
+        const rObj = SodfaLayout.REACTIONS[reactKey] || SodfaLayout.REACTIONS.love;
+        await SodfaLayout.sendNotification(
+          authorUid,
+          "like",
+          `تفاعل ${SodfaLayout.userProfile.name} (${rObj.emoji}) مع منشورك`,
+          `index.html?post=${postId}`
+        );
       }
     };
 
     window.sharePost = async (postId) => {
-      const p = postsCache.find((i) => i.id === postId); if (!p) return;
+      const p = postsCache.find((item) => item.id === postId);
+      if (!p) return;
+      if (!confirm("هل تريد مشاركة هذا المنشور على صفحتك؟")) return;
       const postRef = push(ref(SodfaLayout.db, "posts"));
       await set(postRef, {
-        id: postRef.key, text: `مشاركة من (${p.authorName}): ${p.text || ""}`, textColor: p.textColor || "",
-        images: getPostImagesList(p), imageUrl: getPostImagesList(p)[0] || "",
-        authorUid: SodfaLayout.currentUser.uid, authorName: SodfaLayout.userProfile.name, authorAvatar: SodfaLayout.userProfile.avatar,
+        id: postRef.key,
+        text: `مشاركة من (${p.authorName}): ${p.text || ""}`,
+        textColor: p.textColor || "#0f172a",
+        images: getPostImagesList(p),
+        imageUrl: getPostImagesList(p)[0] || "",
+        authorUid: SodfaLayout.currentUser.uid,
+        authorName: SodfaLayout.userProfile.name,
+        authorAvatar: SodfaLayout.userProfile.avatar,
         authorRank: SodfaLayout.isAdmin() ? (SodfaLayout.userProfile.rank || "مدير الموقع") : (SodfaLayout.userProfile.rank || "عضو"),
         timestamp: Date.now()
       });
+      currentPostsPage = 1;
       SodfaLayout.showToast("تمت مشاركة المنشور ✓");
     };
 
     window.reportPostNow = (postId) => {
-      const p = postsCache.find((i) => i.id === postId); if (!p) return;
+      const menu = document.getElementById(`postMoreMenu_${postId}`);
+      if (menu) menu.classList.add("hidden");
+      const p = postsCache.find((item) => item.id === postId);
+      if (!p) return;
       SodfaLayout.openReportModal("منشور عام", p.id, p.authorUid, p.authorName, p.text || "منشور مصور", `index.html?post=${p.id}`);
     };
 
     window.deletePost = async (postId) => {
+      const menu = document.getElementById(`postMoreMenu_${postId}`);
+      if (menu) menu.classList.add("hidden");
       if (confirm("هل أنت متأكد من حذف هذا المنشور؟")) {
         await remove(ref(SodfaLayout.db, `posts/${postId}`));
         SodfaLayout.showToast("تم حذف المنشور");
       }
     };
 
-    /* ===== تعديل المنشور ===== */
-    function renderEditImagesPreview() {
-      const box = document.getElementById("editPostImagesPreview");
-      if (!editExistingImages.length && !editNewImageFiles.length) { box.innerHTML = ""; box.classList.add("hidden"); return; }
-      box.classList.remove("hidden");
-      box.innerHTML =
-        editExistingImages.map((u, i) => `<div class="multi-preview-item"><img src="${u}"><button type="button" class="multi-preview-del" onclick="removeEditExistingImg(${i})"><i class="fa-solid fa-xmark"></i></button></div>`).join("") +
-        editNewImageFiles.map((it, i) => `<div class="multi-preview-item"><img src="${it.preview}"><button type="button" class="multi-preview-del" onclick="removeEditNewImg(${i})"><i class="fa-solid fa-xmark"></i></button></div>`).join("");
-    }
-    window.removeEditExistingImg = (i) => { editExistingImages.splice(i, 1); renderEditImagesPreview(); };
-    window.removeEditNewImg = (i) => { editNewImageFiles.splice(i, 1); renderEditImagesPreview(); };
-    window.addEditPostImages = () => {
-      Array.from(document.getElementById("editPostImageFile").files || []).forEach((f) => {
-        if (!f.type.startsWith("image/")) return;
-        const r = new FileReader();
-        r.onload = (e) => { editNewImageFiles.push({ file: f, preview: e.target.result }); renderEditImagesPreview(); };
-        r.readAsDataURL(f);
-      });
-      document.getElementById("editPostImageFile").value = "";
-    };
-    window.openEditPostModal = (postId) => {
-      const p = postsCache.find((i) => i.id === postId); if (!p) return;
-      editingPostId = postId; editExistingImages = [...getPostImagesList(p)]; editNewImageFiles = [];
-      document.getElementById("editPostTextarea").value = p.text || "";
-      renderEditImagesPreview();
-      document.getElementById("editPostOverlay").classList.remove("hidden");
-    };
-    window.closeEditPostModal = () => { editingPostId = null; document.getElementById("editPostOverlay").classList.add("hidden"); };
-    window.saveEditedPost = async () => {
-      if (!editingPostId) return;
-      const newText = document.getElementById("editPostTextarea").value.trim();
-      if (!newText && !editExistingImages.length && !editNewImageFiles.length) return SodfaLayout.showToast("لا يمكن ترك المنشور فارغاً");
-      const btn = document.getElementById("saveEditPostBtn"); btn.disabled = true;
-      try {
-        const up = [];
-        for (let i = 0; i < editNewImageFiles.length; i++) up.push(await SodfaLayout.uploadToImgBB(editNewImageFiles[i].file));
-        const finalImgs = [...editExistingImages, ...up];
-        await update(ref(SodfaLayout.db, `posts/${editingPostId}`), { text: newText, images: finalImgs, imageUrl: finalImgs[0] || "", edited: true });
-        SodfaLayout.showToast("تم تعديل المنشور ✓"); closeEditPostModal();
-      } catch (e) { SodfaLayout.showToast("خطأ: " + e.message); }
-      finally { btn.disabled = false; }
-    };
-
-    /* ===== التعليقات ===== */
     window.toggleCommentsSection = (postId) => {
       const box = document.getElementById(`commentsBox_${postId}`);
       box.classList.toggle("hidden");
       if (!box.classList.contains("hidden")) loadComments(postId);
     };
-    window.toggleCommentEmoji = (e, postId) => { e.stopPropagation(); document.getElementById(`commentEmojiDrop_${postId}`).classList.toggle("hidden"); };
-    window.insertCommentEmoji = (postId, em) => { document.getElementById(`commentInput_${postId}`).value += em; document.getElementById(`commentEmojiDrop_${postId}`).classList.add("hidden"); };
+
+    window.toggleCommentEmoji = (e, postId) => {
+      e.stopPropagation();
+      const target = document.getElementById(`commentEmojiDrop_${postId}`);
+      document.querySelectorAll(".comment-emoji-dropdown").forEach((el) => { if (el !== target) el.classList.add("hidden"); });
+      target.classList.toggle("hidden");
+    };
+
+    window.insertCommentEmoji = (postId, emoji) => {
+      const input = document.getElementById(`commentInput_${postId}`);
+      if (input) { input.value += emoji; input.focus(); }
+      const drop = document.getElementById(`commentEmojiDrop_${postId}`);
+      if (drop) drop.classList.add("hidden");
+    };
+
     window.previewCommentImage = (postId) => {
-      const f = document.getElementById(`commentImageFile_${postId}`).files[0];
-      if (f && f.type.startsWith("image/")) {
-        commentImageFiles[postId] = f;
-        const r = new FileReader();
-        r.onload = (e) => { document.getElementById(`commentImagePreview_${postId}`).src = e.target.result; document.getElementById(`commentImagePreviewBox_${postId}`).classList.remove("hidden"); };
-        r.readAsDataURL(f);
+      const fileInput = document.getElementById(`commentImageFile_${postId}`);
+      const file = fileInput ? fileInput.files[0] : null;
+      if (file && file.type.startsWith("image/")) {
+        commentImageFiles[postId] = file;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById(`commentImagePreview_${postId}`).src = e.target.result;
+          document.getElementById(`commentImagePreviewBox_${postId}`).classList.remove("hidden");
+        };
+        reader.readAsDataURL(file);
       }
     };
-    window.cancelCommentImage = (postId) => { delete commentImageFiles[postId]; document.getElementById(`commentImageFile_${postId}`).value = ""; document.getElementById(`commentImagePreviewBox_${postId}`).classList.add("hidden"); };
-    window.replyToComment = (postId, name, uid) => {
-      const inp = document.getElementById(`commentInput_${postId}`);
-      if (uid) commentReplyTargets[postId] = { uid, name };
-      if (!inp.value.startsWith(`@${name}`)) inp.value = `@${name} ` + inp.value;
-      inp.focus();
+
+    window.cancelCommentImage = (postId) => {
+      delete commentImageFiles[postId];
+      const fileInput = document.getElementById(`commentImageFile_${postId}`);
+      if (fileInput) fileInput.value = "";
+      const box = document.getElementById(`commentImagePreviewBox_${postId}`);
+      if (box) box.classList.add("hidden");
     };
-    window.toggleCommentLike = async (postId, cId, authorUid) => {
+
+    window.replyToComment = (postId, authorName, authorUid) => {
+      const input = document.getElementById(`commentInput_${postId}`);
+      if (!input) return;
+      if (authorUid) commentReplyTargets[postId] = { uid: authorUid, name: authorName };
+      if (!input.value.startsWith(`@${authorName}`)) input.value = `@${authorName} ` + input.value;
+      input.focus();
+    };
+
+    window.toggleCommentLike = async (postId, commentId, commentAuthorUid) => {
       const uid = SodfaLayout.currentUser.uid;
-      const likeRef = ref(SodfaLayout.db, `posts/${postId}/comments/${cId}/likes/${uid}`);
-      if ((await get(likeRef)).exists()) await remove(likeRef);
-      else {
+      const likeRef = ref(SodfaLayout.db, `posts/${postId}/comments/${commentId}/likes/${uid}`);
+      const snap = await get(likeRef);
+      if (snap.exists()) {
+        await remove(likeRef);
+      } else {
         await set(likeRef, true);
-        if (authorUid && authorUid !== uid) await SodfaLayout.sendNotification(authorUid, "like", `أعجب ${SodfaLayout.userProfile.name} بتعليقك`, `index.html?post=${postId}&comment=${cId}`);
+        if (commentAuthorUid && commentAuthorUid !== uid) {
+          await SodfaLayout.sendNotification(commentAuthorUid, "like", `أعجب ${SodfaLayout.userProfile.name} بتعليقك`, `index.html?post=${postId}&comment=${commentId}`);
+        }
       }
     };
 
@@ -838,66 +1457,129 @@
       commentsListenersMap[postId] = onValue(ref(SodfaLayout.db, `posts/${postId}/comments`), (snap) => {
         const listDiv = document.getElementById(`commentsList_${postId}`);
         if (!listDiv) return;
-        if (!snap.exists()) { listDiv.innerHTML = `<div style="font-size:11px;color:var(--muted);text-align:center;padding:4px;">لا توجد تعليقات بعد</div>`; return; }
-        const myUid = SodfaLayout.currentUser.uid, canModerate = SodfaLayout.isStaff();
+        if (!snap.exists()) {
+          listDiv.innerHTML = `<div style="font-size:11.5px; color:#64748b; padding:6px; text-align:center;">لا توجد تعليقات بعد، كن أول من يعلّق!</div>`;
+          return;
+        }
+        const myUid = SodfaLayout.currentUser.uid;
+        const canModerate = SodfaLayout.isStaff();
         let html = "";
         snap.forEach((child) => {
-          const c = child.val(); if (!c) return;
-          const cId = c.id || child.key;
-          const liveU = (c.authorUid && usersLiveMap[c.authorUid]) || {};
-          const name = liveU.name || c.authorName || "مشترك";
-          const av = liveU.avatar || c.authorAvatar || "male.jpg";
-          const likesCount = c.likes ? Object.keys(c.likes).length : 0;
-          const isLiked = !!(c.likes && c.likes[myUid]);
+          const c = child.val();
+          if (!c) return;
+          const commentId = c.id || child.key;
           const canDel = (c.authorUid === myUid) || canModerate;
+          const liveU = (c.authorUid && usersLiveMap[c.authorUid]) || {};
+          const avatarSrc = liveU.avatar || c.authorAvatar || "male.jpg";
+          const displayName = liveU.name || c.authorName || "مشترك";
+          const displayRank = c.authorUid === SodfaLayout.ADMIN_UID ? (liveU.rank || c.authorRank || "مدير الموقع") : (liveU.rank || c.authorRank || "عضو");
+          const isOnline = onlineUidsSet.has(c.authorUid);
+          const cLikes = c.likes || {};
+          const cLikesCount = Object.keys(cLikes).length;
+          const isCommentLiked = !!cLikes[myUid];
+          const safeAuthorName = escapeHtmlSafe(displayName);
+          const safeAuthorAttr = displayName.replace(/'/g, "\\'");
+
+          const vipData = SodfaLayout.getUserVip(liveU);
+          const vipBubbleCls = SodfaLayout.getVipBubbleClass(liveU);
+          const customBubbleStyle = (vipData && vipData.customBubbleColor && /^#[0-9A-Fa-f]{6}$/.test(vipData.customBubbleColor))
+            ? `border-right: 4px solid ${vipData.customBubbleColor} !important;` : "";
+
           html += `
-            <div class="comment-row" id="commentRow_${cId}">
-              <a href="profile.html?uid=${c.authorUid}" class="comment-av-wrap ${SodfaLayout.getVipFrameClass(liveU)}">
-                <img src="${av}" class="comment-av-img" alt="صورة">
+            <div class="comment-row" id="commentRow_${commentId}">
+              <a href="profile.html?uid=${c.authorUid}" class="comment-avatar-wrap ${SodfaLayout.getVipFrameClass(liveU)}">
+                ${SodfaLayout.renderVipCrown(liveU)}
+                <img src="${avatarSrc}" class="comment-avatar-img" alt="صورة">
+                ${SodfaLayout.renderLevelBadge(liveU.points)}
+                ${isOnline ? `<span class="comment-online-dot"></span>` : ""}
               </a>
-              <div class="comment-main">
-                <div class="comment-bubble ${SodfaLayout.getVipBubbleClass(liveU)}" id="commentBubble_${cId}">
-                  <a href="profile.html?uid=${c.authorUid}" class="comment-author" style="${SodfaLayout.getCustomNameStyle(liveU)}">${escapeHtmlSafe(name)} ${SodfaLayout.renderVipBadge(liveU)}</a>
-                  ${c.text ? `<div class="comment-text-content">${escapeHtmlSafe(c.text)}</div>` : ""}
-                  ${c.imageUrl ? `<img src="${c.imageUrl}" class="comment-media-img" onclick="togglePostImgZoom(this)" loading="lazy">` : ""}
+              <div class="comment-body-wrap">
+                <div class="comment-bubble ${vipBubbleCls}" style="${customBubbleStyle}" id="commentBubble_${commentId}">
+                  <div class="comment-head-line">
+                    <a href="profile.html?uid=${c.authorUid}" class="comment-author" style="${SodfaLayout.getCustomNameStyle(liveU)}">${safeAuthorName}</a>
+                    ${SodfaLayout.renderVipBadge(liveU)}
+                    <span class="rank-badge ${SodfaLayout.getRankClass(displayRank)}">${escapeHtmlSafe(displayRank)}</span>
+                  </div>
+                  ${c.text ? `<div class="comment-text-content ${SodfaLayout.getVipTextClass(liveU)}">${escapeHtmlSafe(c.text)}</div>` : ""}
+                  ${c.imageUrl ? `<img src="${c.imageUrl}" class="comment-media-img" onclick="togglePostImgZoom(this)" alt="صورة التعليق" loading="lazy">` : ""}
+                  ${cLikesCount > 0 ? `<span class="comment-like-badge"><i class="fa-solid fa-heart"></i> ${cLikesCount}</span>` : ""}
                 </div>
                 <div class="comment-meta-bar">
-                  <span>${SodfaLayout.formatTime(c.timestamp)}</span>
-                  <span class="comment-meta-action ${isLiked ? 'liked-active' : ''}" onclick="toggleCommentLike('${postId}','${cId}','${c.authorUid}')">إعجاب ${likesCount > 0 ? '(' + likesCount + ')' : ''}</span>
-                  <span class="comment-meta-action" onclick="replyToComment('${postId}','${name.replace(/'/g,"\\'")}','${c.authorUid || ''}')">رد</span>
-                  ${canDel ? `<span class="comment-meta-delete" onclick="deleteComment('${postId}','${cId}')">حذف</span>` : ""}
+                  <span>${SodfaLayout.formatRelativeTime(c.timestamp)}</span>
+                  <span class="comment-meta-action ${isCommentLiked ? 'liked-active' : ''}" onclick="toggleCommentLike('${postId}', '${commentId}', '${c.authorUid}')">أعجبني</span>
+                  <span class="comment-meta-action" onclick="replyToComment('${postId}', '${safeAuthorAttr}', '${c.authorUid || ''}')">رد</span>
+                  ${canDel ? `<span class="comment-meta-delete" onclick="deleteComment('${postId}', '${commentId}')">حذف</span>` : ""}
                 </div>
               </div>
-            </div>`;
+            </div>
+          `;
         });
         listDiv.innerHTML = html;
+
+        if (pendingTargetCommentId && postId === initialTargetPostId) {
+          const targetId = pendingTargetCommentId;
+          pendingTargetCommentId = "";
+          setTimeout(() => {
+            const rowEl = document.getElementById(`commentRow_${targetId}`);
+            const bubbleEl = document.getElementById(`commentBubble_${targetId}`);
+            if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (bubbleEl) {
+              bubbleEl.classList.add("comment-bubble-highlight");
+              setTimeout(() => bubbleEl.classList.remove("comment-bubble-highlight"), 4500);
+            }
+          }, 240);
+        }
       });
     }
 
     window.addComment = async (postId, postAuthorUid) => {
-      const inp = document.getElementById(`commentInput_${postId}`);
-      const text = inp ? inp.value.trim() : "";
+      const input = document.getElementById(`commentInput_${postId}`);
+      const text = input ? input.value.trim() : "";
       const imgFile = commentImageFiles[postId] || null;
       if (!text && !imgFile) return;
-      const btn = document.getElementById(`commentSendBtn_${postId}`);
-      if (btn) btn.disabled = true;
+
+      const sendBtn = document.getElementById(`commentSendBtn_${postId}`);
+      if (sendBtn) { sendBtn.disabled = true; sendBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`; }
+
       try {
-        let imageUrl = imgFile ? await SodfaLayout.uploadToImgBB(imgFile) : "";
-        const cRef = push(ref(SodfaLayout.db, `posts/${postId}/comments`));
-        await set(cRef, {
-          id: cRef.key, authorUid: SodfaLayout.currentUser.uid, authorName: SodfaLayout.userProfile.name,
-          authorAvatar: SodfaLayout.userProfile.avatar || "male.jpg", authorRank: SodfaLayout.userProfile.rank || "عضو",
-          text, imageUrl, timestamp: Date.now()
+        let imageUrl = "";
+        if (imgFile) imageUrl = await SodfaLayout.uploadToImgBB(imgFile);
+
+        const commentRef = push(ref(SodfaLayout.db, `posts/${postId}/comments`));
+        await set(commentRef, {
+          id: commentRef.key,
+          authorUid: SodfaLayout.currentUser.uid,
+          authorName: SodfaLayout.userProfile.name,
+          authorAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
+          authorRank: SodfaLayout.isAdmin() ? (SodfaLayout.userProfile.rank || "مدير الموقع") : (SodfaLayout.userProfile.rank || "عضو"),
+          text,
+          imageUrl,
+          timestamp: Date.now()
         });
+
         await SodfaLayout.addPoints(5);
-        inp.value = ""; cancelCommentImage(postId);
-        await SodfaLayout.sendNotification(postAuthorUid, "comment", `علق ${SodfaLayout.userProfile.name} على منشورك`, `index.html?post=${postId}&comment=${cRef.key}`);
-      } catch (e) { SodfaLayout.showToast("تعذر إرسال التعليق"); }
-      finally { if (btn) btn.disabled = false; }
+        if (input) input.value = "";
+        cancelCommentImage(postId);
+
+        const commentDeepLink = `index.html?post=${postId}&comment=${commentRef.key}`;
+        const replyTarget = commentReplyTargets[postId];
+        delete commentReplyTargets[postId];
+
+        await SodfaLayout.sendNotification(postAuthorUid, "comment", `علق ${SodfaLayout.userProfile.name} على منشورك: "${(text || 'صورة').substring(0, 20)}..."`, commentDeepLink);
+        if (replyTarget && replyTarget.uid && replyTarget.uid !== SodfaLayout.currentUser.uid && replyTarget.uid !== postAuthorUid && text.includes(`@${replyTarget.name}`)) {
+          await SodfaLayout.sendNotification(replyTarget.uid, "reply", `رد ${SodfaLayout.userProfile.name} على تعليقك: "${text.substring(0, 20)}..."`, commentDeepLink);
+        }
+      } catch (e) {
+        SodfaLayout.showToast("تعذر إرسال التعليق: " + e.message);
+      } finally {
+        if (sendBtn) { sendBtn.disabled = false; sendBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`; }
+      }
     };
 
-    window.deleteComment = async (postId, cId) => {
-      if (confirm("حذف هذا التعليق؟")) await remove(ref(SodfaLayout.db, `posts/${postId}/comments/${cId}`));
+    window.deleteComment = async (postId, commentId) => {
+      if (confirm("هل تريد حذف هذا التعليق؟")) {
+        await remove(ref(SodfaLayout.db, `posts/${postId}/comments/${commentId}`));
+      }
     };
   </script>
 </body>

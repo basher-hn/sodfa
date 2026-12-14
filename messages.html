@@ -2,416 +2,606 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#D6EBF3">
-  <title>الرسائل الخاصة • صدفة حلوة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>صدفة حلوة - الرسائل الخاصة</title>
   <style>
-    .pm-panel {
-      background: var(--card);
+    .clear { clear: both; }
+
+    /* ===== الحاوية الزجاجية 3D بستايل maseg ===== */
+    .wa-glass-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(235, 245, 255, 0.88));
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      margin: 6px 0;
-      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 8px 6px 12px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.08),
+        0 4px 10px rgba(2, 132, 199, 0.12),
+        inset 0 2px 2px #ffffff;
+      text-align: right;
     }
 
-    .pm-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      background: var(--btn-3d);
-      color: #fff;
-      padding: 9px 11px;
-      border-radius: 9px;
-      font-size: 13px;
+    /* ===== الهيدر العلوي لقائمة المحادثات ===== */
+    .wa-top-bar-box {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      font-size: 13.5px;
       font-weight: 900;
-      border: 1px solid var(--border);
-      box-shadow: var(--btn-shadow);
-      margin-bottom: 9px;
     }
-    .pm-count-pill {
-      background: rgba(255, 255, 255, .22);
-      color: #fff;
-      font-size: 10.5px;
+
+    .wa-count-pill {
+      float: left;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 11px;
       font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 99px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
     }
 
-    .pm-search-wrap {
-      position: relative;
-      margin-bottom: 7px;
-    }
-    .pm-search-wrap i {
-      position: absolute;
-      right: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--turquoise);
-      font-size: 12px;
-    }
-    .pm-search-input {
+    /* ===== البحث وبدء محادثة جديدة ===== */
+    .wa-search-table {
+      display: table;
       width: 100%;
-      padding: 8px 32px 8px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--glass);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      outline: 0;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 11px;
+      margin: 6px 0;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06), 0 3px 10px rgba(15, 23, 42, 0.04);
     }
 
-    .pm-select {
+    .wa-search-input-cell {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    .wa-search-icon-cell {
+      display: table-cell;
+      width: 36px;
+      vertical-align: middle;
+      text-align: center;
+      color: #0284c7;
+      font-size: 13px;
+    }
+
+    .wa-input {
       width: 100%;
-      padding: 8px 10px;
-      margin-bottom: 9px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--glass);
-      color: var(--text);
-      font-size: 12px;
+      box-sizing: border-box;
+      padding: 9px 11px;
+      margin: 0;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.88);
+      color: #0f172a;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: right;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06), 0 3px 10px rgba(15, 23, 42, 0.04);
+      outline: none;
+    }
+
+    .wa-search-table .wa-input {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    .wa-member-select {
+      display: block;
+      width: 100%;
+      padding: 9px 11px;
+      margin: 6px 0 8px 0;
+      border-radius: 11px;
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 12.5px;
       font-weight: 800;
-      outline: 0;
+      text-align: right;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.05);
+      outline: none;
     }
 
-    /* ===== قائمة المحادثات ===== */
-    .thread-card {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-right: 3.5px solid var(--turquoise);
-      border-radius: 10px;
-      padding: 9px 10px;
-      margin: 7px 0;
+    /* ===== بطاقة المحادثة في القائمة (الصورة الأولى) ===== */
+    .wa-chat-row {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 254, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-right: 4px solid #0284c7;
+      border-radius: 13px;
+      padding: 10px;
+      margin: 8px 0;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 1px 1px #ffffff;
       cursor: pointer;
-      transition: transform .13s ease;
+      text-align: right;
+      transition: transform 0.15s ease;
       -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
     }
-    .thread-card:active { transform: scale(.985); }
-    .thread-card.unread {
-      border-right-color: #0284c7;
-      background: linear-gradient(145deg, rgba(224, 242, 254, .92), rgba(214, 235, 243, .88));
-    }
-    body.dark .thread-card.unread {
-      background: linear-gradient(145deg, rgba(38, 72, 100, .95), rgba(28, 52, 74, .95));
+
+    .wa-chat-row:active {
+      transform: scale(0.985);
     }
 
-    .pm-av-wrap {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      padding: 2px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--slate), var(--turquoise));
-      flex-shrink: 0;
+    .wa-chat-row.unread {
+      background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+      border-right: 4px solid #0369a1;
     }
-    .pm-av-img {
+
+    .wa-avatar-wrap {
+      position: relative;
+      float: right;
+      width: 48px;
+      height: 48px;
+      padding: 2px;
+      margin-left: 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.22);
+    }
+
+    .wa-avatar-img {
       width: 100%;
       height: 100%;
-      border-radius: 8px;
+      border-radius: 10px;
       object-fit: cover;
-      border: 1.5px solid #fff;
       display: block;
+      border: 1.5px solid #ffffff;
     }
-    .pm-online-dot {
+
+    .wa-online-dot {
       position: absolute;
       bottom: -2px;
       left: -2px;
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: #10b981;
-      border: 1.5px solid #fff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
     }
 
-    .thread-mid { flex: 1; min-width: 0; }
-    .thread-name-line {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 4px;
-      font-size: 12.5px;
-      font-weight: 900;
-      color: var(--text);
-    }
-    .thread-preview {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .wa-chat-meta-left {
+      float: left;
+      text-align: left;
     }
 
-    .thread-left {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-    .thread-time { font-size: 9.5px; font-weight: 700; color: var(--muted); }
-    .unread-badge {
-      background: var(--btn-3d);
-      color: #fff;
-      font-size: 9.5px;
-      font-weight: 900;
-      padding: 1px 7px;
-      border-radius: 99px;
-    }
-
-    /* ===== نافذة المحادثة المباشرة ===== */
-    .room-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--btn-3d);
-      color: #fff;
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
-      border: 1px solid var(--border);
-      box-shadow: var(--btn-shadow);
-    }
-    .room-partner {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-    .room-partner-name {
-      font-size: 13px;
-      font-weight: 900;
-      color: #fff;
-      text-decoration: none;
-      display: block;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .room-status {
+    .wa-chat-time {
       font-size: 10px;
-      color: rgba(255, 255, 255, .88);
+      color: #64748b;
       font-weight: 700;
+      display: block;
     }
-    .room-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .room-icon-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, .9);
-      color: var(--turquoise);
-      border: 0;
-      cursor: pointer;
+
+    .wa-unread-badge {
+      display: inline-block;
+      margin-top: 4px;
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.35);
+    }
+
+    .wa-chat-info {
+      overflow: hidden;
+      padding-top: 2px;
+    }
+
+    .wa-chat-name {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .wa-chat-preview {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pm-rank-pill {
+      display: inline-block;
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284c7;
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      border-radius: 999px;
+      padding: 1px 7px;
+      margin-right: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .pm-rank-pill.rank-manager { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); color: #ffffff; border: none; }
+    .pm-rank-pill.rank-admin { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #ffffff; border: none; }
+    .pm-rank-pill.rank-mod { background: linear-gradient(135deg, #10b981, #047857); color: #ffffff; border: none; }
+    .pm-rank-pill.rank-vip { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; }
+
+    /* ===== نافذة المحادثة المباشرة (الصورة الثانية) ===== */
+    .wa-room-header {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 13px;
+      padding: 10px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+
+    .wa-top-actions {
+      float: left;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .wa-icon-btn {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0284c7;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 9px;
+      padding: 6px 10px;
+      margin: 1px;
       font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+      text-decoration: none;
     }
 
-    /* ساحة الرسائل بارتفاع متجاوب */
-    .pm-stage {
-      height: calc(100dvh - 315px);
-      min-height: 260px;
-      max-height: 430px;
+    .wa-icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .wa-messages-stage {
+      height: 350px;
       overflow-y: auto;
-      background: rgba(214, 235, 243, .45);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      background: linear-gradient(180deg, rgba(241, 247, 254, 0.88), rgba(226, 238, 250, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 13px;
+      padding: 10px;
+      margin: 8px 0;
+      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.08);
     }
-    body.dark .pm-stage { background: rgba(0, 0, 0, .2); }
 
-    .pm-row { display: flex; width: 100%; }
-    .pm-row.out { justify-content: flex-start; }
-    .pm-row.in  { justify-content: flex-end; }
+    .wa-msg-row {
+      margin: 6px 0;
+    }
 
-    .pm-bubble {
+    .wa-msg-out {
+      display: inline-block;
+      float: right;
       max-width: 82%;
-      border-radius: 11px;
-      padding: 7px 10px;
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 13px;
+      padding: 8px 11px;
+      margin: 4px;
+      text-align: right;
       font-size: 12.5px;
       font-weight: 600;
       line-height: 1.5;
       word-wrap: break-word;
-      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.55);
       -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
+      cursor: pointer;
     }
-    .pm-bubble.out {
-      background: var(--btn-3d);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, .45);
-      box-shadow: 0 4px 12px rgba(68, 127, 152, .25);
+
+    .wa-msg-in {
+      display: inline-block;
+      float: left;
+      max-width: 82%;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 13px;
+      padding: 8px 11px;
+      margin: 4px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      word-wrap: break-word;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      cursor: pointer;
     }
-    .pm-bubble.in {
-      background: var(--glass);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: 0 3px 10px rgba(28, 53, 66, .08);
+
+    .wa-msg-out:active,
+    .wa-msg-in:active {
+      opacity: 0.9;
     }
-    .pm-text { white-space: pre-wrap; }
-    .pm-meta {
-      font-size: 9.5px;
-      opacity: .85;
+
+    .pm-msg-text {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .wa-msg-meta {
+      font-size: 10px;
+      opacity: 0.88;
       text-align: left;
-      margin-top: 3px;
+      margin-top: 4px;
       font-weight: 700;
     }
-    .pm-photo {
+
+    .wa-msg-in .wa-msg-meta {
+      color: #64748b;
+    }
+
+    .wa-ticks-read {
+      color: #bae6fd;
+      font-weight: 900;
+      margin-right: 3px;
+    }
+
+    .pm-edited-tag {
+      font-size: 9px;
+      opacity: 0.85;
+      margin-left: 4px;
+      font-style: italic;
+    }
+
+    .pm-msg-photo {
       display: block;
       max-width: 100%;
-      max-height: 200px;
-      border-radius: 8px;
-      border: 1.5px solid #fff;
-      margin-top: 5px;
-      cursor: pointer;
-    }
-
-    /* شريط الإرسال */
-    .pm-compose-row { display: flex; align-items: center; gap: 6px; margin-top: 7px; }
-    .pm-input {
-      flex: 1;
-      min-width: 0;
-      padding: 9px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: rgba(214, 235, 243, .9);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      outline: 0;
-    }
-    body.dark .pm-input { background: var(--bg); color: var(--text); }
-    .pm-send-btn {
-      width: 42px;
-      height: 38px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--btn-3d);
-      color: #fff;
-      font-size: 13.5px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      box-shadow: var(--btn-shadow);
-      flex-shrink: 0;
-    }
-
-    .pm-tools-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
-    .pm-tool-btn {
-      position: relative;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: inline-grid;
-      place-items: center;
-      background: var(--glass);
-      color: var(--turquoise);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 13.5px;
-    }
-    .pm-emoji-popup {
-      position: absolute;
-      bottom: 38px;
-      right: 0;
-      width: 195px;
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
+      max-height: 210px;
       border-radius: 10px;
-      padding: 6px;
-      z-index: 200;
-      box-shadow: var(--shadow);
+      border: 2px solid #ffffff;
+      margin-top: 6px;
+      cursor: pointer;
+    }
+
+    .zoom-overlay-img {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      background: rgba(15, 23, 42, 0.94) !important;
+      z-index: 99999 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    /* ===== شريط الإرسال السفلي ===== */
+    .wa-compose-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin-top: 6px;
+    }
+
+    .wa-compose-input-cell {
+      display: table-cell;
+      vertical-align: middle;
+      padding: 2px;
+    }
+
+    .wa-compose-btn-cell {
+      display: table-cell;
+      width: 58px;
+      vertical-align: middle;
+      padding: 2px;
       text-align: center;
     }
-    .pm-emoji-item { display: inline-block; font-size: 16px; padding: 3px; cursor: pointer; }
 
-    /* مودال الضغط المطول */
-    .pm-sheet-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(28, 53, 66, .5);
-      backdrop-filter: blur(5px);
-      z-index: 99990;
-      display: grid;
-      place-items: center;
-      padding: 14px;
-    }
-    .pm-sheet-box {
-      width: 100%;
-      max-width: 340px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px;
-      box-shadow: var(--shadow);
-    }
-    .pm-sheet-preview {
-      background: rgba(255, 255, 255, .55);
-      border-right: 3px solid var(--turquoise);
-      border-radius: 8px;
-      padding: 7px 9px;
-      margin: 6px 0 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text);
-      max-height: 55px;
-      overflow: hidden;
-    }
-    body.dark .pm-sheet-preview { background: rgba(0, 0, 0, .2); }
-    .pm-sheet-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .wa-btn-3d {
+      display: inline-block;
       width: 100%;
       padding: 9px 10px;
-      margin: 5px 0;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
-    .pm-sheet-btn.del { color: #e11d48; }
-    .zoom-overlay-img { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; object-fit: contain !important; background: rgba(15, 23, 42, .95) !important; z-index: 99999 !important; margin: 0 !important; border-radius: 0 !important; }
+
+    .wa-btn-3d:active {
+      transform: scale(0.95);
+    }
+
+    .pm-tools-bar {
+      margin-top: 6px;
+    }
+
+    .pm-tool-btn {
+      display: inline-block;
+      position: relative;
+      width: 34px;
+      height: 34px;
+      line-height: 32px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0284c7;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+      cursor: pointer;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .pm-emoji-popup {
+      position: absolute;
+      bottom: 40px;
+      right: 0;
+      width: 205px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: 12px;
+      padding: 6px;
+      z-index: 200;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+      text-align: center;
+      line-height: normal;
+    }
+
+    .pm-emoji-item {
+      display: inline-block;
+      font-size: 17px;
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .pm-img-preview-box {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 4px;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .pm-img-preview-box img {
+      max-width: 120px;
+      max-height: 85px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* ===== نافذة خيارات الضغط المطوّل 3D (للرسالة وللمحادثة) ===== */
+    .pm-action-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 99990;
+    }
+
+    .pm-action-sheet {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 340px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(235, 245, 255, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.25), inset 0 2px 2px #ffffff;
+      text-align: right;
+      z-index: 99991;
+    }
+
+    .pm-action-preview {
+      background: rgba(241, 247, 254, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-right: 4px solid #0284c7;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 8px 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      max-height: 60px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pm-action-btn {
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0f172a;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: right;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .pm-action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pm-action-btn i {
+      display: inline-block;
+      width: 22px;
+      text-align: center;
+      margin-left: 6px;
+    }
+
+    .pm-action-btn.copy-btn i { color: #0284c7; }
+    .pm-action-btn.edit-btn i { color: #f59e0b; }
+    .pm-action-btn.del-btn { color: #e11d48; }
+    .pm-action-btn.del-btn i { color: #e11d48; }
+    .pm-action-btn.cancel-btn {
+      text-align: center;
+      color: #64748b;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
+
   <div class="site-wrapper">
     <div id="layout-header"></div>
 
     <div id="messagesContainer" class="hidden">
-      <!-- قائمة المحادثات -->
-      <div id="threadsListView" class="pm-panel">
-        <div class="pm-head">
-          <span><i class="fa-solid fa-envelope" style="margin-left:5px;"></i> الرسائل الخاصة</span>
-          <span class="pm-count-pill" id="threadsTotalCount">0 محادثة</span>
+
+      <!-- 1. قائمة المحادثات (الصورة الأولى) -->
+      <div id="threadsListView" class="wa-glass-card">
+        <div class="wa-top-bar-box clearfix">
+          <span class="wa-count-pill" id="threadsTotalCount">0 محادثة</span>
+          <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
+          <span><i class="fa-solid fa-envelope"></i> الرسائل الخاصة</span>
         </div>
 
-        <div class="pm-search-wrap">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="threadsSearchInput" class="pm-search-input" placeholder="ابحث في محادثاتك..." oninput="renderThreadsList()">
+        <div class="wa-search-table">
+          <div class="wa-search-input-cell">
+            <input type="text" id="threadsSearchInput" class="wa-input" placeholder="ابحث في محادثاتك..." oninput="renderThreadsList()">
+          </div>
+          <div class="wa-search-icon-cell">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
         </div>
 
-        <select id="startChatMemberSelect" class="pm-select" onchange="openSelectedMemberChat()">
+        <select id="startChatMemberSelect" class="wa-member-select" onchange="openSelectedMemberChat()">
           <option value="">+ بدء محادثة جديدة مع عضو...</option>
         </select>
 
@@ -420,91 +610,140 @@
         </div>
       </div>
 
-      <!-- نافذة المحادثة المباشرة -->
-      <div id="activeChatView" class="pm-panel hidden">
-        <div class="room-head">
-          <div class="room-partner">
-            <a id="chatPartnerAvatarLink" href="profile.html" class="pm-av-wrap" style="width:38px;height:38px;">
-              <img id="chatPartnerAvatar" src="male.jpg" alt="صورة" class="pm-av-img">
-              <span id="chatPartnerOnlineDot" class="pm-online-dot hidden"></span>
-            </a>
-            <div style="min-width:0;">
-              <a id="chatPartnerLink" href="profile.html" class="room-partner-name">المشترك</a>
-              <div id="chatPartnerStatusText" class="room-status">محادثة خاصة</div>
-            </div>
+      <!-- 2. نافذة المحادثة الخاصة (الصورة الثانية) -->
+      <div id="activeChatView" class="wa-glass-card hidden">
+        <div class="wa-room-header clearfix">
+          <div class="wa-top-actions">
+            <button type="button" id="chatBlockBtn" class="wa-icon-btn" style="color:#e11d48;" onclick="toggleBlockPartner()" title="حظر المستخدم">
+              <i class="fa-solid fa-ban"></i>
+            </button>
+            <button type="button" class="wa-icon-btn" onclick="backToThreadsList()" title="رجوع">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
           </div>
 
-          <div class="room-actions">
-            <button type="button" id="chatBlockBtn" class="room-icon-btn" style="color:#e11d48;" onclick="toggleBlockPartner()" title="حظر"><i class="fa-solid fa-ban"></i></button>
-            <button type="button" class="room-icon-btn" onclick="backToThreadsList()" title="رجوع"><i class="fa-solid fa-arrow-left"></i></button>
+          <a id="chatPartnerAvatarLink" href="profile.html" class="wa-avatar-wrap" style="width:42px; height:42px;">
+            <img id="chatPartnerAvatar" src="male.jpg" alt="صورة" class="wa-avatar-img">
+            <span id="chatPartnerOnlineDot" class="wa-online-dot hidden"></span>
+          </a>
+
+          <div class="wa-chat-info">
+            <a id="chatPartnerLink" href="profile.html" style="font-size:14px; font-weight:900; color:#ffffff; text-decoration:none;">المشترك</a>
+            <span id="chatPartnerRank" class="pm-rank-pill" style="background:rgba(255,255,255,0.22); color:#ffffff; border-color:rgba(255,255,255,0.4);">عضو</span>
+            <div id="chatPartnerStatusText" style="font-size:11px; color:#e0f2fe; font-weight:700; margin-top:2px;">محادثة خاصة</div>
           </div>
         </div>
 
-        <div class="pm-stage" id="chatMessagesBox"></div>
+        <!-- مساحة الرسائل -->
+        <div class="wa-messages-stage" id="chatMessagesBox"></div>
 
-        <div id="pmImgPreviewWrap" class="hidden" style="position:relative;display:inline-block;margin-top:6px;">
-          <img id="pmImgPreview" src="" alt="معاينة" style="max-width:110px;max-height:80px;border-radius:8px;border:1.5px solid #fff;">
-          <button type="button" class="btn-3d btn-danger" style="position:absolute;top:-5px;left:-5px;padding:2px 6px;font-size:9px;margin:0;" onclick="cancelPmImage()"><i class="fa-solid fa-xmark"></i></button>
+        <!-- معاينة الصورة المرفقة -->
+        <div id="pmImgPreviewWrap" class="pm-img-preview-box hidden">
+          <img id="pmImgPreview" src="" alt="معاينة">
+          <button type="button" class="btn-3d btn-danger" style="position:absolute; top:-6px; left:-6px; padding:2px 6px; font-size:10px; margin:0;" onclick="cancelPmImage()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
 
-        <div id="pmBlockedBanner" class="status-banner hidden" style="color:#e11d48;"></div>
+        <div id="pmBlockedBanner" class="status-banner hidden" style="color:#e11d48; margin:6px 0;"></div>
 
+        <!-- شريط الإرسال السفلي -->
         <div id="pmComposeWrapper">
-          <div class="pm-compose-row">
-            <input type="text" id="privateMsgInput" class="pm-input" placeholder="اكتب رسالة..." oninput="handlePmTyping()" onkeydown="handlePmKeydown(event)">
-            <button type="button" id="pmSendBtn" class="pm-send-btn" onclick="sendPrivateMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        <div class="wa-compose-table">
+          <div class="wa-compose-btn-cell">
+            <button type="button" id="pmSendBtn" class="wa-btn-3d" onclick="sendPrivateMessage()" title="إرسال">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
           </div>
+          <div class="wa-compose-input-cell">
+            <input type="text" id="privateMsgInput" class="wa-input" placeholder="اكتب رسالة..." oninput="handlePmTyping()" onkeydown="handlePmKeydown(event)">
+          </div>
+        </div>
 
-          <div class="pm-tools-row">
-            <div class="pm-tool-btn" id="pmEmojiBtn" title="سمايلات">
-              <i class="fa-regular fa-face-smile"></i>
-              <div class="pm-emoji-popup hidden" id="pmEmojiMenu" onclick="event.stopPropagation()">
-                <span class="pm-emoji-item" onclick="insertPmEmoji('😊')">😊</span>
-                <span class="pm-emoji-item" onclick="insertPmEmoji('❤️')">❤️</span>
-                <span class="pm-emoji-item" onclick="insertPmEmoji('🌹')">🌹</span>
-                <span class="pm-emoji-item" onclick="insertPmEmoji('😍')">😍</span>
-                <span class="pm-emoji-item" onclick="insertPmEmoji('👍')">👍</span>
-                <span class="pm-emoji-item" onclick="insertPmEmoji('😂')">😂</span>
-                <span class="pm-emoji-item" onclick="insertPmEmoji('🔥')">🔥</span>
-                <span class="pm-emoji-item" onclick="insertPmEmoji('✨')">✨</span>
-              </div>
+        <!-- أدوات السمايلات والصور -->
+        <div class="pm-tools-bar clearfix">
+          <div class="pm-tool-btn" id="pmEmojiBtn" title="سمايلات">
+            <i class="fa-regular fa-face-smile"></i>
+            <div class="pm-emoji-popup hidden" id="pmEmojiMenu" onclick="event.stopPropagation()">
+              <span class="pm-emoji-item" onclick="insertPmEmoji('😊')">😊</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('❤️')">❤️</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('🌹')">🌹</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('😍')">😍</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('👍')">👍</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('😂')">😂</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('🔥')">🔥</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('✨')">✨</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('🌸')">🌸</span>
+              <span class="pm-emoji-item" onclick="insertPmEmoji('🙏')">🙏</span>
             </div>
-            <input type="file" id="pmImageFile" accept="image/*" class="hidden" onchange="previewPmImage()">
-            <button type="button" class="pm-tool-btn" onclick="document.getElementById('pmImageFile').click()" title="إرسال صورة"><i class="fa-solid fa-camera"></i></button>
           </div>
+
+          <input type="file" id="pmImageFile" accept="image/*" class="hidden" onchange="previewPmImage()">
+          <button type="button" class="pm-tool-btn" onclick="document.getElementById('pmImageFile').click()" title="إرسال صورة">
+            <i class="fa-solid fa-camera"></i>
+          </button>
+        </div>
         </div>
       </div>
+
     </div>
 
-    <!-- خيارات الرسالة -->
-    <div id="pmActionOverlay" class="pm-sheet-overlay hidden" onclick="closePmActionSheet()">
-      <div class="pm-sheet-box" onclick="event.stopPropagation()">
-        <div class="section-heading"><i class="fa-solid fa-sliders"></i> خيارات الرسالة</div>
-        <div id="pmActionPreviewText" class="pm-sheet-preview"></div>
+    <!-- نافذة خيارات الرسالة عند الضغط المطول (حذف، تعديل، نسخ) -->
+    <div id="pmActionOverlay" class="pm-action-overlay hidden" onclick="closePmActionSheet()">
+      <div class="pm-action-sheet" onclick="event.stopPropagation()">
+        <div class="wa-top-bar-box" style="font-size:12.5px; padding:8px 10px; margin-bottom:6px;">
+          <i class="fa-solid fa-sliders"></i> خيارات الرسالة
+        </div>
+
+        <div id="pmActionPreviewText" class="pm-action-preview"></div>
+
         <div id="pmActionButtonsGroup">
-          <button type="button" id="pmActCopyBtn" class="pm-sheet-btn" onclick="copySelectedPm()"><i class="fa-regular fa-copy"></i> نسخ النص</button>
-          <button type="button" id="pmActEditBtn" class="pm-sheet-btn" onclick="openEditSelectedPm()"><i class="fa-solid fa-pen-to-square" style="color:#d97706;"></i> تعديل الرسالة</button>
-          <button type="button" id="pmActReportBtn" class="pm-sheet-btn del" onclick="reportSelectedPm()"><i class="fa-solid fa-flag"></i> إبلاغ الإدارة</button>
-          <button type="button" id="pmActDeleteBtn" class="pm-sheet-btn del" onclick="deleteSelectedPm()"><i class="fa-solid fa-trash"></i> حذف الرسالة</button>
-          <button type="button" class="pm-sheet-btn" style="justify-content:center;" onclick="closePmActionSheet()">إلغاء</button>
+          <button type="button" id="pmActCopyBtn" class="pm-action-btn copy-btn" onclick="copySelectedPm()">
+            <i class="fa-regular fa-copy"></i> نسخ
+          </button>
+          <button type="button" id="pmActEditBtn" class="pm-action-btn edit-btn" onclick="openEditSelectedPm()">
+            <i class="fa-solid fa-pen-to-square"></i> تعديل
+          </button>
+          <button type="button" id="pmActReportBtn" class="pm-action-btn del-btn" onclick="reportSelectedPm()">
+            <i class="fa-solid fa-flag"></i> إبلاغ الإدارة عن الرسالة
+          </button>
+          <button type="button" id="pmActDeleteBtn" class="pm-action-btn del-btn" onclick="deleteSelectedPm()">
+            <i class="fa-solid fa-trash"></i> حذف
+          </button>
+          <button type="button" class="pm-action-btn cancel-btn" onclick="closePmActionSheet()">
+            إلغاء
+          </button>
         </div>
+
         <div id="pmEditBoxGroup" class="hidden">
-          <textarea id="pmEditTextarea" class="glass-textarea" placeholder="عدّل نص الرسالة..."></textarea>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
-            <button type="button" class="btn-3d" style="margin:0;" onclick="saveEditedPm()">حفظ</button>
-            <button type="button" class="btn-3d btn-soft" style="margin:0;" onclick="closePmActionSheet()">إلغاء</button>
+          <textarea id="pmEditTextarea" class="wa-input" style="min-height:78px; margin:6px 0; resize:vertical;" placeholder="عدّل نص الرسالة..."></textarea>
+          <div class="clearfix" style="margin-top:6px;">
+            <button type="button" class="btn-3d" style="float:right; margin:0; padding:8px 14px;" onclick="saveEditedPm()">
+              <i class="fa-solid fa-check"></i> حفظ التعديل
+            </button>
+            <button type="button" class="btn-3d btn-soft" style="float:left; margin:0; padding:8px 14px;" onclick="closePmActionSheet()">
+              إلغاء
+            </button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- خيارات المحادثة -->
-    <div id="threadActionOverlay" class="pm-sheet-overlay hidden" onclick="closeThreadActionSheet()">
-      <div class="pm-sheet-box" onclick="event.stopPropagation()">
-        <div class="section-heading"><i class="fa-solid fa-comments"></i> خيارات المحادثة</div>
-        <div id="threadActionTitle" class="pm-sheet-preview"></div>
-        <button type="button" class="pm-sheet-btn del" onclick="confirmDeleteThread()"><i class="fa-solid fa-trash"></i> حذف المحادثة بالكامل</button>
-        <button type="button" class="pm-sheet-btn" style="justify-content:center;" onclick="closeThreadActionSheet()">إلغاء</button>
+    <!-- نافذة حذف المحادثة بالكامل عند الضغط المطول على المحادثة -->
+    <div id="threadActionOverlay" class="pm-action-overlay hidden" onclick="closeThreadActionSheet()">
+      <div class="pm-action-sheet" onclick="event.stopPropagation()">
+        <div class="wa-top-bar-box" style="font-size:12.5px; padding:8px 10px; margin-bottom:6px;">
+          <i class="fa-solid fa-comments"></i> خيارات المحادثة
+        </div>
+
+        <div id="threadActionTitle" class="pm-action-preview"></div>
+
+        <button type="button" class="pm-action-btn del-btn" onclick="confirmDeleteThread()">
+          <i class="fa-solid fa-trash"></i> حذف المحادثة بالكامل
+        </button>
+        <button type="button" class="pm-action-btn cancel-btn" onclick="closeThreadActionSheet()">
+          إلغاء
+        </button>
       </div>
     </div>
 
@@ -515,117 +754,271 @@
     import SodfaLayout from "./layout.js";
     const { ref, set, push, get, update, remove, onValue, onDisconnect } = SodfaLayout.dbRefs;
 
-    let allUsersMap = {}, onlineMap = {}, cachedThreads = [];
-    let currentPartnerUid = null, chosenPmImageFile = null;
-    let activeChatUnsub = null, threadsUnsub = null, typingUnsub = null, myBlockUnsub = null, partnerBlockUnsub = null;
-    let activeMsgsMap = {}, selectedMsgKey = null, selectedThreadPartnerUid = null;
-    let pmLongPressTimer = null, threadLongPressTimer = null, suppressNextThreadClick = false;
-    let isPartnerTyping = false, iBlockedPartner = false, partnerBlockedMe = false, typingClearTimer = null;
-
-    const escapeHtmlSafe = (s) => SodfaLayout.escapeHtmlSafe(s);
+    let allUsersMap = {};
+    let onlineMap = {};
+    let cachedThreads = [];
+    let currentPartnerUid = null;
+    let chosenPmImageFile = null;
+    let activeChatUnsub = null;
+    let threadsUnsub = null;
+    let activeMsgsMap = {};
+    let selectedMsgKey = null;
+    let selectedThreadPartnerUid = null;
+    let pmLongPressTimer = null;
+    let threadLongPressTimer = null;
+    let suppressNextThreadClick = false;
+    let typingUnsub = null;
+    let myBlockUnsub = null;
+    let partnerBlockUnsub = null;
+    let isPartnerTyping = false;
+    let iBlockedPartner = false;
+    let partnerBlockedMe = false;
+    let typingClearTimer = null;
 
     SodfaLayout.init({
       pageType: "app",
       activePage: "messages",
       onReady: async () => {
         document.getElementById("messagesContainer").classList.remove("hidden");
-        const eBtn = document.getElementById("pmEmojiBtn"), eMenu = document.getElementById("pmEmojiMenu");
-        if (eBtn && eMenu) eBtn.onclick = (e) => { e.stopPropagation(); eMenu.classList.toggle("hidden"); };
-        document.addEventListener("click", () => { if (eMenu) eMenu.classList.add("hidden"); });
-
-        onValue(ref(SodfaLayout.db, "online"), (s) => { onlineMap = s.val() || {}; renderThreadsList(); updateActivePartnerStatus(); });
+        setupPmToolbar();
+        startGlobalListeners();
         await loadUsersDirectory();
         listenToAllThreads();
 
-        const targetUid = new URLSearchParams(window.location.search).get("uid");
-        if (targetUid && targetUid !== SodfaLayout.currentUser.uid) openChatWithUser(targetUid);
+        const params = new URLSearchParams(window.location.search);
+        const targetUid = params.get("uid");
+        if (targetUid && targetUid !== SodfaLayout.currentUser.uid) {
+          openChatWithUser(targetUid);
+        }
       }
     });
 
-    window.insertPmEmoji = (em) => { const inp = document.getElementById("privateMsgInput"); inp.value += em; inp.focus(); document.getElementById("pmEmojiMenu").classList.add("hidden"); };
-    window.previewPmImage = () => {
-      const f = document.getElementById("pmImageFile").files[0];
-      if (!f || !f.type.startsWith("image/")) return;
-      chosenPmImageFile = f;
-      const r = new FileReader();
-      r.onload = (e) => { document.getElementById("pmImgPreview").src = e.target.result; document.getElementById("pmImgPreviewWrap").classList.remove("hidden"); };
-      r.readAsDataURL(f);
+    function escapeHtmlSafe(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getPmRankClass(rank) {
+      if (rank === "المدير" || rank === "مدير الموقع") return "rank-manager";
+      if (rank === "أداري" || rank === "أدارية") return "rank-admin";
+      if (rank === "مشرف" || rank === "مشرفة") return "rank-mod";
+      if (rank === "عضو مميز") return "rank-vip";
+      return "";
+    }
+
+    function setupPmToolbar() {
+      const eBtn = document.getElementById("pmEmojiBtn");
+      const eMenu = document.getElementById("pmEmojiMenu");
+      if (eBtn && eMenu) {
+        eBtn.onclick = (e) => {
+          e.stopPropagation();
+          eMenu.classList.toggle("hidden");
+        };
+      }
+      document.addEventListener("click", () => {
+        if (eMenu) eMenu.classList.add("hidden");
+      });
+    }
+
+    window.insertPmEmoji = (emoji) => {
+      const input = document.getElementById("privateMsgInput");
+      if (input) {
+        input.value += emoji;
+        input.focus();
+      }
+      document.getElementById("pmEmojiMenu").classList.add("hidden");
     };
-    window.cancelPmImage = () => { chosenPmImageFile = null; document.getElementById("pmImageFile").value = ""; document.getElementById("pmImgPreviewWrap").classList.add("hidden"); };
-    window.togglePmImgZoom = (el) => { el.classList.toggle("zoom-overlay-img"); document.body.style.overflow = el.classList.contains("zoom-overlay-img") ? "hidden" : "auto"; };
-    window.handlePmKeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendPrivateMessage(); } };
+
+    window.previewPmImage = () => {
+      const input = document.getElementById("pmImageFile");
+      const file = input.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        SodfaLayout.showToast("يرجى اختيار ملف صورة صالح فقط");
+        input.value = "";
+        return;
+      }
+      chosenPmImageFile = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById("pmImgPreview").src = e.target.result;
+        document.getElementById("pmImgPreviewWrap").classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.cancelPmImage = () => {
+      chosenPmImageFile = null;
+      document.getElementById("pmImageFile").value = "";
+      document.getElementById("pmImgPreviewWrap").classList.add("hidden");
+    };
+
+    window.togglePmImgZoom = (imgEl) => {
+      imgEl.classList.toggle("zoom-overlay-img");
+      document.body.style.overflow = imgEl.classList.contains("zoom-overlay-img") ? "hidden" : "auto";
+    };
+
+    window.handlePmKeydown = (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendPrivateMessage();
+      }
+    };
+
+    function startGlobalListeners() {
+      onValue(ref(SodfaLayout.db, "online"), (snap) => {
+        onlineMap = snap.val() || {};
+        renderThreadsList();
+        updateActivePartnerStatus();
+      });
+    }
 
     function updateActivePartnerStatus() {
       if (!currentPartnerUid) return;
-      const on = !!onlineMap[currentPartnerUid];
-      document.getElementById("chatPartnerOnlineDot").classList.toggle("hidden", !on);
-      const st = document.getElementById("chatPartnerStatusText");
-      if (isPartnerTyping && !iBlockedPartner && !partnerBlockedMe) st.innerHTML = `<strong style="color:#fef08a;">جاري الكتابة...</strong>`;
-      else st.innerHTML = on ? `● متصل الآن` : `غير متصل حالياً`;
+      const isOnline = !!onlineMap[currentPartnerUid];
+      document.getElementById("chatPartnerOnlineDot").classList.toggle("hidden", !isOnline);
+      const stEl = document.getElementById("chatPartnerStatusText");
+      if (stEl) {
+        if (isPartnerTyping && !iBlockedPartner && !partnerBlockedMe) {
+          stEl.innerHTML = `<i class="fa-solid fa-pen-nib fa-fade" style="color:#fde047; font-size:10px; margin-left:4px;"></i> <strong style="color:#fef08a;">جاري الكتابة...</strong>`;
+        } else {
+          stEl.innerHTML = isOnline
+            ? `<i class="fa-solid fa-circle" style="color:#86efac; font-size:8px;"></i> متصل الآن`
+            : `غير متصل حالياً`;
+        }
+      }
     }
 
     function updateBlockUI() {
-      const cw = document.getElementById("pmComposeWrapper"), bn = document.getElementById("pmBlockedBanner"), bb = document.getElementById("chatBlockBtn");
-      bb.classList.toggle("hidden", currentPartnerUid === SodfaLayout.ADMIN_UID);
-      bb.style.color = iBlockedPartner ? "#059669" : "#e11d48";
-      bb.innerHTML = iBlockedPartner ? `<i class="fa-solid fa-unlock"></i>` : `<i class="fa-solid fa-ban"></i>`;
-      if (iBlockedPartner) { cw.classList.add("hidden"); bn.classList.remove("hidden"); bn.innerHTML = `لقد قمت بحظر هذا المستخدم. <button type="button" class="btn-3d btn-emerald" style="padding:3px 9px;font-size:10.5px;" onclick="toggleBlockPartner()">فك الحظر</button>`; }
-      else if (partnerBlockedMe) { cw.classList.add("hidden"); bn.classList.remove("hidden"); bn.innerText = "لا يمكنك إرسال رسائل لهذا المستخدم حالياً."; }
-      else { cw.classList.remove("hidden"); bn.classList.add("hidden"); }
+      const composeWrap = document.getElementById("pmComposeWrapper");
+      const banner = document.getElementById("pmBlockedBanner");
+      const blockBtn = document.getElementById("chatBlockBtn");
+      if (!composeWrap || !banner) return;
+
+      if (blockBtn) {
+        blockBtn.classList.toggle("hidden", currentPartnerUid === SodfaLayout.ADMIN_UID);
+        blockBtn.title = iBlockedPartner ? "فك الحظر" : "حظر المستخدم";
+        blockBtn.style.color = iBlockedPartner ? "#059669" : "#e11d48";
+        blockBtn.innerHTML = iBlockedPartner ? `<i class="fa-solid fa-unlock"></i>` : `<i class="fa-solid fa-ban"></i>`;
+      }
+
+      if (iBlockedPartner) {
+        composeWrap.classList.add("hidden");
+        banner.classList.remove("hidden");
+        banner.innerHTML = `<i class="fa-solid fa-ban"></i> لقد قمت بحظر هذا المستخدم. <button type="button" class="btn-3d btn-emerald" style="padding:4px 10px; font-size:11px; margin-right:6px;" onclick="toggleBlockPartner()">فك الحظر</button>`;
+      } else if (partnerBlockedMe) {
+        composeWrap.classList.add("hidden");
+        banner.classList.remove("hidden");
+        banner.innerHTML = `<i class="fa-solid fa-ban"></i> لا يمكنك إرسال رسائل لهذا المستخدم حالياً.`;
+      } else {
+        composeWrap.classList.remove("hidden");
+        banner.classList.add("hidden");
+      }
     }
 
     window.toggleBlockPartner = async () => {
       if (!currentPartnerUid) return;
-      const pName = (allUsersMap[currentPartnerUid] && allUsersMap[currentPartnerUid].name) || "هذا العضو";
-      if (iBlockedPartner) await SodfaLayout.unblockUser(currentPartnerUid, pName);
-      else await SodfaLayout.blockUser(currentPartnerUid, pName);
+      const pInfo = allUsersMap[currentPartnerUid] || {};
+      const pName = pInfo.name || "هذا العضو";
+      if (iBlockedPartner) {
+        await SodfaLayout.unblockUser(currentPartnerUid, pName);
+      } else {
+        await SodfaLayout.blockUser(currentPartnerUid, pName);
+      }
     };
 
     window.handlePmTyping = () => {
       if (!currentPartnerUid || iBlockedPartner || partnerBlockedMe) return;
-      const myUid = SodfaLayout.currentUser.uid, roomId = [myUid, currentPartnerUid].sort().join("_");
-      const r = ref(SodfaLayout.db, `typingStatus/${roomId}/${myUid}`);
-      set(r, true).catch(() => {}); onDisconnect(r).remove();
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, currentPartnerUid].sort().join("_");
+      const myTypingRef = ref(SodfaLayout.db, `typingStatus/${roomId}/${myUid}`);
+      set(myTypingRef, true).catch(() => {});
+      onDisconnect(myTypingRef).remove();
       clearTimeout(typingClearTimer);
-      typingClearTimer = setTimeout(() => remove(r).catch(() => {}), 2200);
+      typingClearTimer = setTimeout(() => {
+        remove(myTypingRef).catch(() => {});
+      }, 2400);
     };
+
     function clearMyTypingNow() {
       clearTimeout(typingClearTimer);
       if (!currentPartnerUid || !SodfaLayout.currentUser) return;
-      const myUid = SodfaLayout.currentUser.uid, roomId = [myUid, currentPartnerUid].sort().join("_");
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, currentPartnerUid].sort().join("_");
       remove(ref(SodfaLayout.db, `typingStatus/${roomId}/${myUid}`)).catch(() => {});
     }
 
     async function loadUsersDirectory() {
-      const snap = await get(ref(SodfaLayout.db, "users")), sel = document.getElementById("startChatMemberSelect"), myUid = SodfaLayout.currentUser.uid;
+      const snap = await get(ref(SodfaLayout.db, "users"));
+      const selectEl = document.getElementById("startChatMemberSelect");
+      const myUid = SodfaLayout.currentUser.uid;
       let opts = `<option value="">+ بدء محادثة جديدة مع عضو...</option>`;
-      if (snap.exists()) snap.forEach((c) => {
-        const u = c.val(); if (!u || typeof u !== "object") return;
-        const uid = u.uid || c.key; allUsersMap[uid] = { uid, ...u };
-        if (uid !== myUid && !u.banned) opts += `<option value="${uid}">${escapeHtmlSafe(u.name || "مشترك")}</option>`;
-      });
-      sel.innerHTML = opts;
+
+      if (snap.exists()) {
+        snap.forEach((child) => {
+          const u = child.val();
+          if (!u || typeof u !== "object") return;
+          const uid = u.uid || child.key;
+          allUsersMap[uid] = { uid, ...u };
+          if (uid !== myUid && !u.banned) {
+            opts += `<option value="${uid}">${escapeHtmlSafe(u.name || "مشترك")} (${escapeHtmlSafe(u.rank || "عضو")})</option>`;
+          }
+        });
+      }
+      selectEl.innerHTML = opts;
     }
-    window.openSelectedMemberChat = () => { const s = document.getElementById("startChatMemberSelect"); if (s.value) { const u = s.value; s.value = ""; openChatWithUser(u); } };
+
+    window.openSelectedMemberChat = () => {
+      const selectEl = document.getElementById("startChatMemberSelect");
+      const uid = selectEl.value;
+      if (uid) {
+        selectEl.value = "";
+        openChatWithUser(uid);
+      }
+    };
 
     function listenToAllThreads() {
       if (threadsUnsub) return;
       const myUid = SodfaLayout.currentUser.uid;
       threadsUnsub = onValue(ref(SodfaLayout.db, "privateMessages"), (snap) => {
         cachedThreads = [];
-        if (snap.exists()) snap.forEach((room) => {
-          const parts = (room.key || "").split("_");
-          if (parts.includes(myUid)) {
-            const partnerUid = parts[0] === myUid ? parts[1] : parts[0];
-            let lastMsg = null, unreadCount = 0;
-            room.forEach((mc) => {
-              const m = mc.val(); if (!m) return;
-              if (!lastMsg || (m.timestamp || 0) > (lastMsg.timestamp || 0)) lastMsg = m;
-              if (m.senderUid !== myUid && !m.read) unreadCount++;
-            });
-            if (lastMsg) cachedThreads.push({ partnerUid, lastMsg, unreadCount, isReadByPartner: lastMsg.senderUid === myUid && !!lastMsg.read && unreadCount === 0 });
-          }
-        });
+        if (snap.exists()) {
+          snap.forEach((roomChild) => {
+            const roomId = roomChild.key || "";
+            const parts = roomId.split("_");
+            if (parts.includes(myUid)) {
+              const partnerUid = parts[0] === myUid ? parts[1] : parts[0];
+              let lastMsg = null;
+              let unreadCount = 0;
+
+              roomChild.forEach((mChild) => {
+                const m = mChild.val();
+                if (!m || typeof m !== "object") return;
+                if (!lastMsg || (m.timestamp || 0) > (lastMsg.timestamp || 0)) {
+                  lastMsg = m;
+                }
+                if (m.senderUid !== myUid && !m.read) {
+                  unreadCount++;
+                }
+              });
+
+              if (lastMsg) {
+                const isReadByPartner = lastMsg.senderUid === myUid && !!lastMsg.read && unreadCount === 0;
+                cachedThreads.push({
+                  partnerUid,
+                  lastMsg,
+                  unreadCount,
+                  isReadByPartner
+                });
+              }
+            }
+          });
+        }
+
         cachedThreads.sort((a, b) => (b.lastMsg.timestamp || 0) - (a.lastMsg.timestamp || 0));
         document.getElementById("threadsTotalCount").innerText = `${cachedThreads.length} محادثة`;
         renderThreadsList();
@@ -633,75 +1026,163 @@
     }
 
     window.renderThreadsList = () => {
-      const listEl = document.getElementById("threadsListContent"); if (!listEl) return;
+      const listEl = document.getElementById("threadsListContent");
+      if (!listEl) return;
+
       const q = (document.getElementById("threadsSearchInput").value || "").trim().toLowerCase();
+
       const filtered = cachedThreads.filter((t) => {
         if (!q) return true;
         const pInfo = allUsersMap[t.partnerUid] || {};
-        return (pInfo.name || t.lastMsg.senderName || "").toLowerCase().includes(q) || (t.lastMsg.text || "").toLowerCase().includes(q);
+        const pName = (pInfo.name || t.lastMsg.senderName || "").toLowerCase();
+        const msgText = (t.lastMsg.text || "").toLowerCase();
+        return pName.includes(q) || msgText.includes(q);
       });
-      if (!filtered.length) { listEl.innerHTML = `<div class="status-banner">لا توجد رسائل خاصة حالياً</div>`; return; }
 
-      listEl.innerHTML = filtered.map((t) => {
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="status-banner">لا توجد رسائل خاصة حالياً</div>`;
+        return;
+      }
+
+      let html = "";
+      for (let i = 0; i < filtered.length; i++) {
+        const t = filtered[i];
         const pInfo = allUsersMap[t.partnerUid] || {};
         const pName = pInfo.name || t.lastMsg.senderName || "مشترك";
-        const pAv = pInfo.avatar || t.lastMsg.senderAvatar || (pInfo.gender === "أنثى" ? "female.jpg" : "male.jpg");
-        const on = !!onlineMap[t.partnerUid];
-        const preview = (t.unreadCount === 0 && t.isReadByPartner ? `<span style="color:var(--turquoise);margin-left:3px;">✓✓</span>` : "") + (t.lastMsg.text ? escapeHtmlSafe(t.lastMsg.text) : "📷 صورة");
-        return `
-          <div class="thread-card ${t.unreadCount > 0 ? "unread" : ""}"
+        const pGender = pInfo.gender || "ذكر";
+        const pAvatar = pInfo.avatar || t.lastMsg.senderAvatar || (pGender === "أنثى" ? "female.jpg" : "male.jpg");
+        const pRank = t.partnerUid === SodfaLayout.ADMIN_UID ? (pInfo.rank || "مدير الموقع") : (pInfo.rank || "عضو");
+        const isOnline = !!onlineMap[t.partnerUid];
+        const rawPreview = t.lastMsg.text ? escapeHtmlSafe(t.lastMsg.text) : (t.lastMsg.imageUrl ? "📷 صورة مرفقة" : "رسالة");
+        const showDoubleCheck = t.unreadCount === 0 && t.isReadByPartner;
+        const previewText = (showDoubleCheck ? `<span style="color:#0284c7; font-weight:900; margin-left:4px;">✓✓</span>` : "") + rawPreview;
+
+        html += `
+          <div class="wa-chat-row clearfix ${t.unreadCount > 0 ? "unread" : ""}"
                onclick="handleThreadRowClick('${t.partnerUid}')"
-               ontouchstart="startThreadLongPress('${t.partnerUid}')" ontouchend="cancelThreadLongPress()" ontouchmove="cancelThreadLongPress()"
-               oncontextmenu="openThreadActionSheet(event,'${t.partnerUid}')">
-            <div class="pm-av-wrap ${SodfaLayout.getVipFrameClass(pInfo)}">
-              ${SodfaLayout.renderVipCrown(pInfo)}
-              <img src="${pAv}" class="pm-av-img" alt="صورة">
-              ${on ? `<span class="pm-online-dot"></span>` : ""}
+               ontouchstart="startThreadLongPress('${t.partnerUid}')"
+               ontouchend="cancelThreadLongPress()"
+               ontouchmove="cancelThreadLongPress()"
+               ontouchcancel="cancelThreadLongPress()"
+               onmousedown="startThreadLongPress('${t.partnerUid}')"
+               onmouseup="cancelThreadLongPress()"
+               onmouseleave="cancelThreadLongPress()"
+               oncontextmenu="openThreadActionSheet(event, '${t.partnerUid}')">
+            <div class="wa-chat-meta-left">
+              <span class="wa-chat-time">${SodfaLayout.formatTime(t.lastMsg.timestamp)}</span>
+              ${t.unreadCount > 0 ? `<span class="wa-unread-badge">${t.unreadCount}</span>` : ""}
             </div>
-            <div class="thread-mid">
-              <div class="thread-name-line" style="${SodfaLayout.getCustomNameStyle(pInfo)}">${escapeHtmlSafe(pName)} ${SodfaLayout.renderVipBadge(pInfo)}</div>
-              <div class="thread-preview">${preview}</div>
+
+            <div class="wa-avatar-wrap ${SodfaLayout.getVipFrameClass(pInfo)}">${SodfaLayout.renderVipCrown(pInfo)}
+              <img src="${pAvatar}" alt="صورة" class="wa-avatar-img">
+              ${isOnline ? `<span class="wa-online-dot"></span>` : ""}
             </div>
-            <div class="thread-left">
-              <span class="thread-time">${SodfaLayout.formatTime(t.lastMsg.timestamp)}</span>
-              ${t.unreadCount > 0 ? `<span class="unread-badge">${t.unreadCount}</span>` : ""}
+
+            <div class="wa-chat-info">
+              <div class="wa-chat-name" style="${SodfaLayout.getCustomNameStyle(pInfo)}">
+                ${escapeHtmlSafe(pName)} ${SodfaLayout.renderVipBadge(pInfo)} ${SodfaLayout.renderOrangeBadge(pInfo.points)}
+                <span class="pm-rank-pill ${getPmRankClass(pRank)}">${escapeHtmlSafe(pRank)}</span>
+              </div>
+              <div class="wa-chat-preview">${previewText}</div>
             </div>
-          </div>`;
-      }).join("");
+          </div>
+        `;
+      }
+      listEl.innerHTML = html;
     };
 
-    window.handleThreadRowClick = (uid) => { if (suppressNextThreadClick) { suppressNextThreadClick = false; return; } openChatWithUser(uid); };
-    window.startThreadLongPress = (uid) => { clearTimeout(threadLongPressTimer); threadLongPressTimer = setTimeout(() => { suppressNextThreadClick = true; openThreadActionSheet(null, uid); }, 500); };
-    window.cancelThreadLongPress = () => clearTimeout(threadLongPressTimer);
-    window.openThreadActionSheet = (e, uid) => {
+    /* ===== الضغط المطول لحذف المحادثة بالكامل ===== */
+    window.handleThreadRowClick = (partnerUid) => {
+      if (suppressNextThreadClick) {
+        suppressNextThreadClick = false;
+        return;
+      }
+      openChatWithUser(partnerUid);
+    };
+
+    window.startThreadLongPress = (partnerUid) => {
+      clearTimeout(threadLongPressTimer);
+      threadLongPressTimer = setTimeout(() => {
+        suppressNextThreadClick = true;
+        openThreadActionSheet(null, partnerUid);
+      }, 500);
+    };
+
+    window.cancelThreadLongPress = () => {
+      clearTimeout(threadLongPressTimer);
+    };
+
+    window.openThreadActionSheet = (e, partnerUid) => {
       if (e && e.preventDefault) e.preventDefault();
-      selectedThreadPartnerUid = uid;
-      document.getElementById("threadActionTitle").innerText = `المحادثة مع: ${(allUsersMap[uid] && allUsersMap[uid].name) || "مشترك"}`;
+      clearTimeout(threadLongPressTimer);
+      selectedThreadPartnerUid = partnerUid;
+      const pInfo = allUsersMap[partnerUid] || {};
+      document.getElementById("threadActionTitle").innerText = `المحادثة مع: ${pInfo.name || "مشترك"}`;
       document.getElementById("threadActionOverlay").classList.remove("hidden");
-    };
-    window.closeThreadActionSheet = () => { selectedThreadPartnerUid = null; document.getElementById("threadActionOverlay").classList.add("hidden"); };
-    window.confirmDeleteThread = async () => {
-      if (!selectedThreadPartnerUid || !confirm("حذف المحادثة بالكامل؟")) return;
-      const roomId = [SodfaLayout.currentUser.uid, selectedThreadPartnerUid].sort().join("_");
-      await remove(ref(SodfaLayout.db, "privateMessages/" + roomId));
-      SodfaLayout.showToast("تم حذف المحادثة ✓"); closeThreadActionSheet();
+      if (navigator.vibrate) {
+        try { navigator.vibrate(25); } catch (err) {}
+      }
     };
 
+    window.closeThreadActionSheet = () => {
+      selectedThreadPartnerUid = null;
+      document.getElementById("threadActionOverlay").classList.add("hidden");
+    };
+
+    window.confirmDeleteThread = async () => {
+      if (!selectedThreadPartnerUid) return;
+      if (!confirm("هل أنت متأكد من حذف هذه المحادثة بالكامل نهائياً؟")) return;
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, selectedThreadPartnerUid].sort().join("_");
+      try {
+        await remove(ref(SodfaLayout.db, "privateMessages/" + roomId));
+        SodfaLayout.showToast("تم حذف المحادثة بالكامل ✓");
+      } catch (err) {
+        SodfaLayout.showToast("تعذر حذف المحادثة: " + err.message);
+      }
+      closeThreadActionSheet();
+    };
+
+    /* ===== فتح المحادثة المباشرة ===== */
     window.openChatWithUser = (partnerUid) => {
       clearMyTypingNow();
-      [activeChatUnsub, typingUnsub, myBlockUnsub, partnerBlockUnsub].forEach((u) => { if (u) u(); });
+      if (activeChatUnsub) { activeChatUnsub(); activeChatUnsub = null; }
+      if (typingUnsub) { typingUnsub(); typingUnsub = null; }
+      if (myBlockUnsub) { myBlockUnsub(); myBlockUnsub = null; }
+      if (partnerBlockUnsub) { partnerBlockUnsub(); partnerBlockUnsub = null; }
+      isPartnerTyping = false;
+      iBlockedPartner = false;
+      partnerBlockedMe = false;
+
       currentPartnerUid = partnerUid;
-      const myUid = SodfaLayout.currentUser.uid, roomId = [myUid, partnerUid].sort().join("_");
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, partnerUid].sort().join("_");
 
-      typingUnsub = onValue(ref(SodfaLayout.db, `typingStatus/${roomId}/${partnerUid}`), (s) => { isPartnerTyping = !!(s.exists() && s.val()); updateActivePartnerStatus(); });
-      myBlockUnsub = onValue(ref(SodfaLayout.db, `blocks/${myUid}/${partnerUid}`), (s) => { iBlockedPartner = !!(s.exists() && s.val()); updateBlockUI(); updateActivePartnerStatus(); });
-      partnerBlockUnsub = onValue(ref(SodfaLayout.db, `blocks/${partnerUid}/${myUid}`), (s) => { partnerBlockedMe = !!(s.exists() && s.val()); updateBlockUI(); updateActivePartnerStatus(); });
+      typingUnsub = onValue(ref(SodfaLayout.db, `typingStatus/${roomId}/${partnerUid}`), (tSnap) => {
+        isPartnerTyping = !!(tSnap.exists() && tSnap.val());
+        updateActivePartnerStatus();
+      });
 
-      const pInfo = allUsersMap[partnerUid] || { name: "مشترك", avatar: "male.jpg" };
+      myBlockUnsub = onValue(ref(SodfaLayout.db, `blocks/${myUid}/${partnerUid}`), (bSnap) => {
+        iBlockedPartner = !!(bSnap.exists() && bSnap.val());
+        updateBlockUI();
+        updateActivePartnerStatus();
+      });
+
+      partnerBlockUnsub = onValue(ref(SodfaLayout.db, `blocks/${partnerUid}/${myUid}`), (bSnap) => {
+        partnerBlockedMe = !!(bSnap.exists() && bSnap.val());
+        updateBlockUI();
+        updateActivePartnerStatus();
+      });
+
+      const pInfo = allUsersMap[partnerUid] || { name: "مشترك", avatar: "male.jpg", rank: "عضو" };
+      const pRank = partnerUid === SodfaLayout.ADMIN_UID ? (pInfo.rank || "مدير الموقع") : (pInfo.rank || "عضو");
+
       document.getElementById("chatPartnerAvatar").src = pInfo.avatar || "male.jpg";
       document.getElementById("chatPartnerAvatarLink").href = "profile.html?uid=" + partnerUid;
-      document.getElementById("chatPartnerLink").innerHTML = `${escapeHtmlSafe(pInfo.name || "مشترك")} ${SodfaLayout.renderVipBadge(pInfo)}`;
+      document.getElementById("chatPartnerLink").innerText = pInfo.name || "مشترك";
       document.getElementById("chatPartnerLink").href = "profile.html?uid=" + partnerUid;
+      document.getElementById("chatPartnerRank").innerText = pRank;
       updateActivePartnerStatus();
 
       document.getElementById("threadsListView").classList.add("hidden");
@@ -710,102 +1191,245 @@
       activeChatUnsub = onValue(ref(SodfaLayout.db, "privateMessages/" + roomId), async (snap) => {
         if (currentPartnerUid !== partnerUid) return;
         const box = document.getElementById("chatMessagesBox");
-        if (!snap.exists()) { box.innerHTML = `<div class="status-banner">ابدأ المحادثة الخاصة الآن...</div>`; return; }
+        if (!snap.exists()) {
+          box.innerHTML = `<div class="status-banner">ابدأ المحادثة الخاصة الآن...</div>`;
+          return;
+        }
 
-        const msgs = [], readUpdates = {}; activeMsgsMap = {};
-        snap.forEach((c) => {
-          const m = c.val(); if (!m) return;
-          const obj = { msgKey: c.key, ...m }; msgs.push(obj); activeMsgsMap[c.key] = obj;
-          if (m.senderUid !== myUid && !m.read) readUpdates[`privateMessages/${roomId}/${c.key}/read`] = true;
+        const msgs = [];
+        activeMsgsMap = {};
+        const readUpdates = {};
+        snap.forEach((child) => {
+          const m = child.val();
+          if (!m || typeof m !== "object") return;
+          const msgObj = { msgKey: child.key, ...m };
+          msgs.push(msgObj);
+          activeMsgsMap[child.key] = msgObj;
+          if (m.senderUid !== myUid && !m.read) {
+            readUpdates[`privateMessages/${roomId}/${child.key}/read`] = true;
+          }
         });
-        if (Object.keys(readUpdates).length) await update(ref(SodfaLayout.db), readUpdates);
+
+        if (Object.keys(readUpdates).length > 0) {
+          await update(ref(SodfaLayout.db), readUpdates);
+        }
+
+        // ترتيب تصاعدي مثل الواتساب (الأحدث بالأسفل)
         msgs.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
 
-        box.innerHTML = msgs.map((m) => {
+        let html = "";
+        for (let i = 0; i < msgs.length; i++) {
+          const m = msgs[i];
           const isMine = m.senderUid === myUid;
-          return `
-            <div class="pm-row ${isMine ? "out" : "in"}">
-              <div class="pm-bubble ${isMine ? "out" : "in"}"
-                   ontouchstart="startPmLongPress('${m.msgKey}')" ontouchend="cancelPmLongPress()" ontouchmove="cancelPmLongPress()"
-                   oncontextmenu="openPmActionSheet(event,'${m.msgKey}')">
-                ${m.text ? `<div class="pm-text">${escapeHtmlSafe(m.text)}</div>` : ""}
-                ${m.imageUrl ? `<img src="${m.imageUrl}" class="pm-photo" onclick="event.stopPropagation();togglePmImgZoom(this)" loading="lazy">` : ""}
-                <div class="pm-meta">${m.edited ? "(معدّلة) " : ""}${SodfaLayout.formatTime(m.timestamp)} ${isMine ? (m.read ? "✓✓" : "✓") : ""}</div>
+          const editedTag = m.edited ? `<span class="pm-edited-tag">(معدّلة)</span>` : "";
+          const readIcon = isMine
+            ? (m.read
+                ? `<span class="wa-ticks-read" title="تمت القراءة">✓✓</span>`
+                : `<span style="opacity:0.75; margin-right:3px;" title="تم الإرسال">✓</span>`)
+            : "";
+
+          html += `
+            <div class="wa-msg-row clearfix">
+              <div class="${isMine ? "wa-msg-out" : "wa-msg-in"}"
+                   ontouchstart="startPmLongPress('${m.msgKey}')"
+                   ontouchend="cancelPmLongPress()"
+                   ontouchmove="cancelPmLongPress()"
+                   ontouchcancel="cancelPmLongPress()"
+                   onmousedown="startPmLongPress('${m.msgKey}')"
+                   onmouseup="cancelPmLongPress()"
+                   onmouseleave="cancelPmLongPress()"
+                   oncontextmenu="openPmActionSheet(event, '${m.msgKey}')">
+                ${m.text ? `<div class="pm-msg-text">${escapeHtmlSafe(m.text)}</div>` : ""}
+                ${m.imageUrl ? `<img src="${m.imageUrl}" class="pm-msg-photo" onclick="event.stopPropagation(); togglePmImgZoom(this)" alt="صورة" loading="lazy">` : ""}
+                <div class="wa-msg-meta">${editedTag}${SodfaLayout.formatTime(m.timestamp)} ${readIcon}</div>
               </div>
-            </div>`;
-        }).join("");
+            </div>
+          `;
+        }
+        box.innerHTML = html;
         box.scrollTop = box.scrollHeight;
       });
     };
 
     window.backToThreadsList = () => {
       clearMyTypingNow();
-      [activeChatUnsub, typingUnsub, myBlockUnsub, partnerBlockUnsub].forEach((u) => { if (u) u(); });
-      currentPartnerUid = null; cancelPmImage();
+      if (activeChatUnsub) { activeChatUnsub(); activeChatUnsub = null; }
+      if (typingUnsub) { typingUnsub(); typingUnsub = null; }
+      if (myBlockUnsub) { myBlockUnsub(); myBlockUnsub = null; }
+      if (partnerBlockUnsub) { partnerBlockUnsub(); partnerBlockUnsub = null; }
+      isPartnerTyping = false;
+      currentPartnerUid = null;
+      cancelPmImage();
       document.getElementById("activeChatView").classList.add("hidden");
       document.getElementById("threadsListView").classList.remove("hidden");
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
     };
 
     window.sendPrivateMessage = async () => {
       if (!currentPartnerUid || iBlockedPartner || partnerBlockedMe) return;
       clearMyTypingNow();
-      const inp = document.getElementById("privateMsgInput"), text = inp.value.trim();
+      const input = document.getElementById("privateMsgInput");
+      const text = input.value.trim();
       if (!text && !chosenPmImageFile) return;
-      const btn = document.getElementById("pmSendBtn"); btn.disabled = true;
+
+      const btn = document.getElementById("pmSendBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
+
       try {
-        const imageUrl = chosenPmImageFile ? await SodfaLayout.uploadToImgBB(chosenPmImageFile) : "";
-        const myUid = SodfaLayout.currentUser.uid, roomId = [myUid, currentPartnerUid].sort().join("_");
-        const r = push(ref(SodfaLayout.db, "privateMessages/" + roomId));
-        await set(r, { id: r.key, senderUid: myUid, senderName: SodfaLayout.userProfile.name, senderAvatar: SodfaLayout.userProfile.avatar || "male.jpg", receiverUid: currentPartnerUid, text, imageUrl, read: false, timestamp: Date.now() });
-        inp.value = ""; cancelPmImage();
-      } catch (e) { SodfaLayout.showToast("تعذر الإرسال"); }
-      finally { btn.disabled = false; }
+        let imageUrl = "";
+        if (chosenPmImageFile) {
+          imageUrl = await SodfaLayout.uploadToImgBB(chosenPmImageFile);
+        }
+
+        const myUid = SodfaLayout.currentUser.uid;
+        const roomId = [myUid, currentPartnerUid].sort().join("_");
+        const msgRef = push(ref(SodfaLayout.db, "privateMessages/" + roomId));
+
+        await set(msgRef, {
+          id: msgRef.key,
+          senderUid: myUid,
+          senderName: SodfaLayout.userProfile.name,
+          senderAvatar: SodfaLayout.userProfile.avatar || "male.jpg",
+          receiverUid: currentPartnerUid,
+          text: text,
+          imageUrl: imageUrl,
+          read: false,
+          timestamp: Date.now()
+        });
+
+        input.value = "";
+        cancelPmImage();
+      } catch (e) {
+        SodfaLayout.showToast("تعذر إرسال الرسالة: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`;
+      }
     };
 
-    window.startPmLongPress = (k) => { clearTimeout(pmLongPressTimer); pmLongPressTimer = setTimeout(() => openPmActionSheet(null, k), 480); };
-    window.cancelPmLongPress = () => clearTimeout(pmLongPressTimer);
-    window.openPmActionSheet = (e, k) => {
+    /* ===== الضغط المطول على الرسائل (حذف، تعديل، نسخ) ===== */
+    window.startPmLongPress = (msgKey) => {
+      clearTimeout(pmLongPressTimer);
+      pmLongPressTimer = setTimeout(() => {
+        openPmActionSheet(null, msgKey);
+      }, 480);
+    };
+
+    window.cancelPmLongPress = () => {
+      clearTimeout(pmLongPressTimer);
+    };
+
+    window.openPmActionSheet = (e, msgKey) => {
       if (e && e.preventDefault) e.preventDefault();
-      const m = activeMsgsMap[k]; if (!m) return;
-      selectedMsgKey = k;
-      const isMine = m.senderUid === SodfaLayout.currentUser.uid;
-      document.getElementById("pmActionPreviewText").innerText = m.text || "📷 صورة";
-      document.getElementById("pmActCopyBtn").classList.toggle("hidden", !m.text);
+      clearTimeout(pmLongPressTimer);
+      const msg = activeMsgsMap[msgKey];
+      if (!msg) return;
+
+      selectedMsgKey = msgKey;
+      const myUid = SodfaLayout.currentUser.uid;
+      const isMine = msg.senderUid === myUid;
+      const canDelete = isMine || SodfaLayout.isAdmin();
+
+      const previewEl = document.getElementById("pmActionPreviewText");
+      previewEl.innerText = msg.text ? msg.text : (msg.imageUrl ? "📷 صورة مرفقة" : "رسالة");
+
+      document.getElementById("pmActCopyBtn").classList.toggle("hidden", !msg.text);
       document.getElementById("pmActEditBtn").classList.toggle("hidden", !isMine);
       document.getElementById("pmActReportBtn").classList.toggle("hidden", isMine);
-      document.getElementById("pmActDeleteBtn").classList.toggle("hidden", !(isMine || SodfaLayout.isAdmin()));
+      document.getElementById("pmActDeleteBtn").classList.toggle("hidden", !canDelete);
+
       document.getElementById("pmActionButtonsGroup").classList.remove("hidden");
       document.getElementById("pmEditBoxGroup").classList.add("hidden");
       document.getElementById("pmActionOverlay").classList.remove("hidden");
+
+      if (navigator.vibrate) {
+        try { navigator.vibrate(25); } catch (err) {}
+      }
     };
-    window.closePmActionSheet = () => { selectedMsgKey = null; document.getElementById("pmActionOverlay").classList.add("hidden"); };
+
+    window.closePmActionSheet = () => {
+      selectedMsgKey = null;
+      document.getElementById("pmActionOverlay").classList.add("hidden");
+    };
+
     window.copySelectedPm = async () => {
-      const m = activeMsgsMap[selectedMsgKey]; if (!m || !m.text) return;
-      try { await navigator.clipboard.writeText(m.text); SodfaLayout.showToast("تم النسخ ✓"); } catch (e) {}
+      const msg = selectedMsgKey ? activeMsgsMap[selectedMsgKey] : null;
+      if (!msg || !msg.text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(msg.text);
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = msg.text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+        }
+        SodfaLayout.showToast("تم نسخ الرسالة ✓");
+      } catch (err) {
+        SodfaLayout.showToast("تعذر نسخ النص");
+      }
       closePmActionSheet();
     };
+
     window.openEditSelectedPm = () => {
-      const m = activeMsgsMap[selectedMsgKey]; if (!m) return;
+      const msg = selectedMsgKey ? activeMsgsMap[selectedMsgKey] : null;
+      if (!msg) return;
       document.getElementById("pmActionButtonsGroup").classList.add("hidden");
       document.getElementById("pmEditBoxGroup").classList.remove("hidden");
-      document.getElementById("pmEditTextarea").value = m.text || "";
+      const editArea = document.getElementById("pmEditTextarea");
+      editArea.value = msg.text || "";
+      editArea.focus();
     };
+
     window.saveEditedPm = async () => {
-      const txt = document.getElementById("pmEditTextarea").value.trim(); if (!txt) return;
-      const roomId = [SodfaLayout.currentUser.uid, currentPartnerUid].sort().join("_");
-      await update(ref(SodfaLayout.db, `privateMessages/${roomId}/${selectedMsgKey}`), { text: txt, edited: true });
-      SodfaLayout.showToast("تم التعديل ✓"); closePmActionSheet();
-    };
-    window.reportSelectedPm = () => {
-      const m = activeMsgsMap[selectedMsgKey]; if (!m) return;
+      if (!selectedMsgKey || !currentPartnerUid) return;
+      const newText = document.getElementById("pmEditTextarea").value.trim();
+      const msg = activeMsgsMap[selectedMsgKey];
+      if (!newText && (!msg || !msg.imageUrl)) {
+        SodfaLayout.showToast("لا يمكن ترك الرسالة فارغة!");
+        return;
+      }
+
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, currentPartnerUid].sort().join("_");
+      try {
+        await update(ref(SodfaLayout.db, `privateMessages/${roomId}/${selectedMsgKey}`), {
+          text: newText,
+          edited: true
+        });
+        SodfaLayout.showToast("تم تعديل الرسالة ✓");
+      } catch (e) {
+        SodfaLayout.showToast("تعذر تعديل الرسالة: " + e.message);
+      }
       closePmActionSheet();
-      SodfaLayout.openReportModal("رسالة خاصة", selectedMsgKey, m.senderUid, m.senderName || "مشترك", m.text || "صورة", `profile.html?uid=${m.senderUid}`);
     };
+
+    window.reportSelectedPm = () => {
+      const msg = selectedMsgKey ? activeMsgsMap[selectedMsgKey] : null;
+      if (!msg) return;
+      const partnerInfo = allUsersMap[msg.senderUid] || {};
+      closePmActionSheet();
+      SodfaLayout.openReportModal("رسالة خاصة", selectedMsgKey, msg.senderUid, partnerInfo.name || msg.senderName || "مشترك", msg.text || "صورة مرفقة", `profile.html?uid=${msg.senderUid}`);
+    };
+
     window.deleteSelectedPm = async () => {
-      if (!confirm("حذف هذه الرسالة؟")) return;
-      const roomId = [SodfaLayout.currentUser.uid, currentPartnerUid].sort().join("_");
-      await remove(ref(SodfaLayout.db, `privateMessages/${roomId}/${selectedMsgKey}`));
-      SodfaLayout.showToast("تم الحذف ✓"); closePmActionSheet();
+      if (!selectedMsgKey || !currentPartnerUid) return;
+      if (!confirm("هل تريد حذف هذه الرسالة نهائياً؟")) return;
+
+      const myUid = SodfaLayout.currentUser.uid;
+      const roomId = [myUid, currentPartnerUid].sort().join("_");
+      try {
+        await remove(ref(SodfaLayout.db, `privateMessages/${roomId}/${selectedMsgKey}`));
+        SodfaLayout.showToast("تم حذف الرسالة ✓");
+      } catch (e) {
+        SodfaLayout.showToast("تعذر حذف الرسالة: " + e.message);
+      }
+      closePmActionSheet();
     };
   </script>
 </body>

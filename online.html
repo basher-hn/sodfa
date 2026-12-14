@@ -2,40 +2,357 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#D6EBF3" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>المتواجدون الآن • صدفة حلوة</title>
   <style>
-    .on-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      background: var(--btn-3d); color: #fff; padding: 9px 11px; border-radius: 9px;
-      font-size: 13px; font-weight: 900; border: 1px solid var(--border); box-shadow: var(--btn-shadow);
+    * {
+      box-sizing: border-box;
     }
-    .on-live-pill { background: rgba(255, 255, 255, .22); color: #fff; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; }
-    .on-search-wrap { position: relative; margin: 8px 0; }
-    .on-search-wrap i { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: var(--turquoise); font-size: 12px; }
-    .on-search-input { width: 100%; padding: 8px 32px 8px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--glass); color: var(--text); font-size: 12px; font-weight: 700; outline: 0; }
 
-    .on-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: var(--glass); border: 1px solid var(--border); border-radius: 9px; padding: 4px; }
-    .on-tab { padding: 7px 2px; border-radius: 7px; border: 0; background: transparent; color: var(--muted); font-size: 10.5px; font-weight: 800; cursor: pointer; text-decoration: none; text-align: center; }
-    .on-tab.active { background: var(--btn-3d); color: #fff; box-shadow: var(--btn-shadow); }
+    .clear { clear: both; }
 
-    .user-card {
-      background: var(--card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border); border-right: 3.5px solid #10b981;
-      border-radius: 11px; padding: 10px; margin: 8px 0; box-shadow: var(--shadow);
+    /* ===== لوحة المتواجدون الآن 3D الزجاجية ===== */
+    .on3d-glass-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(235, 245, 255, 0.88));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 8px 6px 12px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.08),
+        0 4px 10px rgba(2, 132, 199, 0.12),
+        inset 0 2px 2px #ffffff;
+      text-align: right;
     }
-    .user-top { display: flex; align-items: flex-start; gap: 9px; }
-    .user-av { position: relative; width: 46px; height: 46px; padding: 2px; border-radius: 10px; background: linear-gradient(135deg, var(--slate), var(--turquoise)); flex-shrink: 0; }
-    .user-av img { width: 100%; height: 100%; border-radius: 8px; object-fit: cover; border: 1.5px solid #fff; display: block; }
-    .active-dot { position: absolute; bottom: -2px; left: -2px; width: 10px; height: 10px; border-radius: 50%; background: #10b981; border: 1.5px solid #fff; box-shadow: 0 0 6px rgba(16, 185, 129, .8); }
-    .user-info { flex: 1; min-width: 0; }
-    .user-name { font-size: 13px; font-weight: 900; color: var(--text); text-decoration: none; }
-    .user-sub { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 2px; }
-    .user-bio { background: var(--glass); border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; margin-top: 7px; font-size: 11px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .user-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(68, 127, 152, .22); }
-    .user-actions.two-col { grid-template-columns: 1fr 1fr; }
-    .user-actions .btn-3d { margin: 0; padding: 6px 4px; font-size: 10.5px; }
+
+    .on3d-gloss-header {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      padding: 10px 12px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 900;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 7px 16px rgba(2, 132, 199, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .on3d-live-badge {
+      float: left;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .on3d-pulse-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      margin-left: 4px;
+      vertical-align: middle;
+      box-shadow: 0 0 6px #10b981;
+    }
+
+    .on3d-search-box {
+      display: table;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 12px;
+      margin: 10px 0 8px 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05), inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .on3d-search-clear-cell {
+      display: table-cell;
+      width: 34px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .on3d-search-clear-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .on3d-search-field-cell {
+      display: table-cell;
+      vertical-align: middle;
+    }
+
+    .on3d-search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #0f172a;
+      text-align: right;
+      outline: none;
+    }
+
+    .on3d-search-input::placeholder {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .on3d-search-icon-cell {
+      display: table-cell;
+      width: 38px;
+      vertical-align: middle;
+      text-align: center;
+      color: #0284c7;
+      font-size: 13px;
+      border-right: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .on3d-nav-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+      margin-top: 8px;
+      background: rgba(221, 234, 248, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 13px;
+      padding: 3px;
+    }
+
+    .on3d-nav-cell {
+      display: table-cell;
+      padding: 2px;
+    }
+
+    .on3d-nav-pill {
+      display: block;
+      width: 100%;
+      padding: 7px 3px;
+      border-radius: 10px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.78);
+      color: #334155;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+    }
+
+    .on3d-nav-pill.active {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .on3d-user-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(236, 245, 255, 0.89));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 8px 6px 12px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-right: 4px solid #0284c7;
+      box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.08),
+        0 4px 10px rgba(2, 132, 199, 0.12),
+        inset 0 2px 2px #ffffff;
+      text-align: right;
+    }
+
+    .on3d-user-card.is-staff-card {
+      border-right: 4px solid #2563eb;
+      background: linear-gradient(145deg, rgba(240, 249, 255, 0.96), rgba(224, 242, 254, 0.9));
+    }
+
+    .on3d-avatar-box {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      padding: 2px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      border-radius: 14px;
+      float: right;
+      margin-left: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.24);
+    }
+
+    .on3d-avatar-box img {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+      display: block;
+    }
+
+    .on3d-active-dot {
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
+    }
+
+    .on3d-user-details {
+      overflow: hidden;
+      text-align: right;
+      padding-top: 2px;
+    }
+
+    .on3d-user-link {
+      font-size: 14px;
+      font-weight: 900;
+      color: #0284c7;
+      text-decoration: none;
+      vertical-align: middle;
+    }
+
+    .on3d-rank-tag {
+      display: inline-block;
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284c7;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .on3d-rank-tag.rank-manager {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .on3d-rank-tag.rank-admin {
+      background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .on3d-rank-tag.rank-mod {
+      background: linear-gradient(135deg, #14b8a6 0%, #0f766e 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .on3d-rank-tag.rank-vip {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .on3d-now-pill {
+      float: left;
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .on3d-sub-line {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 5px;
+    }
+
+    .on3d-sub-chip {
+      display: inline-block;
+      margin-left: 8px;
+    }
+
+    .on3d-bio-strip {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 11px;
+      padding: 7px 10px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #1e293b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .on3d-btns-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      text-align: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .on3d-btn-cell {
+      display: table-cell;
+      padding: 2px 3px;
+    }
+
+    .on3d-action-pill {
+      display: block;
+      width: 100%;
+      padding: 7px 4px;
+      border-radius: 10px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #334155;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+    }
+
+    .on3d-action-pill.navy {
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.32);
+    }
+
+    .on3d-action-pill.ice {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #0284c7;
+    }
+
+    .on3d-action-pill.friend-active {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
   </style>
 </head>
 <body>
@@ -43,26 +360,53 @@
     <div id="layout-header"></div>
 
     <div id="onlineWrapper" class="hidden">
-      <div class="glass-box">
-        <div class="on-head">
-          <span><i class="fa-solid fa-circle-dot" style="color:#86efac;margin-left:5px;"></i> المتواجدون الآن</span>
-          <span class="on-live-pill"><span id="onlineTotalBadge">0</span> متصل</span>
+      <div class="on3d-glass-panel">
+        <div class="on3d-gloss-header">
+          <a href="index.html" style="color:#ffffff; text-decoration:none;"><i class="fa-solid fa-house"></i></a> »
+          <span>المتواجدون الآن</span>
+          <span class="on3d-live-badge">
+            <span class="on3d-pulse-dot"></span> <span id="onlineTotalBadge">0</span> متصل
+          </span>
+          <div class="clear"></div>
         </div>
 
-        <div class="on-search-wrap">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="onlineSearchInput" class="on-search-input" placeholder="ابحث بالاسم أو المدينة أو الرتبة..." oninput="renderOnlineUsers()" />
+        <div class="on3d-search-box">
+          <div class="on3d-search-clear-cell">
+            <button type="button" id="clearOnlineSearchBtn" class="on3d-search-clear-btn hidden" onclick="clearOnlineSearch()" title="مسح البحث">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="on3d-search-field-cell">
+            <input type="text" id="onlineSearchInput" class="on3d-search-input" placeholder="ابحث بالاسم أو المدينة أو الرتبة..." oninput="renderOnlineUsers()" />
+          </div>
+          <div class="on3d-search-icon-cell">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
         </div>
 
-        <div class="on-tabs">
-          <button type="button" id="onTabAll" class="on-tab active" onclick="setOnlineFilter('all')">الكل (<span id="onCountAll">0</span>)</button>
-          <button type="button" id="onTabFriends" class="on-tab" onclick="setOnlineFilter('friends')">أصدقائي (<span id="onCountFriends">0</span>)</button>
-          <a href="members.html" class="on-tab"><i class="fa-solid fa-users"></i> المسجلين</a>
+        <div class="on3d-nav-table">
+          <div class="on3d-nav-cell">
+            <a href="members.html" class="on3d-nav-pill">
+              <i class="fa-solid fa-users" style="color:#3498db;"></i> المسجلين
+            </a>
+          </div>
+          <div class="on3d-nav-cell">
+            <button type="button" id="onTabFriends" class="on3d-nav-pill" onclick="setOnlineFilter('friends')">
+              أصدقائي (<span id="onCountFriends">0</span>)
+            </button>
+          </div>
+          <div class="on3d-nav-cell">
+            <button type="button" id="onTabAll" class="on3d-nav-pill active" onclick="setOnlineFilter('all')">
+              كل المتصلين (<span id="onCountAll">0</span>)
+            </button>
+          </div>
         </div>
       </div>
 
+      <div id="onlineToastBanner" class="status-banner hidden"></div>
+
       <div id="onlineUsersContainer">
-        <div class="status-banner">جاري فحص المتصلين الآن...</div>
+        <div class="on3d-glass-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">جاري فحص المتصلين الآن...</div>
       </div>
     </div>
 
@@ -73,119 +417,307 @@
     import SodfaLayout from "./layout.js";
     const { ref, set, update, remove, onValue } = SodfaLayout.dbRefs;
 
-    let onlineLiveMap = {}, usersLiveMap = {}, friendsLiveMap = {}, onlineFilterMode = "all";
-    const escapeHtmlSafe = (s) => SodfaLayout.escapeHtmlSafe(s);
+    let onlineLiveMap = {};
+    let usersLiveMap = {};
+    let friendsLiveMap = {};
+    let onlineFilterMode = "all";
 
     SodfaLayout.init({
       pageType: "app",
       activePage: "online",
       onReady: () => {
         document.getElementById("onlineWrapper").classList.remove("hidden");
-        const myUid = SodfaLayout.currentUser.uid;
-        onValue(ref(SodfaLayout.db, "online"), (s) => { onlineLiveMap = s.val() || {}; renderOnlineUsers(); });
-        onValue(ref(SodfaLayout.db, "users"), (s) => { usersLiveMap = s.val() || {}; renderOnlineUsers(); });
-        onValue(ref(SodfaLayout.db, "friends/" + myUid), (s) => { friendsLiveMap = s.val() || {}; renderOnlineUsers(); });
+        startOnlineListeners();
       }
     });
 
+    function getOnlineRankClass(rank) {
+      if (rank === "المدير" || rank === "مدير الموقع") return "rank-manager";
+      if (rank === "أداري" || rank === "أدارية") return "rank-admin";
+      if (rank === "مشرف" || rank === "مشرفة") return "rank-mod";
+      if (rank === "عضو مميز") return "rank-vip";
+      return "";
+    }
+
+    function escapeHtmlSafe(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     window.setOnlineFilter = (mode) => {
       onlineFilterMode = mode;
-      document.getElementById("onTabAll").classList.toggle("active", mode === "all");
-      document.getElementById("onTabFriends").classList.toggle("active", mode === "friends");
+      document.getElementById("onTabAll").className = "on3d-nav-pill" + (mode === "all" ? " active" : "");
+      document.getElementById("onTabFriends").className = "on3d-nav-pill" + (mode === "friends" ? " active" : "");
       renderOnlineUsers();
     };
 
+    window.clearOnlineSearch = () => {
+      const input = document.getElementById("onlineSearchInput");
+      if (input) input.value = "";
+      renderOnlineUsers();
+    };
+
+    function showOnlineToast(msg) {
+      const el = document.getElementById("onlineToastBanner");
+      el.innerText = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function startOnlineListeners() {
+      const myUid = SodfaLayout.currentUser.uid;
+
+      onValue(ref(SodfaLayout.db, "online"), (snap) => {
+        onlineLiveMap = snap.val() || {};
+        renderOnlineUsers();
+      });
+
+      onValue(ref(SodfaLayout.db, "users"), (snap) => {
+        usersLiveMap = snap.val() || {};
+        renderOnlineUsers();
+      });
+
+      onValue(ref(SodfaLayout.db, "friends/" + myUid), (snap) => {
+        friendsLiveMap = snap.val() || {};
+        renderOnlineUsers();
+      });
+    }
+
     window.renderOnlineUsers = () => {
-      const container = document.getElementById("onlineUsersContainer"), myUid = SodfaLayout.currentUser.uid;
-      const q = (document.getElementById("onlineSearchInput").value || "").trim().toLowerCase();
-      const activeList = []; let onFriends = 0;
+      const container = document.getElementById("onlineUsersContainer");
+      const myUid = SodfaLayout.currentUser.uid;
+      const rawQuery = document.getElementById("onlineSearchInput").value || "";
+      const query = rawQuery.trim().toLowerCase();
+
+      const clearBtn = document.getElementById("clearOnlineSearchBtn");
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !rawQuery.length);
+      }
+
+      const activeList = [];
+      let onlineFriendsCount = 0;
 
       Object.keys(onlineLiveMap).forEach((uid) => {
-        const on = onlineLiveMap[uid]; if (!on || typeof on !== "object") return;
-        const prof = usersLiveMap[uid] || {}; if (prof.banned && uid !== SodfaLayout.ADMIN_UID) return;
-        const fr = friendsLiveMap[uid]; if (fr && (!fr.status || fr.status === "accepted")) onFriends++;
+        const onData = onlineLiveMap[uid];
+        if (!onData || typeof onData !== "object") return;
+        const prof = usersLiveMap[uid] || {};
+
+        if (prof.banned && uid !== SodfaLayout.ADMIN_UID) return;
+
+        const frCheck = friendsLiveMap[uid];
+        if (frCheck && (!frCheck.status || frCheck.status === "accepted")) {
+          onlineFriendsCount++;
+        }
+
+        const gender = prof.gender || "ذكر";
+        const defaultAvatar = gender === "أنثى" ? "female.jpg" : "male.jpg";
+        const displayRank = uid === SodfaLayout.ADMIN_UID
+          ? (prof.rank || "مدير الموقع")
+          : (prof.rank || onData.rank || "عضو");
+
         activeList.push({
-          uid, ...prof,
-          name: prof.name || on.name || "مشترك",
-          avatar: prof.avatar || on.avatar || (prof.gender === "أنثى" ? "female.jpg" : "male.jpg"),
-          rank: uid === SodfaLayout.ADMIN_UID ? (prof.rank || "مدير الموقع") : (prof.rank || on.rank || "عضو"),
-          city: prof.city || "العراق", gender: prof.gender || "ذكر",
-          bio: prof.bio || "متواجد حالياً في صدفة حلوة", lastSeen: on.lastSeen || Date.now()
+          uid: uid,
+          name: prof.name || onData.name || "مشترك",
+          avatar: prof.avatar || onData.avatar || defaultAvatar,
+          rank: displayRank,
+          city: prof.city || "العراق",
+          gender: gender,
+          points: prof.points || 0,
+          vip: prof.vip || null,
+          bio: prof.bio || "متواجد حالياً في صدفة حلوة",
+          lastSeen: onData.lastSeen || Date.now()
         });
       });
 
       document.getElementById("onlineTotalBadge").innerText = activeList.length;
       document.getElementById("onCountAll").innerText = activeList.length;
-      document.getElementById("onCountFriends").innerText = onFriends;
+      document.getElementById("onCountFriends").innerText = onlineFriendsCount;
 
-      activeList.sort((a, b) => a.uid === SodfaLayout.ADMIN_UID ? -1 : (b.uid === SodfaLayout.ADMIN_UID ? 1 : (b.lastSeen || 0) - (a.lastSeen || 0)));
-
-      const filtered = activeList.filter((u) => {
-        if (onlineFilterMode === "friends") { const fr = friendsLiveMap[u.uid]; if (!fr || (fr.status && fr.status !== "accepted")) return false; }
-        if (!q) return true;
-        return u.name.toLowerCase().includes(q) || u.city.toLowerCase().includes(q) || u.rank.toLowerCase().includes(q);
+      activeList.sort((a, b) => {
+        if (a.uid === SodfaLayout.ADMIN_UID) return -1;
+        if (b.uid === SodfaLayout.ADMIN_UID) return 1;
+        return (b.lastSeen || 0) - (a.lastSeen || 0);
       });
 
-      if (!filtered.length) { container.innerHTML = `<div class="status-banner">لا يوجد متصلون مطابقون حالياً</div>`; return; }
+      const filtered = activeList.filter((u) => {
+        if (onlineFilterMode === "friends") {
+          const fr = friendsLiveMap[u.uid];
+          if (!fr || (fr.status && fr.status !== "accepted")) return false;
+        }
+        if (!query) return true;
+        return (
+          u.name.toLowerCase().includes(query) ||
+          u.city.toLowerCase().includes(query) ||
+          u.rank.toLowerCase().includes(query)
+        );
+      });
 
-      container.innerHTML = filtered.map((u) => {
-        const isMe = u.uid === myUid, fr = friendsLiveMap[u.uid] || null, st = fr ? (fr.status || "accepted") : "none";
-        let fLbl = "صداقة", fIco = "fa-user-plus", fCls = "btn-soft";
-        if (st === "accepted") { fLbl = "أصدقاء ✓"; fIco = "fa-user-check"; fCls = "btn-emerald"; }
-        else if (st === "pending_sent") { fLbl = "بانتظار"; fIco = "fa-clock"; fCls = "btn-amber"; }
-        else if (st === "pending_received") { fLbl = "قبول"; fIco = "fa-check"; fCls = "btn-emerald"; }
+      if (!filtered.length) {
+        container.innerHTML = `<div class="on3d-glass-panel" style="text-align:center; color:#5d6d7e; font-weight:bold;">لا يوجد متصلون مطابقون حالياً</div>`;
+        return;
+      }
 
-        return `
-          <article class="user-card ${SodfaLayout.getVipBubbleClass(u)}">
-            <div class="user-top">
-              <a href="profile.html?uid=${u.uid}" class="user-av ${SodfaLayout.getVipFrameClass(u)}">
-                ${SodfaLayout.renderVipCrown(u)}
-                <img src="${u.avatar}" alt="صورة">
+      let html = "";
+      for (let i = 0; i < filtered.length; i++) {
+        const u = filtered[i];
+        const isMe = u.uid === myUid;
+        const frObj = friendsLiveMap[u.uid] || null;
+        const fStatus = frObj ? (frObj.status || "accepted") : "none";
+        let fBtnLabel = "صداقة";
+        let fBtnIcon = "fa-user-plus";
+        let fBtnCls = "";
+        if (fStatus === "accepted") {
+          fBtnLabel = "أصدقاء ✓";
+          fBtnIcon = "fa-user-check";
+          fBtnCls = "friend-active";
+        } else if (fStatus === "pending_sent") {
+          fBtnLabel = "بانتظار القبول";
+          fBtnIcon = "fa-clock";
+          fBtnCls = "ice";
+        } else if (fStatus === "pending_received") {
+          fBtnLabel = "قبول الصداقة";
+          fBtnIcon = "fa-check";
+          fBtnCls = "friend-active";
+        }
+        const rankCls = getOnlineRankClass(u.rank);
+        const isStaffCard = rankCls !== "" && rankCls !== "rank-vip";
+        const genderIcon = u.gender === "أنثى" ? "fa-venus" : "fa-mars";
+
+        html += `
+          <div class="on3d-user-card ${isStaffCard ? 'is-staff-card' : ''} ${SodfaLayout.getVipBubbleClass(u)}">
+            <div>
+              <span class="on3d-now-pill">
+                <i class="fa-solid fa-circle-dot"></i> متصل الآن
+              </span>
+
+              <a href="profile.html?uid=${u.uid}" class="on3d-avatar-box ${SodfaLayout.getVipFrameClass(u)}">${SodfaLayout.renderVipCrown(u)}
+                <img src="${u.avatar}" alt="صورة" />
                 ${SodfaLayout.renderLevelBadge(u.points)}
-                <span class="active-dot"></span>
+                <span class="on3d-active-dot" title="نشط الآن"></span>
               </a>
-              <div class="user-info">
-                <a href="profile.html?uid=${u.uid}" class="user-name" style="${SodfaLayout.getCustomNameStyle(u)}">${escapeHtmlSafe(u.name)} ${SodfaLayout.renderVipBadge(u)}</a>
-                <span class="rank-badge">${escapeHtmlSafe(u.rank)}</span>
-                <div class="user-sub">${escapeHtmlSafe(u.city)} • ${escapeHtmlSafe(u.gender)} • ${SodfaLayout.formatTime(u.lastSeen)}</div>
+
+              <div class="on3d-user-details">
+                <div>
+                  <span class="on3d-rank-tag ${rankCls}">${escapeHtmlSafe(u.rank)}</span>
+                  <a href="profile.html?uid=${u.uid}" class="on3d-user-link" style="${SodfaLayout.getCustomNameStyle(u)}">${escapeHtmlSafe(u.name)} ${SodfaLayout.renderVipBadge(u)} ${SodfaLayout.renderOrangeBadge(u.points)}</a>
+                </div>
+                <div class="on3d-sub-line">
+                  <span class="on3d-sub-chip">
+                    <i class="fa-solid fa-location-dot" style="color:#3498db; margin-left:3px;"></i> ${escapeHtmlSafe(u.city)}
+                  </span>
+                  <span class="on3d-sub-chip">
+                    <i class="fa-solid ${genderIcon}" style="color:#3498db; margin-left:3px;"></i> ${escapeHtmlSafe(u.gender)}
+                  </span>
+                  <span class="on3d-sub-chip">
+                    <i class="fa-regular fa-clock" style="color:#3498db; margin-left:2px;"></i> ${SodfaLayout.formatTime(u.lastSeen)}
+                  </span>
+                </div>
               </div>
+              <div class="clear"></div>
             </div>
-            <div class="user-bio">${escapeHtmlSafe(u.bio)}</div>
+
+            <div class="on3d-bio-strip">
+              <i class="fa-solid fa-quote-right" style="color:#3498db; margin-left:5px; font-size:10px;"></i> ${escapeHtmlSafe(u.bio)}
+            </div>
+
             ${isMe ? `
-              <div class="user-actions two-col">
-                <a href="profile.html" class="btn-3d"><i class="fa-solid fa-user"></i> ملفي</a>
-                <a href="chat.html" class="btn-3d btn-soft"><i class="fa-solid fa-comments"></i> الدردشة</a>
-              </div>` : `
-              <div class="user-actions">
-                <a href="messages.html?uid=${u.uid}" class="btn-3d"><i class="fa-solid fa-envelope"></i> مراسلة</a>
-                <a href="profile.html?uid=${u.uid}" class="btn-3d btn-soft"><i class="fa-solid fa-user"></i> الملف</a>
-                <button type="button" class="btn-3d ${fCls}" onclick="toggleOnlineFriend('${u.uid}')"><i class="fa-solid ${fIco}"></i> ${fLbl}</button>
-              </div>`}
-          </article>`;
-      }).join("");
+              <div class="on3d-btns-table">
+                <div class="on3d-btn-cell">
+                  <a href="chat.html" class="on3d-action-pill ice">
+                    <i class="fa-solid fa-comments"></i> الدردشة العامة
+                  </a>
+                </div>
+                <div class="on3d-btn-cell">
+                  <a href="profile.html" class="on3d-action-pill navy">
+                    <i class="fa-solid fa-user"></i> ملفي الشخصي
+                  </a>
+                </div>
+              </div>
+            ` : `
+              <div class="on3d-btns-table">
+                <div class="on3d-btn-cell">
+                  <button type="button" class="on3d-action-pill ${fBtnCls}" onclick="toggleOnlineFriend('${u.uid}')">
+                    <i class="fa-solid ${fBtnIcon}"></i> ${fBtnLabel}
+                  </button>
+                </div>
+                <div class="on3d-btn-cell">
+                  <a href="profile.html?uid=${u.uid}" class="on3d-action-pill ice">
+                    <i class="fa-solid fa-user"></i> الملف
+                  </a>
+                </div>
+                <div class="on3d-btn-cell">
+                  <a href="messages.html?uid=${u.uid}" class="on3d-action-pill navy">
+                    <i class="fa-solid fa-envelope"></i> دردشة خاصة
+                  </a>
+                </div>
+              </div>
+            `}
+          </div>
+        `;
+      }
+      container.innerHTML = html;
     };
 
     window.toggleOnlineFriend = async (targetUid) => {
-      const myUid = SodfaLayout.currentUser.uid, target = usersLiveMap[targetUid] || onlineLiveMap[targetUid];
-      if (!target || targetUid === myUid) return;
-      const fr = friendsLiveMap[targetUid] || null, st = fr ? (fr.status || "accepted") : "none";
-      if (st === "accepted" || st === "pending_sent") {
-        if (!confirm("تأكيد الإلغاء؟")) return;
+      const myUid = SodfaLayout.currentUser.uid;
+      if (!targetUid || targetUid === myUid) return;
+
+      const targetProf = usersLiveMap[targetUid] || onlineLiveMap[targetUid];
+      if (!targetProf) return;
+
+      const frObj = friendsLiveMap[targetUid] || null;
+      const fStatus = frObj ? (frObj.status || "accepted") : "none";
+
+      if (fStatus === "accepted") {
+        if (!confirm(`هل تريد إلغاء الصداقة مع (${targetProf.name})؟`)) return;
         await remove(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`));
         await remove(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`));
-        SodfaLayout.showToast("تم التحديث ✓");
-      } else if (st === "pending_received") {
+        showOnlineToast("تم إلغاء الصداقة");
+      } else if (fStatus === "pending_sent") {
+        if (!confirm(`هل تريد إلغاء طلب الصداقة المرسل إلى (${targetProf.name})؟`)) return;
+        await remove(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`));
+        await remove(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`));
+        showOnlineToast("تم إلغاء طلب الصداقة");
+      } else if (fStatus === "pending_received") {
         const now = Date.now();
         await update(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), { status: "accepted", addedAt: now });
         await update(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`), { status: "accepted", addedAt: now });
-        await SodfaLayout.sendNotification(targetUid, "friend", `وافق ${SodfaLayout.userProfile.name} على طلب صداقتك`, `profile.html?uid=${myUid}`);
-        SodfaLayout.showToast("تم قبول الصداقة ✓");
+        await SodfaLayout.sendNotification(
+          targetUid,
+          "friend",
+          `وافق ${SodfaLayout.userProfile.name} على طلب صداقتك`,
+          `profile.html?uid=${myUid}`
+        );
+        showOnlineToast(`تم قبول طلب الصداقة من ${targetProf.name} ✓`);
       } else {
         const now = Date.now();
-        await set(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), { uid: targetUid, name: target.name || "مشترك", avatar: target.avatar || "male.jpg", rank: target.rank || "عضو", status: "pending_sent", addedAt: now });
-        await set(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`), { uid: myUid, name: SodfaLayout.userProfile.name, avatar: SodfaLayout.userProfile.avatar || "male.jpg", rank: SodfaLayout.userProfile.rank || "عضو", status: "pending_received", addedAt: now });
-        await SodfaLayout.sendNotification(targetUid, "friend", `أرسل لك ${SodfaLayout.userProfile.name} طلب صداقة`, `user-friends.html?tab=requests`);
-        SodfaLayout.showToast("تم إرسال طلب الصداقة ✓");
+        await set(ref(SodfaLayout.db, `friends/${myUid}/${targetUid}`), {
+          uid: targetUid,
+          name: targetProf.name || "مشترك",
+          avatar: targetProf.avatar || "male.jpg",
+          rank: targetProf.rank || "عضو",
+          status: "pending_sent",
+          addedAt: now
+        });
+        await set(ref(SodfaLayout.db, `friends/${targetUid}/${myUid}`), {
+          uid: myUid,
+          name: SodfaLayout.userProfile.name,
+          avatar: SodfaLayout.userProfile.avatar || "male.jpg",
+          rank: SodfaLayout.userProfile.rank || "عضو",
+          status: "pending_received",
+          addedAt: now
+        });
+        await SodfaLayout.sendNotification(
+          targetUid,
+          "friend",
+          `أرسل لك ${SodfaLayout.userProfile.name} طلب صداقة`,
+          `user-friends.html?tab=requests`
+        );
+        showOnlineToast(`تم إرسال طلب صداقة إلى ${targetProf.name} ✓`);
       }
     };
   </script>
