@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#D6EBF3">
   <title>صدفة حلوة • الصفحة الرئيسية</title>
   <style>
+    .hidden { display: none !important; }
     /* ===== بطاقة الترحيب والمستخدم (Hero) بتصميم مدمج للجوال ===== */
     .hero-card {
       margin: 8px 0 10px;
@@ -376,7 +377,7 @@
   </div>
 
   <script type="module">
-    import SodfaLayout from "./layout.js";
+    import SodfaLayout from "./layout.js?v=12";
     const { ref, set, push, get, update, remove, onValue } = SodfaLayout.dbRefs;
 
     let selectedColor = "";
